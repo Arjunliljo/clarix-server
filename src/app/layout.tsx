@@ -1,17 +1,91 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Poppins } from "next/font/google";
+import localFont from "next/font/local";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const poppins = Poppins({
+  variable: "--font-poppins",
   subsets: ["latin"],
+  weight: ["100", "200", "300", "400", "500", "600", "700", "800", "900"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+const helveticaNeue = localFont({
+  src: [
+    {
+      path: "./../../public/Fonts/HelveticaNeue-Thin.woff2",
+      weight: "100",
+      style: "normal",
+    },
+    {
+      path: "./../../public/Fonts/HelveticaNeue-ThinItalic.woff2",
+      weight: "100",
+      style: "italic",
+    },
+    {
+      path: "./../../public/Fonts/HelveticaNeue-UltraLight.woff2",
+      weight: "200",
+      style: "normal",
+    },
+    {
+      path: "./../../public/Fonts/HelveticaNeue-UltraLightItalic.woff2",
+      weight: "200",
+      style: "italic",
+    },
+    {
+      path: "./../../public/Fonts/HelveticaNeue-Light.woff2",
+      weight: "300",
+      style: "normal",
+    },
+    {
+      path: "./../../public/Fonts/HelveticaNeue-LightItalic.woff2",
+      weight: "300",
+      style: "italic",
+    },
+    {
+      path: "./../../public/Fonts/HelveticaNeue.woff2",
+      weight: "400",
+      style: "normal",
+    },
+    {
+      path: "./../../public/Fonts/HelveticaNeue-Italic.woff2",
+      weight: "400",
+      style: "italic",
+    },
+    {
+      path: "./../../public/Fonts/HelveticaNeue-Medium.woff2",
+      weight: "500",
+      style: "normal",
+    },
+    {
+      path: "./../../public/Fonts/HelveticaNeue-MediumItalic.woff2",
+      weight: "500",
+      style: "italic",
+    },
+    {
+      path: "./../../public/Fonts/HelveticaNeue-Bold.woff2",
+      weight: "700",
+      style: "normal",
+    },
+    {
+      path: "./../../public/Fonts/HelveticaNeue-BoldItalic.woff2",
+      weight: "700",
+      style: "italic",
+    },
+    {
+      path: "./../../public/Fonts/HelveticaNeue-CondensedBold.woff2",
+      weight: "700",
+      style: "normal",
+    },
+    {
+      path: "./../../public/Fonts/HelveticaNeue-CondensedBlack.woff2",
+      weight: "900",
+      style: "normal",
+    },
+  ],
+  variable: "--font-helvetica-neue",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -27,7 +101,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased flex flex-col min-h-screen`}
+        className={`${poppins.variable} ${helveticaNeue.variable} antialiased flex flex-col min-h-screen`}
       >
         <Nav />
         <main className="flex-1 w-full">{children}</main>

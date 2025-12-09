@@ -68,9 +68,11 @@
   --card-border: #e2e8f0;
 
   /* Typography */
-  --font-family-sans: var(--font-geist-sans), system-ui, -apple-system,
+  --font-family-sans: var(--font-helvetica-neue), "Helvetica Neue", Arial,
     sans-serif;
-  --font-family-mono: var(--font-geist-mono), "Courier New", monospace;
+  --font-family-poppins: var(--font-poppins), "Poppins", sans-serif;
+  --font-family-helvetica: var(--font-helvetica-neue), "Helvetica Neue", Arial,
+    sans-serif;
 
   /* Font Sizes */
   --font-size-xs: 0.75rem; /* 12px */
@@ -201,7 +203,9 @@
 
   /* Typography */
   --font-sans: var(--font-family-sans);
-  --font-mono: var(--font-family-mono);
+  --font-poppins: var(--font-family-poppins);
+  --font-helvetica: var(--font-helvetica-neue), "Helvetica Neue", Arial,
+    sans-serif;
 
   --font-size-xs: var(--font-size-xs);
   --font-size-sm: var(--font-size-sm);
@@ -268,5 +272,10 @@
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-family-sans);
+  font-family: var(--font-family-poppins);
+}
+
+/* Custom font classes */
+.font-helvetica {
+  font-family: var(--font-helvetica-neue), "Helvetica Neue", Arial, sans-serif !important;
 }
