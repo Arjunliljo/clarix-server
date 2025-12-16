@@ -5,45 +5,43 @@
   --background: #f6f7ff;
   --foreground: #162447;
 
+  /* Primary White */
+  --white: #ffffff;
+
   /* Primary Colors */
   --primary: #513392;
-  --primary-foreground: #ffffff;
+
   --primary-hover: #422a7a;
   --primary-light: #e8e0f5;
   --primary-dark: #3d2569;
 
   /* Secondary Colors */
   --secondary: #64748b;
-  --secondary-foreground: #ffffff;
   --secondary-hover: #475569;
   --secondary-light: #f1f5f9;
   --secondary-dark: #334155;
 
   /* Accent Colors */
   --accent: #8b5cf6;
-  --accent-foreground: #ffffff;
+
   --accent-hover: #7c3aed;
   --accent-light: #ede9fe;
   --accent-dark: #6d28d9;
 
   /* Status Colors */
   --success: #10b981;
-  --success-foreground: #ffffff;
   --success-light: #d1fae5;
   --success-dark: #059669;
 
   --error: #ef4444;
-  --error-foreground: #ffffff;
   --error-light: #fee2e2;
   --error-dark: #dc2626;
 
   --warning: #f59e0b;
-  --warning-foreground: #ffffff;
   --warning-light: #fef3c7;
   --warning-dark: #d97706;
 
   --info: #06b6d4;
-  --info-foreground: #ffffff;
   --info-light: #cffafe;
   --info-dark: #0891b2;
 
@@ -59,11 +57,9 @@
   --border-light: #f1f5f9;
   --border-dark: #cbd5e1;
 
-  --input: #ffffff;
   --input-border: #e2e8f0;
   --input-focus: #3b82f6;
 
-  --card: #ffffff;
   --card-foreground: #162447;
   --card-border: #e2e8f0;
 
@@ -146,13 +142,11 @@
   --color-foreground: var(--foreground);
 
   --color-primary: var(--primary);
-  --color-primary-foreground: var(--primary-foreground);
   --color-primary-hover: var(--primary-hover);
   --color-primary-light: var(--primary-light);
   --color-primary-dark: var(--primary-dark);
 
   --color-secondary: var(--secondary);
-  --color-secondary-foreground: var(--secondary-foreground);
   --color-secondary-hover: var(--secondary-hover);
   --color-secondary-light: var(--secondary-light);
   --color-secondary-dark: var(--secondary-dark);
@@ -164,12 +158,11 @@
   --color-accent-dark: var(--accent-dark);
 
   --color-success: var(--success);
-  --color-success-foreground: var(--success-foreground);
+
   --color-success-light: var(--success-light);
   --color-success-dark: var(--success-dark);
 
   --color-error: var(--error);
-  --color-error-foreground: var(--error-foreground);
   --color-error-light: var(--error-light);
   --color-error-dark: var(--error-dark);
 
@@ -179,7 +172,6 @@
   --color-warning-dark: var(--warning-dark);
 
   --color-info: var(--info);
-  --color-info-foreground: var(--info-foreground);
   --color-info-light: var(--info-light);
   --color-info-dark: var(--info-dark);
 
