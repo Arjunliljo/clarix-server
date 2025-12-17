@@ -16,8 +16,8 @@ export default function Home() {
       <Hero />
       <CareerStreams />
       <Stats />
-
       <ExploreColleges />
+
       <CareerHub />
       <StudentStories />
       <Blog />

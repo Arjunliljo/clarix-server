@@ -4,16 +4,14 @@
   /* Base Colors */
   --background: #f6f7ff;
   --foreground: #162447;
-
-  /* Primary White */
+  /* main colors */
   --white-color: #ffffff;
-
-  /* Primary Colors */
   --primary-color: #513392;
-
   --primary-hover: #3f2672;
   --primary-light: #e8e0f5;
   --primary-dark: #3d2569;
+
+  --text-headline: #162447;
 
   /* Secondary Colors */
   --secondary-color: #64748b;
@@ -141,12 +139,14 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
 
-  --color-primary: var(--primary);
+  --color-primary: var(--primary-color);
   --color-primary-hover: var(--primary-hover);
   --color-primary-light: var(--primary-light);
   --color-primary-dark: var(--primary-dark);
 
-  --color-secondary: var(--secondary);
+  --color-text-hedline: var(--text-headline);
+
+  --color-secondary: var(--secondary-color);
   --color-secondary-hover: var(--secondary-hover);
   --color-secondary-light: var(--secondary-light);
   --color-secondary-dark: var(--secondary-dark);

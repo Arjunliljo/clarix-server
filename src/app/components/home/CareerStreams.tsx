@@ -4,6 +4,8 @@ import React, { useState, useEffect, useRef } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "@/components/common/Button";
 import StreamCard from "@/components/common/Cards/streamCard";
+import SectionHeading from "@/components/common/Section/SectionHeading";
+import SectionDescription from "@/components/common/Section/SectionDescription";
 
 const careerStreams = [
   {
@@ -217,21 +219,22 @@ export default function CareerStreams() {
     <section className="w-full bg-[#F6F7FF] py-16 ">
       <div className=" mx-auto ">
         {/* Hero Section */}
-        <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-8 mb-12 max-w-screen-2xl mx-auto px-12">
+        <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-50 mb-12 max-w-screen-2xl mx-auto px-12">
           {/* Left: Heading */}
           <div className="flex-1 lg:w-[519px]">
-            <h2 className="font-helvetica text-[36px] lg:text-[48px] font-medium leading-[44px] lg:leading-[48px] tracking-[-0.96px] text-[#162447]">
-              Find what you love. Build a career around it.
-            </h2>
+            <SectionHeading
+              title="Find what you love. Build a career around it."
+              className="text-[36px] lg:text-[48px] leading-[44px] lg:leading-[48px]"
+            />
           </div>
 
           {/* Right: Description and Button */}
           <div className="flex-1 lg:w-[458px] flex flex-col gap-[31px]">
-            <p className="font-helvetica text-[16px] leading-[20px] tracking-[-0.32px] text-[#767e92]">
+            <SectionDescription>
               Start your journey with the field that excites you most. Choose a
               stream you're passionate about and discover the perfect colleges,
               courses, exams, and career paths curated just for you.
-            </p>
+            </SectionDescription>
 
             <Button
               variant="primary"
