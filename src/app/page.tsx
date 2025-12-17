@@ -1,12 +1,12 @@
-import Hero from "@/components/home/Hero";
-import CareerStreams from "@/components/home/CareerStreams";
-import Stats from "@/components/home/Stats";
-import ExploreColleges from "@/components/home/ExploreColleges";
-import CareerHub from "@/components/home/CareerHub";
-import StudentStories from "@/components/home/StudentStories";
-import Blog from "@/components/home/Blog";
-import FAQ from "@/components/home/FAQ";
-import GetInTouch from "@/components/home/GetInTouch";
+import Hero from "@/app/components/home/Hero";
+import CareerStreams from "@/app/components/home/CareerStreams";
+import Stats from "@/app/components/home/Stats";
+import ExploreColleges from "@/app/components/home/ExploreColleges";
+import CareerHub from "@/app/components/home/CareerHub";
+import StudentStories from "@/app/components/home/StudentStories";
+import Blog from "@/app/components/home/Blog";
+import FAQ from "@/app/components/home/FAQ";
+import GetInTouch from "@/app/components/home/GetInTouch";
 
 export default function Home() {
   return (

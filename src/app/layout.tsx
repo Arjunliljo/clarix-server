@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { Poppins } from "next/font/google";
 import localFont from "next/font/local";
-import Nav from "@/components/Nav";
-import Footer from "@/components/Footer";
+import Nav from "@/app/components/Nav";
+import Footer from "@/app/components/Footer";
 import "./globals.css";
 
 const poppins = Poppins({
