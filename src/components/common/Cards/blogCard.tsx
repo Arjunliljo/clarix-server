@@ -25,7 +25,7 @@ export default function BlogCard({
       className={`bg-white flex flex-col items-stretch pb-[34px] pt-[16px] px-[16px] rounded-[20px] shadow-[1px_6px_41px_rgba(0,0,0,0.04)] font-poppins w-full max-w-[320px] ${className}`}
     >
       {/* Thumbnail */}
-      <div className="relative h-[258px] w-full rounded-[10px] overflow-hidden mb-4">
+      <div className="relative h-[180px] w-full rounded-[10px] overflow-hidden mb-4">
         <img
           src={imageUrl}
           alt={title}

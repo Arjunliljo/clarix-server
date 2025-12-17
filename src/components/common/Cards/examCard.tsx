@@ -16,19 +16,19 @@ export interface ExamCardProps {
 }
 
 export default function ExamCard({
-  tagLabel = "scholarship",
-  statusLabel = "Closing Soon",
-  title = "Minority 2025",
-  subtitle = "Joint Entrance Examination Main\nRegistration Open",
-  registrationLabel = "Registration",
-  registrationDate = "15 March",
-  examDateLabel = "Exam Date",
-  examDate = "3 Jun",
-  eligibility = "12th Pass / Appearing Students",
-  collegesInfo = "200+ colleges accepting this exam",
+  tagLabel,
+  statusLabel,
+  title,
+  subtitle,
+  registrationLabel,
+  registrationDate,
+  examDateLabel,
+  examDate,
+  eligibility,
+  collegesInfo,
 }: ExamCardProps) {
   return (
-    <div className="w-full max-w-[340px] rounded-[24px] bg-white shadow-[0_14px_38px_rgba(0,0,0,0.08)] px-5 py-4 font-poppins">
+    <div className="w-full max-w-[340px] rounded-[24px] bg-white px-5 py-4 ">
       {/* Top badges */}
       <div className="mb-4 flex items-center justify-between gap-3">
         <Badge>{tagLabel}</Badge>
@@ -88,7 +88,7 @@ export default function ExamCard({
         type="button"
         variant="primary"
         size="md"
-        className="flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#513392] to-[#7e56d3] text-[13px] leading-[18px] shadow-[0_10px_30px_rgba(81,51,146,0.4)] hover:from-[#43297a] hover:to-[#6a46c0]"
+        className="flex w-full items-center justify-center gap-2 rounded-full text-[13px] leading-[18px]  hover:from-[#43297a] hover:to-[#6a46c0]"
       >
         <span>View Details</span>
         <svg
