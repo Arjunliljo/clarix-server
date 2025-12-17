@@ -5,7 +5,7 @@ import ExploreColleges from "@/app/components/home/ExploreColleges";
 import CareerHub from "@/app/components/home/CareerHub";
 import StudentStories from "@/app/components/home/StudentStories";
 import Blog from "@/app/components/home/Blog";
-import FAQ from "@/app/components/home/FAQ";
+import FAQ from "@/app/components/common/FAQ";
 import GetInTouch from "@/app/components/home/GetInTouch";
 import StayUpdated from "@/app/components/home/StayUpdated";
 

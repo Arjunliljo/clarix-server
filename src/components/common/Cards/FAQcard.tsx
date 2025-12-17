@@ -1,0 +1,64 @@
+type FAQItem = {
+  question: string;
+  answer: string;
+};
+
+type FAQCardProps = {
+  item: FAQItem;
+  isOpen: boolean;
+  onToggle: () => void;
+};
+
+export default function FAQCard({ item, isOpen, onToggle }: FAQCardProps) {
+  return (
+    <div
+      className={`bg-[var(--white-color)] rounded-[10px] border border-transparent px-6 shadow-[0px_0px_30px_rgba(0,0,0,0.03)] ${
+        isOpen ? "py-[26px]" : "h-[72px] flex items-center"
+      }`}
+    >
+      <button
+        type="button"
+        onClick={onToggle}
+        className="flex w-full items-center justify-between gap-4"
+      >
+        <p
+          className={`font-helvetica text-[20px] leading-[28px] tracking-[-0.4px] text-left ${
+            isOpen
+              ? "text-[var(--color-primary)]"
+              : "text-[var(--color-text-headline)]"
+          }`}
+        >
+          {item.question}
+        </p>
+        <span
+          className={`inline-flex h-6 w-6 items-center justify-center rounded-full text-[var(--color-primary)] transition-transform ${
+            isOpen ? "rotate-180" : ""
+          }`}
+          aria-hidden="true"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+          >
+            <path
+              d="M6 9l6 6 6-6"
+              stroke="currentColor"
+              strokeWidth="1.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+        </span>
+      </button>
+
+      {isOpen && (
+        <p className="mt-5 font-poppins text-[16px] leading-[20px] text-[var(--color-text-sub)]">
+          {item.answer}
+        </p>
+      )}
+    </div>
+  );
+}
