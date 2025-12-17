@@ -1,6 +1,8 @@
 "use client";
 
 import React, { useState, useEffect, useRef } from "react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
+import { Button } from "@/components/common/Button";
 import StreamCard from "@/components/common/Cards/streamCard";
 
 const careerStreams = [
@@ -175,7 +177,7 @@ export default function CareerStreams() {
   const firstCardRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
-    const GAP_PX = 24; // Tailwind gap-6
+    const GAP_PX = 24;
 
     const measureLayout = () => {
       if (!containerRef.current || !firstCardRef.current) return;
@@ -231,7 +233,10 @@ export default function CareerStreams() {
               courses, exams, and career paths curated just for you.
             </p>
 
-            <button className="flex items-center gap-2 px-5 py-[10px] rounded-[30px] bg-[#513392] text-[#faf9f6] font-poppins text-[16px] leading-[20px] transition-opacity hover:opacity-90 w-fit">
+            <Button
+              variant="primary"
+              className="flex items-center gap-2 px-5 py-[10px] rounded-[30px] font-poppins text-[16px] leading-[20px] w-fit"
+            >
               Explore All Streams
               <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -245,7 +250,7 @@ export default function CareerStreams() {
                   fill="#faf9f6"
                 />
               </svg>
-            </button>
+            </Button>
           </div>
         </div>
 
@@ -257,52 +262,24 @@ export default function CareerStreams() {
           {/* Navigation Arrows */}
           <div className="absolute right-0 top-0 flex gap-[25px] items-center z-10 max-w-screen-2xl mx-auto px-12">
             {/* Left Arrow Button */}
-            <button
+            <Button
+              variant="secondaryRound"
               onClick={handlePrev}
               disabled={currentIndex === 0}
-              className="flex items-center justify-center relative shrink-0 disabled:opacity-50 disabled:cursor-not-allowed"
+              className="flex items-center justify-center relative shrink-0 rounded-full p-[4px] border-[#dac9ff] border border-solid shadow-[0px_3px_4px_0px_rgba(144,144,144,0.15)] "
             >
-              <div className="flex-none rotate-[180deg] scale-y-[-100%]">
-                <div className="bg-white border-[#dac9ff] border-[0.5px] border-solid flex items-center p-[4px] rounded-[40px] shadow-[0px_3px_4px_0px_rgba(144,144,144,0.15)] hover:opacity-90 transition-opacity">
-                  <div className="relative shrink-0 size-[24px]">
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      width="24"
-                      height="24"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                    >
-                      <path
-                        d="M8.59 16.59L13.17 12L8.59 7.41L10 6L16 12L10 18L8.59 16.59Z"
-                        fill="#162447"
-                      />
-                    </svg>
-                  </div>
-                </div>
-              </div>
-            </button>
+              <ChevronLeft className="w-6 h-6 text-(--primary-color)" />
+            </Button>
 
             {/* Right Arrow Button */}
-            <button
+            <Button
+              variant="primaryRound"
               onClick={handleNext}
               disabled={currentIndex >= maxIndex}
-              className="bg-[#513392] flex items-center p-[4px] rounded-[40px] shadow-[0px_3px_4px_0px_rgba(144,144,144,0.15)] shrink-0 hover:opacity-90 transition-opacity disabled:opacity-50 disabled:cursor-not-allowed"
+              className="flex items-center justify-center p-[4px] rounded-full shadow-[0px_3px_4px_0px_rgba(144,144,144,0.15)] shrink-0"
             >
-              <div className="relative shrink-0 size-[24px]">
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="24"
-                  height="24"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                >
-                  <path
-                    d="M8.59 16.59L13.17 12L8.59 7.41L10 6L16 12L10 18L8.59 16.59Z"
-                    fill="#FFFFFF"
-                  />
-                </svg>
-              </div>
-            </button>
+              <ChevronRight className="w-6 h-6 text-white" />
+            </Button>
           </div>
 
           <div

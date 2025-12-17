@@ -1,6 +1,6 @@
 import * as React from "react";
 
-type BadgeVariant = "primary" | "danger" | "subtle";
+type BadgeVariant = "primary" | "secondary" | "danger" | "subtle";
 
 export interface BadgeProps extends React.HTMLAttributes<HTMLDivElement> {
   variant?: BadgeVariant;
@@ -12,11 +12,13 @@ const baseClasses =
 
 const variantClasses: Record<BadgeVariant, string> = {
   primary:
-    "bg-[#f3ecff] text-[#513392] border border-[#e1d3ff] shadow-[0_1px_3px_rgba(0,0,0,0.04)]",
+    "bg-[var(--primary-color)] text-white border border-[#e1d3ff] shadow-[0_1px_3px_rgba(0,0,0,0.04)]",
+  secondary:
+    "bg-white text-[var(--white-color)] border border-[#e2e4e8] shadow-[0_1px_3px_rgba(0,0,0,0.04)]",
   danger:
-    "bg-[#ffebe8] text-[#d93025] border border-[#ffcec4] shadow-[0_1px_3px_rgba(0,0,0,0.04)]",
+    "bg-[var(--error-light)] text-[var(--error)] border border-[#ffcec4] shadow-[0_1px_3px_rgba(0,0,0,0.04)]",
   subtle:
-    "bg-[#f6f7ff] text-[#767e92] border border-[#e2e4e8] shadow-[0_1px_3px_rgba(0,0,0,0.04)]",
+    "bg-[var(--muted)] text-[var(--muted-foreground)] border border-[#e2e4e8] shadow-[0_1px_3px_rgba(0,0,0,0.04)]",
 };
 
 export function Badge({

@@ -2,7 +2,12 @@
 
 import * as React from "react";
 
-type Variant = "primary" | "secondary" | "outline";
+type Variant =
+  | "primary"
+  | "secondary"
+  | "outline"
+  | "primaryRound"
+  | "secondaryRound";
 type Size = "sm" | "md" | "lg";
 
 export interface ButtonProps
@@ -16,11 +21,15 @@ const baseClasses =
 
 const variantClasses: Record<Variant, string> = {
   primary:
-    "bg-[#513392] text-white hover:bg-[#3f2672] shadow-[0_8px_24px_rgba(0,0,0,0.25)]",
+    "bg-[var(--primary-color)] text-white hover:bg-[var(--primary-hover)] shadow-[0_8px_24px_rgba(0,0,0,0.25)] cursor-pointer",
   secondary:
-    "bg-white text-[#513392] border border-white/40 hover:bg-gray-100 shadow-[0_4px_16px_rgba(0,0,0,0.2)]",
+    "bg-white text-[var(--primary-color)] border border-white/40 hover:bg-gray-100 shadow-[0_4px_16px_rgba(0,0,0,0.2)] cursor-pointer",
   outline:
-    "bg-transparent text-white border border-white/60 hover:bg-white/10",
+    "bg-transparent text-white border border-white/60 hover:bg-white/10 cursor-pointer",
+  primaryRound:
+    "bg-[var(--primary-color)] text-white hover:bg-[var(--primary-hover)] shadow-[0_6px_18px_rgba(0,0,0,0.25)] cursor-pointer",
+  secondaryRound:
+    "bg-white text-[var(--primary-color)] border border-white/40 hover:bg-gray-100 shadow-[0_6px_18px_rgba(0,0,0,0.25)] cursor-pointer",
 };
 
 const sizeClasses: Record<Size, string> = {

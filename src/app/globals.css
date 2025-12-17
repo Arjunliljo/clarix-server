@@ -6,12 +6,12 @@
   --foreground: #162447;
 
   /* Primary White */
-  --white: #ffffff;
+  --white-color: #ffffff;
 
   /* Primary Colors */
   --primary-color: #513392;
 
-  --primary-hover: #422a7a;
+  --primary-hover: #3f2672;
   --primary-light: #e8e0f5;
   --primary-dark: #3d2569;
 
