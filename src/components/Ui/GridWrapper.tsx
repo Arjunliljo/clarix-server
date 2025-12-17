@@ -42,7 +42,7 @@ export default function GridWrapper({
 
   return (
     <div
-      className={`grid ${mobileClass} ${tabletClass} ${desktopClass} gap-4 my-[1.25rem] ${className}`}
+      className={`grid ${mobileClass} ${tabletClass} ${desktopClass} gap-4 my-[1.25rem] ${className} justify-items-center`}
     >
       {children}
     </div>
