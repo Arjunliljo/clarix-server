@@ -7,6 +7,8 @@ import StudentStories from "@/app/components/home/StudentStories";
 import Blog from "@/app/components/home/Blog";
 import FAQ from "@/app/components/home/FAQ";
 import GetInTouch from "@/app/components/home/GetInTouch";
+import CollegeCard from "@/components/common/Cards/collageCard";
+import ExamCard from "@/components/common/Cards/examCard";
 
 export default function Home() {
   return (
@@ -14,6 +16,8 @@ export default function Home() {
       <Hero />
       <CareerStreams />
       <Stats />
+      {/* <CollegeCard /> */}
+      <ExamCard />
       <ExploreColleges />
       <CareerHub />
       <StudentStories />

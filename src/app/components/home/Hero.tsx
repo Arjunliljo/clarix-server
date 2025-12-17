@@ -39,7 +39,7 @@ export default function Hero() {
         </div>
       </div>
       {/* Content */}
-      <div className="relative z-10 w-full max-w-screen-2xl mx-auto px-6 py-12 flex-1 flex items-end justify-between">
+      <div className="relative z-10 w-full max-w-screen-2xl mx-auto py-12 flex-1 flex items-end justify-between">
         <div className="flex flex-col gap-[14px] items-start">
           <div className="rounded-[30px] border border-white/50 bg-white/10 backdrop-blur-[42px] px-[12px] py-[2px] inline-flex items-center justify-center">
             <p className="font-poppins text-[12px] leading-[20px] text-white whitespace-nowrap">

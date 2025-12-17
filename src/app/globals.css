@@ -9,14 +9,14 @@
   --white: #ffffff;
 
   /* Primary Colors */
-  --primary: #513392;
+  --primary-color: #513392;
 
   --primary-hover: #422a7a;
   --primary-light: #e8e0f5;
   --primary-dark: #3d2569;
 
   /* Secondary Colors */
-  --secondary: #64748b;
+  --secondary-color: #64748b;
   --secondary-hover: #475569;
   --secondary-light: #f1f5f9;
   --secondary-dark: #334155;
