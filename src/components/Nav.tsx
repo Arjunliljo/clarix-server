@@ -17,11 +17,11 @@ export default function Nav() {
     <header
       className={`${
         isHomePage
-          ? "absolute top-0 left-0 right-0 z-50 bg-linear-to-b from-[#0b0f2f]/90 via-[#0b0f2f]/60 to-transparent"
+          ? "absolute top-0 left-0 right-0 z-50 bg-linear-to-b from-[#0b0f2f2d]/90 via-[#0b0f2f32]/60 to-transparent"
           : "border-b border-white/10 bg-linear-to-r from-[#0e1a55] via-[#11307c] to-[#0e1a55] backdrop-blur-xl"
       } text-white transition-all duration-300`}
     >
-      <div className="mx-auto flex max-w-[1536px] items-center justify-between gap-4 px-4 py-4 lg:px-6">
+      <div className="mx-auto flex max-w-screen-2xl items-center justify-between gap-4 py-4 ">
         {/* Left section: logo + Explore */}
         <div className="flex items-center gap-8">
           <Link href="/" className="flex items-center">
@@ -52,7 +52,7 @@ export default function Nav() {
 
         {/* Center section: search input (desktop only, matches hero search input) */}
         <form
-          className="hidden lg:flex min-w-[420px] max-w-[760px] flex-1 items-center gap-3 rounded-full border border-white/60 bg-white/10 px-5 py-2 text-sm text-white/80 backdrop-blur-lg shadow-[0_6px_24px_rgba(0,0,0,0.25)]"
+          className="hidden lg:flex min-w-[420px] max-w-[650px] flex-1 items-center gap-3 rounded-full border border-white/60 bg-white/10 px-5 py-2 text-sm text-white/80 backdrop-blur-lg shadow-[0_6px_24px_rgba(0,0,0,0.25)]"
           role="search"
           onSubmit={(e) => e.preventDefault()}
         >
@@ -115,7 +115,7 @@ export default function Nav() {
           {/* profile / notification icon */}
           <button
             type="button"
-            className="hidden sm:flex relative items-center justify-center p-[8px]"
+            className="hidden sm:flex relative items-center justify-center p-[8px] cursor-pointer"
             aria-label="Notifications"
           >
             <svg

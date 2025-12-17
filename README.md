@@ -1,5 +1,78 @@
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
+## Project Structure
+
+```text
+clarix/
+  eslint.config.mjs
+  next-env.d.ts
+  next.config.ts
+  package-lock.json
+  package.json
+  postcss.config.mjs
+  README.md
+  tsconfig.json
+  public/
+    clarixlogo.svg
+    file.svg
+    globe.svg
+    next.svg
+    vercel.svg
+    window.svg
+    Fonts/
+      HelveticaNeue-Bold.woff2
+      HelveticaNeue-BoldItalic.woff2
+      HelveticaNeue-CondensedBlack.woff2
+      HelveticaNeue-CondensedBold.woff2
+      HelveticaNeue-Italic.woff2
+      HelveticaNeue-Light.woff2
+      HelveticaNeue-LightItalic.woff2
+      HelveticaNeue-Medium.woff2
+      HelveticaNeue-MediumItalic.woff2
+      HelveticaNeue-Thin.woff2
+      HelveticaNeue-ThinItalic.woff2
+      HelveticaNeue-UltraLight.woff2
+      HelveticaNeue-UltraLightItalic.woff2
+      HelveticaNeue.woff2
+  src/
+    app/
+      favicon.ico
+      globals.css
+      layout.tsx
+      page.tsx
+      about/
+        page.tsx
+      blog/
+        page.tsx
+      colleges/
+        page.tsx
+      community/
+        page.tsx
+      courses/
+        page.tsx
+      exams/
+        page.tsx
+      jobs-internships/
+        page.tsx
+      login/
+        page.tsx
+      scholarships/
+        page.tsx
+    components/
+      Footer.tsx
+      Nav.tsx
+      home/
+        Blog.jsx
+        CareerHub.jsx
+        CareerStreams.jsx
+        ExploreColleges.jsx
+        FAQ.jsx
+        GetInTouch.jsx
+        Hero.jsx
+        Stats.jsx
+        StudentStories.jsx
+```
+
 ## Getting Started
 
 First, run the development server:
