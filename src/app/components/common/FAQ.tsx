@@ -6,15 +6,16 @@ import SectionHeading from "@/components/common/Section/SectionHeading";
 import SectionDescription from "@/components/common/Section/SectionDescription";
 import { faqsDummyData } from "@/app/utilities/DummyData";
 
-
 type FAQItem = {
   question: string;
   answer: string;
-};  
+};
 
-const faqs: FAQItem[] = faqsDummyData;
+type FAQProps = {
+  questions?: FAQItem[];
+};
 
-export default function FAQ() {
+export default function FAQ({ questions = faqsDummyData }: FAQProps) {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   const toggleIndex = (index: number) => {
@@ -36,7 +37,7 @@ export default function FAQ() {
 
         {/* Right column – FAQ list */}
         <div className="space-y-3">
-          {faqs.map((item, index) => {
+          {questions?.map((item, index) => {
             const isOpen = openIndex === index;
             return (
               <FAQCard
