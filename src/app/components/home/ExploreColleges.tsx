@@ -3,6 +3,13 @@ import SectionHeading from "@/components/common/Section/SectionHeading";
 import SectionDescription from "@/components/common/Section/SectionDescription";
 import { Button } from "@/components/common/Button";
 import CollegeCard from "@/components/common/Cards/collageCard";
+import ArrowRightIcon from "@/components/common/Icons/ArrowRight";
+import {
+  BadgeIcon,
+  FundingIcon,
+  MedalIcon,
+  ShieldIcon,
+} from "@/components/common/Icons";
 
 const collegeCards = [
   {
@@ -66,18 +73,7 @@ export default function ExploreColleges() {
               className="flex items-center gap-2 px-5 py-[10px] rounded-[30px] font-poppins text-[16px] leading-[20px] w-fit"
             >
               View All Colleges
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="24"
-                height="24"
-                viewBox="0 0 24 24"
-                fill="none"
-              >
-                <path
-                  d="M8.59 16.59L13.17 12L8.59 7.41L10 6L16 12L10 18L8.59 16.59Z"
-                  fill="#faf9f6"
-                />
-              </svg>
+              <ArrowRightIcon width={24} height={24} />
             </Button>
           </div>
         </div>
@@ -85,19 +81,20 @@ export default function ExploreColleges() {
           {/* Filters */}
           <div className="mb-8 flex flex-wrap gap-3">
             <button className="flex items-center gap-2 rounded-full bg-[#513392] px-4 py-2 text-sm font-medium text-white shadow-sm">
-              <span className="inline-flex h-5 w-5 items-center justify-center rounded-full border border-white/40 bg-[#513392] text-xs">
-                ●
-              </span>
-              By Reviews
+              <MedalIcon width={16} height={16} fill="white" />
+              <span>By Reviews</span>
             </button>
-            <button className="rounded-full border border-[#E2E4E8] px-4 py-2 text-sm text-[#767E92]">
-              By Placements
+            <button className="flex items-center gap-2 rounded-full border border-[#E2E4E8] px-4 py-2 text-sm text-[#767E92]">
+              <BadgeIcon width={16} height={16} />
+              <span>By Placements</span>
             </button>
-            <button className="rounded-full border border-[#E2E4E8] px-4 py-2 text-sm text-[#767E92]">
-              By Fees
+            <button className="flex items-center gap-2 rounded-full border border-[#E2E4E8] px-4 py-2 text-sm text-[#767E92]">
+              <FundingIcon width={16} height={16} />
+              <span>By Fees</span>
             </button>
-            <button className="rounded-full border border-[#E2E4E8] px-4 py-2 text-sm text-[#767E92]">
-              Featured
+            <button className="flex items-center gap-2 rounded-full border border-[#E2E4E8] px-4 py-2 text-sm text-[#767E92]">
+              <ShieldIcon width={16} height={16} />
+              <span>Featured</span>
             </button>
           </div>
 

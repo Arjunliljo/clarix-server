@@ -1,5 +1,6 @@
 "use client";
 import React, { forwardRef, ReactNode } from "react";
+import ChevronRightIcon from "../Icons/ChevronRightIcon";
 
 export interface StreamCardProps {
   /** Stream title, e.g. "Engineering & Technology" */
@@ -66,19 +67,12 @@ const StreamCard = forwardRef<HTMLDivElement, StreamCardProps>(
               aria-label={`View top courses for ${title}`}
               className="border-[#dac9ff] border-[0.5px] border-solid flex items-center p-[4px] rounded-[40px]"
             >
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="24"
-                height="24"
-                viewBox="0 0 24 24"
-                fill="none"
-                className="text-[#767e92] group-hover:text-[#513392] transition-colors"
-              >
-                <path
-                  d="M8.59 16.59L13.17 12L8.59 7.41L10 6L16 12L10 18L8.59 16.59Z"
-                  fill="currentColor"
-                />
-              </svg>
+              <ChevronRightIcon
+                width={24}
+                height={24}
+                fill="currentColor"
+                className="text-[#162447] group-hover:text-[#513392] transition-colors"
+              />
             </button>
           </div>
 
@@ -95,19 +89,12 @@ const StreamCard = forwardRef<HTMLDivElement, StreamCardProps>(
               aria-label={`View popular careers for ${title}`}
               className="border-[#dac9ff] border-[0.5px] border-solid flex items-center p-[4px] rounded-[40px]"
             >
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="24"
-                height="24"
-                viewBox="0 0 24 24"
-                fill="none"
-                className="text-[#767e92] group-hover:text-[#513392] transition-colors"
-              >
-                <path
-                  d="M8.59 16.59L13.17 12L8.59 7.41L10 6L16 12L10 18L8.59 16.59Z"
-                  fill="currentColor"
-                />
-              </svg>
+              <ChevronRightIcon
+                width={24}
+                height={24}
+                fill="currentColor"
+                className="text-[#162447] group-hover:text-[#513392] transition-colors"
+              />
             </button>
           </div>
         </div>

@@ -1,52 +1,41 @@
 "use client";
 
 import React, { useState, useEffect, useRef } from "react";
-import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "@/components/common/Button";
 import StreamCard from "@/components/common/Cards/streamCard";
 import SectionHeading from "@/components/common/Section/SectionHeading";
 import SectionDescription from "@/components/common/Section/SectionDescription";
-
+import {
+  ArrowRightIcon,
+  ChevronLeftIcon,
+  ChevronRightIcon,
+  LaptopIcon,
+  CodeIcon,
+  StethoscopeIcon,
+  HeartRateIcon,
+  BusinessSuitCaseIcon,
+  GraphUpIcon,
+  PaintIcon,
+  CropIcon,
+} from "@/components/common/Icons";
 const careerStreams = [
   {
     id: 1,
     title: "Engineering & Technology",
     description: "Build solutions, innovate, and shape the future of tech.",
     icon: (
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        width="24"
-        height="24"
-        viewBox="0 0 24 24"
-        fill="none"
-      >
-        <rect
-          x="3"
-          y="4"
-          width="18"
-          height="14"
-          rx="2"
-          stroke="currentColor"
-          strokeWidth="2"
-          fill="none"
+      <div className="relative w-[32px] h-[32px]">
+        <LaptopIcon
+          width={22}
+          height={22}
+          className="absolute left-0 top-0 opacity-70"
         />
-        <path
-          d="M8 8h8M8 12h6"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
+        <CodeIcon
+          width={22}
+          height={22}
+          className="absolute right-0 bottom-0"
         />
-        <text
-          x="7"
-          y="18"
-          fontSize="9"
-          fill="currentColor"
-          fontFamily="monospace"
-          fontWeight="bold"
-        >
-          &lt;/&gt;
-        </text>
-      </svg>
+      </div>
     ),
     topCourses: "B.Tech, CSE, AI & DS",
     popularCareers: "Software Engineer, Data Analyst",
@@ -56,34 +45,18 @@ const careerStreams = [
     title: "Medical & Healthcare",
     description: "Help people, explore science, and make a real impact.",
     icon: (
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        width="24"
-        height="24"
-        viewBox="0 0 24 24"
-        fill="none"
-      >
-        <path
-          d="M8 10c0-2 1.5-3.5 4-3.5s4 1.5 4 3.5"
-          stroke="currentColor"
-          strokeWidth="2"
-          fill="none"
-          strokeLinecap="round"
+      <div className="relative w-[32px] h-[32px]">
+        <StethoscopeIcon
+          width={22}
+          height={22}
+          className="absolute left-0 top-0 opacity-70"
         />
-        <path
-          d="M8 14c0 2 1.5 3.5 4 3.5s4-1.5 4-3.5"
-          stroke="currentColor"
-          strokeWidth="2"
-          fill="none"
-          strokeLinecap="round"
+        <HeartRateIcon
+          width={22}
+          height={22}
+          className="absolute right-0 bottom-0"
         />
-        <path
-          d="M6 12h1M17 12h1"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
-        />
-      </svg>
+      </div>
     ),
     topCourses: "MBBS, BDS, Nursing",
     popularCareers: "Doctor, Physiotherapist",
@@ -93,38 +66,18 @@ const careerStreams = [
     title: "Management & Business",
     description: "Lead teams, manage brands, build companies.",
     icon: (
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        width="24"
-        height="24"
-        viewBox="0 0 24 24"
-        fill="none"
-      >
-        <rect
-          x="4"
-          y="6"
-          width="16"
-          height="12"
-          rx="2"
-          stroke="currentColor"
-          strokeWidth="2"
-          fill="none"
+      <div className="relative w-[32px] h-[32px]">
+        <BusinessSuitCaseIcon
+          width={22}
+          height={22}
+          className="absolute left-0 top-0 opacity-70"
         />
-        <path
-          d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"
-          stroke="currentColor"
-          strokeWidth="2"
-          fill="none"
+        <GraphUpIcon
+          width={22}
+          height={22}
+          className="absolute right-0 bottom-0"
         />
-        <path
-          d="M6 14l2-2 2 2 4-4 2 2"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          fill="none"
-        />
-      </svg>
+      </div>
     ),
     topCourses: "BBA, MBA",
     popularCareers: "Marketing Manager, Business Analyst",
@@ -134,36 +87,18 @@ const careerStreams = [
     title: "Arts, Design & Humanities",
     description: "Create, express, and inspire.",
     icon: (
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        width="24"
-        height="24"
-        viewBox="0 0 24 24"
-        fill="none"
-      >
-        <circle
-          cx="10"
-          cy="10"
-          r="4"
-          stroke="currentColor"
-          strokeWidth="2"
-          fill="none"
+      <div className="relative w-[32px] h-[32px]">
+        <PaintIcon
+          width={22}
+          height={22}
+          className="absolute left-0 top-0 opacity-70"
         />
-        <path
-          d="M8 10h4M10 8v4"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
+        <CropIcon
+          width={22}
+          height={22}
+          className="absolute right-0 bottom-0"
         />
-        <path
-          d="M6 18l2-2 2 2 4-4 2 2"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          fill="none"
-        />
-      </svg>
+      </div>
     ),
     topCourses: "BA, BFA, Fashion Design",
     popularCareers: "Designer, Content Strategist",
@@ -241,18 +176,7 @@ export default function CareerStreams() {
               className="flex items-center gap-2 px-5 py-[10px] rounded-[30px] font-poppins text-[16px] leading-[20px] w-fit"
             >
               Explore All Streams
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="24"
-                height="24"
-                viewBox="0 0 24 24"
-                fill="none"
-              >
-                <path
-                  d="M8.59 16.59L13.17 12L8.59 7.41L10 6L16 12L10 18L8.59 16.59Z"
-                  fill="#faf9f6"
-                />
-              </svg>
+              <ArrowRightIcon width={24} height={24} fill="#faf9f6" />
             </Button>
           </div>
         </div>
@@ -271,7 +195,7 @@ export default function CareerStreams() {
               disabled={currentIndex === 0}
               className="flex items-center justify-center relative shrink-0 rounded-full p-[4px] border-[#dac9ff] border border-solid shadow-[0px_3px_4px_0px_rgba(144,144,144,0.15)] "
             >
-              <ChevronLeft className="w-6 h-6 text-(--primary-color)" />
+              <ChevronLeftIcon width={24} height={24} fill="#162447" />
             </Button>
 
             {/* Right Arrow Button */}
@@ -281,7 +205,7 @@ export default function CareerStreams() {
               disabled={currentIndex >= maxIndex}
               className="flex items-center justify-center p-[4px] rounded-full shadow-[0px_3px_4px_0px_rgba(144,144,144,0.15)] shrink-0"
             >
-              <ChevronRight className="w-6 h-6 text-white" />
+              <ChevronRightIcon width={24} height={24} fill="#ffffff" />
             </Button>
           </div>
 
