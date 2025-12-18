@@ -2,6 +2,7 @@ import { validateField } from "@/app/utilities/Validations/ContactFromValidator"
 import FormField from "@/components/common/FormField";
 import Input from "@/components/common/input";
 import TextArea from "@/components/common/TextArea";
+import Checkbox from "@/components/common/Checkbox";
 import GridWrapper from "@/components/Ui/GridWrapper";
 import { useState } from "react";
 
@@ -105,7 +106,10 @@ export default function ContactRightBody() {
   };
 
   return (
-    <form onSubmit={handleSubmit} className="w-full  mx-auto space-y-4 bg-white p-4 rounded-lg">
+    <form
+      onSubmit={handleSubmit}
+      className="w-full  mx-auto space-y-4 bg-white p-4 rounded-lg"
+    >
       <GridWrapper colsDesktop={2}>
         <FormField
           label="Student Name"
@@ -243,6 +247,17 @@ export default function ContactRightBody() {
           required
         />
       </FormField>
+
+      <Checkbox
+        id="agree-privacy"
+        name="agree-privacy"
+        label={
+          <>
+            I agree the{" "}
+            <span className="text-[var(--color-primary)]">privacy policy</span>.
+          </>
+        }
+      />
 
       <button
         type="submit"

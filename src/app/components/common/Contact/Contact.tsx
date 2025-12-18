@@ -7,8 +7,8 @@ import ContentWrapper from "@/components/Ui/ContentWrapper";
 
 export default function Contact() {
   return (
-    <ContentWrapper>
-    <GridWrapper colsDesktop={2}  >
+    <ContentWrapper className="px-4 md:px-0">
+    <GridWrapper colsDesktop={2}  className="justify-items-start md:justify-items-start">
       <ContactLeftBody />
       <ContactRightBody />
     </GridWrapper>

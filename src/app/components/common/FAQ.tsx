@@ -23,7 +23,7 @@ export default function FAQ({ questions = faqsDummyData }: FAQProps) {
   };
 
   return (
-    <section className="w-full py-16">
+    <section className="w-full py-[2.5rem] md:py-16 px-4 md:px-0">
       <div className="grid  grid-cols-1 gap-10 md:grid-cols-[minmax(0,420px)_minmax(0,1fr)] items-start">
 
         {/* Left column – heading & description */}

@@ -1,14 +1,48 @@
 import SectionDescription from "@/components/common/Section/SectionDescription";
 import SectionHeading from "@/components/common/Section/SectionHeading";
 
+type InfoItemProps = {
+  icon: React.ReactNode;
+  title: string;
+  value: string;
+};
+
+function InfoItem({ icon, title, value }: InfoItemProps) {
+  return (
+    <div className="flex items-start gap-3">
+      <div className="h-9 w-9 rounded-full bg-[var(--color-primary)] flex items-center justify-center text-white text-sm">
+        {icon}
+      </div>
+      <div>
+        <p className="text-[12px] leading-[20px] text-[var(--text-sub)] font-poppins">
+          {title}
+        </p>
+        <p className="text-[16px] leading-[20px] text-[var(--text-headline)] font-poppins">
+          {value}
+        </p>
+      </div>
+    </div>
+  );
+}
+
 export default function ContactLeftBody() {
   return (
-    <div className="max-w-[24rem] space-y-4">
-    <SectionHeading title="Get Personalized Guidance" />
-    <SectionDescription className="max-w-[426px]">
-    Our expert counsellors will help 
-    you find the best colleges and career path.
-    </SectionDescription>
-  </div>
+    <div className="max-w-[15rem] md:max-w-[24rem] space-y-6">
+      <SectionHeading title="Get Personalized Guidance" />
+      <SectionDescription className="max-w-[426px]">
+        Our expert counsellors will help you find the best colleges and career
+        path.
+      </SectionDescription>
+
+      <div className="space-y-[24px]">
+        <InfoItem
+          icon="📍"
+          title="Location"
+          value="Palakkad, Kerala, India"
+        />
+        <InfoItem icon="📞" title="Call us" value="+9100000000" />
+        <InfoItem icon="✉️" title="Email" value="Clarixedu@gmail.com" />
+      </div>
+    </div>
   );
 }

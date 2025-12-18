@@ -37,7 +37,8 @@ export default function TextArea({
   id,
   rows = 4,
   maxLength,
-  resize = "vertical",
+  resize = "none",
+
 }: TextAreaProps) {
   const resizeClass =
     resize === "none"

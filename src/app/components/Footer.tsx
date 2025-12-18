@@ -4,7 +4,7 @@ export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="mt-24 text-[#162447] bg-[var(--background)]">
+    <footer className="mt-2 md:mt-24 text-[#162447] bg-[var(--background)]">
       <Contact />
       {/* CTA band */}
       <div className=" px-4 sm:px-6 lg:px-8">

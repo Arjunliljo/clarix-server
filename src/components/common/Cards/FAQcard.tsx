@@ -22,7 +22,7 @@ export default function FAQCard({ item, isOpen, onToggle }: FAQCardProps) {
         className="flex w-full items-center justify-between gap-4"
       >
         <p
-          className={`font-helvetica text-[20px] leading-[28px] tracking-[-0.4px] text-left ${
+          className={`font-helvetica text-[14px] md:text-[16px] lg:text-[20px] leading-[20px] tracking-[-0.4px] text-left ${
             isOpen
               ? "text-[var(--color-primary)]"
               : "text-[var(--color-text-headline)]"
@@ -55,7 +55,7 @@ export default function FAQCard({ item, isOpen, onToggle }: FAQCardProps) {
       </button>
 
       {isOpen && (
-        <p className="mt-5 font-poppins text-[16px] leading-[20px] text-[var(--color-text-sub)]">
+        <p className="mt-5 font-poppins text-[12px] md:text-[14px] lg:text-[16px] leading-[20px] text-[var(--color-text-sub)]">
           {item.answer}
         </p>
       )}
