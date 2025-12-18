@@ -1,4 +1,5 @@
 import React from "react";
+import ChevronRightIcon from "../Icons/ChevronRightIcon";
 
 const defaultImage =
   "http://localhost:3845/assets/eb71958dd86cb1aa6c4106b9c21ab5f2f15e4cf6.png";
@@ -44,20 +45,12 @@ export default function BlogCard({
           className="flex items-center justify-center rounded-full border border-[#dac9ff] p-1.5 size-[32px]"
         >
           <span className="inline-flex items-center justify-center size-[24px]">
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              viewBox="0 0 24 24"
-              className="w-4 h-4 text-[#513392]"
-              fill="none"
-            >
-              <path
-                d="M8.5 5.5H18.5M18.5 5.5V15.5M18.5 5.5L6 18"
-                stroke="currentColor"
-                strokeWidth="1.8"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
+            <ChevronRightIcon
+              width={16}
+              height={16}
+              fill="#513392"
+              className="w-4 h-4"
+            />
           </span>
         </button>
       </div>

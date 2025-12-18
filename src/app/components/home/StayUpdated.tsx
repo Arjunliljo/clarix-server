@@ -3,6 +3,12 @@ import SectionHeading from "@/components/common/Section/SectionHeading";
 import SectionDescription from "@/components/common/Section/SectionDescription";
 import { Button } from "@/components/common/Button";
 import ExamCard from "@/components/common/Cards/examCard";
+import {
+  CalenderIcon,
+  ChevronRightIcon,
+  GraduationCapIcon,
+  BuildingOneIcon,
+} from "@/components/common/Icons";
 
 const examCards = [
   {
@@ -81,18 +87,7 @@ export default function StayUpdated() {
               className="flex items-center gap-2 rounded-[30px] px-5 py-[10px] font-poppins text-[16px] leading-[20px] w-fit"
             >
               View All Updates
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="24"
-                height="24"
-                viewBox="0 0 24 24"
-                fill="none"
-              >
-                <path
-                  d="M8.59 16.59L13.17 12L8.59 7.41L10 6L16 12L10 18L8.59 16.59Z"
-                  fill="#faf9f6"
-                />
-              </svg>
+              <ChevronRightIcon width={24} height={24} fill="#FAF9F6" />
             </Button>
           </div>
         </div>
@@ -105,21 +100,15 @@ export default function StayUpdated() {
               All
             </button>
             <button className="flex h-10 items-center justify-center gap-2 rounded-full border border-[#E2E4E8] bg-white px-5 text-sm font-poppins text-[#767E92]">
-              <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-[#F6F7FF] text-[10px]">
-                🎓
-              </span>
+              <CalenderIcon width={18} height={18} fill="#767E92" />
               Entrance Exams
             </button>
             <button className="flex h-10 items-center justify-center gap-2 rounded-full border border-[#E2E4E8] bg-white px-5 text-sm font-poppins text-[#767E92]">
-              <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-[#F6F7FF] text-[10px]">
-                🎁
-              </span>
+              <GraduationCapIcon width={18} height={18} fill="#767E92" />
               Scholarship
             </button>
             <button className="flex h-10 items-center justify-center gap-2 rounded-full border border-[#E2E4E8] bg-white px-5 text-sm font-poppins text-[#767E92]">
-              <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-[#F6F7FF] text-[10px]">
-                🏫
-              </span>
+              <BuildingOneIcon width={18} height={18} fill="#767E92"/>
               Admission
             </button>
           </div>

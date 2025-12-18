@@ -1,7 +1,7 @@
 import React from "react";
 import BlogCard from "@/components/common/Cards/blogCard";
 import { Button } from "@/components/common/Button";
-
+import { ArrowRightIcon } from "@/components/common/Icons";
 const mockBlogs = [
   {
     id: 1,
@@ -74,22 +74,7 @@ export default function Blog() {
             className="gap-3 px-6 py-2.5 font-poppins text-base"
           >
             <span>Read More Blog</span>
-            <span className="flex h-6 w-6 items-center justify-center rounded-full bg-white/15">
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                viewBox="0 0 24 24"
-                className="h-4 w-4 text-white"
-                fill="none"
-              >
-                <path
-                  d="M8.5 5.5H18.5M18.5 5.5V15.5M18.5 5.5L6 18"
-                  stroke="currentColor"
-                  strokeWidth="1.8"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
-            </span>
+            <ArrowRightIcon width={24} height={24} fill="#FAF9F6" />
           </Button>
         </div>
       </div>

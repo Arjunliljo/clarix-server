@@ -1,5 +1,15 @@
 import React from "react";
 import { Button } from "../Button";
+import {
+  LocationIcon,
+  LoveIcon,
+  StarIcon,
+  HostelIcon,
+  WifiIcon,
+  LabIcon,
+  BallIcon,
+  BookIcon,
+} from "@/components/common/Icons";
 
 type Facility = "Hostel" | "Wifi" | "Sports" | "Labs" | "Library";
 
@@ -65,8 +75,9 @@ export default function CollegeCard({
             <p className="font-helvetica text-[16px] leading-[20px] font-medium tracking-[-0.32px] text-white">
               {name}
             </p>
-            <p className="font-helvetica text-[12px] leading-[15px] tracking-[-0.24px] text-[rgba(255,255,255,0.7)]">
-              {location}
+            <p className="flex items-center gap-1 font-helvetica text-[12px] leading-[15px] tracking-[-0.24px] text-[rgba(255,255,255,0.7)]">
+              <LocationIcon width={12} height={12} />
+              <span>{location}</span>
             </p>
           </div>
         </div>
@@ -77,20 +88,7 @@ export default function CollegeCard({
           aria-label="Save college"
           className="absolute right-[10px] top-[10px] backdrop-blur-sm bg-[rgba(255,255,255,0.2)] border border-[rgba(255,255,255,0.35)] rounded-full p-[6px] shadow-[-11px_-10px_48px_-12px_rgba(0,0,0,0.15),-2px_-2px_12px_-8px_rgba(0,0,0,0.15)]"
         >
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            width="16"
-            height="16"
-            viewBox="0 0 24 24"
-            fill="none"
-          >
-            <path
-              d="M12.1 19.3L12 19.4L11.9 19.3C7.14 15.36 4 12.54 4 9.5C4 7.5 5.5 6 7.5 6C9.04 6 10.54 6.99 11.07 8.36H12.93C13.46 6.99 14.96 6 16.5 6C18.5 6 20 7.5 20 9.5C20 12.54 16.86 15.36 12.1 19.3Z"
-              fill="#FFFFFF"
-              stroke="#FFFFFF"
-              strokeWidth="1.2"
-            />
-          </svg>
+          <LoveIcon width={16} height={16} fill="#FFFFFF" />
         </button>
       </div>
 
@@ -108,15 +106,7 @@ export default function CollegeCard({
         <div className="flex items-center gap-2">
           <div className="bg-[#fff4ae] rounded-full px-[8px] py-[4px] flex items-center gap-[4px]">
             <span className="inline-flex size-[16px] items-center justify-center">
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="16"
-                height="16"
-                viewBox="0 0 24 24"
-                fill="#f8b400"
-              >
-                <path d="M12 2L14.09 8.26L20.97 8.27L15.45 12.14L17.55 18.4L12 14.52L6.45 18.4L8.55 12.14L3.03 8.27L9.91 8.26L12 2Z" />
-              </svg>
+              <StarIcon width={16} height={16} />
             </span>
             <p className="font-helvetica text-[12px] leading-[14px] font-medium tracking-[-0.24px] text-[#162447]">
               {rating.toFixed(1)}
@@ -184,11 +174,21 @@ export default function CollegeCard({
               <div className="bg-[#f6f7ff] rounded-full p-[6px] flex items-center justify-center">
                 <span className="text-[#513392]">
                   {/* Simple icon placeholder per facility type */}
-                  {facility === "Hostel" && "🏠"}
-                  {facility === "Wifi" && "📶"}
-                  {facility === "Sports" && "🏅"}
-                  {facility === "Labs" && "🧪"}
-                  {facility === "Library" && "📚"}
+                  {facility === "Hostel" && (
+                    <HostelIcon width={16} height={16} fill="#513392" />
+                  )}
+                  {facility === "Wifi" && (
+                    <WifiIcon width={16} height={16} fill="#513392" />
+                  )}
+                  {facility === "Sports" && (
+                    <BallIcon width={16} height={16} fill="#513392" />
+                  )}
+                  {facility === "Labs" && (
+                    <LabIcon width={16} height={16} fill="#513392" />
+                  )}
+                  {facility === "Library" && (
+                    <BookIcon width={16} height={16} fill="#513392" />
+                  )}
                 </span>
               </div>
               <p className="font-helvetica text-[12px] leading-[15px] tracking-[-0.24px] text-[#767e92]">

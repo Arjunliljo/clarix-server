@@ -1,6 +1,11 @@
 import React from "react";
 import { Badge } from "../badge";
 import { Button } from "../Button";
+import {
+  ArrowRightIcon,
+  VerifyIcon,
+  BuildingTwoIcon,
+} from "@/components/common/Icons";
 
 export interface ExamCardProps {
   tagLabel?: string;
@@ -74,11 +79,11 @@ export default function ExamCard({
       {/* Details text */}
       <div className="mb-5 space-y-1.5 text-[11px] leading-[16px] text-[#767e92]">
         <div className="flex items-start gap-1.5">
-          <span className="mt-[3px] text-xs">⚙️</span>
+          <VerifyIcon width={18} height={18} fill="#767e92" />
           <p>{eligibility}</p>
         </div>
         <div className="flex items-start gap-1.5">
-          <span className="mt-[3px] text-xs">🏛️</span>
+          <BuildingTwoIcon width={18} height={18} fill="#767e92" />
           <p>{collegesInfo}</p>
         </div>
       </div>
@@ -91,18 +96,7 @@ export default function ExamCard({
         className="flex w-full items-center justify-center gap-2 rounded-full text-[13px] leading-[18px]  hover:from-[#43297a] hover:to-[#6a46c0]"
       >
         <span>View Details</span>
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          width="18"
-          height="18"
-          viewBox="0 0 24 24"
-          fill="none"
-        >
-          <path
-            d="M8.59 16.59L13.17 12L8.59 7.41L10 6L16 12L10 18L8.59 16.59Z"
-            fill="currentColor"
-          />
-        </svg>
+        <ArrowRightIcon width={18} height={18} fill="currentColor" />
       </Button>
     </div>
   );

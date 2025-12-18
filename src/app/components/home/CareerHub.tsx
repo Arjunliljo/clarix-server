@@ -3,6 +3,7 @@ import SectionHeading from "@/components/common/Section/SectionHeading";
 import SectionDescription from "@/components/common/Section/SectionDescription";
 import { Button } from "@/components/common/Button";
 import CareerCard from "@/components/common/Cards/careerCard";
+import { ArrowRightIcon } from "@/components/common/Icons";
 
 const marketingLogo =
   "http://localhost:3845/assets/45ee943941d519d6fb85cc54dc5b70a599f65af8.png";
@@ -79,18 +80,7 @@ export default function CareerHub() {
             className="mt-2 flex items-center gap-2 rounded-[30px] bg-white px-6 py-[10px] font-poppins text-[16px] leading-[20px] !text-[#162447]"
           >
             View All Opportunities
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width="24"
-              height="24"
-              viewBox="0 0 24 24"
-              fill="none"
-            >
-              <path
-                d="M8.59 16.59L13.17 12L8.59 7.41L10 6L16 12L10 18L8.59 16.59Z"
-                fill="#162447"
-              />
-            </svg>
+            <ArrowRightIcon width={24} height={24} fill="#162447" />
           </Button>
 
           {/* Job cards */}

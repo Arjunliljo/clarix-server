@@ -1,5 +1,6 @@
 import React from "react";
 import { Button } from "../Button";
+import { ClockIcon, WifiIcon } from "@/components/common/Icons";
 
 const defaultLogo =
   "http://localhost:3845/assets/45ee943941d519d6fb85cc54dc5b70a599f65af8.png";
@@ -51,22 +52,14 @@ export default function CareerCard({
             <div className="flex items-center gap-[8px] text-[#767e92]">
               <div className="flex items-center gap-[4px] text-[12px] leading-[20px]">
                 <span className="inline-flex size-[12px]">
-                  <img
-                    src={defaultEmploymentIcon}
-                    alt="employment type"
-                    className="w-full h-full"
-                  />
+                  <ClockIcon width={12} height={12} fill="#767e92" />
                 </span>
                 <span>{employmentType}</span>
               </div>
 
               <div className="flex items-center gap-[4px] text-[12px] leading-[20px]">
                 <span className="inline-flex size-[12px]">
-                  <img
-                    src={defaultModeIcon}
-                    alt="work mode"
-                    className="w-full h-full"
-                  />
+                  <WifiIcon width={12} height={12} fill="#767e92" />
                 </span>
                 <span>{workMode}</span>
               </div>
