@@ -45,7 +45,7 @@ const jobCards = [
 
 export default function CareerHub() {
   return (
-    <section className="w-full bg-gradient-to-br from-[#060b2e] via-[#20135f] to-[#5b2bbd] py-16 lg:py-20">
+    <section className="w-full bg-gradient-to-br from-[#060b2e] via-[#20135f] to-[#5b2bbd] py-4 sm:py-16 ">
       <div className="mx-auto flex max-w-screen-2xl flex-col gap-12 px-4 md:px-8 lg:flex-row lg:items-center lg:justify-between lg:px-12">
         {/* Left: Heading, description, CTA, and job cards */}
         <div className="flex-1 space-y-8 text-white">

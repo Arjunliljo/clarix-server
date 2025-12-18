@@ -81,8 +81,8 @@ export default function Hero() {
         </div>
       </div>
       {/* Content */}
-      <div className="relative z-10 w-full max-w-screen-2xl mx-auto py-12 flex-1 flex items-end justify-between">
-        <div className="flex flex-col gap-[14px] items-start">
+      <div className="relative z-10 w-full max-w-screen-2xl mx-auto py-12 px-4 sm:px-4 md:px-0 flex-1 flex items-end justify-between">
+        <div className="flex flex-col gap-[14px] items-start ">
           <div className="rounded-[30px] border border-white/50 bg-white/10 backdrop-blur-[42px] px-[12px] py-[2px] inline-flex items-center justify-center">
             <p className="font-poppins text-[12px] leading-[20px] text-white whitespace-nowrap">
               Verified by 100K+ Students
@@ -91,9 +91,10 @@ export default function Hero() {
           <h2 className="text-white font-helvetica text-[40px] font-medium leading-[48px] tracking-[-0.96px]">
             Your Dreams
             <br />
-            Deserve the Right Direction
+            Deserve the Right <br className="block sm:hidden" /> Direction
           </h2>
-          <div className="mt-6 bg-white border-[6px] border-[rgba(255,255,255,0.24)] rounded-[12px] p-4 max-w-[800px]">
+
+          <div className="mt-6 bg-white border-[6px] border-[rgba(255,255,255,0.24)] rounded-[12px] p-4 w-full max-w-full sm:max-w-[800px]">
             {/* Tabs */}
             <div className="flex gap-[2px] items-center justify-center mb-4">
               {tabs.map((tab) => {

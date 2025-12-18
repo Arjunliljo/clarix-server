@@ -151,15 +151,15 @@ export default function CareerStreams() {
   };
 
   return (
-    <section className="w-full bg-[#F6F7FF] py-16 ">
+    <section className="w-full bg-[#F6F7FF] py-4 sm:py-16  px-4 sm:px-16">
       <div className=" mx-auto ">
         {/* Hero Section */}
-        <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-50 mb-12 max-w-screen-2xl mx-auto px-12">
+        <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-4 sm:gap-50 mb-12 max-w-screen-2xl mx-auto px-0 lg:px-12">
           {/* Left: Heading */}
           <div className="flex-1 lg:w-[519px]">
             <SectionHeading
               title="Find what you love. Build a career around it."
-              className="text-[36px] lg:text-[48px] leading-[44px] lg:leading-[48px]"
+              className=" "
             />
           </div>
 
@@ -184,7 +184,7 @@ export default function CareerStreams() {
         {/* Carousel Container */}
         <div
           ref={containerRef}
-          className="relative overflow-hidden pt-16  pl-[12.5%] pr-0"
+          className="relative overflow-hidden pt-16 pl-0 sm:pl-[12.5%] pr-0"
         >
           {/* Navigation Arrows */}
           <div className="absolute right-0 top-0 flex gap-[25px] items-center z-10 max-w-screen-2xl mx-auto px-12">
@@ -224,7 +224,7 @@ export default function CareerStreams() {
                 icon={stream.icon}
                 topCourses={stream.topCourses}
                 popularCareers={stream.popularCareers}
-                className="w-[80%] md:w-[42%] lg:w-[28%]"
+                className="w-full sm:w-[80%] md:w-[42%] lg:w-[28%]"
               />
             ))}
           </div>
