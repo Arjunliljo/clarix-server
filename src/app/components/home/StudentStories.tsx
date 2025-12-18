@@ -96,18 +96,7 @@ export default function StudentStories() {
               className="flex items-center gap-2 rounded-[30px] px-6 py-[10px] font-poppins text-[16px] leading-[20px]"
             >
               Read More Reviews
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="24"
-                height="24"
-                viewBox="0 0 24 24"
-                fill="none"
-              >
-                <path
-                  d="M8.59 16.59L13.17 12L8.59 7.41L10 6L16 12L10 18L8.59 16.59Z"
-                  fill="#faf9f6"
-                />
-              </svg>
+              <ArrowRightIcon width={24} height={24} fill="#FAF9F6" />
             </Button>
           </div>
         </div>
