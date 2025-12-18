@@ -1,10 +1,11 @@
 import Link from "next/link";
-
+import Contact from "./common/Contact/Contact";
 export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="mt-24 text-[#162447]">
+    <footer className="mt-24 text-[#162447] bg-[var(--background)]">
+      <Contact />
       {/* CTA band */}
       <div className=" px-4 sm:px-6 lg:px-8">
         <div className="overflow-hidden rounded-[30px] bg-gradient-to-br from-[#513392] via-[#6e46dd] to-[#3d1f86] px-6 py-12 text-center text-white sm:px-10 sm:py-16">
@@ -27,7 +28,7 @@ export default function Footer() {
       </div>
 
       {/* Main footer */}
-      <div className="mt-10 bg-[#f6f7ff]">
+      <div className="mt-10 ">
         <div className=" px-4 py-10 sm:px-6 sm:py-12 lg:px-8">
           <div className="flex flex-col gap-8 lg:flex-row lg:items-start lg:gap-16">
             {/* Logo / brand */}

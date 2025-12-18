@@ -24,10 +24,10 @@ export default function FAQ({ questions = faqsDummyData }: FAQProps) {
 
   return (
     <section className="w-full py-16">
-      <div className="mx-auto grid max-w-6xl grid-cols-1 gap-10 md:grid-cols-[minmax(0,420px)_minmax(0,1fr)] items-start">
+      <div className="grid  grid-cols-1 gap-10 md:grid-cols-[minmax(0,420px)_minmax(0,1fr)] items-start">
 
         {/* Left column – heading & description */}
-        <div className="space-y-4 md:sticky md:top-24">
+        <div className="space-y-4">
           <SectionHeading title="Frequently Asked Questions" />
           <SectionDescription className="max-w-[426px]">
             Find quick answers to the most common questions about admissions,

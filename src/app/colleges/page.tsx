@@ -38,11 +38,7 @@ export default function CollegesPage() {
           onPageChange={setCurrentPage}
         />
       </div>
-
-     
-        <FAQ />
-   
-
+      <FAQ />
     </ContentWrapper>
   );
 }
