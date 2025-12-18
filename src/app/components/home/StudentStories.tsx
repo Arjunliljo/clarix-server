@@ -2,6 +2,7 @@ import React from "react";
 import SectionHeading from "@/components/common/Section/SectionHeading";
 import SectionDescription from "@/components/common/Section/SectionDescription";
 import { Button } from "@/components/common/Button";
+import { ArrowRightIcon } from "lucide-react";
 
 const testimonials = [
   {
