@@ -6,7 +6,7 @@ import CareerHub from "@/app/components/home/CareerHub";
 import StudentStories from "@/app/components/home/StudentStories";
 import Blog from "@/app/components/home/Blog";
 import FAQ from "@/app/components/common/FAQ";
-import GetInTouch from "@/app/components/home/GetInTouch";
+
 import StayUpdated from "@/app/components/home/StayUpdated";
 
 export default function Home() {
@@ -20,8 +20,7 @@ export default function Home() {
       <CareerHub />
       <StudentStories />
       <Blog />
-      <FAQ />
-      <GetInTouch />
+      <FAQ />{" "}
     </main>
   );
 }

@@ -60,7 +60,7 @@ export default function Hero() {
   const [searchQuery, setSearchQuery] = useState("");
 
   return (
-    <section className="relative h-[75vh] flex flex-col overflow-hidden">
+    <section className="relative flex flex-col overflow-hidden h-[100vh] sm:h-[70vh] md:h-[75vh] lg:h-[80vh] xl:h-[85vh] 2xl:h-[75vh]">
       {/* Background Image with Overlay */}
       <div className="absolute inset-0 z-0">
         <div

@@ -2,7 +2,7 @@ import React from "react";
 import SectionHeading from "@/components/common/Section/SectionHeading";
 import SectionDescription from "@/components/common/Section/SectionDescription";
 import { Button } from "@/components/common/Button";
-
+import { ArrowRightIcon } from "@/components/common/Icons";
 const testimonials = [
   {
     id: 1,
