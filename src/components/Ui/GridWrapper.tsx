@@ -1,3 +1,5 @@
+import React from "react";
+
 type GridWrapperProps = {
   children: React.ReactNode;
   colsMobile?: 1 | 2 | 3 | 4;

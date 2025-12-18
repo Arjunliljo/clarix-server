@@ -7,7 +7,7 @@ import SectionHeading from "@/components/common/Section/SectionHeading";
 import ContentWrapper from "@/components/Ui/ContentWrapper";
 import GridWrapper from "@/components/Ui/GridWrapper";
 import Pagination from "@/components/Ui/Pagination";
-import FAQ from "../components/common/FAQ";
+import FAQ from "@/app/components/common/FAQ";
 
 export default function CollegesPage() {
   const [currentPage, setCurrentPage] = useState(1);
