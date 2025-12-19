@@ -25,7 +25,11 @@ export default function FormField({
       {label && (
         <div className="mb-2">
           {typeof label === "string" ? (
-            <Label htmlFor={labelHtmlFor} required={required}>
+            <Label
+              htmlFor={labelHtmlFor}
+              required={required}
+              className="font-semibold"
+            >
               {label}
             </Label>
           ) : (

@@ -38,7 +38,7 @@ export default function InfoTable({
 }: InfoTableProps) {
   return (
     <div
-      className={`bg-[var(--white-color)] rounded-[20px] shadow-[1px_3px_30px_0px_rgba(0,0,0,0.04)] w-full relative overflow-hidden ${className}`}
+      className={`bg-[var(--white-color)] rounded-[20px] shadow-[1px_3px_30px_0px_rgba(0,0,0,0.04)] w-full relative overflow-hidden  ${className}`}
     >
       <div className="absolute bg-[var(--primary-light)] h-[59px] left-0 rounded-tl-[20px] rounded-tr-[20px] top-0 w-full" />
       <p className="absolute font-helvetica leading-[28px] left-[24px] text-[var(--text-headline)] text-[24px] whitespace-nowrap top-[18px] tracking-[-0.48px] font-medium">

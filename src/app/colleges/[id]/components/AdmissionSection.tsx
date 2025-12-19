@@ -8,8 +8,6 @@ import { Button } from "@/components/common/Button";
 import { ArrowRightIcon } from "@/components/common/Icons";
 import InfoTable from "./InfoTable";
 
-
-
 export default function AdmissionSection() {
   return (
     <div>
@@ -33,14 +31,12 @@ export default function AdmissionSection() {
 
       <div>
         <ContentWrapper>
-          <div className="grid grid-cols-1 gap-10 md:grid-cols-[minmax(0,1fr)_minmax(0,550px)] items-start">
-            <div>
-              <InfoTable
-                title="Admission Timeline"
-              />
+          <div className="grid grid-cols-1 gap-10 md:grid-cols-[minmax(0,1fr)_minmax(0,550px)] items-stretch">
+            <div className=" h-full">
+              <InfoTable title="Admission Timeline" />
             </div>
 
-            <div className="flex flex-col gap-4 justify-end items-end">
+            <div className="flex flex-col gap-2 justify-end items-end  h-full">
               <AdmissionRouteCard />
               <AdmissionRouteCard />
               <AdmissionRouteCard />
@@ -50,7 +46,8 @@ export default function AdmissionSection() {
                     variant="outline"
                     className="flex items-center justify-center gap-4 text-[16px] text-black leading-5 w-full py-3 border-[var(--primary-color)]"
                   >
-                    check eligibility <ArrowRightIcon width={20} height={20} fill="black" />
+                    check eligibility{" "}
+                    <ArrowRightIcon width={20} height={20} fill="black" />
                   </Button>
                   <Button
                     variant="primary"
