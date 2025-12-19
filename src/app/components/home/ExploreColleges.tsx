@@ -44,9 +44,10 @@ const collegeCards = [
 
 export default function ExploreColleges() {
   return (
-    <section className="w-full bg-white py-4 sm:py-16 ">
-      <ContentWrapper className="px-10">
+    <section className="w-full bg-white py-4 sm:py-16">
+      <ContentWrapper className="px-4 sm:px-10">
         {/* Hero Section */}
+
         <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-4 sm:gap-50 mb-12 ">
           {/* Left: Heading */}
           <div className="flex-1 lg:w-[600px]">
@@ -55,7 +56,6 @@ export default function ExploreColleges() {
               className=" "
             />
           </div>
-
           {/* Right: Description and Button */}
           <div className="flex-1 lg:w-[358px] flex flex-col gap-[31px]">
             <SectionDescription>
@@ -75,20 +75,20 @@ export default function ExploreColleges() {
         </div>
         <div className="">
           {/* Filters */}
-          <div className="mb-8 flex flex-wrap gap-3">
-            <button className="flex items-center gap-2 rounded-full bg-[#513392] px-4 py-2 text-sm font-medium text-white shadow-sm">
+          <div className="mb-8 flex flex-nowrap gap-3 overflow-x-auto sm:flex-wrap sm:overflow-x-visible">
+            <button className="flex items-center gap-2 whitespace-nowrap rounded-full bg-[#513392] px-4 py-2 text-sm font-medium text-white shadow-sm">
               <MedalIcon width={16} height={16} fill="white" />
               <span>By Reviews</span>
             </button>
-            <button className="flex items-center gap-2 rounded-full border border-[#E2E4E8] px-4 py-2 text-sm text-[#767E92]">
+            <button className="flex items-center gap-2 whitespace-nowrap rounded-full border border-[#E2E4E8] px-4 py-2 text-sm text-[#767E92]">
               <BadgeIcon width={16} height={16} />
               <span>By Placements</span>
             </button>
-            <button className="flex items-center gap-2 rounded-full border border-[#E2E4E8] px-4 py-2 text-sm text-[#767E92]">
+            <button className="flex items-center gap-2 whitespace-nowrap rounded-full border border-[#E2E4E8] px-4 py-2 text-sm text-[#767E92]">
               <FundingIcon width={16} height={16} />
               <span>By Fees</span>
             </button>
-            <button className="flex items-center gap-2 rounded-full border border-[#E2E4E8] px-4 py-2 text-sm text-[#767E92]">
+            <button className="flex items-center gap-2 whitespace-nowrap rounded-full border border-[#E2E4E8] px-4 py-2 text-sm text-[#767E92]">
               <ShieldIcon width={16} height={16} />
               <span>Featured</span>
             </button>

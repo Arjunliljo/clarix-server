@@ -155,7 +155,7 @@ export default function CareerStreams() {
     <section className="w-full bg-[#F6F7FF] py-4 sm:py-16  px-4 sm:px-0">
       <div className=" mx-auto ">
         {/* Hero Section */}
-        <ContentWrapper className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-4 sm:gap-50 mb-12 px-10">
+        <ContentWrapper className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-4 sm:gap-50 mb-12 px-0 sm:px-10">
           {/* Left: Heading */}
           <div className="flex-1 lg:w-[519px]">
             <SectionHeading
@@ -188,13 +188,13 @@ export default function CareerStreams() {
           className="relative overflow-hidden pt-16 pl-0 sm:pl-[14.5%] pr-0"
         >
           {/* Navigation Arrows */}
-          <div className="absolute right-0 top-0 flex gap-[25px] items-center z-10 max-w-screen-2xl mx-auto px-12">
+          <div className="absolute right-0 top-0 flex gap-[25px] items-center z-10 mx-auto px-0 sm:px-12">
             {/* Left Arrow Button */}
             <Button
               variant="secondaryRound"
               onClick={handlePrev}
               disabled={currentIndex === 0}
-              className="flex items-center justify-center relative shrink-0 rounded-full p-[4px] border-[#dac9ff] border border-solid shadow-[0px_3px_4px_0px_rgba(144,144,144,0.15)] "
+              className="flex items-center justify-center relative shrink-0 rounded-full w-10 h-10 border-[#dac9ff] border border-solid shadow-[0px_3px_4px_0px_rgba(144,144,144,0.15)] !p-0"
             >
               <ChevronLeftIcon width={24} height={24} fill="#162447" />
             </Button>
@@ -204,7 +204,7 @@ export default function CareerStreams() {
               variant="primaryRound"
               onClick={handleNext}
               disabled={currentIndex >= maxIndex}
-              className="flex items-center justify-center p-[4px] rounded-full shadow-[0px_3px_4px_0px_rgba(144,144,144,0.15)] shrink-0"
+              className="flex items-center justify-center w-10 h-10 rounded-full shadow-[0px_3px_4px_0px_rgba(144,144,144,0.15)] shrink-0 !p-0"
             >
               <ChevronRightIcon width={24} height={24} fill="#ffffff" />
             </Button>
