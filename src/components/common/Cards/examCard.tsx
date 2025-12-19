@@ -42,7 +42,13 @@ export default function ExamCard({
 
       {/* Main content row */}
       <div className="flex items-start gap-3">
-        <div className="flex h-[56px] w-[56px] items-center justify-center rounded-[16px] bg-[#e5e7f2]" />
+        <div className="flex h-[56px] w-[56px] items-center justify-center rounded-[16px] bg-[#e5e7f2]">
+          <img
+            src="/minority.png"
+            alt="minority"
+            className="w-full h-full object-cover rounded-[16px]"
+          />
+        </div>
         <div className="flex flex-col gap-[2px]">
           <p className="font-helvetica text-[16px] leading-[20px] font-medium tracking-[-0.32px] text-[#162447]">
             {title}

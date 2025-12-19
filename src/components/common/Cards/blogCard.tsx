@@ -1,8 +1,7 @@
 import React from "react";
 import ChevronRightIcon from "../Icons/ChevronRightIcon";
 
-const defaultImage =
-  "http://localhost:3845/assets/eb71958dd86cb1aa6c4106b9c21ab5f2f15e4cf6.png";
+const defaultImage = "/dummyimg/blogcard.png";
 
 export interface BlogCardProps {
   /** Main thumbnail image shown at the top of the card */

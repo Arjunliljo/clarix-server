@@ -2,6 +2,7 @@ import React from "react";
 import BlogCard from "@/components/common/Cards/blogCard";
 import { Button } from "@/components/common/Button";
 import { ArrowRightIcon } from "@/components/common/Icons";
+import ContentWrapper from "@/components/Ui/ContentWrapper";
 const mockBlogs = [
   {
     id: 1,
@@ -36,7 +37,7 @@ const mockBlogs = [
 export default function Blog() {
   return (
     <section className="w-full bg-white py-10 md:py-20 lg:py-24">
-      <div className="mx-auto flex max-w-6xl flex-col items-center">
+      <ContentWrapper className="flex flex-col items-center px-10">
         {/* Heading block */}
         <header className="flex max-w-[567px] flex-col items-center gap-3 text-center">
           <div className="inline-flex items-center justify-center rounded-full bg-(--color-background) px-5 py-2">
@@ -60,7 +61,7 @@ export default function Blog() {
               <BlogCard
                 date={blog.date}
                 title={blog.title}
-                imageUrl={blog.imageUrl}
+                // imageUrl={blog.imageUrl}
               />
             </div>
           ))}
@@ -77,7 +78,7 @@ export default function Blog() {
             <ArrowRightIcon width={24} height={24} fill="#FAF9F6" />
           </Button>
         </div>
-      </div>
+      </ContentWrapper>
     </section>
   );
 }

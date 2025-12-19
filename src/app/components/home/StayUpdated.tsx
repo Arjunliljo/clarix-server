@@ -9,6 +9,7 @@ import {
   GraduationCapIcon,
   BuildingOneIcon,
 } from "@/components/common/Icons";
+import ContentWrapper from "@/components/Ui/ContentWrapper";
 
 const examCards = [
   {
@@ -63,8 +64,8 @@ const examCards = [
 
 export default function StayUpdated() {
   return (
-    <section className="w-full bg-[#F6F7FF] py-16">
-      <div className="mx-auto max-w-screen-2xl px-4 md:px-8 lg:px-12">
+    <section className="w-full bg-[#F6F7FF] py-4 sm:py-16">
+      <ContentWrapper className="px-10">
         {/* Hero Section */}
         <div className="mb-10 flex flex-col gap-10 lg:mb-12 lg:flex-row lg:items-start lg:justify-between">
           {/* Left: Heading */}
@@ -108,7 +109,7 @@ export default function StayUpdated() {
               Scholarship
             </button>
             <button className="flex h-10 items-center justify-center gap-2 rounded-full border border-[#E2E4E8] bg-white px-5 text-sm font-poppins text-[#767E92]">
-              <BuildingOneIcon width={18} height={18} fill="#767E92"/>
+              <BuildingOneIcon width={18} height={18} fill="#767E92" />
               Admission
             </button>
           </div>
@@ -120,7 +121,7 @@ export default function StayUpdated() {
             ))}
           </div>
         </div>
-      </div>
+      </ContentWrapper>
     </section>
   );
 }
