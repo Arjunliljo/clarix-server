@@ -10,7 +10,7 @@ import {
   MedalIcon,
   ShieldIcon,
 } from "@/components/common/Icons";
-
+import ContentWrapper from "@/components/Ui/ContentWrapper";
 const collegeCards = [
   {
     id: 1,
@@ -45,9 +45,9 @@ const collegeCards = [
 export default function ExploreColleges() {
   return (
     <section className="w-full bg-white py-4 sm:py-16 ">
-      <div className=" mx-auto ">
+      <ContentWrapper className="px-10">
         {/* Hero Section */}
-        <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-4 sm:gap-50 mb-12 max-w-screen-2xl mx-auto px-4 sm:px-12">
+        <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-4 sm:gap-50 mb-12 ">
           {/* Left: Heading */}
           <div className="flex-1 lg:w-[600px]">
             <SectionHeading
@@ -73,7 +73,7 @@ export default function ExploreColleges() {
             </Button>
           </div>
         </div>
-        <div className="max-w-screen-2xl mx-auto px-4 sm:px-12">
+        <div className="">
           {/* Filters */}
           <div className="mb-8 flex flex-wrap gap-3">
             <button className="flex items-center gap-2 rounded-full bg-[#513392] px-4 py-2 text-sm font-medium text-white shadow-sm">
@@ -107,7 +107,7 @@ export default function ExploreColleges() {
             ))}
           </div>
         </div>
-      </div>
+      </ContentWrapper>
     </section>
   );
 }

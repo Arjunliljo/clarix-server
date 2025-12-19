@@ -5,6 +5,7 @@ import { Button } from "@/components/common/Button";
 import StreamCard from "@/components/common/Cards/streamCard";
 import SectionHeading from "@/components/common/Section/SectionHeading";
 import SectionDescription from "@/components/common/Section/SectionDescription";
+import ContentWrapper from "@/components/Ui/ContentWrapper";
 import {
   ArrowRightIcon,
   ChevronLeftIcon,
@@ -151,10 +152,10 @@ export default function CareerStreams() {
   };
 
   return (
-    <section className="w-full bg-[#F6F7FF] py-4 sm:py-16  px-4 sm:px-16">
+    <section className="w-full bg-[#F6F7FF] py-4 sm:py-16  px-4 sm:px-0">
       <div className=" mx-auto ">
         {/* Hero Section */}
-        <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-4 sm:gap-50 mb-12 max-w-screen-2xl mx-auto px-0 lg:px-12">
+        <ContentWrapper className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-4 sm:gap-50 mb-12 px-10">
           {/* Left: Heading */}
           <div className="flex-1 lg:w-[519px]">
             <SectionHeading
@@ -179,12 +180,12 @@ export default function CareerStreams() {
               <ArrowRightIcon width={24} height={24} fill="#faf9f6" />
             </Button>
           </div>
-        </div>
+        </ContentWrapper>
 
         {/* Carousel Container */}
         <div
           ref={containerRef}
-          className="relative overflow-hidden pt-16 pl-0 sm:pl-[12.5%] pr-0"
+          className="relative overflow-hidden pt-16 pl-0 sm:pl-[14.5%] pr-0"
         >
           {/* Navigation Arrows */}
           <div className="absolute right-0 top-0 flex gap-[25px] items-center z-10 max-w-screen-2xl mx-auto px-12">

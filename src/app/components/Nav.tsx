@@ -28,7 +28,7 @@ export default function Nav() {
           : "border-b border-white/10 bg-linear-to-r from-[#0e1a55] via-[#11307c] to-[#0e1a55] backdrop-blur-xl"
       } text-white transition-all duration-300`}
     >
-      <ContentWrapper className="flex items-center justify-between gap-4 px-4 sm:px-4 md:px-8 !lg:px-0 !xl:px-0 !mt-0 py-4 ">
+      <ContentWrapper className="flex items-center justify-between gap-4 px-4 sm:px-4 md:px-0 !lg:px-0 !xl:px-0 !mt-0 py-4  ">
         {/* Mobile navigation (Figma-style) */}
         <div className="flex w-full items-center justify-between xl:hidden">
           {/* Hamburger icon */}

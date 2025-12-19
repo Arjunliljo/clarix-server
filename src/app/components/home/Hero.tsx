@@ -92,7 +92,7 @@ export default function Hero() {
         </div>
       </div>
       {/* Content */}
-      <ContentWrapper className="relative z-10 w-full  py-12 px-4 sm:px-4 md:px-8 flex-1 flex flex-col xl:flex-row items-end justify-end xl:justify-between gap-6">
+      <ContentWrapper className="relative z-10 w-full  py-12 px-4 sm:px-4 md:px-0 flex-1 flex flex-col xl:flex-row items-end justify-end xl:justify-between gap-6">
         <div className="flex flex-col gap-[14px] items-start w-full xl:w-auto order-1">
           <div className="rounded-[30px] border border-white/50 bg-white/20 backdrop-blur-[42px] px-[12px] py-[2px] inline-flex items-center justify-center">
             <p className="font-poppins text-[12px] leading-[20px] text-white whitespace-nowrap">

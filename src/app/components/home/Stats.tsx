@@ -1,5 +1,5 @@
 import React from "react";
-
+import ContentWrapper from "@/components/Ui/ContentWrapper";
 const stats = [
   {
     value: "10,000+",
@@ -22,7 +22,7 @@ const stats = [
 export default function Stats() {
   return (
     <section className="w-full bg-white py-4 sm:py-16 ">
-      <div className="bg-[#f6f7ff] border border-[#f2f2f2]/80 rounded-[14px] max-w-screen-2xl mx-auto px-4 py-4 lg:px-[212px] lg:py-[30px]">
+      <ContentWrapper className="bg-[#f6f7ff] border border-[#f2f2f2]/80 rounded-[14px]  px-4 py-4 lg:px-[212px] lg:py-[30px]">
         <div className="flex flex-nowrap justify-between items-center gap-y-4">
           {stats.map((stat) => (
             <div
@@ -40,7 +40,7 @@ export default function Stats() {
             </div>
           ))}
         </div>
-      </div>
+      </ContentWrapper>
     </section>
   );
 }

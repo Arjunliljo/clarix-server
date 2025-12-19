@@ -4,7 +4,7 @@ import SectionDescription from "@/components/common/Section/SectionDescription";
 import { Button } from "@/components/common/Button";
 import CareerCard from "@/components/common/Cards/careerCard";
 import { ArrowRightIcon } from "@/components/common/Icons";
-
+import ContentWrapper from "@/components/Ui/ContentWrapper";
 const marketingLogo =
   "http://localhost:3845/assets/45ee943941d519d6fb85cc54dc5b70a599f65af8.png";
 const productLogo =
@@ -46,9 +46,9 @@ const jobCards = [
 export default function CareerHub() {
   return (
     <section className="w-full bg-gradient-to-br from-[#060b2e] via-[#20135f] to-[#5b2bbd] py-4 sm:py-16 ">
-      <div className="mx-auto flex max-w-screen-2xl flex-col gap-12 px-4 md:px-8 lg:flex-row lg:items-center lg:justify-between lg:px-12">
+      <ContentWrapper className="flex flex-col gap-12 lg:flex-row lg:items-center lg:justify-between px-10">
         {/* Left: Heading, description, CTA, and job cards */}
-        <div className="flex-1 space-y-8 text-white">
+        <div className="flex-1 space-y-8 text-white w-full">
           {/* Small pill label */}
           <div className="inline-flex items-center rounded-full border border-white/40 px-4 py-2">
             <span className="font-poppins text-[14px] leading-[20px]">
@@ -164,7 +164,7 @@ export default function CareerHub() {
             </div>
           </div>
         </div>
-      </div>
+      </ContentWrapper>
     </section>
   );
 }
