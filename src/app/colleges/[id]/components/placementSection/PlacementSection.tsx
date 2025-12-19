@@ -1,10 +1,10 @@
 import SectionDescription from "@/components/common/Section/SectionDescription";
 import SectionHeading from "@/components/common/Section/SectionHeading";
 import ContentWrapper from "@/components/Ui/ContentWrapper";
-import PlacementTrendsCard from "./PlacementTrendsCard";
-import PlacementStatCard from "./PlacementStatCard";
-import { type InternshipStat } from "./PlacementRightBottomCard";
-import PlacementRightBottomCard from "./PlacementRightBottomCard";
+import PlacementTrendsCard from "./components/PlacementTrendsCard";
+import PlacementStatCard from "./components/PlacementStatCard";
+import { type InternshipStat } from "./components/PlacementRightBottomCard";
+import PlacementRightBottomCard from "./components/PlacementRightBottomCard";
 import GridWrapper from "@/components/Ui/GridWrapper";
 import { ALUMNI_SUCCESS_STORIES_STATS, INTERNSHIP_OPPORTUNITIES_STATS, PLACEMENT_TRENDS_STATS } from "@/app/utilities/DummyData";
 

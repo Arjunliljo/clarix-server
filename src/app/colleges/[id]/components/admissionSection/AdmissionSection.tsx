@@ -1,12 +1,12 @@
-import AdmissionsDeadlineCard from "@/app/colleges/[id]/components/AdmissionsDeadlineCard";
+import AdmissionsDeadlineCard from "@/app/colleges/[id]/components/admissionSection/components/AdmissionsDeadlineCard";
 import SectionDescription from "@/components/common/Section/SectionDescription";
 import SectionHeading from "@/components/common/Section/SectionHeading";
 import ContentWrapper from "@/components/Ui/ContentWrapper";
 import GridWrapper from "@/components/Ui/GridWrapper";
-import AdmissionRouteCard from "./AdmissionRouteCard";
+import AdmissionRouteCard from "./components/AdmissionRouteCard";
 import { Button } from "@/components/common/Button";
 import { ArrowRightIcon } from "@/components/common/Icons";
-import InfoTable from "./InfoTable";
+import InfoTable from "../common/InfoTable";
 
 export default function AdmissionSection() {
   return (

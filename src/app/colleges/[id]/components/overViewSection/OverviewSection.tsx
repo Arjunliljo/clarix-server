@@ -2,7 +2,7 @@ import SectionDescription from "@/components/common/Section/SectionDescription";
 import SectionHeading from "@/components/common/Section/SectionHeading";
 import ContentWrapper from "@/components/Ui/ContentWrapper";
 import GridWrapper from "@/components/Ui/GridWrapper";
-import PlacementStatisticsCard from "./PlacementStaticsCard";
+import PlacementStatisticsCard from "../placementSection/components/PlacementStaticsCard";
 
 type KeyHighlight = {
   label: string;
@@ -18,7 +18,7 @@ const KEY_HIGHLIGHTS: KeyHighlight[] = [
   { label: "Campus Size", value: "85 Acres" },
 ];
 
-export default function OverviewAndPlacementSection() {
+export default function OverviewSection() {
   return (
     <ContentWrapper>
       <GridWrapper colsDesktop={2} className="gap-10 items-start ">

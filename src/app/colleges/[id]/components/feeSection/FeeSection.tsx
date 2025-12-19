@@ -1,9 +1,9 @@
 import SectionDescription from "@/components/common/Section/SectionDescription";
 import SectionHeading from "@/components/common/Section/SectionHeading";
 import ContentWrapper from "@/components/Ui/ContentWrapper";
-import InfoTable from "./InfoTable";
+import InfoTable from "../common/InfoTable";
 import GridWrapper from "@/components/Ui/GridWrapper";
-import CostEstimator from "./CostEstimator";
+import CostEstimator from "./components/CostEstimator";
 import {
   ANNUAL_FEE_ITEMS,
   FEE_TIMELINE_ITEMS,

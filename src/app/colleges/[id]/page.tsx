@@ -1,17 +1,17 @@
-import HeroSection from "./components/HeroSection";
+import HeroSection from "./components/heroSection/HeroSection";
 import NavigationTabs from "./components/NavigationTabs";
-import OverviewAndPlacementSection from "./components/OverviewAndPlacementSection";
-import CourseSection from "./components/CourseSection";
-import AdmissionSection from "./components/AdmissionSection";
-import FeeSection from "./components/FeeSection";
-import PlacementSection from "./components/PlacementSection";
+import OverviewSection from "./components/overViewSection/OverviewSection";
+import CourseSection from "./components/courseSection/CourseSection";
+import AdmissionSection from "./components/admissionSection/AdmissionSection";
+import FeeSection from "./components/feeSection/FeeSection";
+import PlacementSection from "./components/placementSection/PlacementSection";
 
 export default function CollegeDetailsPage() {
   return (
     <div className="bg-[#FDFDFD] px-5 xl:px-2 w-full">
       <HeroSection />
       <NavigationTabs />
-      <OverviewAndPlacementSection />
+      <OverviewSection />
       <CourseSection />
       <AdmissionSection />
       <FeeSection />
