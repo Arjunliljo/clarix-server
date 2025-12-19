@@ -88,7 +88,6 @@ export default function ContactRightBody() {
     );
 
     if (Object.keys(newErrors).length === 0) {
-      console.log("Form submitted:", formData);
       alert("Form submitted successfully!");
       // Reset form
       setFormData({
