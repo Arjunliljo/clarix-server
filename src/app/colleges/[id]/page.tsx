@@ -9,7 +9,7 @@ import RecruiterSection from "./components/recruitersSection/RecruiterSection";
 
 export default function CollegeDetailsPage() {
   return (
-    <div className="bg-[#FDFDFD] px-5 xl:px-2 w-full">
+    <div className="bg-[#FDFDFD] w-full">
       <HeroSection />
       <NavigationTabs />
       <OverviewSection />

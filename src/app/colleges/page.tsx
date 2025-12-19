@@ -21,7 +21,7 @@ export default function CollegesPage() {
 
   return (
     <ContentWrapper>
-      <section className="space-y-3 max-w-[38rem] px-4 md:px-0">
+      <section className="space-y-3 max-w-[38rem]  md:px-0">
         <SectionHeading title="Find the Best Colleges That Match Your Goals" />
         <SectionDescription className="max-w-[35rem]">
           Explore verified colleges across India with real reviews, fees,
@@ -29,7 +29,7 @@ export default function CollegesPage() {
           find your perfect fit in seconds.
         </SectionDescription>
       </section>
-      <GridWrapper colsDesktop={4}  >{currentItems}</GridWrapper>
+      <GridWrapper colsDesktop={4} className="" >{currentItems}</GridWrapper>
 
       <div className="w-full flex justify-center">
         <Pagination

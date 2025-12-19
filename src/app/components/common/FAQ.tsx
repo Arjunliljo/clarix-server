@@ -25,7 +25,7 @@ export default function FAQ({ questions = faqsDummyData }: FAQProps) {
 
   return (
     <section className="w-full py-16">
-      <ContentWrapper className="grid grid-cols-1 gap-10 md:grid-cols-[minmax(0,420px)_minmax(0,1fr)] items-start px-10">
+      <ContentWrapper className="grid grid-cols-1 gap-10 md:grid-cols-[minmax(0,420px)_minmax(0,1fr)] items-start !px-0">
         {/* Left column – heading & description */}
         <div className="space-y-4">
           <SectionHeading title="Frequently Asked Questions" />

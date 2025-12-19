@@ -17,12 +17,12 @@ export default function GridWrapper({
 }: GridWrapperProps) {
   const mobileClass =
     colsMobile === 1
-      ? "grid-cols-1"
+      ? "grid-cols-1 items-center justify-center"
       : colsMobile === 2
-      ? "grid-cols-2"
+      ? "grid-cols-2 items-center justify-center"
       : colsMobile === 3
-      ? "grid-cols-3"
-      : "grid-cols-4";
+      ? "grid-cols-3 items-center justify-center"
+      : "grid-cols-4 items-center justify-center";
 
   const tabletClass =
     colsTablet === 1
@@ -44,7 +44,7 @@ export default function GridWrapper({
 
   return (
     <div
-      className={`grid ${mobileClass} ${tabletClass} ${desktopClass} gap-4 my-[1.25rem] ${className}`}
+      className={`grid  ${mobileClass} ${tabletClass} ${desktopClass} gap-4 my-[1.25rem] ${className} `}
     >
       {children}
     </div>
