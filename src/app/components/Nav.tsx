@@ -9,6 +9,7 @@ import {
   SearchIcon,
   BellIcon,
 } from "../../components/common/Icons";
+import ContentWrapper from "../../components/Ui/ContentWrapper";
 const navLinks = [
   { href: "/blog", label: "Blog", hasDropdown: false },
   { href: "/about", label: "About", hasDropdown: true },
@@ -27,9 +28,9 @@ export default function Nav() {
           : "border-b border-white/10 bg-linear-to-r from-[#0e1a55] via-[#11307c] to-[#0e1a55] backdrop-blur-xl"
       } text-white transition-all duration-300`}
     >
-      <div className="mx-auto flex max-w-screen-2xl items-center justify-between gap-4 py-3 px-4 md:px-6">
+      <ContentWrapper className="flex items-center justify-between gap-4 px-4 sm:px-4 md:px-8 !lg:px-0 !xl:px-0 !mt-0 py-4 ">
         {/* Mobile navigation (Figma-style) */}
-        <div className="flex w-full items-center justify-between md:hidden">
+        <div className="flex w-full items-center justify-between xl:hidden">
           {/* Hamburger icon */}
           <button
             type="button"
@@ -83,7 +84,7 @@ export default function Nav() {
         </div>
 
         {/* Desktop / tablet navigation */}
-        <div className="hidden w-full items-center justify-between gap-4 md:flex">
+        <div className="hidden w-full items-center justify-between gap-4 xl:flex ">
           {/* Left section: logo + Explore */}
           <div className="flex items-center gap-8">
             <Link href="/" className="flex items-center">
@@ -191,7 +192,7 @@ export default function Nav() {
             </Link>
           </div>
         </div>
-      </div>
+      </ContentWrapper>
     </header>
   );
 }

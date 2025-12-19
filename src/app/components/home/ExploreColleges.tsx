@@ -16,33 +16,29 @@ const collegeCards = [
     id: 1,
     name: "MIT College of Engineering",
     location: "Mumbai, Maharashtra",
-    image:
-      "http://localhost:3845/assets/14cba04757ce46dd51ece860bda5359625e305e5.png",
-    logo: "http://localhost:3845/assets/601a1bfdbbfc9f5a6bb5b90f4bbd0a0c9e6e4f31.png",
+    image: "",
+    logo: "",
   },
   {
     id: 2,
     name: "SDM Institute of Management",
     location: "Mumbai, Maharashtra",
-    image:
-      "http://localhost:3845/assets/5e9f36face08d0a0b84df70a0d8c25a216e302b6.png",
-    logo: "http://localhost:3845/assets/36c5d92c7beffbbe576b35ff015f9d68841a4792.png",
+    image: "",
+    logo: "",
   },
   {
     id: 3,
     name: "MIT College of Engineering",
     location: "Mumbai, Maharashtra",
-    image:
-      "http://localhost:3845/assets/a3c6bcb54e057611272ab76db675b723e5244cda.png",
-    logo: "http://localhost:3845/assets/51f5d97c1fb0a2a66443485149cec10d26c4c109.png",
+    image: "",
+    logo: "",
   },
   {
     id: 4,
     name: "MIT College of Engineering",
     location: "Mumbai, Maharashtra",
-    image:
-      "http://localhost:3845/assets/01f16ed6253855ce7c34d7051bf78150e3e29e23.png",
-    logo: "http://localhost:3845/assets/601a1bfdbbfc9f5a6bb5b90f4bbd0a0c9e6e4f31.png",
+    image: "",
+    logo: "",
   },
 ];
 
