@@ -30,6 +30,7 @@
   --success: #10b981;
   --success-light: #d1fae5;
   --success-dark: #059669;
+  --card-success: #07b24e;
 
   --error: #ef4444;
   --error-light: #fee2e2;
@@ -158,7 +159,7 @@
   --color-accent-dark: var(--accent-dark);
 
   --color-success: var(--success);
-
+  --color-card-success: var(--card-success);
   --color-success-light: var(--success-light);
   --color-success-dark: var(--success-dark);
 

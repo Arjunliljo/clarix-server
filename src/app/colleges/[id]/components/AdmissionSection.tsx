@@ -1,0 +1,67 @@
+import AdmissionsDeadlineCard from "@/app/colleges/[id]/components/AdmissionsDeadlineCard";
+import SectionDescription from "@/components/common/Section/SectionDescription";
+import SectionHeading from "@/components/common/Section/SectionHeading";
+import ContentWrapper from "@/components/Ui/ContentWrapper";
+import GridWrapper from "@/components/Ui/GridWrapper";
+import AdmissionRouteCard from "./AdmissionRouteCard";
+import { Button } from "@/components/common/Button";
+import { ArrowRightIcon } from "@/components/common/Icons";
+import AdmissionTimeline from "./AdmissionTimeLine";
+
+
+
+export default function AdmissionSection() {
+  return (
+    <div>
+      <div>
+        <ContentWrapper>
+          <GridWrapper colsDesktop={2} className="gap-10 items-start">
+            <div className="justify-self-start flex flex-col gap-6 h-full justify-center">
+              <SectionHeading title="Admissions" />
+              <SectionDescription className="max-w-[24rem]">
+                Everything you need to know about eligibility, dates, entrance
+                requirements, and the admission process.
+              </SectionDescription>
+            </div>
+
+            <div className="justify-self-end">
+              <AdmissionsDeadlineCard />
+            </div>
+          </GridWrapper>
+        </ContentWrapper>
+      </div>
+
+      <div>
+        <ContentWrapper>
+          <div className="grid  grid-cols-1 gap-10 md:grid-cols-[minmax(0,1fr)_minmax(0,550px)] items-start">
+            <div className="">
+              <AdmissionTimeline />
+            </div>
+
+            <div className="flex flex-col gap-4 justify-end items-end">
+              <AdmissionRouteCard />
+              <AdmissionRouteCard />
+              <AdmissionRouteCard />
+              <div className="w-full">
+                <GridWrapper colsDesktop={2} className="gap-2">
+                  <Button
+                    variant="outline"
+                    className="flex items-center justify-center gap-4 text-[16px] text-black leading-5 w-full py-3 border-[var(--primary-color)]"
+                  >
+                    check eligibility <ArrowRightIcon width={20} height={20} fill="black" />
+                  </Button>
+                  <Button
+                    variant="primary"
+                    className="flex items-center justify-center gap-4 text-[16px] text-white leading-5 w-full py-3 bg-[var(--primary-color)]"
+                  >
+                    Apply Now <ArrowRightIcon width={20} height={20} />
+                  </Button>
+                </GridWrapper>
+              </div>
+            </div>
+          </div>
+        </ContentWrapper>
+      </div>
+    </div>
+  );
+}
