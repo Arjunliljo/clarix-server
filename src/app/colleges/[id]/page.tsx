@@ -5,6 +5,7 @@ import CourseSection from "./components/courseSection/CourseSection";
 import AdmissionSection from "./components/admissionSection/AdmissionSection";
 import FeeSection from "./components/feeSection/FeeSection";
 import PlacementSection from "./components/placementSection/PlacementSection";
+import RecruiterSection from "./components/recruitersSection/RecruiterSection";
 
 export default function CollegeDetailsPage() {
   return (
@@ -16,6 +17,7 @@ export default function CollegeDetailsPage() {
       <AdmissionSection />
       <FeeSection />
       <PlacementSection />
+      <RecruiterSection />
     </div>
   );
 }
