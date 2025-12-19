@@ -1,7 +1,6 @@
 import React from "react";
 
-const defaultAvatar =
-  "http://localhost:3845/assets/5494b940bf7438a0dc0315081e3bd6586cc8cbfb.png";
+const defaultAvatar = "/dummyImg/student.jpg";
 const defaultDivider =
   "http://localhost:3845/assets/0b23b4993e83fa7bb4ed554862eabd85c8512cfa.svg";
 
@@ -23,7 +22,7 @@ export default function StoryCard({
 }: StoryCardProps) {
   return (
     <div
-      className={`relative w-full max-w-[453px] rounded-[20px] bg-white shadow-[0_7px_32.4px_rgba(0,0,0,0.07)] overflow-hidden font-poppins ${className}`}
+      className={`relative h-auto w-full max-w-[453px] rounded-[20px] bg-white shadow-[0_7px_32.4px_rgba(0,0,0,0.07)] overflow-hidden font-poppins ${className}`}
     >
       {/* Header: avatar + name + course */}
       <div className="flex items-center gap-[10px] px-5 pt-5">

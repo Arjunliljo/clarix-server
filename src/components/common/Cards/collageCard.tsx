@@ -41,7 +41,7 @@ export default function CollegeCard({
   name = "MIT College of Engineering",
   location = "Mumbai, Maharashtra",
   bannerImageUrl = "/Testcollergeimage.png",
-  logoImageUrl = "http://localhost:3845/assets/601a1bfdbbfc9f5a6bb5b90f4bbd0a0c9e6e4f31.png",
+  logoImageUrl = "/collegelogo.png",
   annualFeesRange = "₹3L - 4L",
   rating = 4.9,
   ratingCount = 12345,

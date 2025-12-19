@@ -61,7 +61,7 @@ export default function Blog() {
               <BlogCard
                 date={blog.date}
                 title={blog.title}
-                imageUrl={blog.imageUrl}
+                // imageUrl={blog.imageUrl}
               />
             </div>
           ))}

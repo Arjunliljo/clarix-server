@@ -4,6 +4,7 @@ import SectionDescription from "@/components/common/Section/SectionDescription";
 import { Button } from "@/components/common/Button";
 import { ArrowRightIcon } from "@/components/common/Icons";
 import ContentWrapper from "@/components/Ui/ContentWrapper";
+import StoryCard from "@/components/common/Cards/storieCard";
 const testimonials = [
   {
     id: 1,
@@ -11,8 +12,7 @@ const testimonials = [
     badge: "MSc Physics at IISc Bangalore",
     quote:
       "Best research facilities in India. The professors are highly experienced and supportive. Great for those interested in pursuing research careers.",
-    avatar:
-      "http://localhost:3845/assets/2f1a8f8c8a7f5d9a1b43f4d6e0c9b12345678901.png",
+    avatar: "",
   },
   {
     id: 2,
@@ -20,17 +20,15 @@ const testimonials = [
     badge: "MA Economics at JNU",
     quote:
       "Vibrant campus life with active student politics. The course curriculum is comprehensive and the faculty encourages critical thinking throughout.",
-    avatar:
-      "http://localhost:3845/assets/4b2c9de90ab3c4d5e6f7a80123456789abcdef12.png",
+    avatar: "",
   },
   {
     id: 3,
     name: "Priya Sharma",
     badge: "BTech Computer Science at IIT Delhi",
     quote:
-      "Amazing faculty and excellent placement opportunities. The campus infrastructure is world-class and the peer learning environment really helps in overall growth.",
-    avatar:
-      "http://localhost:3845/assets/7c8d9ea0bf1234567890cdefab1234567890abcd.png",
+      "Amazing faculty and excellent placement opportunities. The campus infrastructure is world-class and the peer learning environment really helps in overall growth. The curriculum is well-structured with a perfect balance of theory and practical applications. Industry collaborations and internship programs provide real-world exposure. ",
+    avatar: "",
   },
 ];
 
@@ -59,34 +57,15 @@ export default function StudentStories() {
 
         {/* Testimonials grid */}
         <div className="relative rounded-[28px]">
-          <div className="grid gap-4 md:grid-cols-3 md:gap-5 lg:gap-6">
+          <div className="grid items-start gap-4 md:grid-cols-3 md:gap-5 lg:gap-6">
             {testimonials.map((story) => (
-              <article
+              <StoryCard
                 key={story.id}
-                className="flex flex-col justify-between rounded-[20px] border border-[#E2E4E8] bg-white px-4 py-4 shadow-[0_10px_30px_rgba(23,30,55,0.06)] md:px-4 md:py-5"
-              >
-                <div className="mb-4 flex items-center gap-3">
-                  <div className="flex h-10 w-10 items-center justify-center overflow-hidden rounded-full bg-[#F6F7FF]">
-                    <img
-                      src={story.avatar}
-                      alt={story.name}
-                      className="h-full w-full object-cover"
-                    />
-                  </div>
-                  <div>
-                    <p className="font-helvetica text-[14px] font-medium leading-[18px] text-[#162447]">
-                      {story.name}
-                    </p>
-                    <p className="font-helvetica text-[12px] leading-[16px] text-[#767E92]">
-                      {story.badge}
-                    </p>
-                  </div>
-                </div>
-
-                <p className="font-helvetica text-[13px] leading-[18px] text-[#4A5162]">
-                  {story.quote}
-                </p>
-              </article>
+                // avatarUrl={story.avatar}
+                name={story.name}
+                course={story.badge}
+                story={story.quote}
+              />
             ))}
           </div>
 

@@ -101,8 +101,8 @@ export default function ExploreColleges() {
                 key={college.id}
                 name={college.name}
                 location={college.location}
-                bannerImageUrl={college.image}
-                logoImageUrl={college.logo}
+                // bannerImageUrl={college.image}
+                // logoImageUrl={college.logo}
               />
             ))}
           </div>

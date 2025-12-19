@@ -9,20 +9,16 @@ const marketingLogo =
   "http://localhost:3845/assets/45ee943941d519d6fb85cc54dc5b70a599f65af8.png";
 const productLogo =
   "http://localhost:3845/assets/5c1893a80c50d8db19636c221e0367e2399a79df.png";
-const centralCareerImage =
-  "http://localhost:3845/assets/3c86ef64dfacf5c433261f2effedfd4d22a9c73a.png";
-const bottomCareerImage =
-  "http://localhost:3845/assets/23eef1103f4093545952638a672d55d1d7faae9e.png";
-const topCareerImage =
-  "http://localhost:3845/assets/ca9073a79f3fe816416b711421f139756aea3dee.png";
-const companiesStrip =
-  "http://localhost:3845/assets/076de0e6233eabaac1de4ff3457dafb9c970c874.png";
-const companiesStrip2 =
-  "http://localhost:3845/assets/f10cd1e374b59f1f7c2ee0abc742b92ab18d5b9a.png";
-const companiesStrip3 =
-  "http://localhost:3845/assets/c996c78e22a1214e75656a9044c000f7215c909e.png";
-const accentZigzag =
-  "http://localhost:3845/assets/fef517b857a13da6a4bb24fe135030b27581f054.svg";
+const centralCareerImage = "dummyImg/doc.jpg";
+const bottomCareerImage = "dummyImg/healthcard.png";
+const topCareerImage = "dummyImg/friend.png";
+const companiesStrip = "dummyImg/googlebanner.svg";
+const companiesStrip2 = "dummyImg/amazon.svg";
+const companiesStrip3 = "dummyImg/fedex.png";
+const companiesStrip4 = "dummyImg/googlebanner.svg";
+const companiesStrip5 = "dummyImg/amazon.svg";
+const companiesStrip6 = "dummyImg/fedex.png";
+const accentZigzag = "/zigzag.svg";
 
 const jobCards = [
   {
@@ -90,7 +86,7 @@ export default function CareerHub() {
                 key={job.id}
                 title={job.title}
                 company={job.company}
-                logoUrl={job.logoUrl}
+                // logoUrl={job.logoUrl}
                 employmentType={job.employmentType}
                 workMode={job.workMode}
               />
@@ -115,7 +111,7 @@ export default function CareerHub() {
 
               <div className="flex flex-col items-center justify-between gap-4">
                 <div className="w-full rounded-[12px] border border-white/20 bg-white/80 px-4 py-3 shadow-[0_10px_30px_rgba(0,0,0,0.15)]">
-                  <div className="flex flex-wrap items-center justify-between gap-3">
+                  <div className="flex flex-wrap items-center justify-between gap-3 ">
                     <img
                       src={companiesStrip}
                       alt="Top recruiters group 1"
@@ -128,6 +124,23 @@ export default function CareerHub() {
                     />
                     <img
                       src={companiesStrip3}
+                      alt="Top recruiters group 3"
+                      className="h-4 w-auto object-contain"
+                    />
+                  </div>{" "}
+                  <div className="flex flex-wrap items-center justify-between gap-3 ">
+                    <img
+                      src={companiesStrip4}
+                      alt="Top recruiters group 1"
+                      className="h-6 w-auto object-contain"
+                    />
+                    <img
+                      src={companiesStrip5}
+                      alt="Top recruiters group 2"
+                      className="h-5 w-auto object-contain"
+                    />
+                    <img
+                      src={companiesStrip6}
                       alt="Top recruiters group 3"
                       className="h-4 w-auto object-contain"
                     />

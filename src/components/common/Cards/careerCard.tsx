@@ -2,8 +2,7 @@ import React from "react";
 import { Button } from "../Button";
 import { ClockIcon, WifiIcon } from "@/components/common/Icons";
 
-const defaultLogo =
-  "http://localhost:3845/assets/45ee943941d519d6fb85cc54dc5b70a599f65af8.png";
+const defaultLogo = "/Deloitte.png";
 const defaultEmploymentIcon =
   "http://localhost:3845/assets/3b74e1299739f9f8531114f99e739226bbae2e4c.svg";
 const defaultModeIcon =
