@@ -7,8 +7,8 @@ export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="mt-24 text-[#162447] bg-[#f6f7ff]">
-      <ContentWrapper className="!px-0">
+    <footer className="md:mt-24 mt-2 text-[#162447] bg-[#f6f7ff]">
+      <ContentWrapper>
         <Contact/>
 
         <div className="">

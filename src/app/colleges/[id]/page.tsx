@@ -25,7 +25,10 @@ export default function CollegeDetailsPage() {
       <CampusLifeSection />
       <GallerySection />
       <Review />
-      <FAQ />
+      <FAQ
+        title="FAQ MIT Mumbai"
+        description="Find quick answers to the most common questions about admissions, courses, fees, placements, and campus facilities."
+      />
     </div>
   );
 }

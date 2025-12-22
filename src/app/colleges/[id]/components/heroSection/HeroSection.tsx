@@ -33,33 +33,34 @@ export default function HeroSection() {
   return (
     <div
       style={{ backgroundImage: "url('/college-details-bg.png')" }}
-      className="w-full h-[35rem] bg-cover bg-center relative flex items-center justify-center"
+      className="w-full h-[22rem] sm:h-[28rem] lg:h-[35rem] bg-cover bg-center relative flex items-end lg:items-center justify-center"
     >
-      <div className="bg-white bg-opacity-50  absolute bottom-[-90px] rounded-lg p-4 w-fit">
-        <div className="flex items-center gap-2">
+      <div className="bg-white/90 backdrop-blur-sm shadow-[0_10px_40px_rgba(0,0,0,0.12)] absolute bottom-6 sm:bottom-[-88px] left-1/2 -translate-x-1/2 rounded-2xl px-4 py-3 sm:px-5 sm:py-4 w-[92%] max-w-[960px]">
+        <div className="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-5">
           <Image
             src="/Dummy_College_Logo.png"
             alt="College Details"
             width={100}
             height={100}
+            className="w-[72px] h-[72px] sm:w-[88px] sm:h-[88px] md:w-[100px] md:h-[100px]"
           />
-          <div className="flex-1 flex flex-col gap-4">
-            <div className="flex items-center gap-2 justify-between">
+          <div className="flex-1 flex flex-col gap-3 sm:gap-4">
+            <div className="flex flex-col sm:flex-row sm:items-start gap-3 sm:gap-4 sm:justify-between">
               <div>
-                <h1 className="text-black text-[24px] leading-[28px] font-bold">
+                <h1 className="text-black text-[18px] leading-[22px] sm:text-[22px] sm:leading-[26px] lg:text-[24px] lg:leading-[28px] font-bold">
                   MIT College of Engineering
                 </h1>
-                <span className="flex items-center gap-2">
+                <span className="mt-1 inline-flex items-center gap-1 text-[13px] sm:text-[14px] text-[#4B4B4B]">
                   <LocationIcon width={16} height={16} fill="gray" /> Mumbai,
                   Maharashtra
                 </span>
               </div>
-              <div className="flex items-center gap-2">
-                <Button variant="outline" size="md">
+              <div className="flex flex-row sm:flex-col md:flex-row items-center sm:items-end gap-2 sm:gap-2 md:gap-3">
+                <Button variant="outline" size="sm" className="px-3 py-2 text-xs sm:text-sm">
                   <LoveIcon width={16} height={16} fill="currentColor" />{" "}
                   Wishlist
                 </Button>
-                <Button variant="outline" size="md">
+                <Button variant="outline" size="sm" className="px-3 py-2 text-xs sm:text-sm">
                   <LocationIcon width={16} height={16} fill="currentColor" />{" "}
                   Share
                 </Button>
@@ -69,19 +70,24 @@ export default function HeroSection() {
 
             <div className="flex flex-wrap items-center gap-2">
               {HERO_BADGES.map((badge) => (
-                <Button key={badge.label} variant="outline" size="md">
+                <Button
+                  key={badge.label}
+                  variant="outline"
+                  size="sm"
+                  className="px-3 py-2 text-[11px] sm:text-xs md:text-sm"
+                >
                   {badge.label}
                 </Button>
               ))}
             </div>
 
-            <div className="flex items-center gap-[14px]">
+            <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-[14px]">
               {HERO_ACTIONS.map((action) => (
                 <Button
                   key={action.label}
                   variant={action.variant}
                   size="md"
-                  className={`flex ${
+                  className={`flex w-full sm:w-auto ${
                     action.variant === "primary"
                       ? "items-center gap-[24px]"
                       : "justify-center"
@@ -93,8 +99,8 @@ export default function HeroSection() {
                   )}
                 </Button>
               ))}
-              <div>
-                <span className="flex items-center gap-2 text-[var(--primary-color)]">
+              <div className="sm:ml-2">
+                <span className="flex items-center gap-2 text-[var(--primary-color)] text-sm sm:text-base">
                   Download Brochure{" "}
                   <ArrowRightIcon width={16} height={16} fill="currentColor" />
                 </span>

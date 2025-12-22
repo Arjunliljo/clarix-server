@@ -12,11 +12,11 @@ export default function RecruiterSection() {
       <ContentWrapper className="flex flex-col items-center justify-center">
         <div className="flex flex-col justify-center items-center gap-4">
           <SectionHeading title="Top Recruiters" />
-          <SectionDescription className="max-w-[24rem]">
+          <SectionDescription className="md:max-w-[24rem] max-w-[18rem]">
             Meet the brands that turn classroom learning into real careers.
           </SectionDescription>
         </div>
-        <div className="px-[6rem]">
+        <div className="md:px-[6rem] px-4">
           <GridWrapper colsDesktop={4}>
             {Array.from({ length: 12 }).map((_, index) => (
               <RecruitersCard

@@ -19,7 +19,7 @@ const NAV_TABS: NavigationTab[] = [
 
 export default function NavigationTabs() {
   return (
-    <div className="w-full mt-[8rem] p-4 rounded-lg bg-white shadow-[0_1px_4px_0_rgba(0,0,0,0.05)]">
+    <div className="hidden lg:block w-full mt-[8rem] p-4 rounded-lg bg-white shadow-[0_1px_4px_0_rgba(0,0,0,0.05)]">
       <div className="flex items-center justify-center gap-3">
         {NAV_TABS.map((tab) => (
           <Button key={tab.label} variant={tab.variant}>

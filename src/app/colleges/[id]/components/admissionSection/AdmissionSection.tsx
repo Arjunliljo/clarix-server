@@ -13,8 +13,8 @@ export default function AdmissionSection() {
     <div>
       <div>
         <ContentWrapper>
-          <GridWrapper colsDesktop={2} className="gap-10 items-start">
-            <div className="justify-self-start flex flex-col gap-6 h-full justify-center">
+          <GridWrapper colsDesktop={2} className="gap-4 md:gap-10 items-start">
+            <div className="justify-self-start flex flex-col gap-2 md:gap-6 h-full justify-center">
               <SectionHeading title="Admissions" />
               <SectionDescription className="max-w-[24rem]">
                 Everything you need to know about eligibility, dates, entrance
@@ -22,7 +22,7 @@ export default function AdmissionSection() {
               </SectionDescription>
             </div>
 
-            <div className="justify-self-end">
+            <div className="justify-self-center md:justify-self-end">
               <AdmissionsDeadlineCard />
             </div>
           </GridWrapper>
@@ -31,7 +31,7 @@ export default function AdmissionSection() {
 
       <div>
         <ContentWrapper>
-          <div className="grid grid-cols-1 gap-10 md:grid-cols-[minmax(0,1fr)_minmax(0,550px)] items-stretch">
+          <div className="grid grid-cols-1 gap-3 md:gap-10 md:grid-cols-[minmax(0,1fr)_minmax(0,550px)] items-stretch">
             <div className=" h-full">
               <InfoTable title="Admission Timeline" />
             </div>
@@ -41,17 +41,17 @@ export default function AdmissionSection() {
               <AdmissionRouteCard />
               <AdmissionRouteCard />
               <div className="w-full">
-                <GridWrapper colsDesktop={2} className="gap-2">
+                <GridWrapper colsDesktop={2} colsMobile={2} colsTablet={2} className="gap-2">
                   <Button
                     variant="outline"
-                    className="flex items-center justify-center gap-4 text-[16px] text-black leading-5 w-full py-3 border-[var(--primary-color)]"
+                    className="flex items-center justify-center gap-2 md:gap-4 text-[13px] md:text-[16px] text-black leading-5 w-full py-3 border-[var(--primary-color)]"
                   >
                     check eligibility{" "}
                     <ArrowRightIcon width={20} height={20} fill="black" />
                   </Button>
                   <Button
                     variant="primary"
-                    className="flex items-center justify-center gap-4 text-[16px] text-white leading-5 w-full py-3 bg-[var(--primary-color)]"
+                    className="flex items-center justify-center gap-2 md:gap-4 text-[13px] md:text-[16px] text-white leading-5 w-full py-3 bg-[var(--primary-color)]"
                   >
                     Apply Now <ArrowRightIcon width={20} height={20} />
                   </Button>

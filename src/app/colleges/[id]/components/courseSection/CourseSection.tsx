@@ -30,9 +30,9 @@ const STREAM_OPTIONS: StreamOption[] = [
 
 export default function CourseSection() {
   return (
-    <div className="bg-[var(--background)] py-[2rem]">
+    <div className="bg-[var(--background)] py-2 md:py-[2rem]">
       <ContentWrapper>
-        <div className="flex flex-col gap-4">
+        <div className="flex flex-col gap-2 md:gap-4">
           <SectionHeading title="Courses Offered" />
           <SectionDescription className="max-w-[24rem]">
             {" "}
@@ -40,9 +40,9 @@ export default function CourseSection() {
             fees, and opportunities.
           </SectionDescription>
 
-          <div className=" flex flex-col gap-[4rem] md:flex-row md:items-start md:justify-start">
-            <div className="flex flex-col gap-4">
-              <h3 className="text-[24px] leading-[28px] tracking-[-0.48px] font-medium text-[var(--text-headline)] font-helvetica">
+          <div className=" flex flex-col gap-4 md:gap-[4rem] md:flex-row md:items-start md:justify-start">
+            <div className="flex flex-col gap-2 md:gap-4">
+              <h3 className="text-[18px] md:text-[24px] leading-[22px] md:leading-[28px] tracking-[-0.48px] font-medium text-[var(--text-headline)] font-helvetica">
                 Degree Level
               </h3>
 
@@ -52,7 +52,7 @@ export default function CourseSection() {
                     key={level.label}
                     variant={level.variant}
                     size="md"
-                    className="rounded-[50px] text-[16px] leading-5"
+                    className="rounded-[50px] text-[12px] md:text-[16px]"
                   >
                     {level.label}
                   </Button>
@@ -60,8 +60,8 @@ export default function CourseSection() {
               </div>
             </div>
 
-            <div className="flex flex-col gap-4 ">
-              <h3 className="text-[24px] leading-[28px] tracking-[-0.48px] font-medium text-[var(--text-headline)] font-helvetica">
+            <div className="flex flex-col gap-2 md:gap-4 ">
+              <h3 className="text-[18px] md:text-[24px] leading-[22px] md:leading-[28px] tracking-[-0.48px] font-medium text-[var(--text-headline)] font-helvetica">
                 Stream
               </h3>
 
@@ -71,7 +71,7 @@ export default function CourseSection() {
                     key={stream.label}
                     variant={stream.variant}
                     size="md"
-                    className="rounded-[50px]  text-[16px] leading-5"
+                    className="rounded-[50px]  text-[12px] md:text-[16px]"
                   >
                     {stream.label}
                   </Button>
@@ -84,11 +84,23 @@ export default function CourseSection() {
 
       <div>
         <ContentWrapper>
-          <GridWrapper colsDesktop={4} className="gap-[14px]">
-            {Array.from({ length: 6 }).map((_, index) => (
-              <CourseCard key={index} />
-            ))}
-          </GridWrapper>
+          <div className="-mx-4 md:hidden ">
+            <div className="flex gap-3 overflow-x-auto px-4 pb-2">
+              {Array.from({ length: 6 }).map((_, index) => (
+                <div key={index} className="min-w-[260px] max-w-[280px]">
+                  <CourseCard />
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="hidden md:block">
+            <GridWrapper colsDesktop={4} className="gap-[14px]">
+              {Array.from({ length: 6 }).map((_, index) => (
+                <CourseCard key={index} />
+              ))}
+            </GridWrapper>
+          </div>
         </ContentWrapper>
       </div>
     </div>

@@ -8,13 +8,13 @@ export default function PlacementStatisticsCard() {
           "linear-gradient(204.286deg, rgb(22, 3, 64) 11.249%, rgb(81, 51, 146) 78.84%)",
       }}
     >
-      <div className="px-6 pt-6 pb-6 text-[var(--white-color)]">
-        <h3 className="text-[22px] leading-[26px] font-medium mb-4 font-helvetica">
+      <div className="px-3 md:px-6 pt-3 md:pt-6 pb-3 md:pb-6 text-[var(--white-color)]">
+        <h3 className="text-[18px] md:text-[22px] leading-[22px] md:leading-[26px] font-medium mb-2 md:mb-4 font-helvetica">
           Placement Statistics
         </h3>
 
-        <div className="grid grid-cols-2 gap-x-10 gap-y-4 mb-6">
-          <div className="flex flex-col gap-[13px] w-[188px]">
+        <div className="grid grid-cols-2 gap-x-2 md:gap-x-10 gap-y-2 md:gap-y-4 mb-2 md:mb-6" >
+          <div className="flex flex-col gap-[2px] md:gap-[13px] w-full md:w-[188px]">
             <p className="text-[16px] leading-5 tracking-[-0.32px] text-[rgba(255,255,255,0.8)]">
               Average Placement
             </p>
@@ -23,7 +23,7 @@ export default function PlacementStatisticsCard() {
             </p>
           </div>
 
-          <div className="flex flex-col gap-[13px] w-[188px]">
+          <div className="flex flex-col gap-[2px] md:gap-[13px] w-full md:w-[188px]">
             <p className="text-[16px] leading-5 tracking-[-0.32px] text-[rgba(255,255,255,0.8)]">
               Placement Rate
             </p>
@@ -35,7 +35,7 @@ export default function PlacementStatisticsCard() {
             </p>
           </div>
 
-          <div className="flex flex-col gap-[14px] w-[188px]">
+          <div className="flex flex-col gap-[2px] md:gap-[14px] w-full md:w-[188px]">
             <p className="text-[16px] leading-5 tracking-[-0.32px] text-[rgba(255,255,255,0.8)]">
               Highest Package
             </p>
@@ -49,7 +49,7 @@ export default function PlacementStatisticsCard() {
             </div>
           </div>
 
-          <div className="flex flex-col gap-[14px] w-[188px]">
+          <div className="flex flex-col gap-[2px] md:gap-[14px] w-full md:w-[188px]">
             <p className="text-[16px] leading-5 tracking-[-0.32px] text-[rgba(255,255,255,0.8)]">
               Top Recruiters
             </p>
