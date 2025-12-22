@@ -21,6 +21,7 @@ import {
   type SuitCaseIconProps,
 } from "@/components/common/Icons";
 import ContentWrapper from "@/components/Ui/ContentWrapper";
+import { useRouter } from "next/navigation";
 
 type TabIcon =
   | React.ComponentType<
@@ -59,7 +60,10 @@ const trendingTags = ["MIT Mumbai", "BITS Pilani", "NIT Trichy"];
 export default function Hero() {
   const [activeTab, setActiveTab] = useState("colleges");
   const [searchQuery, setSearchQuery] = useState("");
-
+  const router = useRouter();
+  const handleStartExploring = () => {
+    router.push("/colleges");
+  };
   return (
     <section className="relative flex flex-col overflow-hidden  sm:rounded-none h-[125vh] sm:h-[110vh] md:h-[110vh] lg:h-[750px] xl:h-[750px] 2xl:h-[750px]">
       {/* Background Image with Overlay */}
@@ -125,7 +129,10 @@ export default function Hero() {
             </div>
             <div className="flex gap-4 items-center">
               {/* Start Exploring Button */}
-              <button className="relative backdrop-blur-[7.58px] bg-[#513392] border border-[#6a41c1] rounded-[20px] px-4 py-1.5 flex items-center gap-4 shadow-[1px_-6px_22px_-12px_rgba(255,255,255,0.15),-1.858px_-1.732px_5px_-8px_rgba(255,255,255,0.15)] hover:opacity-90 transition-opacity">
+              <button
+                onClick={handleStartExploring}
+                className="relative backdrop-blur-[7.58px] bg-[#513392] border border-[#6a41c1] rounded-[20px] px-4 py-1.5 flex items-center gap-4 shadow-[1px_-6px_22px_-12px_rgba(255,255,255,0.15),-1.858px_-1.732px_5px_-8px_rgba(255,255,255,0.15)] hover:opacity-90 transition-opacity"
+              >
                 <p className="font-poppins text-[14px] leading-[18px] text-white whitespace-nowrap">
                   Start Exploring
                 </p>
@@ -313,7 +320,10 @@ export default function Hero() {
           </div>
           <div className="flex gap-4 items-center">
             {/* Start Exploring Button */}
-            <button className="relative backdrop-blur-[7.58px] bg-[#513392] border border-[#6a41c1] rounded-[20px] px-4 py-1.5 flex items-center gap-4 shadow-[1px_-6px_22px_-12px_rgba(255,255,255,0.15),-1.858px_-1.732px_5px_-8px_rgba(255,255,255,0.15)] hover:opacity-90 transition-opacity">
+            <button
+              onClick={handleStartExploring}
+              className="relative backdrop-blur-[7.58px] bg-[#513392] border border-[#6a41c1] rounded-[20px] px-4 py-1.5 flex items-center gap-4 shadow-[1px_-6px_22px_-12px_rgba(255,255,255,0.15),-1.858px_-1.732px_5px_-8px_rgba(255,255,255,0.15)] hover:opacity-90 transition-opacity"
+            >
               <p className="font-poppins text-[14px] leading-[18px] text-white whitespace-nowrap">
                 Start Exploring
               </p>

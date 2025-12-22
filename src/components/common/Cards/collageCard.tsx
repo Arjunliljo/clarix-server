@@ -10,6 +10,7 @@ import {
   BallIcon,
   BookIcon,
 } from "@/components/common/Icons";
+import { useRouter } from "next/navigation";
 
 type Facility = "Hostel" | "Wifi" | "Sports" | "Labs" | "Library";
 
@@ -50,6 +51,11 @@ export default function CollegeCard({
   highestPackage = "₹2.5 Cr",
   facilities = defaultFacilities,
 }: CollegeCardProps) {
+  const router = useRouter();
+
+  const viewDetails = () => {
+    router.push(`/colleges/2`);
+  };
   return (
     <div className="bg-white rounded-[20px] shadow-[1px_6px_41px_rgba(0,0,0,0.04)] p-4 w-full max-w-[340px] font-poppins">
       {/* Banner */}
@@ -205,6 +211,7 @@ export default function CollegeCard({
           variant="primary"
           size="md"
           className="rounded-[30px] px-6 py-[10px] shadow-[0px_10px_30px_rgba(81,51,146,0.35)]"
+          onClick={viewDetails}
         >
           View Details
         </Button>
