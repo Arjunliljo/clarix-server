@@ -133,4 +133,186 @@ export const ALUMNI_SUCCESS_STORIES_STATS = [
   { label: "Working at Fortune 500 ", value: "45%" },
   { label: "Entrepreneurs ", value: "12%" },
   { label: "Higher studies abroad", value: "28%" },
-];  
+];
+
+export const CAMPUS_LIFE_DATA = [
+  {
+    title: "Hostel Life",
+    count: 1,
+    pills: [
+      "24/7 Security",
+      "Wi-Fi Enabled",
+      "Mess Facility",
+      "Recreation Room",
+    ],
+    description:
+      "Separate boys and girls hostels with 24/7 security, Wi-Fi, and recreational facilities. Well-furnished rooms with modern amenities.",
+  },
+  {
+    title: "Labs & Classrooms",
+    count: 2,
+    pills: [
+      "Smart Boards",
+      "High-speed Internet",
+      "Research Labs",
+      "AC Classrooms",
+    ],
+    description:
+      "State-of-the-art laboratories and smart classrooms equipped with latest technology and tools for hands-on learning.",
+  },
+  {
+    title: "Clubs & Societies",
+    count: 3,
+    pills: [
+      "Technical Clubs",
+      "Cultural Societies",
+      "Social Service",
+      "Entrepreneurship",
+    ],
+    description:
+      "Over 40+ active clubs covering technical, cultural, sports, and social activities. Students can join multiple clubs.",
+  },
+  {
+    title: "Sports Activities",
+    count: 4,
+    pills: ["Cricket Ground", "Basketball Court", "Gym", "Indoor Games"],
+    description:
+      "Excellent sports infrastructure with indoor and outdoor facilities. Regular inter-college competitions and tournaments.",
+  },
+  {
+    title: "Cultural Events",
+    count: 5,
+    pills: ["Annual Fest", "Tech Symposium", "Workshops", "Guest Lectures"],
+    description:
+      "State-of-the-art laboratories and smart classrooms equipped with latest technology and tools for hands-on learning.",
+  },
+  {
+    title: "Innovation Lab",
+    count: 6,
+    pills: ["3D Printers", "IoT Lab", "Funding Support", "Mentorship"],
+    description:
+      "Dedicated innovation and incubation center with latest equipment. Support for student startups and research projects.",
+  },
+  {
+    title: "Central Library",
+    count: 7,
+    pills: ["Digital Library", "E-Journals", "24/7 Access"],
+    description:
+      "Spacious library with 50,000+ books, journals, and digital resources. Air-conditioned reading halls with 500+ seating capacity.",
+  },
+  {
+    title: "Cafeteria & Food Courts",
+    count: 8,
+    pills: ["Multi-cuisine", "Hygienic", "Affordable"],
+    description:
+      "Multiple food outlets serving variety of cuisines. Hygienic and affordable food options available throughout the day.",
+  },
+];
+
+export const GALLERY_IMAGES = [
+  "/Gallery_Dummy/image-1.png",
+  "/Gallery_Dummy/image2.png",
+  "/Gallery_Dummy/image3.png",
+  "/Gallery_Dummy/image4.png",
+  "/Gallery_Dummy/image5.png",
+  "/Gallery_Dummy/image6.png",
+];
+
+export const FAQ_DUMMY_STUDENT_REVIEWS = [
+  {
+    name: "Rahul Verma",
+    degree: "M.Sc Physics",
+    university: "IISc Bangalore",
+    review:
+      "Best research facilities in India. The professors are highly experienced and supportive. Great for those interested in pursuing research careers.",
+    rating: 5,
+  },
+  {
+    name: "Priya Sharma",
+    degree: "B.Tech Computer Science",
+    university: "IIT Delhi",
+    review:
+      "Amazing faculty and excellent placement opportunities. The campus infrastructure is world-class and the peer learning environment really helps in overall growth. Amazing faculty and excellent placement opportunities. The campus infrastructure is world-class and the peer learning environment really helps in overall growth .  Amazing faculty and excellent placement opportunities. The campus infrastructure is world-class and the peer learning environment really helps in overall growth Amazing faculty and excellent placement opportunities. The campus infrastructure is world-class and the peer learning environment really helps in overall growth",
+    rating: 5,
+  },
+  {
+    name: "Ananya Reddy",
+    degree: "MA Economics",
+    university: "JNU",
+    review:
+      "Vibrant campus life with active student politics. The course curriculum is comprehensive and the faculty encourages critical thinking.Vibrant campus life with active student politics. The course curriculum is comprehensive and the faculty encourages critical thinking.Vibrant campus life with active student politics. The course curriculum is comprehensive and the faculty encourages critical thinking.",
+    rating: 5,
+  },
+  {
+    name: "Ananya Reddy",
+    degree: "MA Economics",
+    university: "JNU",
+    review:
+      "Vibrant campus life with active student politics. The course curriculum is comprehensive and the faculty encourages critical thinking.Vibrant campus life with active student politics. The course curriculum is comprehensive and the faculty encourages critical thinking.Vibrant campus life with active student politics. The course curriculum is comprehensive and the faculty encourages critical thinking.",
+    rating: 5,
+  },
+  {
+    name: "Ananya Reddy",
+    degree: "MA Economics",
+    university: "JNU",
+    review:
+      "Vibrant campus life with active student politics. The course curriculum is comprehensive and the faculty encourages critical thinking.Vibrant campus life with active student politics. The course curriculum is comprehensive and the faculty encourages critical thinking.Vibrant campus life with active student politics. The course curriculum is comprehensive and the faculty encourages critical thinking.",
+    rating: 5,
+  },
+  {
+    name: "Rahul Verma",
+    degree: "M.Sc Physics",
+    university: "IISc Bangalore",
+    review:
+      "Best research facilities in India. The professors are highly experienced and supportive. Great for those interested in pursuing research careers.",
+    rating: 5,
+  },
+  {
+    name: "Rahul Verma",
+    degree: "M.Sc Physics",
+    university: "IISc Bangalore",
+    review:
+      "Best research facilities in India. The professors are highly experienced and supportive. Great for those interested in pursuing research careers.",
+    rating: 5,
+  },
+  {
+    name: "Priya Sharma",
+    degree: "B.Tech Computer Science",
+    university: "IIT Delhi",
+    review:
+      "Amazing faculty and excellent placement opportunities. The campus infrastructure is world-class and the peer learning environment really helps in overall growth. Amazing faculty and excellent placement opportunities. The campus infrastructure is world-class and the peer learning environment really helps in overall growth .  Amazing faculty and excellent placement opportunities. The campus infrastructure is world-class and the peer learning environment really helps in overall growth Amazing faculty and excellent placement opportunities. The campus infrastructure is world-class and the peer learning environment really helps in overall growth",
+    rating: 5,
+  },
+  {
+    name: "Ananya Reddy",
+    degree: "MA Economics",
+    university: "JNU",
+    review:
+      "Vibrant campus life with active student politics. The course curriculum is comprehensive and the faculty encourages critical thinking.Vibrant campus life with active student politics. The course curriculum is comprehensive and the faculty encourages critical thinking.Vibrant campus life with active student politics. The course curriculum is comprehensive and the faculty encourages critical thinking.",
+    rating: 5,
+  },
+  {
+    name: "Ananya Reddy",
+    degree: "MA Economics",
+    university: "JNU",
+    review:
+      "Vibrant campus life with active student politics. The course curriculum is comprehensive and the faculty encourages critical thinking.Vibrant campus life with active student politics. The course curriculum is comprehensive and the faculty encourages critical thinking.Vibrant campus life with active student politics. The course curriculum is comprehensive and the faculty encourages critical thinking.",
+    rating: 5,
+  },
+  {
+    name: "Ananya Reddy",
+    degree: "MA Economics",
+    university: "JNU",
+    review:
+      "Vibrant campus life with active student politics. The course curriculum is comprehensive and the faculty encourages critical thinking.Vibrant campus life with active student politics. The course curriculum is comprehensive and the faculty encourages critical thinking.Vibrant campus life with active student politics. The course curriculum is comprehensive and the faculty encourages critical thinking.",
+    rating: 5,
+  },
+  {
+    name: "Rahul Verma",
+    degree: "M.Sc Physics",
+    university: "IISc Bangalore",
+    review:
+      "Best research facilities in India. The professors are highly experienced and supportive. Great for those interested in pursuing research careers.",
+    rating: 5,
+  },
+];

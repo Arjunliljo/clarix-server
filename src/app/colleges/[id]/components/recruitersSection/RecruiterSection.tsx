@@ -8,7 +8,7 @@ import { ChevronDownIcon } from "@/components/common/Icons";
 
 export default function RecruiterSection() {
   return (
-    <div className="py-[2rem] mt-10">
+    <div className="py-[2rem] ">
       <ContentWrapper className="flex flex-col items-center justify-center">
         <div className="flex flex-col justify-center items-center gap-4">
           <SectionHeading title="Top Recruiters" />
