@@ -29,7 +29,7 @@ type FAQProps = {
 };
 
 export default function FAQ({
-  data = faqsSectionedData,
+  data = faqsDummyData,
   title = "Frequently Asked Questions",
   description = defaultDescription,
 }: FAQProps) {

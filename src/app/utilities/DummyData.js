@@ -404,3 +404,80 @@ export const FAQ_DUMMY_STUDENT_REVIEWS = [
     rating: 5,
   },
 ];
+
+
+export const COURSES_LISTING_DATA = [
+  {
+    title: "B.Tech in Computer Science & Engineering",
+    stream: "Engineering",
+    type: "Degree (Full-Time)",
+    entranceExams: ["JEE Main", "JEE Advanced", "State CET", "CUET"],
+    topSpecialisations: ["CSE", "ECE", "Mechanical", "IT", "Civil"],
+    topColleges: ["IITs", "NITs", "VIT", "SRM", "MIT"],
+    collegesCount: 3521,
+  },
+  {
+    title: "B.Tech in Computer Science & Engineering",
+    stream: "Engineering",
+    type: "Degree (Full-Time)",
+    entranceExams: ["JEE Main", "JEE Advanced", "State CET", "CUET"],
+    topSpecialisations: ["CSE", "ECE", "Mechanical", "IT", "Civil"],
+    topColleges: ["IITs", "NITs", "VIT", "SRM", "MIT"],
+    collegesCount: 3521,
+  },
+  {
+    title: "B.Tech in Computer Science & Engineering",
+    stream: "Engineering",
+    type: "Degree (Full-Time)",
+    entranceExams: ["JEE Main", "JEE Advanced", "State CET", "CUET"],
+    topSpecialisations: ["CSE", "ECE", "Mechanical", "IT", "Civil"],
+    topColleges: ["IITs", "NITs", "VIT", "SRM", "MIT"],
+    collegesCount: 3521,
+  },
+  {
+    title: "B.Tech in Computer Science & Engineering",
+    stream: "Engineering",
+    type: "Degree (Full-Time)",
+    entranceExams: ["JEE Main", "JEE Advanced", "State CET", "CUET"],
+    topSpecialisations: ["CSE", "ECE", "Mechanical", "IT", "Civil"],
+    topColleges: ["IITs", "NITs", "VIT", "SRM", "MIT"],
+    collegesCount: 3521,
+  },
+  {
+    title: "B.Tech in Computer Science & Engineering",
+    stream: "Engineering",
+    type: "Degree (Full-Time)",
+    entranceExams: ["JEE Main", "JEE Advanced", "State CET", "CUET"],
+    topSpecialisations: ["CSE", "ECE", "Mechanical", "IT", "Civil"],
+    topColleges: ["IITs", "NITs", "VIT", "SRM", "MIT"],
+    collegesCount: 3521,
+  },
+];
+
+export const FAQ_COURSES = [
+  {
+    question: "Which course is best after 12th?",
+    answer:
+      "Check rankings, placements, fees, student reviews, accreditation, and faculty experience. Consider factors like location, campus facilities, industry connections, and alumni network.",
+  },
+  {
+    question: "Which course offers the highest salary?",
+    answer:
+      "Courses in Engineering, Computer Science, Management, and emerging tech fields like Data Science and AI often offer higher salary potential, depending on college, skills, and industry demand.",
+  },
+  {
+    question: "Which courses have no entrance exam?",
+    answer:
+      "Many diploma, certificate, and some degree programs offer direct admission based on 12th marks. Eligibility, cutoffs, and selection criteria vary by college and course.",
+  },
+  {
+    question: "Which course is best for government jobs?",
+    answer:
+      "Degrees in fields like Arts, Commerce, Law, and Engineering are popular for government exams. The best course depends on your target exams such as UPSC, SSC, Bank, or State services.",
+  },
+  {
+    question: "Which UG course is most popular?",
+    answer:
+      "B.Tech, B.Com, B.Sc, BA, BBA, and integrated law programs are among the most popular UG choices, but the right course depends on your interests, strengths, and career goals.",
+  },
+];

@@ -72,7 +72,7 @@ export default function Pagination({
   };
 
   return (
-    <div className="flex items-center gap-2 my-[4rem]">
+    <div className="flex items-center justify-center gap-2 my-[4rem]">
       <div className="flex items-center gap-2">
         {pageItems.map((item, index) => {
           if (item === "...") {
