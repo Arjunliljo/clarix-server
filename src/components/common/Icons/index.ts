@@ -131,3 +131,6 @@ export type { BallIconProps } from "./Ballicon";
 
 export { default as BellIcon } from "./BellIcon";
 export type { BellIconProps } from "./BellIcon";
+
+export { default as BookmarkIcon } from "./BookmarkIcon";
+export type { BookmarkIconProps } from "./BookmarkIcon";

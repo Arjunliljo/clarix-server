@@ -1,0 +1,87 @@
+"use client";
+
+import CourseCardDetailed from "@/components/common/Cards/CourseCardDetailed";
+import Pagination from "@/components/Ui/Pagination";
+
+interface Course {
+  id: number;
+  title: string;
+  stream: string;
+  type: string;
+  entranceExams: string[];
+  topSpecialisations: string[];
+  topColleges: string[];
+  collegeCount: number;
+}
+
+interface CoursesListProps {
+  courses: Course[];
+  currentPage: number;
+  totalPages: number;
+  onPageChange: (page: number) => void;
+  onViewDetails?: (courseId: number) => void;
+  onViewColleges?: (courseId: number) => void;
+  onBookmark?: (courseId: number) => void;
+}
+
+export default function CoursesList({
+  courses,
+  currentPage,
+  totalPages,
+  onPageChange,
+  onViewDetails,
+  onViewColleges,
+  onBookmark,
+}: CoursesListProps) {
+  return (
+    <>
+      {/* Header Section */}
+      <div className="flex flex-col gap-[30px] items-start">
+        <h1 className="font-helvetica font-medium leading-[48px] text-[#162447] text-[48px] tracking-[-0.96px] max-w-[501px]">
+          Explore Courses Across Every Stream
+        </h1>
+        <div className="font-poppins leading-5 text-[#767e92] text-[16px] max-w-[763px]">
+          <p className="mb-0">
+            Discover 500+ undergraduate, postgraduate, diploma and
+            certification programs across Engineering, Medical, Management,
+            Arts, Commerce, Law, IT, Design, Science and more.
+          </p>
+        </div>
+      </div>
+
+      {/* Courses Grid */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-[14px] w-full">
+        {courses.map((course) => (
+          <CourseCardDetailed
+            key={course.id}
+            title={course.title}
+            stream={course.stream}
+            type={course.type}
+            entranceExams={course.entranceExams}
+            topSpecialisations={course.topSpecialisations}
+            topColleges={course.topColleges}
+            collegeCount={course.collegeCount}
+            onViewDetails={() => {
+              onViewDetails?.(course.id);
+            }}
+            onViewColleges={() => {
+              onViewColleges?.(course.id);
+            }}
+            onBookmark={() => {
+              onBookmark?.(course.id);
+            }}
+          />
+        ))}
+      </div>
+
+      {/* Pagination */}
+      <div className="flex justify-center w-full">
+        <Pagination
+          totalPages={totalPages}
+          currentPage={currentPage}
+          onPageChange={onPageChange}
+        />
+      </div>
+    </>
+  );
+}
