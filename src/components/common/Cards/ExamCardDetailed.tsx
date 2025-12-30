@@ -65,24 +65,6 @@ export default function ExamCardDetailed({
 
   return (
     <div className="bg-white border-[0.5px] border-[#f2f2f2] min-h-[336px] overflow-hidden relative rounded-[20px] shadow-[0px_6px_32.4px_0px_rgba(0,0,0,0.05)] w-full p-6 flex flex-col">
-      {/* Status Badge and Bookmark */}
-      <div className="flex items-center justify-end gap-3 mb-4">
-        <Badge className={currentStatus.className}>{currentStatus.label}</Badge>
-        <button
-          onClick={onBookmark}
-          className="bg-white border-[0.5px] border-[#767e92] flex items-center justify-center p-[4.47px] rounded-[27.94px] hover:bg-[#f6f7ff] transition-colors shrink-0"
-          aria-label={isBookmarked ? "Remove bookmark" : "Add bookmark"}
-        >
-          <BookmarkIcon
-            width={13.411}
-            height={13.411}
-            fill={isBookmarked ? "#513392" : "none"}
-            className={isBookmarked ? "" : "stroke-[#767e92]"}
-            filled={isBookmarked}
-          />
-        </button>
-      </div>
-
       {/* Main Content Area */}
       <div className="flex flex-col lg:flex-row gap-4 flex-1">
         {/* Left Section */}
@@ -136,32 +118,55 @@ export default function ExamCardDetailed({
           </p>
         </div>
 
-        {/* Dates Section - Right Side */}
-        <div className="bg-[#f6f7ff] p-[10px] rounded-[10px] w-full lg:w-[112px] shrink-0">
-          <div className="flex flex-row lg:flex-col gap-[18px] justify-between lg:justify-start">
-            <div className="flex flex-col gap-[6px]">
-              <p className="font-helvetica text-[11px] sm:text-[12px] leading-[20px] text-[#767e92] tracking-[-0.24px]">
-                Registration
-              </p>
-              <p className="font-helvetica font-medium text-[13px] sm:text-[14px] leading-[20px] text-[#162447] tracking-[-0.28px] break-words">
-                {registrationDate}
-              </p>
-            </div>
-            <div className="flex flex-col gap-[6px]">
-              <p className="font-helvetica text-[11px] sm:text-[12px] leading-[20px] text-[#767e92] tracking-[-0.24px]">
-                Exam Date
-              </p>
-              <p className="font-helvetica font-medium text-[13px] sm:text-[14px] leading-[20px] text-[#162447] tracking-[-0.28px] break-words">
-                {examDate}
-              </p>
-            </div>
-            <div className="flex flex-col gap-[6px]">
-              <p className="font-helvetica text-[11px] sm:text-[12px] leading-[20px] text-[#767e92] tracking-[-0.24px]">
-                Results
-              </p>
-              <p className="font-helvetica font-medium text-[13px] sm:text-[14px] leading-[15px] text-[#162447] tracking-[-0.28px] break-words">
-                {resultsDate}
-              </p>
+        {/* Right Side: Badge/Bookmark and Dates Section */}
+        <div className="w-full lg:w-[112px] shrink-0 flex flex-col gap-4">
+          {/* Status Badge and Bookmark */}
+          <div className="flex items-center justify-end gap-3">
+            <Badge className={currentStatus.className}>
+              {currentStatus.label}
+            </Badge>
+            <button
+              onClick={onBookmark}
+              className="bg-white border-[0.5px] border-[#767e92] flex items-center justify-center p-[4.47px] rounded-[27.94px] hover:bg-[#f6f7ff] transition-colors shrink-0"
+              aria-label={isBookmarked ? "Remove bookmark" : "Add bookmark"}
+            >
+              <BookmarkIcon
+                width={13.411}
+                height={13.411}
+                fill={isBookmarked ? "#513392" : "none"}
+                className={isBookmarked ? "" : "stroke-[#767e92]"}
+                filled={isBookmarked}
+              />
+            </button>
+          </div>
+
+          {/* Dates Section */}
+          <div className="bg-[#f6f7ff] p-[10px] rounded-[10px]">
+            <div className="flex flex-row lg:flex-col gap-[12px] lg:gap-[14px] justify-between lg:justify-start">
+              <div className="flex flex-col gap-[4px] lg:gap-[6px]">
+                <p className="font-helvetica text-[10px] sm:text-[11px] leading-[14px] text-[#767e92] tracking-[-0.24px] whitespace-nowrap">
+                  Registration
+                </p>
+                <p className="font-helvetica font-medium text-[11px] sm:text-[12px] leading-[16px] text-[#162447] tracking-[-0.28px] whitespace-nowrap">
+                  {registrationDate}
+                </p>
+              </div>
+              <div className="flex flex-col gap-[4px] lg:gap-[6px]">
+                <p className="font-helvetica text-[10px] sm:text-[11px] leading-[14px] text-[#767e92] tracking-[-0.24px] whitespace-nowrap">
+                  Exam Date
+                </p>
+                <p className="font-helvetica font-medium text-[11px] sm:text-[12px] leading-[16px] text-[#162447] tracking-[-0.28px] whitespace-nowrap">
+                  {examDate}
+                </p>
+              </div>
+              <div className="flex flex-col gap-[4px] lg:gap-[6px]">
+                <p className="font-helvetica text-[10px] sm:text-[11px] leading-[14px] text-[#767e92] tracking-[-0.24px] whitespace-nowrap">
+                  Results
+                </p>
+                <p className="font-helvetica font-medium text-[11px] sm:text-[12px] leading-[16px] text-[#162447] tracking-[-0.28px] whitespace-nowrap">
+                  {resultsDate}
+                </p>
+              </div>
             </div>
           </div>
         </div>
@@ -172,28 +177,28 @@ export default function ExamCardDetailed({
 
       {/* Action Buttons */}
       <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-[23px] justify-between">
-        <div className="flex flex-wrap items-center gap-0">
+        <div className="flex flex-wrap items-center gap-2">
           <button
             onClick={onApplicationProcess}
-            className="font-helvetica text-[11px] sm:text-[12px] leading-[20px] text-[#513392] px-[10px] py-[10px] tracking-[-0.24px] hover:bg-[#f6f7ff] transition-colors whitespace-nowrap"
+            className="font-helvetica text-[10px] sm:text-[11px] leading-[16px] text-[#513392] px-2 py-1.5 tracking-[-0.24px] hover:bg-[#f6f7ff] transition-colors whitespace-nowrap cursor-pointer"
           >
             APPLICATION PROCESS
           </button>
           <button
             onClick={onExamPattern}
-            className="font-helvetica text-[11px] sm:text-[12px] leading-[20px] text-[#513392] px-[10px] py-[10px] tracking-[-0.24px] hover:bg-[#f6f7ff] transition-colors whitespace-nowrap"
+            className="font-helvetica text-[10px] sm:text-[11px] leading-[16px] text-[#513392] px-2 py-1.5 tracking-[-0.24px] hover:bg-[#f6f7ff] transition-colors whitespace-nowrap cursor-pointer"
           >
             EXAM PATTERN
           </button>
           <button
             onClick={onPreparationTips}
-            className="font-helvetica text-[11px] sm:text-[12px] leading-[20px] text-[#513392] px-[10px] py-[10px] tracking-[-0.24px] hover:bg-[#f6f7ff] transition-colors whitespace-nowrap"
+            className="font-helvetica text-[10px] sm:text-[11px] leading-[16px] text-[#513392] px-2 py-1.5 tracking-[-0.24px] hover:bg-[#f6f7ff] transition-colors whitespace-nowrap cursor-pointer"
           >
             PREPARATION TIPS
           </button>
           <button
             onClick={onResults}
-            className="font-helvetica text-[11px] sm:text-[12px] leading-[20px] text-[#513392] px-[10px] py-[10px] tracking-[-0.24px] hover:bg-[#f6f7ff] transition-colors whitespace-nowrap"
+            className="font-helvetica text-[10px] sm:text-[11px] leading-[16px] text-[#513392] px-2 py-1.5 tracking-[-0.24px] hover:bg-[#f6f7ff] transition-colors whitespace-nowrap cursor-pointer"
           >
             RESULTS
           </button>
