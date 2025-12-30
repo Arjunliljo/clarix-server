@@ -246,3 +246,155 @@ export const jobsInternshipsFaqsData = [
       "Creating a profile is simple and free. Click on 'Sign Up' or 'Create Profile' on the top right, fill in your basic information, upload your resume, and add your skills and experience. A complete profile increases your chances of being noticed by recruiters.",
   },
 ];
+
+export const courseDetailFaqsData = [
+  {
+    question: "How can I apply for admission to this course?",
+    answer:
+      "The B.Tech program is 4 years long, divided into 8 semesters. To apply, you need to appear for entrance exams like JEE Main, JEE Advanced, or state-level CET exams. After qualifying, you can participate in the counseling process where you'll select colleges and courses based on your rank. Some colleges also offer direct admission based on 12th board exam scores.",
+  },
+  {
+    question: "Are internships mandatory?",
+    answer:
+      "Yes, internships are typically mandatory for most engineering and professional courses. They are usually scheduled during the summer breaks between academic years. Internships provide practical industry experience and are often a requirement for course completion. Some colleges also offer credit-based internship programs.",
+  },
+  {
+    question: "What is the fee structure for the B.Tech program?",
+    answer:
+      "The fee structure varies by college and can range from ₹50,000 to ₹5,00,000 per year depending on whether it's a government or private institution. Government colleges typically charge ₹50,000-₹2,00,000 per year, while private colleges may charge ₹2,00,000-₹5,00,000 per year. Additional charges may include hostel fees, mess charges, and other amenities.",
+  },
+  {
+    question: "Are there any scholarships available for students?",
+    answer:
+      "Yes, various scholarships are available including merit-based scholarships for top-performing students, need-based financial aid for economically disadvantaged students, government scholarships like NSP, Pragati, and Saksham, as well as college-specific scholarships. Eligibility criteria and application processes vary by scholarship type.",
+  },
+  {
+    question: "What are the placement opportunities like for graduates?",
+    answer:
+      "Placement opportunities are excellent for this course, with top colleges reporting 80-95% placement rates. Major recruiters include leading tech companies, MNCs, and startups. Average starting salaries range from ₹4-12 LPA depending on the college reputation and student performance. Top performers often receive packages exceeding ₹20 LPA.",
+  },
+];
+
+// Sample course data - replace with actual data from API/database
+export const coursesDummyData = [
+  {
+    id: 1,
+    title: "B.Tech in Computer Science & Engineering",
+    stream: "Engineering",
+    type: "Degree (Full-Time)",
+    entranceExams: ["JEE Main", "JEE Advanced", "State CET", "CUET"],
+    topSpecialisations: ["CSE", "ECE", "Mechanical", "IT", "Civil"],
+    topColleges: ["IITs", "NITs", "VIT", "SRM", "MIT"],
+    collegeCount: 3521,
+  },
+  {
+    id: 2,
+    title: "B.Tech in Computer Science & Engineering",
+    stream: "Engineering",
+    type: "Degree (Full-Time)",
+    entranceExams: ["JEE Main", "JEE Advanced", "State CET", "CUET"],
+    topSpecialisations: ["CSE", "ECE", "Mechanical", "IT", "Civil"],
+    topColleges: ["IITs", "NITs", "VIT", "SRM", "MIT"],
+    collegeCount: 3521,
+  },
+  {
+    id: 3,
+    title: "B.Tech in Computer Science & Engineering",
+    stream: "Engineering",
+    type: "Degree (Full-Time)",
+    entranceExams: ["JEE Main", "JEE Advanced", "State CET", "CUET"],
+    topSpecialisations: ["CSE", "ECE", "Mechanical", "IT", "Civil"],
+    topColleges: ["IITs", "NITs", "VIT", "SRM", "MIT"],
+    collegeCount: 3521,
+  },
+  {
+    id: 4,
+    title: "B.Tech in Computer Science & Engineering",
+    stream: "Engineering",
+    type: "Degree (Full-Time)",
+    entranceExams: ["JEE Main", "JEE Advanced", "State CET", "CUET"],
+    topSpecialisations: ["CSE", "ECE", "Mechanical", "IT", "Civil"],
+    topColleges: ["IITs", "NITs", "VIT", "SRM", "MIT"],
+    collegeCount: 3521,
+  },
+  {
+    id: 5,
+    title: "B.Tech in Computer Science & Engineering",
+    stream: "Engineering",
+    type: "Degree (Full-Time)",
+    entranceExams: ["JEE Main", "JEE Advanced", "State CET", "CUET"],
+    topSpecialisations: ["CSE", "ECE", "Mechanical", "IT", "Civil"],
+    topColleges: ["IITs", "NITs", "VIT", "SRM", "MIT"],
+    collegeCount: 3521,
+  },
+  {
+    id: 6,
+    title: "B.Tech in Computer Science & Engineering",
+    stream: "Engineering",
+    type: "Degree (Full-Time)",
+    entranceExams: ["JEE Main", "JEE Advanced", "State CET", "CUET"],
+    topSpecialisations: ["CSE", "ECE", "Mechanical", "IT", "Civil"],
+    topColleges: ["IITs", "NITs", "VIT", "SRM", "MIT"],
+    collegeCount: 3521,
+  },
+  {
+    id: 7,
+    title: "B.Tech in Computer Science & Engineering",
+    stream: "Engineering",
+    type: "Degree (Full-Time)",
+    entranceExams: ["JEE Main", "JEE Advanced", "State CET", "CUET"],
+    topSpecialisations: ["CSE", "ECE", "Mechanical", "IT", "Civil"],
+    topColleges: ["IITs", "NITs", "VIT", "SRM", "MIT"],
+    collegeCount: 3521,
+  },
+  {
+    id: 8,
+    title: "B.Tech in Computer Science & Engineering",
+    stream: "Engineering",
+    type: "Degree (Full-Time)",
+    entranceExams: ["JEE Main", "JEE Advanced", "State CET", "CUET"],
+    topSpecialisations: ["CSE", "ECE", "Mechanical", "IT", "Civil"],
+    topColleges: ["IITs", "NITs", "VIT", "SRM", "MIT"],
+    collegeCount: 3521,
+  },
+  {
+    id: 9,
+    title: "B.Tech in Computer Science & Engineering",
+    stream: "Engineering",
+    type: "Degree (Full-Time)",
+    entranceExams: ["JEE Main", "JEE Advanced", "State CET", "CUET"],
+    topSpecialisations: ["CSE", "ECE", "Mechanical", "IT", "Civil"],
+    topColleges: ["IITs", "NITs", "VIT", "SRM", "MIT"],
+    collegeCount: 3521,
+  },
+  {
+    id: 10,
+    title: "B.Tech in Computer Science & Engineering",
+    stream: "Engineering",
+    type: "Degree (Full-Time)",
+    entranceExams: ["JEE Main", "JEE Advanced", "State CET", "CUET"],
+    topSpecialisations: ["CSE", "ECE", "Mechanical", "IT", "Civil"],
+    topColleges: ["IITs", "NITs", "VIT", "SRM", "MIT"],
+    collegeCount: 3521,
+  },
+  {
+    id: 11,
+    title: "B.Tech in Computer Science & Engineering",
+    stream: "Engineering",
+    type: "Degree (Full-Time)",
+    entranceExams: ["JEE Main", "JEE Advanced", "State CET", "CUET"],
+    topSpecialisations: ["CSE", "ECE", "Mechanical", "IT", "Civil"],
+    topColleges: ["IITs", "NITs", "VIT", "SRM", "MIT"],
+    collegeCount: 3521,
+  },
+  {
+    id: 12,
+    title: "B.Tech in Computer Science & Engineering",
+    stream: "Engineering",
+    type: "Degree (Full-Time)",
+    entranceExams: ["JEE Main", "JEE Advanced", "State CET", "CUET"],
+    topSpecialisations: ["CSE", "ECE", "Mechanical", "IT", "Civil"],
+    topColleges: ["IITs", "NITs", "VIT", "SRM", "MIT"],
+    collegeCount: 3521,
+  },
+];

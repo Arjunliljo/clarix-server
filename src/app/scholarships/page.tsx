@@ -4,7 +4,7 @@ import { useState } from "react";
 import ContentWrapper from "@/components/Ui/ContentWrapper";
 import ScholarshipsList from "./components/ScholarshipsList";
 import HowScholarshipsWork from "./components/HowScholarshipsWork";
-import StudentReviews from "./components/StudentReviews";
+import StudentReviews from "@/app/components/common/StudentReviews";
 import FAQ from "@/app/components/common/FAQ";
 import { scholarshipsFaqsData } from "@/app/utilities/DummyData";
 

@@ -1,5 +1,6 @@
 "use client";
 
+import { useRef } from "react";
 import CourseCardDetailed from "@/components/common/Cards/CourseCardDetailed";
 import Pagination from "@/components/Ui/Pagination";
 
@@ -33,6 +34,17 @@ export default function CoursesList({
   onViewColleges,
   onBookmark,
 }: CoursesListProps) {
+  const coursesGridRef = useRef<HTMLDivElement>(null);
+
+  const handlePageChange = (page: number) => {
+    onPageChange(page);
+    // Scroll to the courses grid section
+    coursesGridRef.current?.scrollIntoView({
+      behavior: "smooth",
+      block: "start",
+    });
+  };
+
   return (
     <>
       {/* Header Section */}
@@ -42,15 +54,18 @@ export default function CoursesList({
         </h1>
         <div className="font-poppins leading-5 text-[#767e92] text-[16px] max-w-[763px]">
           <p className="mb-0">
-            Discover 500+ undergraduate, postgraduate, diploma and
-            certification programs across Engineering, Medical, Management,
-            Arts, Commerce, Law, IT, Design, Science and more.
+            Discover 500+ undergraduate, postgraduate, diploma and certification
+            programs across Engineering, Medical, Management, Arts, Commerce,
+            Law, IT, Design, Science and more.
           </p>
         </div>
       </div>
 
       {/* Courses Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-[14px] w-full">
+      <div
+        ref={coursesGridRef}
+        className="grid grid-cols-1 lg:grid-cols-2 gap-[14px] w-full"
+      >
         {courses.map((course) => (
           <CourseCardDetailed
             key={course.id}
@@ -79,7 +94,7 @@ export default function CoursesList({
         <Pagination
           totalPages={totalPages}
           currentPage={currentPage}
-          onPageChange={onPageChange}
+          onPageChange={handlePageChange}
         />
       </div>
     </>

@@ -65,7 +65,7 @@
   /* Typography */
   --font-family-sans: var(--font-helvetica-neue), "Helvetica Neue", Arial,
     sans-serif;
-  --font-family-poppins: var(--font-poppins), "Poppins", sans-serif;
+  --font-family-poppins: "Poppins", sans-serif;
   --font-family-helvetica: var(--font-helvetica-neue), "Helvetica Neue", Arial,
     sans-serif;
 
@@ -196,7 +196,7 @@
 
   /* Typography */
   --font-sans: var(--font-family-sans);
-  --font-poppins: var(--font-family-poppins);
+  --font-poppins: "Poppins", sans-serif;
   --font-helvetica: var(--font-helvetica-neue), "Helvetica Neue", Arial,
     sans-serif;
 
