@@ -1,3 +1,6 @@
+"use client";
+
+import { useState } from "react";
 import { Button } from "@/components/common/Button";
 import {
   ArrowRightIcon,
@@ -7,6 +10,7 @@ import {
   StarIcon,
 } from "@/components/common/Icons";
 import Image from "next/image";
+import ApplyNowModal from "./ApplyNowModal";
 
 // Simple SVG icons for Share and Download
 const ShareIcon = ({ width = 16, height = 16, fill = "#767E92" }) => (
@@ -75,14 +79,14 @@ interface HeroSectionProps {
 }
 
 export default function HeroSection({ course }: HeroSectionProps) {
+  const [isModalOpen, setIsModalOpen] = useState(false);
   const courseDescription =
     "A 4-year industry-aligned program designed to build strong technical foundations, practical skills, and job-ready expertise.";
 
   return (
     <div
       style={{
-        backgroundImage:
-          "url('http://localhost:3845/assets/be469ab4dd88315e7ab763e3b5e30b423e8d9ab2.png')",
+        backgroundImage: "url('/images/coursebanner.png')",
       }}
       className="w-full h-[35rem] bg-cover bg-center relative flex items-center justify-center overflow-visible"
     >
@@ -182,6 +186,7 @@ export default function HeroSection({ course }: HeroSectionProps) {
                 variant="primary"
                 size="md"
                 className="px-4 py-[8px] rounded-[24px] flex items-center gap-4 text-sm"
+                onClick={() => setIsModalOpen(true)}
               >
                 <span>Apply Now</span>
                 <ArrowRightIcon width={20} height={20} />
@@ -204,6 +209,13 @@ export default function HeroSection({ course }: HeroSectionProps) {
           </div>
         </div>
       </div>
+
+      {/* Apply Now Modal */}
+      <ApplyNowModal
+        open={isModalOpen}
+        onClose={() => setIsModalOpen(false)}
+        course={course}
+      />
     </div>
   );
 }

@@ -272,3 +272,19 @@ body {
 .font-helvetica {
   font-family: var(--font-helvetica-neue), "Helvetica Neue", Arial, sans-serif !important;
 }
+
+/* Apply Now Modal Styles */
+.apply-now-modal-wrapper .ant-modal-content {
+  padding: 0 !important;
+  border-radius: 30px !important;
+  overflow: hidden;
+}
+
+.apply-now-modal-wrapper .ant-modal-body {
+  padding: 0 !important;
+}
+
+/* Target Ant Design modal container with high specificity */
+.apply-now-modal-wrapper .ant-modal .ant-modal-container {
+  padding: 0 !important;
+}
