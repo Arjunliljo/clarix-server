@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import ContentWrapper from "@/components/Ui/ContentWrapper";
 import BlogHero from "./components/BlogHero";
 import FeaturedBlogSection from "./components/FeaturedBlogSection";
@@ -8,6 +9,7 @@ import LatestArticlesSection from "./components/LatestArticlesSection";
 import Pagination from "@/components/Ui/Pagination";
 
 export default function BlogPage() {
+  const router = useRouter();
   const [currentPage, setCurrentPage] = useState(1);
   const cardsPerPage = 8;
 
@@ -134,7 +136,7 @@ export default function BlogPage() {
           featuredBlog={featuredBlog}
           horizontalBlogs={horizontalBlogs}
           onBlogClick={(blogId) => {
-            console.log("View blog:", blogId);
+            router.push(`/blog/${blogId}`);
           }}
           onBookmark={(blogId) => {
             console.log("Bookmark blog:", blogId);
@@ -145,7 +147,7 @@ export default function BlogPage() {
         <LatestArticlesSection
           blogs={currentBlogs}
           onBlogClick={(blogId) => {
-            console.log("View blog:", blogId);
+            router.push(`/blog/${blogId}`);
           }}
         />
 

@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import { Button } from "@/components/common/Button";
 import {
   ArrowRightIcon,
@@ -8,6 +8,7 @@ import {
   CalenderIcon,
 } from "@/components/common/Icons";
 import { Badge } from "@/components/common/badge";
+import ApplyNowModal from "@/components/common/ApplyNowModal";
 
 export interface ScholarshipCardDetailedProps {
   id?: number;
@@ -37,6 +38,13 @@ export default function ScholarshipCardDetailed({
   onCheckEligibility,
   onBookmark,
 }: ScholarshipCardDetailedProps) {
+  const [isModalOpen, setIsModalOpen] = useState(false);
+
+  const handleApplyNow = () => {
+    setIsModalOpen(true);
+    onApplyNow?.();
+  };
+
   const statusConfig = {
     urgent: {
       className: "bg-[#ff2706] text-white",
@@ -122,7 +130,7 @@ export default function ScholarshipCardDetailed({
         <Button
           variant="primary"
           size="md"
-          onClick={onApplyNow}
+          onClick={handleApplyNow}
           className="bg-[#513392] rounded-[30px] px-4 py-[5px] flex items-center justify-center gap-2 text-[16px] leading-[20px] whitespace-nowrap flex-1 sm:flex-none sm:w-[192px]"
         >
           <span className="font-poppins text-[#f6f7ff]">Apply Now</span>
@@ -138,6 +146,13 @@ export default function ScholarshipCardDetailed({
           <ArrowRightIcon width={24} height={24} fill="#513392" />
         </Button>
       </div>
+
+      {/* Apply Now Modal */}
+      <ApplyNowModal
+        open={isModalOpen}
+        onClose={() => setIsModalOpen(false)}
+        title={title}
+      />
     </div>
   );
 }

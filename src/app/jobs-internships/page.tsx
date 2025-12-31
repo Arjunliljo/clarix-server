@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import ContentWrapper from "@/components/Ui/ContentWrapper";
 import JobsList from "./components/JobsList";
 import BlogsSection from "./components/BlogsSection";
@@ -8,6 +9,8 @@ import FAQ from "@/app/components/common/FAQ";
 import { jobsInternshipsFaqsData } from "@/app/utilities/DummyData";
 
 export default function JobsInternshipsPage() {
+  const router = useRouter();
+
   // Sample job data - replace with actual data from API/database
   const allJobs = [
     {
@@ -119,7 +122,7 @@ export default function JobsInternshipsPage() {
         <JobsList
           jobs={allJobs}
           onJobClick={(jobId) => {
-            console.log("View job details:", jobId);
+            router.push(`/jobs-internships/${jobId}`);
           }}
           onApply={(jobId) => {
             console.log("Apply for job:", jobId);

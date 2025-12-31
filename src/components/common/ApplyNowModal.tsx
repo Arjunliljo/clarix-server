@@ -1,7 +1,7 @@
 "use client";
 
 import { Modal } from "antd";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Image from "next/image";
 import FormField from "@/components/common/FormField";
 import Input from "@/components/common/input";
@@ -21,6 +21,7 @@ interface ApplyNowModalProps {
   open: boolean;
   onClose: () => void;
   course?: Course;
+  title?: string; // For scholarships or other use cases
 }
 
 type FormData = {
@@ -49,10 +50,13 @@ export default function ApplyNowModal({
   open,
   onClose,
   course,
+  title,
 }: ApplyNowModalProps) {
+  const displayTitle = title || course?.title || "";
+
   const [formData, setFormData] = useState<FormData>({
     studentName: "",
-    courseInterested: course?.title || "",
+    courseInterested: displayTitle,
     contactNumber: "",
     preferredCollege: "",
     email: "",
@@ -64,6 +68,16 @@ export default function ApplyNowModal({
   const [errors, setErrors] = useState<FormErrors>({});
   const [touched, setTouched] = useState<Record<string, boolean>>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
+
+  // Update form data when title changes
+  useEffect(() => {
+    if (displayTitle) {
+      setFormData((prev) => ({
+        ...prev,
+        courseInterested: displayTitle,
+      }));
+    }
+  }, [displayTitle]);
 
   const validateField = (name: string, value: string | boolean): string => {
     switch (name) {
@@ -182,7 +196,7 @@ export default function ApplyNowModal({
       setTimeout(() => {
         setFormData({
           studentName: "",
-          courseInterested: course?.title || "",
+          courseInterested: displayTitle,
           contactNumber: "",
           preferredCollege: "",
           email: "",
@@ -203,7 +217,7 @@ export default function ApplyNowModal({
   const handleClose = () => {
     setFormData({
       studentName: "",
-      courseInterested: course?.title || "",
+      courseInterested: displayTitle,
       contactNumber: "",
       preferredCollege: "",
       email: "",
@@ -274,7 +288,7 @@ export default function ApplyNowModal({
               Register Now To Apply
             </h2>
             <p className="font-poppins text-[#767e92] text-[16px] leading-[20px]">
-              {course?.title || "B.Tech in Computer Science & Engineering"}
+              {displayTitle || "B.Tech in Computer Science & Engineering"}
             </p>
           </div>
         </div>

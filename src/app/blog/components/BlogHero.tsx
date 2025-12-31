@@ -91,30 +91,15 @@ export default function BlogHero() {
             </div>
 
             {/* Category Tabs */}
-            <div className="flex flex-col gap-4">
-              <div className="flex gap-4 flex-wrap">
-                {categories.slice(0, 3).map((category) => (
-                  <button
-                    key={category}
-                    className="bg-[rgba(255,255,255,0.1)] border-[1.333px] border-[rgba(255,255,255,0.1)] rounded-[120px] px-5 py-3 text-white font-poppins text-[16px] leading-[20px] hover:bg-[rgba(255,255,255,0.15)] transition-colors"
-                  >
-                    {category}
-                  </button>
-                ))}
-              </div>
-              <div className="flex gap-4 flex-wrap">
-                {categories.slice(3, 6).map((category) => (
-                  <button
-                    key={category}
-                    className="bg-[rgba(255,255,255,0.1)] border-[1.333px] border-[rgba(255,255,255,0.1)] rounded-[120px] px-5 py-3 text-white font-poppins text-[16px] leading-[20px] hover:bg-[rgba(255,255,255,0.15)] transition-colors"
-                  >
-                    {category}
-                  </button>
-                ))}
-              </div>
-              <button className="bg-[rgba(255,255,255,0.1)] border-[1.333px] border-[rgba(255,255,255,0.1)] rounded-[120px] px-5 py-3 text-white font-poppins text-[16px] leading-[20px] hover:bg-[rgba(255,255,255,0.15)] transition-colors w-fit">
-                {categories[6]}
-              </button>
+            <div className="flex gap-3 flex-wrap">
+              {categories.map((category) => (
+                <button
+                  key={category}
+                  className="bg-[rgba(255,255,255,0.1)] border-[1.333px] border-[rgba(255,255,255,0.1)] rounded-[120px] px-3 py-2 text-white font-poppins text-[14px] leading-[18px] hover:bg-[rgba(255,255,255,0.15)] transition-colors"
+                >
+                  {category}
+                </button>
+              ))}
             </div>
           </div>
         </div>

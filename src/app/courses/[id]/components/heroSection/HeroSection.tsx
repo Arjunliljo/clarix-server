@@ -10,7 +10,7 @@ import {
   StarIcon,
 } from "@/components/common/Icons";
 import Image from "next/image";
-import ApplyNowModal from "./ApplyNowModal";
+import ApplyNowModal from "@/components/common/ApplyNowModal";
 
 // Simple SVG icons for Share and Download
 const ShareIcon = ({ width = 16, height = 16, fill = "#767E92" }) => (
