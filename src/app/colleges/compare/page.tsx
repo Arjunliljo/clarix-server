@@ -221,6 +221,10 @@ export default function CompareCollegesPage() {
     console.log("Add college clicked");
   };
 
+  const handleClearAll = () => {
+    setSelectedColleges([]);
+  };
+
   const handleLoadSample = () => {
     // Reset to sample data
     setSelectedColleges(sampleColleges);
@@ -239,6 +243,7 @@ export default function CompareCollegesPage() {
           colleges={selectedColleges}
           onRemoveCollege={handleRemoveCollege}
           onAddCollege={handleAddCollege}
+          onClearAll={handleClearAll}
         />
       )}
     </>

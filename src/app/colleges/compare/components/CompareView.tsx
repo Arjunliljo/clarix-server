@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import CompareHeroSection from "./sections/CompareHeroSection";
+import CompareTab from "./sections/CompareTab";
 
 export interface College {
   id: string;
@@ -56,22 +57,14 @@ interface CompareViewProps {
   colleges: College[];
   onRemoveCollege: (id: string) => void;
   onAddCollege: () => void;
+  onClearAll?: () => void;
 }
-
-const tabs = [
-  { id: "overview", label: "Overview" },
-  { id: "courses", label: "Courses & Eligibility" },
-  { id: "fees", label: "Fee Structure" },
-  { id: "placements", label: "Placements" },
-  { id: "campus", label: "Campus & Facilities" },
-  { id: "reviews", label: "Student Reviews" },
-  { id: "admissions", label: "Admissions" },
-];
 
 export default function CompareView({
   colleges,
   onRemoveCollege,
   onAddCollege,
+  onClearAll,
 }: CompareViewProps) {
   const [activeTab, setActiveTab] = useState("overview");
 
@@ -84,6 +77,12 @@ export default function CompareView({
         onAdd={onAddCollege}
         activeTab={activeTab}
         onTabChange={setActiveTab}
+      />
+      {/* Tab Navigation */}
+      <CompareTab
+        activeTab={activeTab}
+        onTabChange={setActiveTab}
+        onClearAll={onClearAll}
       />
     </div>
   );

@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
-import Nav from "@/app/components/Nav";
-import Footer from "@/app/components/Footer";
+import ConditionalLayout from "@/app/components/ConditionalLayout";
 import "./globals.css";
 import FontLoader from "./components/FontLoader";
 
@@ -98,9 +97,7 @@ export default function RootLayout({
         className={`${helveticaNeue.variable} antialiased flex flex-col min-h-screen`}
       >
         <FontLoader />
-        <Nav />
-        <main className="flex-1 w-full">{children}</main>
-        <Footer />
+        <ConditionalLayout>{children}</ConditionalLayout>
       </body>
     </html>
   );
