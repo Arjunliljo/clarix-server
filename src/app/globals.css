@@ -288,3 +288,13 @@ body {
 .apply-now-modal-wrapper .ant-modal .ant-modal-container {
   padding: 0 !important;
 }
+
+/* Scrollbar hide utility */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
