@@ -298,3 +298,50 @@ body {
 .scrollbar-hide::-webkit-scrollbar {
   display: none;
 }
+
+/* Notifications Drawer Styles */
+.notifications-drawer-wrapper {
+  overflow: hidden !important;
+}
+
+.notifications-drawer-wrapper .ant-drawer-content-wrapper {
+  overflow: hidden !important;
+}
+
+.notifications-drawer-wrapper .ant-drawer-content {
+  /* border-radius: 30px 0 0 30px !important; */
+  box-shadow: -8px 0px 40.2px 0px rgba(0, 0, 0, 0.09) !important;
+  overflow: hidden !important;
+  height: 100vh !important;
+}
+
+.notifications-drawer-wrapper .ant-drawer-body {
+  padding: 0 !important;
+  background-color: #fdfdfd !important;
+  overflow: hidden !important;
+  height: 100% !important;
+  /* border-radius: 30px 0 0 30px !important; */
+}
+
+.notifications-drawer-wrapper .ant-drawer-wrapper-body {
+  overflow: hidden !important;
+}
+
+/* Additional selectors for Ant Design v6 */
+.notifications-drawer-wrapper .ant-drawer-content-wrapper,
+.notifications-drawer-wrapper .ant-drawer-content-wrapper .ant-drawer-content {
+  border-top-left-radius: 30px !important;
+  border-bottom-left-radius: 30px !important;
+  border-top-right-radius: 0 !important;
+  border-bottom-right-radius: 0 !important;
+}
+
+/* Ensure the drawer mask doesn't interfere */
+.notifications-drawer-wrapper + .ant-drawer-mask {
+  border-radius: 0 !important;
+}
+
+/* Reduce notification item height for smaller content */
+.notifications-drawer .notification-item {
+  min-height: auto;
+}

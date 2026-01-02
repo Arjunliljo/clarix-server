@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
@@ -10,6 +11,7 @@ import {
   BellIcon,
 } from "../../components/common/Icons";
 import ContentWrapper from "../../components/Ui/ContentWrapper";
+import NotificationsDrawer from "@/components/common/NotificationsDrawer";
 const navLinks = [
   { href: "/blog", label: "Blog", hasDropdown: false },
   { href: "/about", label: "About", hasDropdown: true },
@@ -19,6 +21,7 @@ const navLinks = [
 export default function Nav() {
   const pathname = usePathname();
   const isHomePage = pathname === "/";
+  const [drawerOpen, setDrawerOpen] = useState(false);
 
   return (
     <header
@@ -69,6 +72,7 @@ export default function Nav() {
             </button>
             <button
               type="button"
+              onClick={() => setDrawerOpen(true)}
               className="relative flex items-center justify-center"
               aria-label="Notifications"
             >
@@ -160,6 +164,7 @@ export default function Nav() {
             {/* profile / notification icon */}
             <button
               type="button"
+              onClick={() => setDrawerOpen(true)}
               className="hidden sm:flex relative items-center justify-center p-[8px] cursor-pointer"
               aria-label="Notifications"
             >
@@ -193,6 +198,12 @@ export default function Nav() {
           </div>
         </div>
       </ContentWrapper>
+
+      {/* Notifications Drawer */}
+      <NotificationsDrawer
+        open={drawerOpen}
+        onClose={() => setDrawerOpen(false)}
+      />
     </header>
   );
 }

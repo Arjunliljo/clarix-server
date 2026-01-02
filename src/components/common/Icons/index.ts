@@ -140,3 +140,9 @@ export type { CloseIconProps } from "./CloseIcon";
 
 export { default as PlusIcon } from "./PlusIcon";
 export type { PlusIconProps } from "./PlusIcon";
+
+export { default as SettingsIcon } from "./SettingsIcon";
+export type { SettingsIconProps } from "./SettingsIcon";
+
+export { default as CheckmarkIcon } from "./CheckmarkIcon";
+export type { CheckmarkIconProps } from "./CheckmarkIcon";
