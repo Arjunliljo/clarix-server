@@ -345,3 +345,75 @@ body {
 .notifications-drawer .notification-item {
   min-height: auto;
 }
+
+/* About Popover Styles */
+.about-popover-wrapper {
+  z-index: 1060 !important;
+}
+
+.about-popover-wrapper .ant-popover-inner {
+  padding: 0 !important;
+  border-radius: 10px !important;
+  box-shadow: 0px 0px 76.166px 0px rgba(0, 0, 0, 0.06) !important;
+  background: white !important;
+  border: none !important;
+  overflow: hidden !important;
+}
+
+.about-popover-wrapper .ant-popover-inner-content {
+  padding: 0 !important;
+}
+
+.about-popover-wrapper a:hover {
+  background-color: rgba(0, 0, 0, 0.04) !important;
+}
+
+.about-popover-wrapper .ant-popover-arrow {
+  display: none !important;
+}
+
+.about-popover-content {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px;
+  width: 350px;
+  background: white;
+}
+
+.about-popover-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px;
+  border-radius: 10px;
+  transition: background-color 0.15s ease;
+  text-decoration: none;
+  cursor: pointer;
+  width: 100%;
+  box-sizing: border-box;
+  align-items: flex-start;
+}
+
+.about-popover-item:hover {
+  background-color: rgba(0, 0, 0, 0.04);
+}
+
+.about-popover-title {
+  color: #162447;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 24px;
+  letter-spacing: -0.32px;
+  margin: 0;
+  font-family: var(--font-helvetica-neue), "Helvetica Neue", Arial, sans-serif;
+}
+
+.about-popover-subtitle {
+  color: #767e92;
+  font-size: 12px;
+  line-height: 18px;
+  letter-spacing: -0.24px;
+  margin: 0;
+  font-family: var(--font-helvetica-neue), "Helvetica Neue", Arial, sans-serif;
+}

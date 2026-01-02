@@ -12,10 +12,10 @@ import {
 } from "../../components/common/Icons";
 import ContentWrapper from "../../components/Ui/ContentWrapper";
 import NotificationsDrawer from "@/components/common/NotificationsDrawer";
+import AboutPopover from "@/components/common/AboutPopover";
 const navLinks = [
   { href: "/blog", label: "Blog", hasDropdown: false },
   { href: "/about", label: "About", hasDropdown: true },
-  { href: "/community", label: "Community", hasDropdown: false },
 ];
 
 export default function Nav() {
@@ -139,10 +139,9 @@ export default function Nav() {
                 const isActive =
                   pathname === link.href ||
                   pathname.startsWith(link.href + "/");
-                return (
-                  <Link
-                    key={link.href}
-                    href={link.href}
+
+                const linkContent = (
+                  <span
                     className={`relative inline-flex items-center gap-1 px-2 py-1 text-sm font-medium tracking-[-0.02em] transition-colors ${
                       isActive ? "text-white" : "text-white/80 hover:text-white"
                     }`}
@@ -156,6 +155,22 @@ export default function Nav() {
                         aria-hidden="true"
                       />
                     )}
+                  </span>
+                );
+
+                if (link.hasDropdown) {
+                  return (
+                    <AboutPopover key={link.href}>
+                      <Link href={link.href} className="cursor-pointer">
+                        {linkContent}
+                      </Link>
+                    </AboutPopover>
+                  );
+                }
+
+                return (
+                  <Link key={link.href} href={link.href}>
+                    {linkContent}
                   </Link>
                 );
               })}
