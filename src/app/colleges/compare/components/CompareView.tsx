@@ -2,7 +2,8 @@
 
 import React, { useState } from "react";
 import CompareHeroSection from "./sections/CompareHeroSection";
-import CompareTab from "./sections/CompareTab";
+import ComparisonTable from "./sections/ComparisonTable";
+import ComparisonSections from "./sections/ComparisonSections";
 
 export interface College {
   id: string;
@@ -69,7 +70,7 @@ export default function CompareView({
   const [activeTab, setActiveTab] = useState("overview");
 
   return (
-    <div className="min-h-screen bg-[#F5F7FA]">
+    <div className="min-h-screen bg-[#F5F7FA] overflow-x-hidden">
       {/* Hero Section */}
       <CompareHeroSection
         colleges={colleges}
@@ -78,12 +79,16 @@ export default function CompareView({
         activeTab={activeTab}
         onTabChange={setActiveTab}
       />
-      {/* Tab Navigation */}
-      <CompareTab
+      {/* Comparison Table */}
+      <ComparisonTable
+        colleges={colleges}
         activeTab={activeTab}
         onTabChange={setActiveTab}
+        onRemoveCollege={onRemoveCollege}
+        onAddCollege={onAddCollege}
         onClearAll={onClearAll}
       />
+      <ComparisonSections colleges={colleges} activeTab={activeTab} />
     </div>
   );
 }
