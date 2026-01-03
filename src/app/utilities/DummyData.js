@@ -576,3 +576,61 @@ export const explorePopoverContentSections = [
   scholarshipsContent,
   jobsInternshipsContent,
 ];
+
+// Default notifications data
+export const defaultNotifications = [
+  {
+    id: "1",
+    title: "New placement report added for IIT Delhi",
+    description: "Average CTC updated to ₹18 LPA for 2025 batch.",
+    timestamp: "2 hours ago",
+    icon: "graduation",
+    isRead: true,
+    group: "today",
+  },
+  {
+    id: "2",
+    title: "JEE Main 2025 registration closes in 3 days",
+    description: "Don't miss the deadline — apply now.",
+    timestamp: "Today",
+    icon: "document",
+    isRead: false,
+    group: "today",
+  },
+  {
+    id: "3",
+    title: "JEE Main 2025 registration closes in 3 days",
+    description: "Don't miss the deadline — apply now.",
+    timestamp: "Today",
+    icon: "document",
+    isRead: false,
+    group: "today",
+  },
+  {
+    id: "4",
+    title: "New placement report added for IIT Delhi",
+    description: "Average CTC updated to ₹18 LPA for 2025 batch.",
+    timestamp: "2 hours ago",
+    icon: "graduation",
+    isRead: true,
+    group: "yesterday",
+  },
+  {
+    id: "5",
+    title: "JEE Main 2025 registration closes in 3 days",
+    description: "Don't miss the deadline — apply now.",
+    timestamp: "Today",
+    icon: "document",
+    isRead: false,
+    group: "yesterday",
+  },
+  {
+    id: "6",
+    title: "JEE Main 2025 registration closes in 3 days",
+    description: "Don't miss the deadline — apply now.",
+    timestamp: "Today",
+    icon: "document",
+    isRead: false,
+    group: "yesterday",
+  },
+];

@@ -8,6 +8,7 @@ import {
   SettingsIcon,
   CheckmarkIcon,
 } from "@/components/common/Icons";
+import { defaultNotifications } from "@/app/utilities/DummyData";
 
 export interface Notification {
   id: string;
@@ -27,68 +28,10 @@ interface NotificationsDrawerProps {
   onSettingsClick?: () => void;
 }
 
-// Default notifications data
-const defaultNotifications: Notification[] = [
-  {
-    id: "1",
-    title: "New placement report added for IIT Delhi",
-    description: "Average CTC updated to ₹18 LPA for 2025 batch.",
-    timestamp: "2 hours ago",
-    icon: "graduation",
-    isRead: true,
-    group: "today",
-  },
-  {
-    id: "2",
-    title: "JEE Main 2025 registration closes in 3 days",
-    description: "Don't miss the deadline — apply now.",
-    timestamp: "Today",
-    icon: "document",
-    isRead: false,
-    group: "today",
-  },
-  {
-    id: "3",
-    title: "JEE Main 2025 registration closes in 3 days",
-    description: "Don't miss the deadline — apply now.",
-    timestamp: "Today",
-    icon: "document",
-    isRead: false,
-    group: "today",
-  },
-  {
-    id: "4",
-    title: "New placement report added for IIT Delhi",
-    description: "Average CTC updated to ₹18 LPA for 2025 batch.",
-    timestamp: "2 hours ago",
-    icon: "graduation",
-    isRead: true,
-    group: "yesterday",
-  },
-  {
-    id: "5",
-    title: "JEE Main 2025 registration closes in 3 days",
-    description: "Don't miss the deadline — apply now.",
-    timestamp: "Today",
-    icon: "document",
-    isRead: false,
-    group: "yesterday",
-  },
-  {
-    id: "6",
-    title: "JEE Main 2025 registration closes in 3 days",
-    description: "Don't miss the deadline — apply now.",
-    timestamp: "Today",
-    icon: "document",
-    isRead: false,
-    group: "yesterday",
-  },
-];
-
 export default function NotificationsDrawer({
   open,
   onClose,
-  notifications = defaultNotifications,
+  notifications = defaultNotifications as Notification[],
   onMarkAllAsRead,
   onSettingsClick,
 }: NotificationsDrawerProps) {
