@@ -13,6 +13,7 @@ import {
 import ContentWrapper from "../../components/Ui/ContentWrapper";
 import NotificationsDrawer from "@/components/common/NotificationsDrawer";
 import AboutPopover from "@/components/common/AboutPopover";
+import ExplorePopover from "@/components/common/ExplorePopover";
 const navLinks = [
   { href: "/blog", label: "Blog", hasDropdown: false },
   { href: "/about", label: "About", hasDropdown: true },
@@ -100,15 +101,19 @@ export default function Nav() {
                 className="h-auto"
               />
             </Link>
-            <button className="hidden md:inline-flex items-center gap-1 rounded-[999px] px-4 py-2 text-sm font-medium text-white/90 hover:text-white transition-colors">
-              <span className="font-helvetica tracking-[-0.02em]">Explore</span>
-              <ChevronDownIcon
-                width={18}
-                height={18}
-                fill="white"
-                aria-hidden="true"
-              />
-            </button>
+            <ExplorePopover>
+              <button className="hidden md:inline-flex items-center gap-1 rounded-[999px] px-4 py-2 text-sm font-medium text-white/90 hover:text-white transition-colors">
+                <span className="font-helvetica tracking-[-0.02em]">
+                  Explore
+                </span>
+                <ChevronDownIcon
+                  width={18}
+                  height={18}
+                  fill="white"
+                  aria-hidden="true"
+                />
+              </button>
+            </ExplorePopover>
           </div>
 
           {/* Center section: search input (desktop only, matches hero search input) */}

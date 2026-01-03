@@ -417,3 +417,38 @@ body {
   margin: 0;
   font-family: var(--font-helvetica-neue), "Helvetica Neue", Arial, sans-serif;
 }
+
+/* Explore Popover Styles */
+.explore-popover-wrapper {
+  z-index: 1060 !important;
+  padding: 0 !important;
+  background: transparent !important;
+}
+
+.explore-popover-wrapper .ant-popover-inner {
+  padding: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  border: none !important;
+  overflow: visible !important;
+}
+
+.explore-popover-wrapper .ant-popover-inner-content {
+  padding: 0 !important;
+  background: transparent !important;
+}
+
+.explore-popover-wrapper .ant-popover-content {
+  padding: 0 !important;
+  background: transparent !important;
+}
+
+.explore-popover-wrapper .ant-popover-arrow {
+  background: transparent !important;
+  display: none !important;
+}
+.ant-popover-container {
+  padding: 0 !important;
+  border-radius: 20px !important;
+}
