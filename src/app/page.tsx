@@ -20,7 +20,7 @@ export default function Home() {
       <CareerHub />
       <StudentStories />
       <Blog />
-      <FAQ />{" "}
+      <FAQ />
     </main>
   );
 }

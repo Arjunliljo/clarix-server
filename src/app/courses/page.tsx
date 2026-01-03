@@ -1,55 +1,49 @@
- "use client";
+"use client";
 
 import { useState } from "react";
-import SectionDescription from "@/components/common/Section/SectionDescription";
-import SectionHeading from "@/components/common/Section/SectionHeading";
+import { useRouter } from "next/navigation";
 import ContentWrapper from "@/components/Ui/ContentWrapper";
-import CourseDetailsCard from "./components/CourseDetailsCard";
-import GridWrapper from "@/components/Ui/GridWrapper";
-import Pagination from "@/components/Ui/Pagination";
-import { COURSES_LISTING_DATA } from "../utilities/DummyData";
-import FAQ from "../components/common/FAQ";
-
-const ITEMS_PER_PAGE = 4;
+import CoursesList from "./components/CoursesList";
+import FAQ from "@/app/components/common/FAQ";
+import { coursesFaqsData, coursesDummyData } from "@/app/utilities/DummyData";
 
 export default function CoursesPage() {
+  const router = useRouter();
   const [currentPage, setCurrentPage] = useState(1);
+  const cardsPerPage = 8;
 
-  const totalPages = 5;
-  // const totalPages = Math.ceil(COURSES_LISTING_DATA.length / ITEMS_PER_PAGE);
-  const startIndex = (currentPage - 1) * ITEMS_PER_PAGE;
-  const paginatedCourses = COURSES_LISTING_DATA.slice(
-    startIndex,
-    startIndex + ITEMS_PER_PAGE
-  );
+  // Use dummy data from utilities - replace with actual data from API/database
+  const allCourses = coursesDummyData;
+
+  // Calculate pagination
+  const totalPages = Math.ceil(allCourses.length / cardsPerPage);
+  const startIndex = (currentPage - 1) * cardsPerPage;
+  const endIndex = startIndex + cardsPerPage;
+  const currentCourses = allCourses.slice(startIndex, endIndex);
 
   return (
-    <ContentWrapper>
-      <div className="flex flex-col gap-2">
-        <SectionHeading
-          title="Explore Courses Across Every Stream"
-          className="max-w-[35rem]"
+    <section className="py-10  min-h-screen">
+      <ContentWrapper className="flex flex-col">
+        <CoursesList
+          courses={currentCourses}
+          currentPage={currentPage}
+          totalPages={totalPages}
+          onPageChange={setCurrentPage}
+          onViewDetails={(courseId) => {
+            router.push(`/courses/${courseId}`);
+          }}
+          onViewColleges={(courseId) => {
+            // Handle view colleges
+            console.log("View colleges for course:", courseId);
+          }}
+          onBookmark={(courseId) => {
+            // Handle bookmark
+            console.log("Bookmark course:", courseId);
+          }}
         />
-        <SectionDescription className="max-w-[35rem]">
-          Discover 500+ undergraduate, postgraduate, diploma and certification
-          programs across Engineering, Medical, Management, Arts, Commerce, Law,
-          IT, Design, Science and more.{" "}
-        </SectionDescription>
-      </div>
-
-      <GridWrapper colsDesktop={2}>
-        {paginatedCourses.map((course, index) => (
-          <CourseDetailsCard key={`${course.title}-${index}`} {...course} />
-        ))}
-      </GridWrapper>
-
-      <Pagination
-        totalPages={totalPages}
-        currentPage={currentPage}
-        onPageChange={setCurrentPage}
-      />
-
-      <FAQ />
-    </ContentWrapper>
+        <FAQ questions={coursesFaqsData} />
+      </ContentWrapper>
+    </section>
   );
 }
+

@@ -1,0 +1,107 @@
+"use client";
+
+import ExamCardDetailed from "@/components/common/Cards/ExamCardDetailed";
+import Pagination from "@/components/Ui/Pagination";
+
+interface Exam {
+  id: number;
+  title: string;
+  subtitle: string;
+  status: "open" | "closing-soon";
+  eligibility: string;
+  collegeCount: number;
+  registrationDate: string;
+  examDate: string;
+  resultsDate: string;
+  description: string;
+}
+
+interface ExamsListProps {
+  exams: Exam[];
+  currentPage: number;
+  totalPages: number;
+  onPageChange: (page: number) => void;
+  onViewDetails?: (examId: number) => void;
+  onApplicationProcess?: (examId: number) => void;
+  onExamPattern?: (examId: number) => void;
+  onPreparationTips?: (examId: number) => void;
+  onResults?: (examId: number) => void;
+  onApplyNow?: (examId: number) => void;
+}
+
+export default function ExamsList({
+  exams,
+  currentPage,
+  totalPages,
+  onPageChange,
+  onViewDetails,
+  onApplicationProcess,
+  onExamPattern,
+  onPreparationTips,
+  onResults,
+  onApplyNow,
+}: ExamsListProps) {
+  return (
+    <>
+      {/* Header Section */}
+      <div className="flex flex-col gap-[30px] items-start">
+        <h1 className="font-helvetica font-medium leading-[48px] text-[#162447] text-[48px] tracking-[-0.96px] max-w-[638px]">
+          Find the Right Entrance Exam for Your Dream Course
+        </h1>
+        <div className="font-poppins leading-5 text-[#767e92] text-[16px] max-w-[567px]">
+          <p className="mb-0">
+            Explore dates, eligibility, syllabus, pattern, application
+            deadlines, and preparation tips — all verified and updated in real
+            time.
+          </p>
+        </div>
+      </div>
+
+      {/* Exams Grid */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-[14px] w-full">
+        {exams.map((exam) => (
+          <ExamCardDetailed
+            key={exam.id}
+            id={exam.id}
+            title={exam.title}
+            subtitle={exam.subtitle}
+            status={exam.status}
+            eligibility={exam.eligibility}
+            collegeCount={exam.collegeCount}
+            registrationDate={exam.registrationDate}
+            examDate={exam.examDate}
+            resultsDate={exam.resultsDate}
+            description={exam.description}
+            onViewDetails={() => {
+              onViewDetails?.(exam.id);
+            }}
+            onApplicationProcess={() => {
+              onApplicationProcess?.(exam.id);
+            }}
+            onExamPattern={() => {
+              onExamPattern?.(exam.id);
+            }}
+            onPreparationTips={() => {
+              onPreparationTips?.(exam.id);
+            }}
+            onResults={() => {
+              onResults?.(exam.id);
+            }}
+            onApplyNow={() => {
+              onApplyNow?.(exam.id);
+            }}
+          />
+        ))}
+      </div>
+
+      {/* Pagination */}
+      <div className="flex justify-center w-full">
+        <Pagination
+          totalPages={totalPages}
+          currentPage={currentPage}
+          onPageChange={onPageChange}
+        />
+      </div>
+    </>
+  );
+}

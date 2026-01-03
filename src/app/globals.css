@@ -65,7 +65,7 @@
   /* Typography */
   --font-family-sans: var(--font-helvetica-neue), "Helvetica Neue", Arial,
     sans-serif;
-  --font-family-poppins: var(--font-poppins), "Poppins", sans-serif;
+  --font-family-poppins: "Poppins", sans-serif;
   --font-family-helvetica: var(--font-helvetica-neue), "Helvetica Neue", Arial,
     sans-serif;
 
@@ -196,7 +196,7 @@
 
   /* Typography */
   --font-sans: var(--font-family-sans);
-  --font-poppins: var(--font-family-poppins);
+  --font-poppins: "Poppins", sans-serif;
   --font-helvetica: var(--font-helvetica-neue), "Helvetica Neue", Arial,
     sans-serif;
 
@@ -271,4 +271,149 @@ body {
 /* Custom font classes */
 .font-helvetica {
   font-family: var(--font-helvetica-neue), "Helvetica Neue", Arial, sans-serif !important;
+}
+
+/* Apply Now Modal Styles */
+.apply-now-modal-wrapper .ant-modal-content {
+  padding: 0 !important;
+  border-radius: 30px !important;
+  overflow: hidden;
+}
+
+.apply-now-modal-wrapper .ant-modal-body {
+  padding: 0 !important;
+}
+
+/* Target Ant Design modal container with high specificity */
+.apply-now-modal-wrapper .ant-modal .ant-modal-container {
+  padding: 0 !important;
+}
+
+/* Scrollbar hide utility */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* Notifications Drawer Styles */
+.notifications-drawer-wrapper {
+  overflow: hidden !important;
+}
+
+.notifications-drawer-wrapper .ant-drawer-content-wrapper {
+  overflow: hidden !important;
+}
+
+.notifications-drawer-wrapper .ant-drawer-content {
+  /* border-radius: 30px 0 0 30px !important; */
+  box-shadow: -8px 0px 40.2px 0px rgba(0, 0, 0, 0.09) !important;
+  overflow: hidden !important;
+  height: 100vh !important;
+}
+
+.notifications-drawer-wrapper .ant-drawer-body {
+  padding: 0 !important;
+  background-color: #fdfdfd !important;
+  overflow: hidden !important;
+  height: 100% !important;
+  /* border-radius: 30px 0 0 30px !important; */
+}
+
+.notifications-drawer-wrapper .ant-drawer-wrapper-body {
+  overflow: hidden !important;
+}
+
+/* Additional selectors for Ant Design v6 */
+.notifications-drawer-wrapper .ant-drawer-content-wrapper,
+.notifications-drawer-wrapper .ant-drawer-content-wrapper .ant-drawer-content {
+  border-top-left-radius: 30px !important;
+  border-bottom-left-radius: 30px !important;
+  border-top-right-radius: 0 !important;
+  border-bottom-right-radius: 0 !important;
+}
+
+/* Ensure the drawer mask doesn't interfere */
+.notifications-drawer-wrapper + .ant-drawer-mask {
+  border-radius: 0 !important;
+}
+
+/* Reduce notification item height for smaller content */
+.notifications-drawer .notification-item {
+  min-height: auto;
+}
+
+/* About Popover Styles */
+.about-popover-wrapper {
+  z-index: 1060 !important;
+}
+
+.about-popover-wrapper .ant-popover-inner {
+  padding: 0 !important;
+  border-radius: 10px !important;
+  box-shadow: 0px 0px 76.166px 0px rgba(0, 0, 0, 0.06) !important;
+  background: white !important;
+  border: none !important;
+  overflow: hidden !important;
+}
+
+.about-popover-wrapper .ant-popover-inner-content {
+  padding: 0 !important;
+}
+
+.about-popover-wrapper a:hover {
+  background-color: rgba(0, 0, 0, 0.04) !important;
+}
+
+.about-popover-wrapper .ant-popover-arrow {
+  display: none !important;
+}
+
+.about-popover-content {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px;
+  width: 350px;
+  background: white;
+}
+
+.about-popover-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px;
+  border-radius: 10px;
+  transition: background-color 0.15s ease;
+  text-decoration: none;
+  cursor: pointer;
+  width: 100%;
+  box-sizing: border-box;
+  align-items: flex-start;
+}
+
+.about-popover-item:hover {
+  background-color: rgba(0, 0, 0, 0.04);
+}
+
+.about-popover-title {
+  color: #162447;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 24px;
+  letter-spacing: -0.32px;
+  margin: 0;
+  font-family: var(--font-helvetica-neue), "Helvetica Neue", Arial, sans-serif;
+}
+
+.about-popover-subtitle {
+  color: #767e92;
+  font-size: 12px;
+  line-height: 18px;
+  letter-spacing: -0.24px;
+  margin: 0;
+  font-family: var(--font-helvetica-neue), "Helvetica Neue", Arial, sans-serif;
 }

@@ -103,7 +103,7 @@ export default function CollegeCard({
       <div className="flex items-start justify-between mb-4">
         <div className="flex flex-col gap-2">
           <p className="font-helvetica text-[12px] leading-[15px] tracking-[-0.24px] text-[#767e92]">
-            Ava:Annual Fees
+            Annual Fees
           </p>
           <p className="font-helvetica text-[20px] leading-[28px] tracking-[-0.4px] text-[#162447]">
             {annualFeesRange}
@@ -125,10 +125,10 @@ export default function CollegeCard({
         </div>
       </div>
 
-      {/* Popular courses */}
+      {/* Key courses */}
       <div className="mb-4">
         <p className="font-helvetica text-[12px] leading-[15px] tracking-[-0.24px] text-[#767e92] mb-2">
-          Popular Courses
+          Key Courses
         </p>
         <div className="flex flex-wrap gap-[6px]">
           {popularCourses.map((course) => (
@@ -207,11 +207,11 @@ export default function CollegeCard({
       </div>
 
       {/* Actions */}
-      <div className="flex items-center justify-between gap-3">
+      <div className="flex items-center justify-between gap-2">
         <Button
           variant="primary"
-          size="md"
-          className="rounded-[30px] px-6 py-[10px] shadow-[0px_10px_30px_rgba(81,51,146,0.35)]"
+          size="sm"
+          className="flex-1 rounded-[30px] px-4 py-[8px] text-xs shadow-[0px_10px_30px_rgba(81,51,146,0.35)] whitespace-nowrap h-[32px]"
           onClick={viewDetails}
         >
           View Details
@@ -219,8 +219,8 @@ export default function CollegeCard({
 
         <Button
           variant="secondary"
-          size="md"
-          className="rounded-[40px] border-[#513392] border px-4 py-[10px] text-[14px] leading-[20px]"
+          size="sm"
+          className="flex-1 rounded-[30px] border-[#513392] border px-4 py-[8px] text-xs whitespace-nowrap h-[32px]"
         >
           Add to Compare
         </Button>

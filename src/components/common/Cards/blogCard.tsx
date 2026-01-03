@@ -1,5 +1,5 @@
 import React from "react";
-import ChevronRightIcon from "../Icons/ChevronRightIcon";
+import { BookmarkIcon } from "../Icons";
 
 const defaultImage = "/dummyimg/blogcard.png";
 
@@ -25,11 +25,11 @@ export default function BlogCard({
       className={`bg-white flex flex-col items-stretch pb-[34px] pt-[16px] px-[16px] rounded-[20px] shadow-[1px_6px_41px_rgba(0,0,0,0.04)] font-poppins w-full max-w-[320px] ${className}`}
     >
       {/* Thumbnail */}
-      <div className="relative h-[180px] w-full rounded-[10px] overflow-hidden mb-4">
+      <div className="relative h-[258px] w-full rounded-[10px] overflow-hidden mb-4">
         <img
           src={imageUrl}
           alt={title}
-          className="absolute inset-0 h-full w-full object-cover"
+          className="absolute inset-0 h-full w-full object-cover rounded-[10px]"
         />
       </div>
 
@@ -40,17 +40,15 @@ export default function BlogCard({
         </p>
         <button
           type="button"
-          aria-label="Open blog post"
-          className="flex items-center justify-center rounded-full border border-[#dac9ff] p-1.5 size-[32px]"
+          aria-label="Bookmark blog post"
+          className="flex items-center justify-center rounded-full border border-[#dac9ff] p-1 size-[32px]"
         >
-          <span className="inline-flex items-center justify-center size-[24px]">
-            <ChevronRightIcon
-              width={16}
-              height={16}
-              fill="#513392"
-              className="w-4 h-4"
-            />
-          </span>
+          <BookmarkIcon
+            width={24}
+            height={24}
+            fill="none"
+            className="stroke-[#513392]"
+          />
         </button>
       </div>
 

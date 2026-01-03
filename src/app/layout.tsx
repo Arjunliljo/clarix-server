@@ -1,15 +1,8 @@
 import type { Metadata } from "next";
-import { Poppins } from "next/font/google";
 import localFont from "next/font/local";
-import Nav from "@/app/components/Nav";
-import Footer from "@/app/components/Footer";
+import ConditionalLayout from "@/app/components/ConditionalLayout";
 import "./globals.css";
-
-const poppins = Poppins({
-  variable: "--font-poppins",
-  subsets: ["latin"],
-  weight: ["100", "200", "300", "400", "500", "600", "700", "800", "900"],
-});
+import FontLoader from "./components/FontLoader";
 
 const helveticaNeue = localFont({
   src: [
@@ -101,11 +94,10 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${poppins.variable} ${helveticaNeue.variable} antialiased flex flex-col min-h-screen`}
+        className={`${helveticaNeue.variable} antialiased flex flex-col min-h-screen`}
       >
-        <Nav />
-        <main className="flex-1 w-full">{children}</main>
-        <Footer />
+        <FontLoader />
+        <ConditionalLayout>{children}</ConditionalLayout>
       </body>
     </html>
   );

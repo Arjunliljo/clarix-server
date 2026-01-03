@@ -1,11 +1,33 @@
+"use client";
+
+import React from "react";
+import AboutHero from "./components/AboutHero";
+import WhoWeAre from "./components/WhoWeAre";
+import WhatClarixOffers from "./components/WhatClarixOffers";
+import OurStory from "./components/OurStory";
+import StatsSection from "./components/StatsSection";
+import AboutCTA from "./components/AboutCTA";
+
 export default function AboutPage() {
   return (
-    <section className="space-y-3">
-      <h1 className="text-3xl font-semibold text-gray-900">About Clarix</h1>
-      <p className="text-gray-600">
-        Placeholder content for the about route. Team information and mission
-        statements will be added here.
-      </p>
-    </section>
+    <div className="min-h-screen bg-[#fdfdfd]">
+      {/* Hero Section */}
+      <AboutHero />
+
+      {/* Who We Are Section */}
+      <WhoWeAre />
+
+      {/* What Clarix Offers Section */}
+      <WhatClarixOffers />
+
+      {/* Our Story Section */}
+      <OurStory />
+
+      {/* Stats Section */}
+      <StatsSection />
+
+      {/* Contact/CTA Section */}
+      <AboutCTA />
+    </div>
   );
 }

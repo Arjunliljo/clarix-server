@@ -131,3 +131,18 @@ export type { BallIconProps } from "./Ballicon";
 
 export { default as BellIcon } from "./BellIcon";
 export type { BellIconProps } from "./BellIcon";
+
+export { default as BookmarkIcon } from "./BookmarkIcon";
+export type { BookmarkIconProps } from "./BookmarkIcon";
+
+export { default as CloseIcon } from "./CloseIcon";
+export type { CloseIconProps } from "./CloseIcon";
+
+export { default as PlusIcon } from "./PlusIcon";
+export type { PlusIconProps } from "./PlusIcon";
+
+export { default as SettingsIcon } from "./SettingsIcon";
+export type { SettingsIconProps } from "./SettingsIcon";
+
+export { default as CheckmarkIcon } from "./CheckmarkIcon";
+export type { CheckmarkIconProps } from "./CheckmarkIcon";
