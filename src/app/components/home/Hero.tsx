@@ -54,11 +54,63 @@ const tabs: Tab[] = [
   { id: "jobs", label: "Jobs", icon: SuitCaseIcon },
 ];
 
-const trendingTags = ["MIT Mumbai", "BITS Pilani", "NIT Trichy"];
+// Placeholders for each tab
+const tabPlaceholders: Record<string, string> = {
+  colleges: "eg: Engineering Colleges in Delhi",
+  courses: "eg: BCA programs with placements",
+  exams: "eg: JEE Main 2025 dates",
+  scholarships: "eg: Merit Scholarships for BTech",
+  jobs: "eg: Campus Placements in IT",
+};
+
+// Trending tags for each tab
+const tabTrendingTags: Record<string, string[]> = {
+  colleges: ["MIT Mumbai", "BITS Pilani", "NIT Trichy"],
+  courses: ["B.Tech CS", "MBA", "BCA"],
+  exams: ["JEE Main", "NEET", "CAT"],
+  scholarships: ["Merit Based", "Need Based", "Sports"],
+  jobs: ["Merit Based", "Need Based", "Sports"],
+};
 
 export default function Hero() {
   const [activeTab, setActiveTab] = useState("colleges");
   const [searchQuery, setSearchQuery] = useState("");
+
+  // Get current placeholder and trending tags based on active tab
+  const currentPlaceholder =
+    tabPlaceholders[activeTab] || tabPlaceholders.colleges;
+  const currentTrendingTags =
+    tabTrendingTags[activeTab] || tabTrendingTags.colleges;
+
+  // Handle search
+  const handleSearch = () => {
+    if (searchQuery.trim()) {
+      // TODO: Implement actual search functionality
+      console.log(`Searching for "${searchQuery}" in ${activeTab}`);
+      // You can add navigation or API call here
+    }
+  };
+
+  // Handle trending tag click
+  const handleTrendingTagClick = (tag: string) => {
+    setSearchQuery(tag);
+    // Optionally trigger search immediately
+    // handleSearch();
+  };
+
+  // Handle Enter key press in search input
+  const handleKeyPress = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === "Enter") {
+      handleSearch();
+    }
+  };
+
+  // Handle mic icon click (for voice search)
+  const handleMicClick = () => {
+    // TODO: Implement voice search functionality
+    console.log("Voice search clicked");
+    // You can add voice recognition API here
+  };
 
   return (
     <section className="relative flex flex-col overflow-hidden  sm:rounded-none h-[125vh] sm:h-[110vh] md:h-[110vh] lg:h-[750px] xl:h-[750px] 2xl:h-[750px]">
@@ -217,20 +269,26 @@ export default function Hero() {
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="eg: Engineering Colleges in Delhi"
+                  onKeyPress={handleKeyPress}
+                  placeholder={currentPlaceholder}
                   className="flex-1 bg-transparent text-[8.68px] sm:text-[12px] text-[#767e92] placeholder:text-[#767e92] focus:outline-none font-poppins ml-[4.818px] sm:ml-2 leading-[8.029px] sm:leading-normal"
                 />
-                <div className="bg-white p-[7.595px] sm:p-1.5 rounded-[6.51px] sm:rounded-[10px] ml-1.5">
+                <button
+                  onClick={handleMicClick}
+                  className="bg-white p-[7.595px] sm:p-1.5 rounded-[6.51px] sm:rounded-[10px] ml-1.5 hover:bg-[#f0f0f0] transition-colors cursor-pointer flex items-center justify-center"
+                  aria-label="Voice search"
+                >
                   <span className="sm:hidden">
                     <MicIcon width={9.635} height={9.635} fill="#767e92" />
                   </span>
                   <span className="hidden sm:inline">
                     <MicIcon width={16} height={16} fill="#767e92" />
                   </span>
-                </div>
+                </button>
               </div>
               <button
-                className="border-[0.803px] sm:border-2 border-[#dbcdfb] flex items-center justify-center px-[21.278px] sm:px-6 py-[12.89px] sm:py-2.5 rounded-[8.68px] sm:rounded-[12px] shadow-[0.803px_1.204px_4.818px_0px_rgba(164,128,241,0.42)] sm:shadow-[2px_3px_12px_0px_rgba(164,128,241,0.42)] font-poppins text-[6.423px] sm:text-[12px] leading-[8.029px] sm:leading-[16px] text-white whitespace-nowrap w-full sm:w-auto"
+                onClick={handleSearch}
+                className="border-[0.803px] sm:border-2 border-[#dbcdfb] flex items-center justify-center px-[21.278px] sm:px-6 py-[12.89px] sm:py-2.5 rounded-[8.68px] sm:rounded-[12px] shadow-[0.803px_1.204px_4.818px_0px_rgba(164,128,241,0.42)] sm:shadow-[2px_3px_12px_0px_rgba(164,128,241,0.42)] font-poppins text-[6.423px] sm:text-[12px] leading-[8.029px] sm:leading-[16px] text-white whitespace-nowrap w-full sm:w-auto hover:opacity-90 transition-opacity cursor-pointer"
                 style={{
                   backgroundImage:
                     "linear-gradient(174.903deg, rgb(126, 86, 211) 21.483%, rgb(81, 51, 146) 83.787%)",
@@ -252,10 +310,11 @@ export default function Hero() {
                 Trending Now:
               </p>
               <div className="flex gap-[0.803px] sm:gap-1 items-center flex-wrap">
-                {trendingTags.map((tag, index) => (
+                {currentTrendingTags.map((tag, index) => (
                   <button
                     key={index}
-                    className="bg-[#f6f7ff] flex items-center justify-center px-[7.595px] sm:px-2.5 py-[4.34px] sm:py-1.5 rounded-[17.361px] sm:rounded-[30px] font-poppins text-[8.68px] sm:text-[12px] leading-[8.029px] sm:leading-[16px] text-[#767e92] text-left whitespace-nowrap hover:bg-[#e8e9f5] transition-colors"
+                    onClick={() => handleTrendingTagClick(tag)}
+                    className="bg-[#f6f7ff] flex items-center justify-center px-[7.595px] sm:px-2.5 py-[4.34px] sm:py-1.5 rounded-[17.361px] sm:rounded-[30px] font-poppins text-[8.68px] sm:text-[12px] leading-[8.029px] sm:leading-[16px] text-[#767e92] text-left whitespace-nowrap hover:bg-[#e8e9f5] transition-colors cursor-pointer"
                   >
                     {tag}
                   </button>
