@@ -19,6 +19,7 @@ import {
   PaintIcon,
   CropIcon,
 } from "@/components/common/Icons";
+import { useRouter } from "next/navigation";
 const careerStreams = [
   {
     id: 1,
@@ -110,7 +111,7 @@ export default function CareerStreams() {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [cardsPerView, setCardsPerView] = useState(3);
   const [stepSizePx, setStepSizePx] = useState(0);
-
+  const router = useRouter();
   const containerRef = useRef<HTMLDivElement | null>(null);
   const firstCardRef = useRef<HTMLDivElement | null>(null);
 
@@ -151,6 +152,9 @@ export default function CareerStreams() {
     setCurrentIndex((prev) => Math.min(maxIndex, prev + 1));
   };
 
+  const handleExploreAllStreams = () => { 
+    router.push("/courses");
+  };
   return (
     <section className="w-full bg-[#F6F7FF] py-4 sm:py-16  px-4 sm:px-0">
       <div className=" mx-auto ">
@@ -175,6 +179,7 @@ export default function CareerStreams() {
             <Button
               variant="primary"
               className="flex items-center gap-2 px-5 py-[10px] rounded-[30px] font-poppins text-[16px] leading-[20px] w-fit"
+              onClick={handleExploreAllStreams}
             >
               Explore All Streams
               <ArrowRightIcon width={24} height={24} fill="#faf9f6" />

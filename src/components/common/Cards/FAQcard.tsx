@@ -7,12 +7,13 @@ type FAQCardProps = {
   item: FAQItem;
   isOpen: boolean;
   onToggle: () => void;
+  isSectioned?: boolean;
 };
 
-export default function FAQCard({ item, isOpen, onToggle }: FAQCardProps) {
+export default function FAQCard({ item, isOpen, onToggle , isSectioned = false }: FAQCardProps) {
   return (
     <div
-      className={`bg-[var(--white-color)] rounded-[10px] border border-transparent px-6 shadow-[0px_0px_30px_rgba(0,0,0,0.03)] ${
+      className={`bg-[var(--white-color)] rounded-[10px]  md:px-6 px-1 ${!isSectioned ? "shadow-[0px_0px_30px_rgba(0,0,0,0.03)]" : "border-b border-gray-200"} ${
         isOpen ? "py-[26px]" : "h-[72px] flex items-center"
       }`}
     >

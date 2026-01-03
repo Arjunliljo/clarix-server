@@ -1,6 +1,7 @@
 "use client";
 
 import ScholarshipCardDetailed from "@/components/common/Cards/ScholarshipCardDetailed";
+import ContentWrapper from "@/components/Ui/ContentWrapper";
 import Pagination from "@/components/Ui/Pagination";
 
 interface Scholarship {
@@ -34,7 +35,7 @@ export default function ScholarshipsList({
   onBookmark,
 }: ScholarshipsListProps) {
   return (
-    <>
+    <ContentWrapper className="px-0">
       {/* Header Section */}
       <div className="flex flex-col gap-[30px] items-start">
         <h1 className="font-helvetica font-medium leading-[48px] text-[#162447] text-[40px] sm:text-[48px] tracking-[-0.96px] max-w-[627px]">
@@ -81,6 +82,6 @@ export default function ScholarshipsList({
           onPageChange={onPageChange}
         />
       </div>
-    </>
+    </ContentWrapper>
   );
 }

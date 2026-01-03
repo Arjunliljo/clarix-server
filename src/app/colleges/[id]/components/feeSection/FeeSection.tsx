@@ -12,7 +12,7 @@ import {
 
 export default function FeeSection() {
   return (
-    <div className="bg-[var(--background)] py-[2rem] mt-10">
+    <div className="bg-[var(--background)] md:py-[2rem] py-2 mt-2 md:mt-10">
       <ContentWrapper>
         <div className="flex flex-col gap-4">
           <SectionHeading title="Fees Structure" />

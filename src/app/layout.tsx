@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import ConditionalLayout from "@/app/components/ConditionalLayout";
+import ReduxProvider from "@/global/redux/Store/ReduxProvider";
 import "./globals.css";
 import FontLoader from "./components/FontLoader";
 
@@ -96,8 +97,10 @@ export default function RootLayout({
       <body
         className={`${helveticaNeue.variable} antialiased flex flex-col min-h-screen`}
       >
-        <FontLoader />
-        <ConditionalLayout>{children}</ConditionalLayout>
+        <ReduxProvider>
+          <FontLoader />
+          <ConditionalLayout>{children}</ConditionalLayout>
+        </ReduxProvider>
       </body>
     </html>
   );

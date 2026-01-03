@@ -88,3 +88,4 @@ export default function FAQ({ questions = faqsDummyData, variant = "default" }: 
     </section>
   );
 }
+

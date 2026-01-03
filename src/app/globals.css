@@ -418,6 +418,33 @@ body {
   font-family: var(--font-helvetica-neue), "Helvetica Neue", Arial, sans-serif;
 }
 
+/* Profile Popover Styles */
+.profile-popover-wrapper {
+  z-index: 1060 !important;
+}
+
+.profile-popover-wrapper .ant-popover-inner {
+  padding: 0 !important;
+  border-radius: 16px !important;
+  box-shadow: 0px 0px 76.166px 0px rgba(0, 0, 0, 0.06) !important;
+  background: white !important;
+  border: none !important;
+  overflow: hidden !important;
+}
+
+.profile-popover-wrapper .ant-popover-inner-content {
+  padding: 0 !important;
+}
+
+.profile-popover-wrapper a:hover,
+.profile-popover-wrapper button:hover {
+  background-color: rgba(0, 0, 0, 0.04) !important;
+}
+
+.profile-popover-wrapper .ant-popover-arrow {
+  display: none !important;
+}
+
 /* Explore Popover Styles */
 .explore-popover-wrapper {
   z-index: 1060 !important;

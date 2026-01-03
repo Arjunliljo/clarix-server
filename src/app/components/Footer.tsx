@@ -7,9 +7,9 @@ export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="mt-24 text-[#162447] bg-[#f6f7ff]">
-      <ContentWrapper className="!px-0">
-        <Contact />
+    <footer className="md:mt-24 mt-2 text-[#162447] bg-[#f6f7ff]">
+      <ContentWrapper>
+        <Contact/>
 
         <div className="">
           <div className="relative h-[580px] overflow-hidden rounded-[30px] bg-[url('/images/footer-bg.png')] bg-cover bg-bottom px-6 py-14 text-center text-white sm:px-10 sm:py-16 lg:py-20">
