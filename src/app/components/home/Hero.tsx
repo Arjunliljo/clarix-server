@@ -74,6 +74,7 @@ const tabTrendingTags: Record<string, string[]> = {
 };
 
 export default function Hero() {
+  const router = useRouter();
   const [activeTab, setActiveTab] = useState("colleges");
   const [searchQuery, setSearchQuery] = useState("");
 
@@ -111,6 +112,11 @@ export default function Hero() {
     // TODO: Implement voice search functionality
     console.log("Voice search clicked");
     // You can add voice recognition API here
+  };
+
+  const handleStartExploring = () => {
+    console.log("Start Exploring clicked");
+    router.push("/colleges");
   };
 
   return (
@@ -378,7 +384,7 @@ export default function Hero() {
             {/* Start Exploring Button */}
             <button
               onClick={handleStartExploring}
-              className="relative backdrop-blur-[7.58px] bg-[#513392] border border-[#6a41c1] rounded-[20px] px-4 py-1.5 flex items-center gap-4 shadow-[1px_-6px_22px_-12px_rgba(255,255,255,0.15),-1.858px_-1.732px_5px_-8px_rgba(255,255,255,0.15)] hover:opacity-90 transition-opacity"
+              className="relative backdrop-blur-[7.58px] bg-[#513392] border border-[#6a41c1] rounded-[20px] px-4 py-1.5 flex items-center gap-4 shadow-[1px_-6px_22px_-12px_rgba(255,255,255,0.15),-1.858px_-1.732px_5px_-8px_rgba(255,255,255,0.15)] hover:opacity-90 transition-opacity cursor-pointer"
             >
               <p className="font-poppins text-[14px] leading-[18px] text-white whitespace-nowrap">
                 Start Exploring
