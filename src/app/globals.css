@@ -448,7 +448,8 @@ body {
   background: transparent !important;
   display: none !important;
 }
-.ant-popover-container {
+
+.explore-popover-wrapper .ant-popover-container {
   padding: 0 !important;
   border-radius: 20px !important;
 }

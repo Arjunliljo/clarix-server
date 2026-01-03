@@ -18,6 +18,7 @@ import { explorePopoverContentSections } from "@/app/utilities/DummyData";
 
 interface ExplorePopoverProps {
   children: ReactNode;
+  className?: string;
 }
 
 // Social Media Icons
@@ -126,7 +127,10 @@ const ContentSection = ({ section }: { section: ContentSection }) => {
   );
 };
 
-export default function ExplorePopover({ children }: ExplorePopoverProps) {
+export default function ExplorePopover({
+  children,
+  className,
+}: ExplorePopoverProps) {
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
   const [selectedIndex, setSelectedIndex] = useState<number>(0); // Default to first item
 
@@ -156,17 +160,19 @@ export default function ExplorePopover({ children }: ExplorePopoverProps) {
   );
 
   return (
-    <Popover
-      content={explorePopoverContent}
-      trigger="hover"
-      placement="bottomLeft"
-      overlayClassName="explore-popover-wrapper"
-      mouseEnterDelay={0.15}
-      mouseLeaveDelay={0.15}
-      overlayStyle={{ padding: 0, margin: 0 }}
-      rootClassName="explore-popover-root"
-    >
-      {children}
-    </Popover>
+    <div className={className}>
+      <Popover
+        content={explorePopoverContent}
+        trigger="hover"
+        placement="bottomLeft"
+        overlayClassName="explore-popover-wrapper"
+        mouseEnterDelay={0.15}
+        mouseLeaveDelay={0.15}
+        overlayStyle={{ padding: 0, margin: 0 }}
+        rootClassName="explore-popover-root"
+      >
+        {children}
+      </Popover>
+    </div>
   );
 }
