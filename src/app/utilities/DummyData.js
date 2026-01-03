@@ -398,3 +398,181 @@ export const coursesDummyData = [
     collegeCount: 3521,
   },
 ];
+
+// Explore Popover Content Data
+export const collegesContent = {
+  columns: [
+    {
+      title: "By Stream",
+      items: [
+        "Engineering",
+        "Architecture",
+        "Management",
+        "Arts & Humanities",
+        "Design",
+        "Law",
+        "Science",
+        "Medical",
+        "Pharmacy",
+        "Hotel Management",
+        "Commerce",
+      ],
+    },
+    {
+      title: "By Location",
+      items: [
+        "Delhi NCR",
+        "Mumbai",
+        "Bangalore",
+        "Hyderabad",
+        "Chennai",
+        "Kolkata",
+        "Pune",
+        "Ahmedabad",
+        "Jaipur",
+        "Surat",
+        "Lucknow",
+        "Kerala",
+      ],
+    },
+    {
+      title: "By Rankings",
+      items: [
+        "NIRF Top 100",
+        "NAAC A+ Colleges",
+        "Top Govt Colleges",
+        "Top Private Colleges",
+        "Best Emerging Colleges",
+      ],
+    },
+    {
+      title: "By Ownership",
+      items: ["Government", "Private", "Deemed", "Autonomous"],
+      width: "w-[124px]",
+    },
+  ],
+};
+
+export const coursesContent = {
+  columns: [
+    {
+      title: "By Degree",
+      items: ["Diploma", "Postgraduate", "Certificate", "Doctorate (PhD)"],
+    },
+    {
+      title: "By Stream",
+      items: [
+        "Computer Science",
+        "AI & Data Science",
+        "Finance & Accounting",
+        "Business & Management",
+        "Humanities",
+        "Healthcare",
+      ],
+    },
+    {
+      title: "Popular Courses",
+      items: [
+        "B.Tech",
+        "MBBS",
+        "BBA",
+        "B.Com",
+        "M.Tech",
+        "B.Pharm",
+        "LLB/LLM",
+        "M.B.A",
+        "B.Sc",
+        "D.Pharm",
+        "Ph.D",
+      ],
+    },
+  ],
+};
+
+export const examsContent = {
+  columns: [
+    {
+      title: "By Category",
+      items: ["Engineering", "Medical", "Management", "Design", "Law"],
+    },
+    {
+      title: "Popular Courses",
+      items: [
+        "JEE Main",
+        "NEET",
+        "CAT",
+        "CUET",
+        "UPSC",
+        "CLAT",
+        "NIFT",
+        "GATE",
+        "NATA",
+      ],
+    },
+  ],
+};
+
+export const scholarshipsContent = {
+  columns: [
+    {
+      title: "By Category",
+      items: [
+        "Merit-Based",
+        "Need-Based",
+        "Women Scholarships",
+        "SC/ST/OBC",
+        "Minority",
+        "EWS",
+        "Disability Support",
+      ],
+    },
+    {
+      title: "",
+      items: [
+        "Sports Scholarships",
+        "Single Girl Child",
+        "Armed Forces/Orphan",
+        "Research / Fellowships",
+        "Study Abroad Scholarships",
+      ],
+    },
+  ],
+};
+
+export const jobsInternshipsContent = {
+  columns: [
+    {
+      title: "By Stream",
+      items: [
+        "Internships",
+        "Fresher Jobs",
+        "Remote",
+        "Campus Placements",
+        "Apprenticeships",
+        "IT & Software",
+        "Data Science",
+        "Business & Management",
+      ],
+    },
+    {
+      title: "By Stream",
+      items: [
+        "Digital Marketing",
+        "Architecture & Planning",
+        "Healthcare & Nursing",
+        "Finance & Accounting",
+        "Education & Teaching",
+        "Law & Legal Internships",
+      ],
+    },
+  ],
+};
+
+// All content sections mapped by index
+export const explorePopoverContentSections = [
+  collegesContent,
+  coursesContent,
+  examsContent,
+  scholarshipsContent,
+  jobsInternshipsContent,
+];
