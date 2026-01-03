@@ -9,10 +9,13 @@ import {
   ChevronRightIcon,
   SearchIcon,
   BellIcon,
+  UserIcon,
 } from "../../components/common/Icons";
 import ContentWrapper from "../../components/Ui/ContentWrapper";
 import NotificationsDrawer from "@/components/common/NotificationsDrawer";
 import AboutPopover from "@/components/common/AboutPopover";
+import ProfilePopover from "@/components/common/ProfilePopover";
+import { useAppSelector } from "@/global/redux/hooks";
 const navLinks = [
   { href: "/blog", label: "Blog", hasDropdown: false },
   { href: "/about", label: "About", hasDropdown: true },
@@ -22,6 +25,8 @@ export default function Nav() {
   const pathname = usePathname();
   const isHomePage = pathname === "/";
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const isLoggedIn = useAppSelector((state: any) => state.auth.isLoggedIn);
+
 
   return (
     <header
@@ -192,12 +197,37 @@ export default function Nav() {
               <span className="absolute right-1 top-1 h-2 w-2 rounded-full bg-red-500" />
             </button>
 
-            <Link
-              href="/login"
-              className="hidden text-sm font-medium text-white/90 transition-colors hover:text-white sm:inline"
-            >
-              Login
-            </Link>
+            {!isLoggedIn ? (
+              <Link
+                href="/login"
+                className="hidden text-sm font-medium text-white/90 transition-colors hover:text-white sm:inline"
+              >
+                Login
+              </Link>
+            ) : (
+              <ProfilePopover>
+                <button
+                  type="button"
+                  className="backdrop-blur-[8.75px] backdrop-filter bg-[rgba(255,255,255,0.2)] border border-[rgba(255,255,255,0.5)] border-solid flex items-center gap-1 px-[1rem] py-[6px] rounded-[50px] cursor-pointer transition-colors hover:bg-[rgba(255,255,255,0.25)]"
+                  aria-label="Profile menu"
+                >
+                  <UserIcon
+                    width={20}
+                    height={20}
+                    fill="white"
+                    className="shrink-0"
+                    aria-hidden="true"
+                  />
+                  <ChevronDownIcon
+                    width={18}
+                    height={18}
+                    fill="white"
+                    className="shrink-0"
+                    aria-hidden="true"
+                  />
+                </button>
+              </ProfilePopover>
+            )}
 
             <Link
               href="/signup"

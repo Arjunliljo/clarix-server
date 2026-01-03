@@ -146,3 +146,15 @@ export type { SettingsIconProps } from "./SettingsIcon";
 
 export { default as CheckmarkIcon } from "./CheckmarkIcon";
 export type { CheckmarkIconProps } from "./CheckmarkIcon";
+
+export { default as UserIcon } from "./UserIcon";
+export type { UserIconProps } from "./UserIcon";
+
+export { default as HelpIcon } from "./HelpIcon";
+export type { HelpIconProps } from "./HelpIcon";
+
+export { default as HeadphoneIcon } from "./HeadphoneIcon";
+export type { HeadphoneIconProps } from "./HeadphoneIcon";
+
+export { default as LogoutIcon } from "./LogoutIcon";
+export type { LogoutIconProps } from "./LogoutIcon";
