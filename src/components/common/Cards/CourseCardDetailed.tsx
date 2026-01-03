@@ -16,6 +16,7 @@ export interface CourseCardDetailedProps {
   onViewColleges?: () => void;
   onBookmark?: () => void;
   isBookmarked?: boolean;
+  isWishListed?: boolean;
 }
 
 // Icon components for specialisations and colleges
@@ -100,6 +101,7 @@ export default function CourseCardDetailed({
   onViewColleges,
   onBookmark,
   isBookmarked = false,
+  isWishListed = false,
 }: CourseCardDetailedProps) {
   return (
     <div className="bg-white border border-[#f2f2f2] h-[314px] overflow-hidden relative rounded-[20px] shadow-[0px_6px_32.4px_0px_rgba(0,0,0,0.05)] w-full flex flex-col p-[20px] ">
@@ -117,13 +119,13 @@ export default function CourseCardDetailed({
         </div>
 
         {/* Bookmark Button */}
-        <button
+        {!isWishListed && <button
           onClick={onBookmark}
           className="bg-white border border-[#767e92] flex items-center justify-center p-[4px] rounded-[16px] hover:bg-[#f6f7ff] transition-colors flex-shrink-0 mt-1.5"
           aria-label={isBookmarked ? "Remove bookmark" : "Add bookmark"}
         >
           <Heart size={14} strokeWidth={0.5} />
-        </button>
+        </button>}
       </div>
 
       {/* Divider */}

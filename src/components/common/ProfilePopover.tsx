@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { Popover } from "antd";
-import { ReactNode } from "react";
+import { ReactNode, useState } from "react";
 import {
   HelpIcon,
   HeadphoneIcon,
@@ -22,6 +22,7 @@ export default function ProfilePopover({ children }: ProfilePopoverProps) {
   const dispatch = useDispatch();
   const router = useRouter();
   const user = useSelector((state: any) => state.auth.user);
+  const [open, setOpen] = useState(false);
 
 
   const getInitials = () => {
@@ -45,7 +46,13 @@ export default function ProfilePopover({ children }: ProfilePopoverProps) {
 
   const handleLogout = () => {
     dispatch(logout());
+    setOpen(false);
     router.push("/");
+  };
+
+  const handleSavedItems = () => {
+    setOpen(false);
+    router.push("/saved");
   };
 
   const profilePopoverContent = (
@@ -75,8 +82,8 @@ export default function ProfilePopover({ children }: ProfilePopoverProps) {
 
       {/* Saved Items */}
       <div className="px-[16px]">
-        <Link
-          href="/saved"
+        <div
+          onClick={() => handleSavedItems()}
           className="flex gap-[12px] items-center pl-[6px] pr-[16px] py-[8px] rounded-[8px] transition-colors duration-150 ease-in-out no-underline cursor-pointer w-full hover:bg-[rgba(0,0,0,0.04)]"
         >
           <LoveIcon
@@ -88,7 +95,7 @@ export default function ProfilePopover({ children }: ProfilePopoverProps) {
           <p className="font-poppins text-[16px] leading-[20px] text-[#767e92] m-0 whitespace-nowrap">
             Saved Items
           </p>
-        </Link>
+        </div>
       </div>
 
       {/* Divider */}
@@ -154,6 +161,8 @@ export default function ProfilePopover({ children }: ProfilePopoverProps) {
 
   return (
     <Popover
+      open={open}
+      onOpenChange={setOpen}
       content={profilePopoverContent}
       trigger="hover"
       placement="bottomLeft"
