@@ -15,10 +15,10 @@ export default function EmptyCollege() {
   };
 
   return (
-    <div className="flex flex-col gap-[34px] items-center justify-center w-full py-16">
+    <div className="flex flex-col gap-6 sm:gap-8 md:gap-[34px] items-center justify-center w-full py-8 sm:py-12 md:py-16 px-4">
       {/* Illustration */}
-      <div className="h-[220px] w-full max-w-[367px] shrink-0 flex items-center justify-center">
-        <div className="w-full h-full  rounded-[20px] flex items-center justify-center">
+      <div className="h-[160px] sm:h-[180px] md:h-[220px] w-full max-w-[280px] sm:max-w-[320px] md:max-w-[367px] shrink-0 flex items-center justify-center">
+        <div className="w-full h-full rounded-[16px] sm:rounded-[18px] md:rounded-[20px] flex items-center justify-center">
           <Image
             src="/Saveditems/EmptyCollege.png"
             alt="Empty College Illustration"
@@ -30,14 +30,14 @@ export default function EmptyCollege() {
       </div>
 
       {/* Text Content */}
-      <div className="flex flex-col gap-[34px] items-center w-full">
-        <div className="flex flex-col gap-[24px] items-center w-full max-w-[400px] ">
+      <div className="flex flex-col gap-6 sm:gap-8 md:gap-[34px] items-center w-full">
+        <div className="flex flex-col gap-4 sm:gap-5 md:gap-[24px] items-center w-full max-w-[90%] sm:max-w-[400px] px-2">
           <SectionHeading
             title="Your college shortlist is empty"
-            className="text-center font-normal"
+            className="text-center font-normal text-xl sm:text-2xl md:text-3xl lg:text-4xl"
           />
 
-          <SectionDescription className="text-center text-lg">
+          <SectionDescription className="text-center text-sm sm:text-base md:text-lg max-w-full">
             Compare colleges, track admissions, and revisit your favorites
             easily by saving them here.
           </SectionDescription>
@@ -48,10 +48,10 @@ export default function EmptyCollege() {
           variant="primary"
           size="md"
           onClick={handleExploreColleges}
-          className="rounded-[40px] px-[20px] py-[12px] flex items-center gap-[8px] shadow-none border border-[var(--primary-color)] bg-transparent !text-[var(--primary-color)] hover:bg-transparent hover:text-[var(--primary-color)] hover:border-[var(--primary-color)]"
+          className="rounded-[40px] px-4 sm:px-5 md:px-[20px] py-2 sm:py-2.5 md:py-[12px] flex items-center gap-2 sm:gap-[6px] md:gap-[8px] shadow-none border border-[var(--primary-color)] bg-transparent !text-[var(--primary-color)] hover:bg-transparent hover:text-[var(--primary-color)] hover:border-[var(--primary-color)] text-sm sm:text-base"
         >
-          <PlusIcon width={20} height={20} fill="var(--primary-color)" />
-          Explore Colleges
+          <PlusIcon width={18} height={18} className="sm:w-5 sm:h-5" fill="var(--primary-color)" />
+          <span className="whitespace-nowrap">Explore Colleges</span>
         </Button>
       </div>
     </div>

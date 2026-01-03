@@ -45,11 +45,11 @@ export default function SavedPage() {
   const router = useRouter();
 
   // Mock data - replace with actual saved items from Redux/API
-  const savedColleges = Array.from({ length: 0 }).map((_, i) => i);
-  const savedCourses = Array.from({ length: 0 }).map((_, i) => i);
-  const savedExams = Array.from({ length: 0 }).map((_, i) => i);
-  const savedScholarships = Array.from({ length: 0 }).map((_, i) => i);
-  const savedJobs = Array.from({ length: 0 }).map((_, i) => i);
+  const savedColleges = Array.from({ length: 4 }).map((_, i) => i);
+  const savedCourses = Array.from({ length: 4 }).map((_, i) => i);
+  const savedExams = Array.from({ length: 4 }).map((_, i) => i);
+  const savedScholarships = Array.from({ length: 4 }).map((_, i) => i);
+  const savedJobs = Array.from({ length: 4 }).map((_, i) => i);
 
   const getSavedItems = () => {
     switch (activeTab) {
@@ -161,15 +161,15 @@ export default function SavedPage() {
 
   return (
     <ContentWrapper>
-      <section className="space-y-3 w-full flex flex-col justify-center items-center mb-8">
+      <section className="space-y-3 w-full flex flex-col justify-center items-center mb-6 sm:mb-8 px-4 sm:px-0">
         <SectionHeading title="Saved Items" />
-        <SectionDescription className="max-w-[35rem] text-center">
+        <SectionDescription className="max-w-[35rem] text-center text-sm sm:text-base">
           Everything you've bookmarked — colleges, courses, scholarships, exams, and jobs — all in one place.
         </SectionDescription>
       </section>
 
       {/* Tabs */}
-      <div className="flex items-center justify-start w-full gap-[6px] flex-wrap my-8">
+      <div className="flex items-center justify-start w-full gap-[6px] flex-wrap sm:flex-nowrap overflow-x-auto pb-2 sm:pb-0 my-6 sm:my-8 px-4 sm:px-0 scrollbar-hide">
         {tabs.map((tab) => {
           const isActive = activeTab === tab.id;
           const Icon = tab.icon;
@@ -180,15 +180,15 @@ export default function SavedPage() {
             <button
               key={tab.id}
               onClick={() => setActiveTab(tab.id)}
-              className={`flex items-center gap-[4px] px-[10px] py-[8px] rounded-[50px] border-[0.5px] transition-all ${
+              className={`flex items-center gap-[4px] px-[10px] sm:px-[12px] py-[6px] sm:py-[8px] rounded-[50px] border-[0.5px] transition-all shrink-0 ${
                 isActive
                   ? "bg-[#513392] border-[#dac9ff]"
                   : "bg-white border-[#e2e4e8] hover:border-[#513392]/30"
               }`}
             >
-              <Icon width={20} height={20} fill={iconFill} />
+              <Icon width={18} height={18} className="sm:w-5 sm:h-5" fill={iconFill} />
               <span
-                className={`text-[14px] leading-[20px] whitespace-nowrap ${textColor}`}
+                className={`text-xs sm:text-sm leading-[18px] sm:leading-[20px] whitespace-nowrap ${textColor}`}
               >
                 {tab.label}
               </span>
@@ -198,7 +198,7 @@ export default function SavedPage() {
       </div>
 
       {/* Content */}
-      <div className="w-full">{renderContent()}</div>
+      <div className="w-full px-4 sm:px-0">{renderContent()}</div>
     </ContentWrapper>
   );
 }
