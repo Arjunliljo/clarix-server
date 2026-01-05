@@ -1,10 +1,11 @@
-import React from "react";
+"use client";
 import SectionHeading from "@/components/common/Section/SectionHeading";
 import SectionDescription from "@/components/common/Section/SectionDescription";
 import { Button } from "@/components/common/Button";
 import CareerCard from "@/components/common/Cards/careerCard";
 import { ArrowRightIcon } from "@/components/common/Icons";
 import ContentWrapper from "@/components/Ui/ContentWrapper";
+import { useRouter } from "next/navigation";
 const marketingLogo =
   "http://localhost:3845/assets/45ee943941d519d6fb85cc54dc5b70a599f65af8.png";
 const productLogo =
@@ -40,6 +41,7 @@ const jobCards = [
 ];
 
 export default function CareerHub() {
+  const router = useRouter();
   return (
     <section className="w-full bg-gradient-to-br from-[#060b2e] via-[#20135f] to-[#5b2bbd] py-4 sm:py-16 ">
       <ContentWrapper className="flex flex-col gap-12 lg:flex-row lg:items-center lg:justify-between px-10">
@@ -74,6 +76,7 @@ export default function CareerHub() {
             variant="secondaryRound"
             size="md"
             className="mt-2 flex items-center gap-2 rounded-[30px] bg-white px-6 py-[10px] font-poppins text-[16px] leading-[20px] !text-[#162447]"
+            onClick={() => router.push("/jobs-internships")}
           >
             View All Opportunities
             <ArrowRightIcon width={24} height={24} fill="#162447" />

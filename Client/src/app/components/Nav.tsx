@@ -147,7 +147,7 @@ export default function Nav() {
               {navLinks.map((link) => {
                 const isActive =
                   pathname === link.href ||
-                  pathname.startsWith(link.href + "/");
+                  pathname?.startsWith(link.href + "/");
 
                 const linkContent = (
                   <span

@@ -10,17 +10,24 @@ type FAQCardProps = {
   isSectioned?: boolean;
 };
 
-export default function FAQCard({ item, isOpen, onToggle , isSectioned = false }: FAQCardProps) {
+export default function FAQCard({
+  item,
+  isOpen,
+  onToggle,
+  isSectioned = false,
+}: FAQCardProps) {
   return (
     <div
-      className={`bg-[var(--white-color)] rounded-[10px]  md:px-6 px-1 ${!isSectioned ? "shadow-[0px_0px_30px_rgba(0,0,0,0.03)]" : "border-b border-gray-200"} ${
-        isOpen ? "py-[26px]" : "h-[72px] flex items-center"
-      }`}
+      className={`bg-[var(--white-color)] rounded-[10px]  md:px-6 px-1  ${
+        !isSectioned
+          ? "shadow-[0px_0px_30px_rgba(0,0,0,0.03)]"
+          : "border-b border-gray-200"
+      } ${isOpen ? "py-[26px]" : "h-[72px] flex items-center"}`}
     >
       <button
         type="button"
         onClick={onToggle}
-        className="flex w-full items-center justify-between gap-4"
+        className="flex w-full items-center justify-between gap-4 cursor-pointer"
       >
         <p
           className={`font-helvetica text-[14px] md:text-[16px] lg:text-[20px] leading-[20px] tracking-[-0.4px] text-left ${

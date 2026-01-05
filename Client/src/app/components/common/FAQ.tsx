@@ -17,7 +17,10 @@ type FAQProps = {
   variant?: "default" | "accordion";
 };
 
-export default function FAQ({ questions = faqsDummyData, variant = "default" }: FAQProps) {
+export default function FAQ({
+  questions = faqsDummyData,
+  variant = "default",
+}: FAQProps) {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   const toggleIndex = (index: number) => {
@@ -71,7 +74,7 @@ export default function FAQ({ questions = faqsDummyData, variant = "default" }: 
         </div>
 
         {/* Right column – FAQ list */}
-        <div className="space-y-3">
+        <div className="space-y-3 ">
           {questions?.map((item, index) => {
             const isOpen = openIndex === index;
             return (
@@ -88,4 +91,3 @@ export default function FAQ({ questions = faqsDummyData, variant = "default" }: 
     </section>
   );
 }
-

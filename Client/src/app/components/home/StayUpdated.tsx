@@ -1,4 +1,4 @@
-import React from "react";
+"use client";
 import SectionHeading from "@/components/common/Section/SectionHeading";
 import SectionDescription from "@/components/common/Section/SectionDescription";
 import { Button } from "@/components/common/Button";
@@ -10,7 +10,7 @@ import {
   BuildingOneIcon,
 } from "@/components/common/Icons";
 import ContentWrapper from "@/components/Ui/ContentWrapper";
-
+import { useRouter } from "next/navigation";
 const examCards = [
   {
     tagLabel: "scholarship",
@@ -63,6 +63,7 @@ const examCards = [
 ];
 
 export default function StayUpdated() {
+  const router = useRouter();
   return (
     <section className="w-full bg-[#F6F7FF] py-4 sm:py-16">
       <ContentWrapper className="px-10">
@@ -86,6 +87,7 @@ export default function StayUpdated() {
             <Button
               variant="primary"
               className="flex items-center gap-2 rounded-[30px] px-5 py-[10px] font-poppins text-[16px] leading-[20px] w-fit"
+              onClick={() => router.push("/exams")}
             >
               View All Updates
               <ChevronRightIcon width={24} height={24} fill="#FAF9F6" />

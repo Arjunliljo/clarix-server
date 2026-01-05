@@ -1,8 +1,10 @@
-import React from "react";
+"use client";
+
 import BlogCard from "@/components/common/Cards/blogCard";
 import { Button } from "@/components/common/Button";
 import { ArrowRightIcon } from "@/components/common/Icons";
 import ContentWrapper from "@/components/Ui/ContentWrapper";
+import { useRouter } from "next/navigation";
 const mockBlogs = [
   {
     id: 1,
@@ -35,6 +37,7 @@ const mockBlogs = [
 ];
 
 export default function Blog() {
+  const router = useRouter();
   return (
     <section className="w-full bg-white py-10 md:py-20 lg:py-24">
       <ContentWrapper className="flex flex-col items-center px-10">
@@ -72,7 +75,8 @@ export default function Blog() {
           <Button
             variant="primaryRound"
             size="md"
-            className="gap-3 px-6 py-2.5 font-poppins text-base"
+            className="gap-3 px-6 py-2.5 font-poppins text-base cursor-pointer"
+            onClick={() => router.push("/blog")}
           >
             <span>Read More Blog</span>
             <ArrowRightIcon width={24} height={24} fill="#FAF9F6" />

@@ -1,12 +1,9 @@
-import React from "react";
+"use client";
 import { Button } from "../Button";
 import { ClockIcon, WifiIcon } from "@/components/common/Icons";
+import { useRouter } from "next/navigation";
 
 const defaultLogo = "/Deloitte.png";
-const defaultEmploymentIcon =
-  "http://localhost:3845/assets/3b74e1299739f9f8531114f99e739226bbae2e4c.svg";
-const defaultModeIcon =
-  "http://localhost:3845/assets/ae6344a427100370eb4e204fb2c9f00e93a56f09.svg";
 
 export interface CareerCardProps {
   title?: string;
@@ -25,6 +22,7 @@ export default function CareerCard({
   workMode = "On-site",
   ctaLabel = "Apply",
 }: CareerCardProps) {
+  const router = useRouter();
   return (
     <div className="w-full max-w-[420px] rounded-[20px] bg-white shadow-[1px_6px_41px_rgba(0,0,0,0.04)] overflow-hidden font-poppins">
       <div className="flex items-center justify-between px-[14px] py-[14px]">
@@ -71,7 +69,8 @@ export default function CareerCard({
           type="button"
           variant="primary"
           size="md"
-          className="rounded-[30px] bg-[#513392] px-6 py-[10px] text-[14px] leading-[20px] shadow-none hover:bg-[#3f2672]"
+          className="rounded-[30px] bg-[#513392] px-6 py-[10px] text-[14px] leading-[20px] shadow-none hover:bg-[#3f2672] "
+          onClick={() => router.push(`/jobs-internships/${1}`)}
         >
           {ctaLabel}
         </Button>

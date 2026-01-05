@@ -152,8 +152,8 @@ export default function CareerStreams() {
     setCurrentIndex((prev) => Math.min(maxIndex, prev + 1));
   };
 
-  const handleExploreAllStreams = () => { 
-    router.push("/courses");
+  const handleExploreAllStreams = () => {
+    router.push("/exams");
   };
   return (
     <section className="w-full bg-[#F6F7FF] py-4 sm:py-16  px-4 sm:px-0">
