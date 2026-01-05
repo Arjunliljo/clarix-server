@@ -156,7 +156,7 @@ export default function FooterMain() {
           </div>
 
           {/* Navigation Columns */}
-          <div className="flex flex-nowrap gap-6 md:gap-8 items-start justify-between relative flex-1">
+          <div className="grid grid-cols-2 xl:flex xl:flex-nowrap gap-6 md:gap-8 xl:gap-8 items-start xl:justify-between relative flex-1">
             {footerSections.map((section, index) => (
               <div
                 key={index}
