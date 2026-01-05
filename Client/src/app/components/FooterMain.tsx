@@ -142,9 +142,9 @@ export default function FooterMain() {
   const year = new Date().getFullYear();
 
   return (
-    <div className="flex flex-col gap-10 items-start relative w-full py-8 pt-16">
+    <div className="flex flex-col gap-4 md:gap-10 items-start relative w-full py-8 pt-4 md:pt-16">
       {/* Top Section: Logo and Navigation Links */}
-      <div className="flex flex-col gap-11 items-end relative w-full">
+      <div className="flex flex-col gap-4 md:gap-10 items-end relative w-full">
         <div className="flex flex-col md:flex-row gap-8 md:gap-12 items-start relative w-full">
           {/* Logo */}
           <div className="h-[50px] relative shrink-0 w-[130px]">
@@ -156,7 +156,7 @@ export default function FooterMain() {
           </div>
 
           {/* Navigation Columns */}
-          <div className="grid grid-cols-2 xl:flex xl:flex-nowrap gap-6 md:gap-8 xl:gap-8 items-start xl:justify-between relative flex-1">
+          <div className="grid grid-cols-2 xl:flex xl:flex-nowrap gap-4 md:gap-8 xl:gap-8 items-start xl:justify-between relative flex-1">
             {footerSections.map((section, index) => (
               <div
                 key={index}
@@ -190,7 +190,7 @@ export default function FooterMain() {
         </div>
 
         {/* Email Subscription */}
-        <div className="bg-[#f6f7ff] border-[0.5px] border-[rgba(147,97,255,0.2)] border-solid flex flex-col sm:flex-row gap-3 items-center justify-center pl-5 pr-1 py-1 relative rounded-[90px] shrink-0 w-full sm:w-auto sm:min-w-[500px]">
+        <div className="bg-[#f6f7ff] border-[0.5px] border-[rgba(147,97,255,0.2)] border-solid flex flex-row gap-3 items-center justify-center pl-5 pr-1 py-1 relative rounded-[90px] shrink-0 w-full sm:w-auto sm:min-w-[500px]">
           <input
             type="email"
             placeholder="Your email address"
@@ -205,14 +205,14 @@ export default function FooterMain() {
       </div>
 
       {/* Bottom Section: Copyright and Social Media */}
-      <div className="flex flex-wrap gap-10 items-end relative shrink-0 w-full">
+      <div className="flex flex-wrap gap-4 md:gap-10 items-end relative shrink-0 w-full">
         {/* Divider Line */}
         <div className="h-px bg-[#767e92] opacity-20 w-full"></div>
 
         {/* Copyright and Social Links */}
-        <div className="flex flex-col sm:flex-row gap-6 sm:gap-[89px] items-start sm:items-center justify-between w-full">
+        <div className="flex  flex-col-reverse md:flex-row gap-6 sm:gap-[89px] items-start sm:items-center justify-between w-full">
           {/* Copyright and Legal Links */}
-          <div className="flex flex-wrap gap-6 items-center">
+          <div className="flex flex-wrap gap-2 md:gap-6 items-center">
             <p className="font-poppins font-normal leading-5 relative shrink-0 text-[#767e92] text-sm whitespace-nowrap">
               © {year} Clarix Education. All rights reserved.
             </p>
