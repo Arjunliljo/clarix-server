@@ -3,13 +3,9 @@
 import { AdminHeader } from "@/src/components/common/AdminHeader";
 import { SectionHeading } from "@/src/components/ui/SectionHeading";
 import { SectionMatrix } from "@/src/components/ui/SectionMatrix";
-import {
-  BarChart3,
-  Building,
-  Target,
-  Activity,
-  Clock,
-} from "lucide-react";
+import { CollegesList } from "@/src/components/ui/CollegesList";
+import { BarChart3, Building, Target, Activity, Clock, PlusIcon } from "lucide-react";
+import { Button } from "@/src/components/ui/button";
 
 const items = [
   {
@@ -53,11 +49,19 @@ export default function CollegesPage() {
   return (
     <div>
       <AdminHeader />
-      <SectionHeading
-        title="Institutions & Programs"
-        description="Manage colleges, courses, and their relationships in one unified interface"
-      />
+      <div className="flex items-center justify-between">
+        <SectionHeading
+          title="Institutions & Programs"
+          description="Manage colleges, courses, and their relationships in one unified interface"
+        />
+        <Button>
+            <PlusIcon className="w-4 h-4" />
+            Add College
+        </Button>
+      </div>
       <SectionMatrix items={items} />
+
+      <CollegesList />
     </div>
   );
 }
