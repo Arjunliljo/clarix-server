@@ -98,6 +98,46 @@ const footerSections: FooterSection[] = [
   },
 ];
 
+interface SocialMedia {
+  name: string;
+  href: string;
+  icon: string;
+  ariaLabel: string;
+}
+
+const socialMediaLinks: SocialMedia[] = [
+  {
+    name: "Facebook",
+    href: "#",
+    icon: "/icon/darkfacebook.svg",
+    ariaLabel: "Facebook",
+  },
+  {
+    name: "LinkedIn",
+    href: "#",
+    icon: "/icon/greylinked.svg",
+    ariaLabel: "LinkedIn",
+  },
+  {
+    name: "Instagram",
+    href: "#",
+    icon: "/icon/greyinstagram.svg",
+    ariaLabel: "Instagram",
+  },
+  {
+    name: "YouTube",
+    href: "#",
+    icon: "/icon/greyyoutube.svg",
+    ariaLabel: "YouTube",
+  },
+  {
+    name: "Twitter",
+    href: "#",
+    icon: "/icon/greytwitter.svg",
+    ariaLabel: "Twitter",
+  },
+];
+
 export default function FooterMain() {
   const year = new Date().getFullYear();
 
@@ -173,27 +213,27 @@ export default function FooterMain() {
         <div className="flex flex-col sm:flex-row gap-6 sm:gap-[89px] items-start sm:items-center justify-between w-full">
           {/* Copyright and Legal Links */}
           <div className="flex flex-wrap gap-6 items-center">
-            <p className="font-poppins font-normal leading-5 relative shrink-0 text-[#767e92] text-base whitespace-nowrap">
+            <p className="font-poppins font-normal leading-5 relative shrink-0 text-[#767e92] text-sm whitespace-nowrap">
               © {year} Clarix Education. All rights reserved.
             </p>
             <div className="h-3 w-px bg-[#767e92] opacity-50"></div>
             <Link
               href="#"
-              className="font-poppins font-normal leading-5 relative shrink-0 text-[#767e92] text-base whitespace-nowrap hover:text-[#513392] transition-colors"
+              className="font-poppins font-normal leading-5 relative shrink-0 text-[#767e92] text-sm whitespace-nowrap hover:text-[#513392] transition-colors"
             >
               Privacy Policy
             </Link>
             <div className="h-3 w-px bg-[#767e92] opacity-50"></div>
             <Link
               href="#"
-              className="font-poppins font-normal leading-5 relative shrink-0 text-[#767e92] text-base whitespace-nowrap hover:text-[#513392] transition-colors"
+              className="font-poppins font-normal leading-5 relative shrink-0 text-[#767e92] text-sm whitespace-nowrap hover:text-[#513392] transition-colors"
             >
               Terms & Conditions
             </Link>
             <div className="h-3 w-px bg-[#767e92] opacity-50"></div>
             <Link
               href="#"
-              className="font-poppins font-normal leading-5 relative shrink-0 text-[#767e92] text-base whitespace-nowrap hover:text-[#513392] transition-colors"
+              className="font-poppins font-normal leading-5 relative shrink-0 text-[#767e92] text-sm whitespace-nowrap hover:text-[#513392] transition-colors"
             >
               Disclaimer
             </Link>
@@ -201,70 +241,20 @@ export default function FooterMain() {
 
           {/* Social Media Icons */}
           <div className="flex gap-[26px] items-center relative shrink-0">
-            {/* Facebook */}
-            <a
-              href="#"
-              className="relative shrink-0 size-5 hover:opacity-70 transition-opacity"
-              aria-label="Facebook"
-            >
-              <img
-                alt="Facebook"
-                className="block max-w-none size-full"
-                src="/icon/darkfacebook.svg"
-              />
-            </a>
-
-            {/* LinkedIn */}
-            <a
-              href="#"
-              className="relative shrink-0 size-5 hover:opacity-70 transition-opacity"
-              aria-label="LinkedIn"
-            >
-              <img
-                alt="LinkedIn"
-                className="block max-w-none size-full"
-                src="/icon/greylinked.svg"
-              />
-            </a>
-
-            {/* Instagram */}
-            <a
-              href="#"
-              className="relative shrink-0 size-5 hover:opacity-70 transition-opacity"
-              aria-label="Instagram"
-            >
-              <img
-                alt="Instagram"
-                className="block max-w-none size-full"
-                src="/icon/greyinstagram.svg"
-              />
-            </a>
-
-            {/* YouTube */}
-            <a
-              href="#"
-              className="relative shrink-0 size-5 hover:opacity-70 transition-opacity"
-              aria-label="YouTube"
-            >
-              <img
-                alt="YouTube"
-                className="block max-w-none size-full"
-                src="/icon/greyyoutube.svg"
-              />
-            </a>
-
-            {/* Twitter/X */}
-            <a
-              href="#"
-              className="relative shrink-0 size-5 hover:opacity-70 transition-opacity"
-              aria-label="Twitter"
-            >
-              <img
-                alt="Twitter"
-                className="block max-w-none size-full"
-                src="/icon/greytwitter.svg"
-              />
-            </a>
+            {socialMediaLinks.map((social) => (
+              <a
+                key={social.name}
+                href={social.href}
+                className="relative shrink-0 size-5 hover:opacity-70 transition-opacity"
+                aria-label={social.ariaLabel}
+              >
+                <img
+                  alt={social.name}
+                  className="block max-w-none size-full"
+                  src={social.icon}
+                />
+              </a>
+            ))}
           </div>
         </div>
       </div>
