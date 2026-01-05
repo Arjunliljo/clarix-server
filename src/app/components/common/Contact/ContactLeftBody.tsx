@@ -1,5 +1,6 @@
 import SectionDescription from "@/components/common/Section/SectionDescription";
 import SectionHeading from "@/components/common/Section/SectionHeading";
+import { MapPin, PhoneIcon, MailIcon } from "lucide-react";
 
 type InfoItemProps = {
   icon: React.ReactNode;
@@ -27,7 +28,7 @@ function InfoItem({ icon, title, value }: InfoItemProps) {
 
 export default function ContactLeftBody() {
   return (
-    <div className="max-w-[15rem] md:max-w-[24rem] space-y-6">
+    <div className="max-w-[15rem] md:max-w-[24rem] space-y-6 self-start">
       <SectionHeading title="Get Personalized Guidance" />
       <SectionDescription className="max-w-[426px]">
         Our expert counsellors will help you find the best colleges and career
@@ -36,12 +37,16 @@ export default function ContactLeftBody() {
 
       <div className="space-y-[24px]">
         <InfoItem
-          icon="📍"
+          icon={<MapPin />}
           title="Location"
           value="Palakkad, Kerala, India"
         />
-        <InfoItem icon="📞" title="Call us" value="+9100000000" />
-        <InfoItem icon="✉️" title="Email" value="Clarixedu@gmail.com" />
+        <InfoItem icon={<PhoneIcon />} title="Call us" value="+9100000000" />
+        <InfoItem
+          icon={<MailIcon />}
+          title="Email"
+          value="Clarixedu@gmail.com"
+        />
       </div>
     </div>
   );
