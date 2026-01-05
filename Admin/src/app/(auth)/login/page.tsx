@@ -2,8 +2,8 @@
 
 import Image from "next/image";
 import { useState } from "react";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
+import { Input } from "@/src/components/ui/input";
+import { Label } from "@/src/components/ui/label";
 import { useRouter } from "next/navigation";
 export default function LoginPage() {
   const [email, setEmail] = useState("");
@@ -88,12 +88,7 @@ export default function LoginPage() {
           </div>
         </div>
         <div>
-          <Image
-            src="/assets/LoginLogo.png"
-            alt="google"
-            width={150}
-            height={60}
-          />
+          <Image src="/assets/Logo.png" alt="google" width={150} height={60} />
         </div>
       </div>
     </div>

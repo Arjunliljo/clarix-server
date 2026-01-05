@@ -1,6 +1,12 @@
 @import "tailwindcss";
+*{
+    box-sizing: border-box;
+}
 
-/* Remove browser autofill background/text color */
+body{
+    background-color: #1C1D1D;
+}
+
 
 
 
