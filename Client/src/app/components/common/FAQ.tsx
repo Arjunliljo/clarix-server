@@ -62,7 +62,7 @@ export default function FAQ({
 
   // Default variant - two column layout
   return (
-    <section className="w-full py-16">
+    <section className="w-full py-4 md:py-24 px-[12px] md:px-0">
       <ContentWrapper className="grid grid-cols-1 gap-10 md:grid-cols-[minmax(0,420px)_minmax(0,1fr)] items-start !px-0">
         {/* Left column – heading & description */}
         <div className="space-y-4">

@@ -40,7 +40,7 @@ export default function Blog() {
   const router = useRouter();
   return (
     <section className="w-full bg-white py-10 md:py-20 lg:py-24">
-      <ContentWrapper className="flex flex-col items-center px-10">
+      <ContentWrapper className="flex flex-col items-center px-4 md:px-10">
         {/* Heading block */}
         <header className="flex max-w-[567px] flex-col items-center gap-3 text-center">
           <div className="inline-flex items-center justify-center rounded-full bg-(--color-background) px-5 py-2">

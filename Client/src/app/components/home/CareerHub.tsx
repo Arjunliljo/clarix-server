@@ -44,7 +44,7 @@ export default function CareerHub() {
   const router = useRouter();
   return (
     <section className="w-full bg-gradient-to-br from-[#060b2e] via-[#20135f] to-[#5b2bbd] py-4 sm:py-16 ">
-      <ContentWrapper className="flex flex-col gap-12 lg:flex-row lg:items-center lg:justify-between px-10">
+      <ContentWrapper className="flex flex-col gap-12 lg:flex-row lg:items-center lg:justify-between px-4 md:px-10">
         {/* Left: Heading, description, CTA, and job cards */}
         <div className="flex-1 space-y-8 text-white w-full">
           {/* Small pill label */}
@@ -99,7 +99,7 @@ export default function CareerHub() {
 
         {/* Right: Career imagery collage */}
         <div className="relative flex-1">
-          <div className="relative mx-auto grid max-w-[520px] gap-4 md:grid-cols-2 md:gap-6">
+          <div className="relative mx-auto grid max-w-[520px] gap-4 grid-cols-2 md:gap-6">
             {/* Left column: bottom career image + recruiters */}
             <div className="flex min-h-[540px] flex-col justify-end gap-4 md:gap-6">
               <div className="h-[220px] rounded-[12px] border border-white/20 bg-white/10 p-[6px] backdrop-blur-sm">
