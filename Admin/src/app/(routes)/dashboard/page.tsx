@@ -3,6 +3,59 @@
 import { AdminHeader } from "@/src/components/common/AdminHeader";
 import { SectionHeading } from "@/src/components/ui/SectionHeading";
 import { SectionMatrix } from "@/src/components/ui/SectionMatrix";
+import {
+  BarChart3,
+  Box,
+  Target,
+  Activity,
+  Clock,
+  Briefcase,
+} from "lucide-react";
+
+const items = [
+  {
+    value: 2847,
+    label: "Total Colleges",
+    change: 12,
+    color: "#0dba85",
+    icon: BarChart3,
+  },
+  {
+    value: 15234,
+    label: "Active Courses",
+    change: 8,
+    color: "#1e56a0",
+    icon: Box,
+  },
+  {
+    value: 1115,
+    label: "Applications Today",
+    change: 8,
+    color: "#a01e68",
+    icon: Target,
+  },
+  {
+    value: 213,
+    label: "Scholarships Live",
+    change: 8,
+    color: "#ffc107",
+    icon: Activity,
+  },
+  {
+    value: 23,
+    label: "Active Students",
+    change: -8,
+    color: "#a01e1e",
+    icon: Clock,
+  },
+  {
+    value: 23,
+    label: "Jobs Posted",
+    change: -8,
+    color: "#0dba85",
+    icon: Briefcase,
+  },
+];
 
 export default function DashboardScreen() {
   return (
@@ -12,25 +65,7 @@ export default function DashboardScreen() {
         title="Dashboard"
         description="Welcome back! Here's what's happening with Clarix Education today."
       />
-      <SectionMatrix
-       items={[
-         {
-           value: 2847,
-           label: "Total Colleges",
-           change: 12, // Automatically shows green with up arrow
-         },
-         {
-           value: 3580,
-           label: "Total Courses",
-           change: 8, // Automatically shows green with up arrow
-         },
-         {
-           value: 23,
-           label: "Pending verification",
-           change: -8, // Automatically shows red with down arrow
-         },
-       ]}
-     />
+      <SectionMatrix items={items} />
     </div>
   );
 }

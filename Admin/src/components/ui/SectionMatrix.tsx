@@ -1,11 +1,13 @@
 "use client";
 
-import { TrendingUp, TrendingDown } from "lucide-react";
+import { LucideIcon, TrendingUp, TrendingDown } from "lucide-react";
 
 export interface MatrixItem {
   value: number | string;
   label: string;
-  change: number; // percentage change (can be positive or negative)
+  change: number; 
+  color?: string; 
+  icon?: LucideIcon; 
 }
 
 interface SectionMatrixProps {
@@ -25,56 +27,59 @@ export function SectionMatrix({ items }: SectionMatrixProps) {
     return `${sign}${change}%`;
   };
 
-  // Determine color and icon based on increase/decrease
-  const getChangeStyle = (change: number) => {
+
+  const getDefaultStyle = (change: number) => {
     const isIncrease = change >= 0;
     return {
-      color: isIncrease ? "#0dba85" : "#a01e1e", // Green for increase, Red for decrease
+      color: isIncrease ? "#0dba85" : "#a01e1e",
       icon: isIncrease ? TrendingUp : TrendingDown,
     };
   };
 
   return (
-    <div className="flex items-center gap-0">
+    <div className="flex items-center">
       {items.map((item, index) => {
-        const { color, icon: Icon } = getChangeStyle(item.change);
+        const defaultStyle = getDefaultStyle(item.change);
+        const Icon = item.icon || defaultStyle.icon;
+        const color = item.color || defaultStyle.color;
         const isLast = index === items.length - 1;
+        const isFirst = index === 0;
 
         return (
           <div key={index} className="flex items-center">
-            {/* Matrix Card */}
-            <div className="flex flex-col items-start pl-0 pr-3.5 py-2.5 rounded-[10px] w-[162px]">
-              <div className="flex flex-col gap-2 items-start w-full">
-                {/* Value and Change Row */}
+            <div
+              className={`flex flex-col items-start py-[10px] rounded-[10px] w-[162px] ${
+                isFirst ? "pl-0 pr-[14px]" : "px-[14px]"
+              }`}
+            >
+              <div className="flex flex-col gap-[8px] items-start w-full">
                 <div className="flex gap-[19px] items-center w-full">
-                  <p className="font-semibold leading-8 text-2xl text-[#364440] whitespace-nowrap">
+                  <p className="font-semibold leading-[32px] text-[24px] text-[#364440] whitespace-nowrap">
                     {formatValue(item.value)}
                   </p>
-                  <div className="flex gap-0.5 items-center">
+                  <div className="flex gap-[3px] items-center">
                     <div
-                      className="rounded-md size-5 flex items-center justify-center"
+                      className="rounded-[6px] size-[20px] flex items-center justify-center"
                       style={{ backgroundColor: color }}
                     >
-                      <Icon className="size-3.5 text-white" />
+                      <Icon className="size-[14px] text-white" />
                     </div>
                     <p
-                      className="font-medium leading-8 text-sm whitespace-nowrap"
+                      className="font-medium leading-[32px] text-[14px] whitespace-nowrap"
                       style={{ color }}
                     >
                       {formatChange(item.change)}
                     </p>
                   </div>
                 </div>
-                {/* Label */}
-                <p className="font-medium leading-5 text-sm text-[#868f8b] w-full">
+                <p className="font-medium leading-[20px] text-[14px] text-[#868f8b] w-full">
                   {item.label}
                 </p>
               </div>
             </div>
 
-            {/* Divider */}
             {!isLast && (
-              <div className="h-9 w-px bg-[#aac4bc] mx-2.5 flex-shrink-0"></div>
+              <div className="h-[36px] w-px bg-[#aac4bc] mx-[9px] flex-shrink-0"></div>
             )}
           </div>
         );
