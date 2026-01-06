@@ -1,6 +1,7 @@
 import { ChevronRight } from "lucide-react";
 import { useState } from "react";
 import GalleryUploadZone from "./components/GalleryUploadZone";
+import ViewGalleryModal from "./modals/ViewGalleryModal";
 
 type GalleryCategory = "Campus" | "Hostel" | "Labs" | "Events";
 
@@ -8,6 +9,7 @@ const categories: GalleryCategory[] = ["Campus", "Hostel", "Labs", "Events"];
 
 export default function Gallery() {
     const [activeCategory, setActiveCategory] = useState<GalleryCategory>("Campus");
+    const [isGalleryModalOpen, setIsGalleryModalOpen] = useState(false);
 
     return (
         <div className="space-y-10 w-full pb-6">
@@ -41,6 +43,7 @@ export default function Gallery() {
 
                 <button
                     type="button"
+                    onClick={() => setIsGalleryModalOpen(true)}
                     className="flex items-center justify-center gap-2 w-full py-2 text-gray-400 hover:text-gray-600 transition-colors group"
                 >
                     <span className="text-sm font-medium">View Gallery</span>
@@ -58,6 +61,12 @@ export default function Gallery() {
                     description="Up to 10 images • JPG, PNG up to 5MB each"
                 />
             </div>
+
+            {/* Gallery Modal */}
+            <ViewGalleryModal
+                isOpen={isGalleryModalOpen}
+                onClose={() => setIsGalleryModalOpen(false)}
+            />
         </div>
     );
 }

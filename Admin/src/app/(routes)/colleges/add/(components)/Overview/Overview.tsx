@@ -121,18 +121,6 @@ export default function Overview() {
                     </div>
                 </div>
             </div>
-
-            {/* Popular Courses */}
-            <div className="space-y-3">
-                <h3 className="text-sm font-medium text-gray-700">Popular Courses</h3>
-                <button
-                    type="button"
-                    className="flex items-center gap-2 h-10 px-4 rounded-lg border border-black/10 bg-white/70 text-gray-500 hover:bg-gray-50 transition-colors"
-                >
-                    <Plus className="w-4 h-4" />
-                    <span className="text-sm">Add Courses</span>
-                </button>
-            </div>
         </div>
     );
 }
