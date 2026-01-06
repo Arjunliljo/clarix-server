@@ -43,7 +43,7 @@ const items = [
 
 export default function ReviewsPage() {
   return (
-    <div>
+    <div className="flex flex-col gap-6 ">
       <AdminHeader />
       <SectionHeading
         title="Student Reviews"

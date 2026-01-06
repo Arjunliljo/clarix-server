@@ -59,7 +59,7 @@ const items = [
 
 export default function DashboardScreen() {
   return (
-    <div>
+    <div className="flex flex-col gap-6">
       <AdminHeader />
       <SectionHeading
         title="Dashboard"
