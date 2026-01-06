@@ -53,7 +53,7 @@ export function SectionMatrix({ items }: SectionMatrixProps) {
             >
               <div className="flex flex-col gap-1.5 items-start w-full">
                 <div className="flex gap-3 items-center w-full">
-                  <p className="font-semibold leading-6 text-lg text-[#364440] whitespace-nowrap">
+                  <p className="font-semibold leading-6 text-[24px] text-[#364440] whitespace-nowrap">
                     {formatValue(item.value)}
                   </p>
                   <div className="flex gap-1 items-center">

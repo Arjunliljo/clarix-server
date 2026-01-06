@@ -5,7 +5,7 @@ interface SectionHeadingProps {
 
 export function SectionHeading({ title, description }: SectionHeadingProps) {
   return (
-    <div className="flex flex-col gap-2 items-start my-4">
+    <div className="flex flex-col gap-2 items-start">
       <h1 className="font-semibold leading-6 text-[24px] text-[#364440]">
         {title}
       </h1>

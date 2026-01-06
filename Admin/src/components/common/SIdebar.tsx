@@ -39,25 +39,25 @@ export function Sidebar() {
   return (
     <aside
       className={`relative bg-[#1C1D1D] flex flex-col h-full transition-all duration-300 ${
-        isCollapsed ? "w-16" : "w-64"
+        isCollapsed ? "w-16" : "w-60"
       }`}
     >
-      <div
+{    !isCollapsed &&  <div
         className={`h-16 flex items-center transition-all duration-300 ${
-          isCollapsed ? "justify-center px-0" : "px-4"
+          isCollapsed ? "justify-center px-0" : "px-2"
         }`}
       >
         {!isCollapsed && (
           <div className="flex flex-col mb-2">
-            <Image src="/assets/Logo.png" alt="logo" width={100} height={100} />
+            <Image src="/assets/Logo.png" alt="logo" width={120} height={120} />
           </div>
         )}
-      </div>
+      </div>}
 
-      <nav className="flex-1">
+      <nav className="flex-1 mt-4">
         <div
           className={`flex flex-col gap-2 transition-all duration-300 ${
-            isCollapsed ? "px-2" : "px-4"
+            isCollapsed ? "pl-0 pr-2" : "pl-2 pr-4"
           }`}
         >
           {routes.map((item) => {
@@ -89,11 +89,7 @@ export function Sidebar() {
                 </div>
                 {!isCollapsed && (
                   <span
-                    className={`text-sm leading-5 whitespace-nowrap ${
-                      active
-                        ? "text-white font-normal"
-                        : "text-white font-medium"
-                    }`}
+                    className={`text-sm font-thin leading-5 whitespace-nowrap text-white font-normal`}
                   >
                     {item.label}
                   </span>
