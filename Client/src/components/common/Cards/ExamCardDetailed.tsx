@@ -6,9 +6,11 @@ import {
   ArrowRightIcon,
   VerifyIcon,
   BuildingTwoIcon,
-  BookmarkIcon,
 } from "@/components/common/Icons";
 import { Badge } from "@/components/common/badge";
+import { Heart } from "lucide-react";
+
+
 
 export interface ExamCardDetailedProps {
   id?: number;
@@ -21,6 +23,7 @@ export interface ExamCardDetailedProps {
   examDate?: string;
   resultsDate?: string;
   description?: string;
+  logo?: string;
   isBookmarked?: boolean;
   onViewDetails?: () => void;
   onApplicationProcess?: () => void;
@@ -41,6 +44,7 @@ export default function ExamCardDetailed({
   examDate = "3 jun 2025",
   resultsDate = "31May 2025",
   description = "JEE Main is the national level undergraduate engineering entrance exam. This exam is acceptable for the admission in various B.Tech/B.E Programs.",
+  logo,
   isBookmarked = false,
   onViewDetails,
   onApplicationProcess,
@@ -64,7 +68,7 @@ export default function ExamCardDetailed({
   const currentStatus = statusConfig[status];
 
   return (
-    <div className="bg-white border-[0.5px] border-[#f2f2f2] min-h-[336px] overflow-hidden relative rounded-[20px] shadow-[0px_6px_32.4px_0px_rgba(0,0,0,0.05)] w-full p-6 flex flex-col">
+    <div className="bg-white border-[0.5px] border-[#f2f2f2] min-h-[336px] overflow-hidden relative rounded-[20px] shadow-[0px_6px_32.4px_0px_rgba(0,0,0,0.05)] w-full p-4 sm:p-6 flex flex-col">
       {/* Main Content Area */}
       <div className="flex flex-col lg:flex-row gap-4 flex-1">
         {/* Left Section */}
@@ -73,7 +77,11 @@ export default function ExamCardDetailed({
           <div className="flex items-start gap-2">
             <div className="shrink-0 w-[60px] h-[60px] rounded-[12px] bg-white border-[0.462px] border-[#f2f2f2] flex items-center justify-center p-[4.615px]">
               <div className="w-[46px] h-[46px] rounded-[8px] bg-[#faf9f6] border-[0.462px] border-[#f2f2f2] flex items-center justify-center overflow-hidden">
-                <div className="w-[46px] h-[46px] rounded-[8px] bg-gradient-to-br from-[#513392] to-[#6a46c0]"></div>
+                <img
+                  src={"/images/examlo.png"}
+                  alt={title}
+                  className="w-[46px] h-[46px] rounded-[8px] object-cover"
+                />
               </div>
             </div>
             <div className="flex-1 flex flex-col gap-2 min-w-0">
@@ -83,6 +91,19 @@ export default function ExamCardDetailed({
               <p className="font-helvetica text-[11px] sm:text-[12px] leading-[14px] text-[#767e92] tracking-[-0.24px] break-words">
                 {subtitle}
               </p>
+            </div>
+            {/* Mobile Status Badge and Bookmark */}
+            <div className="flex lg:hidden flex-col items-end gap-2 shrink-0">
+              <button
+                onClick={onBookmark}
+                className="bg-white border-[0.5px] border-[#767e92] flex items-center justify-center p-[4.47px] rounded-[27.94px] hover:bg-[#f6f7ff] transition-colors shrink-0"
+                aria-label={isBookmarked ? "Remove bookmark" : "Add bookmark"}
+              >
+                <Heart strokeWidth={1} size={16} />
+              </button>
+              <Badge className={`${currentStatus.className} text-[10px] px-2 py-0.5 whitespace-nowrap`}>
+                {currentStatus.label}
+              </Badge>
             </div>
           </div>
 
@@ -121,7 +142,7 @@ export default function ExamCardDetailed({
         {/* Right Side: Badge/Bookmark and Dates Section */}
         <div className="w-full lg:w-[112px] shrink-0 flex flex-col gap-4">
           {/* Status Badge and Bookmark */}
-          <div className="flex items-center justify-end gap-3">
+          <div className="hidden lg:flex items-center justify-end gap-3">
             <Badge className={currentStatus.className}>
               {currentStatus.label}
             </Badge>
@@ -130,19 +151,13 @@ export default function ExamCardDetailed({
               className="bg-white border-[0.5px] border-[#767e92] flex items-center justify-center p-[4.47px] rounded-[27.94px] hover:bg-[#f6f7ff] transition-colors shrink-0"
               aria-label={isBookmarked ? "Remove bookmark" : "Add bookmark"}
             >
-              <BookmarkIcon
-                width={13.411}
-                height={13.411}
-                fill={isBookmarked ? "#513392" : "none"}
-                className={isBookmarked ? "" : "stroke-[#767e92]"}
-                filled={isBookmarked}
-              />
+              <Heart strokeWidth={1} size={16} />
             </button>
           </div>
 
           {/* Dates Section */}
           <div className="bg-[#f6f7ff] p-[10px] rounded-[10px]">
-            <div className="flex flex-row lg:flex-col gap-[12px] lg:gap-[14px] justify-between lg:justify-start">
+            <div className="flex flex-row lg:flex-col flex-wrap gap-[12px] lg:gap-[14px] justify-between lg:justify-start">
               <div className="flex flex-col gap-[4px] lg:gap-[6px]">
                 <p className="font-helvetica text-[10px] sm:text-[11px] leading-[14px] text-[#767e92] tracking-[-0.24px] whitespace-nowrap">
                   Registration
@@ -177,7 +192,7 @@ export default function ExamCardDetailed({
 
       {/* Action Buttons */}
       <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-[23px] justify-between">
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap items-center gap-0 md:gap-2">
           <button
             onClick={onApplicationProcess}
             className="font-helvetica text-[10px] sm:text-[11px] leading-[16px] text-[#513392] px-2 py-1.5 tracking-[-0.24px] hover:bg-[#f6f7ff] transition-colors whitespace-nowrap cursor-pointer"

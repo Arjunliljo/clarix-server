@@ -9,6 +9,7 @@ import {
 } from "@/components/common/Icons";
 import { Badge } from "@/components/common/badge";
 import ApplyNowModal from "@/components/common/ApplyNowModal";
+import { Heart } from "lucide-react";
 
 export interface ScholarshipCardDetailedProps {
   id?: number;
@@ -58,27 +59,7 @@ export default function ScholarshipCardDetailed({
 
   return (
     <div className="bg-white border-[0.5px] border-[#f2f2f2] min-h-[330px] overflow-hidden relative rounded-[20px] shadow-[0px_6px_32.4px_0px_rgba(0,0,0,0.05)] w-full p-6 flex flex-col">
-      {/* Status Badge and Bookmark */}
-      <div className="flex items-center justify-end gap-3 mb-4">
-        <div className="flex items-center gap-3">
-          <Badge className={currentStatus.className}>
-            {daysLeft} days left
-          </Badge>
-          <button
-            onClick={onBookmark}
-            className="bg-white border-[0.5px] border-[#767e92] flex items-center justify-center p-[4.47px] rounded-[27.94px] hover:bg-[#f6f7ff] transition-colors shrink-0"
-            aria-label={isBookmarked ? "Remove bookmark" : "Add bookmark"}
-          >
-            <BookmarkIcon
-              width={13.411}
-              height={13.411}
-              fill={isBookmarked ? "#513392" : "none"}
-              className={isBookmarked ? "" : "stroke-[#767e92]"}
-              filled={isBookmarked}
-            />
-          </button>
-        </div>
-      </div>
+
 
       {/* Main Content */}
       <div className="flex flex-col gap-5 flex-1">
@@ -88,12 +69,28 @@ export default function ScholarshipCardDetailed({
             <h3 className="font-helvetica font-medium leading-[28px] text-[#162447] text-[18px] sm:text-[20px] tracking-[-0.4px] flex-1 break-words">
               {title}
             </h3>
+            <div className="flex flex-col-reverse md:flex-row items-end md:items-center gap-3 shrink-0 ">
+              <Badge className={currentStatus.className}>
+                {daysLeft} days left
+              </Badge>
+              <button
+                onClick={onBookmark}
+                className="bg-white border-[0.5px] border-[#767e92] flex items-center justify-center p-[4.47px] rounded-[27.94px] hover:bg-[#f6f7ff] transition-colors shrink-0"
+                aria-label={isBookmarked ? "Remove bookmark" : "Add bookmark"}
+              >
+                <Heart
+                  size={18}
+                  fill={isBookmarked ? "#513392" : "none"}
+                  className={isBookmarked ? "" : "stroke-[#767e92]"}
+                />
+              </button>
+            </div>
           </div>
           <div className="flex flex-wrap gap-3 items-center">
             {badges.map((badge, index) => (
               <Badge
                 key={index}
-                className="bg-[#f6f7ff] text-[#513392] border-0 px-4 py-[10px] rounded-[30px]"
+                className="bg-[#f6f7ff]! text-[#513392]! border-0 px-4 py-[10px] rounded-[30px]"
               >
                 {badge}
               </Badge>

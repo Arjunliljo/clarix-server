@@ -32,12 +32,16 @@ export default function JobsList({
   return (
     <div className="flex flex-col gap-[60px]">
       {/* Header */}
-      <h1 className="font-helvetica font-medium leading-[48px] text-[#162447] text-[40px] sm:text-[48px] tracking-[-0.96px] max-w-[629px]">
-        Find Real Jobs & Internships That Kickstart Your Career #1
-      </h1>
-
+      <div className="flex flex-col gap-[16px]">
+        <h1 className="font-helvetica font-medium leading-[32px] md:leading-[48px] text-[#162447] text-[24px] md:text-[42px] tracking-[-0.96px] max-w-[629px]">
+          Find Real Jobs & Internships That Kickstart Your Career #1
+        </h1>
+        <p className="text-[12px] md:text-[16px] leading-[20px] text-[#767e92]">
+          Discover 500+ undergraduate, postgraduate, diploma and certification programs across Engineering, Medical, Management, Arts, Commerce, Law, IT, Design, Science and more.
+        </p>
+      </div>
       {/* Jobs List */}
-      <div className="flex flex-col gap-5">
+      <div className="flex flex-col gap-3 md:gap-5">
         {jobs.map((job) => (
           <JobCard
             key={job.id}
