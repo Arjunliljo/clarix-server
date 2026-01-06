@@ -14,6 +14,7 @@ import Placement from "./(components)/placement/Placement";
 import CampusLife from "./(components)/CampusLife/CampusLife";
 import Gallery from "./(components)/Gallery/Gallery";
 import FAQ from "./(components)/FAQ/Faq";
+import FormActionFooter from "./(components)/common/FormActionFooter";
 
 export default function AddCollegePage() {
   const router = useRouter();
@@ -38,7 +39,7 @@ export default function AddCollegePage() {
         <AddSidebar activeTab={activeTab} setActiveTab={setActiveTab} />
 
         {/* right section */}
-        <div className="flex-1 p-6 flex">
+        <div className="flex-1 p-6 flex flex-col">
           {activeTab === "Basic Information" && <BasicInfo />}
           {activeTab === "Overview" && <Overview />}
           {activeTab === "Courses & Programs" && <Course />}
@@ -48,8 +49,11 @@ export default function AddCollegePage() {
           {activeTab === "Campus Life" && <CampusLife />}
           {activeTab === "Gallery" && <Gallery />}
           {activeTab === "FAQs" && <FAQ />}
+          
         </div>
       </div>
+
+        
     </div>
   )
 }
