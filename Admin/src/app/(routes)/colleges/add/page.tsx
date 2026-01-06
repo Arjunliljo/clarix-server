@@ -38,7 +38,7 @@ export default function AddCollegePage() {
         <AddSidebar activeTab={activeTab} setActiveTab={setActiveTab} />
 
         {/* right section */}
-        <div className="flex-1 p-6 flex min-h-0">
+        <div className="flex-1 p-6 flex">
           {activeTab === "Basic Information" && <BasicInfo />}
           {activeTab === "Overview" && <Overview />}
           {activeTab === "Courses & Programs" && <Course />}
