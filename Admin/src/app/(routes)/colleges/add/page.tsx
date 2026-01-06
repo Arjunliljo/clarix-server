@@ -3,7 +3,7 @@
 import { SectionHeading } from "@/src/components/ui/SectionHeading";
 import { ChevronLeft } from "lucide-react";
 import { useRouter } from "next/navigation";
-import AddSidebar from "./(components)/AddSidebar";
+import AddSidebar from "./(components)/common/AddSidebar";
 import { useState } from "react";
 import BasicInfo from "./(components)/BasicInfo/BasicInfo";
 import Overview from "./(components)/Overview/Overview";
@@ -16,9 +16,41 @@ import Gallery from "./(components)/Gallery/Gallery";
 import FAQ from "./(components)/FAQ/Faq";
 import FormActionFooter from "./(components)/common/FormActionFooter";
 
+const tabs = [
+  "Basic Information",
+  "Overview",
+  "Courses & Programs",
+  "Admissions & Exams",
+  "Fees & Scholarships",
+  "Placements",
+  "Campus Life",
+  "Gallery",
+  "FAQs",
+];
+
 export default function AddCollegePage() {
   const router = useRouter();
   const [activeTab, setActiveTab] = useState("Basic Information");
+
+  const currentTabIndex = tabs.indexOf(activeTab);
+  const isFirstTab = currentTabIndex === 0;
+  const isLastTab = currentTabIndex === tabs.length - 1;
+
+  const handleNext = () => {
+    if (!isLastTab) {
+      setActiveTab(tabs[currentTabIndex + 1]);
+    } else {
+      // Handle submit logic here
+      console.log("Form submitted!");
+    }
+  };
+
+  const handleBack = () => {
+    if (!isFirstTab) {
+      setActiveTab(tabs[currentTabIndex - 1]);
+    }
+  };
+
   return (
     <div className="flex flex-col h-full gap-6 ">
       <div className="flex items-start px-1">
@@ -55,12 +87,15 @@ export default function AddCollegePage() {
 
           {/* Sticky footer */}
           <div className="sticky bottom-0 border-t border-black/10 px-6 bg-white shrink-0">
-            <FormActionFooter />
+            <FormActionFooter
+              onBack={handleBack}
+              onNext={handleNext}
+              isFirstTab={isFirstTab}
+              isLastTab={isLastTab}
+            />
           </div>
         </div>
       </div>
-
-
     </div>
-  )
+  );
 }
