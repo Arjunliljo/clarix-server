@@ -5,12 +5,21 @@ import { ChevronLeft } from "lucide-react";
 import { useRouter } from "next/navigation";
 import AddSidebar from "./(components)/AddSidebar";
 import { useState } from "react";
+import BasicInfo from "./(components)/BasicInfo/BasicInfo";
+import Overview from "./(components)/Overview/Overview";
+import Course from "./(components)/Course/Course";
+import Admission from "./(components)/Admission/Admission";
+import Fee from "./(components)/Fee/Fee";
+import Placement from "./(components)/placement/Placement";
+import CampusLife from "./(components)/CampusLife/CampusLife";
+import Gallery from "./(components)/Gallery/Gallery";
+import FAQ from "./(components)/FAQ/Faq";
 
 export default function AddCollegePage() {
   const router = useRouter();
   const [activeTab, setActiveTab] = useState("Basic Information");
   return (
-    <div className="flex flex-col h-full gap-6">
+    <div className="flex flex-col h-full gap-6 ">
       <div className="flex items-start px-1">
         <div
           className="flex items-center justify-start mb-1 cursor-pointer w-8 h-8 rounded-full hover:bg-gray-100"
@@ -25,15 +34,22 @@ export default function AddCollegePage() {
         />
       </div>
 
-      <div className="flex flex-1 rounded-xl border border-black/10">
+      <div className="flex flex-1 rounded-xl border border-black/10 bg-white">
         <AddSidebar activeTab={activeTab} setActiveTab={setActiveTab} />
 
+        {/* right section */}
         <div className="flex-1 p-6 flex min-h-0">
-          <div className="flex-1 border border-dashed rounded-lg flex items-center justify-center text-gray-400">
-            Right section content area
-          </div>
+          {activeTab === "Basic Information" && <BasicInfo />}
+          {activeTab === "Overview" && <Overview />}
+          {activeTab === "Courses & Programs" && <Course />}
+          {activeTab === "Admissions & Exams" && <Admission />}
+          {activeTab === "Fees & Scholarships" && <Fee />}
+          {activeTab === "Placements" && <Placement />}
+          {activeTab === "Campus Life" && <CampusLife />}
+          {activeTab === "Gallery" && <Gallery />}
+          {activeTab === "FAQs" && <FAQ />}
         </div>
       </div>
     </div>
-  );
+  )
 }

@@ -8,7 +8,6 @@ import {
     Briefcase,
     Building2,
     Images,
-    MessageCircle,
     HelpCircle,
   } from "lucide-react";
 const sidebarItems = [
@@ -20,7 +19,6 @@ const sidebarItems = [
     { label: "Placements", icon: Briefcase },
     { label: "Campus Life", icon: Building2 },
     { label: "Gallery", icon: Images },
-    { label: "Student Reviews", icon: MessageCircle },
     { label: "FAQs", icon: HelpCircle },
   ];
 
