@@ -108,7 +108,7 @@ export default function CollegesOfferingSection() {
         {/* Filters and Cards */}
         <div>
           {/* Filters */}
-          <div className="mb-8 flex flex-nowrap gap-3 overflow-x-auto sm:flex-wrap sm:overflow-x-visible">
+          <div className="mb-8 flex flex-nowrap gap-3 overflow-x-auto scrollbar-hide sm:flex-wrap sm:overflow-x-visible">
             <button className="flex items-center gap-2 whitespace-nowrap rounded-full bg-[#513392] px-4 py-2 text-sm font-medium text-white shadow-sm">
               <MedalIcon width={16} height={16} fill="white" />
               <span>By Reviews</span>

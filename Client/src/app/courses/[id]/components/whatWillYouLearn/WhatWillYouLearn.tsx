@@ -1,4 +1,5 @@
 import ContentWrapper from "@/components/Ui/ContentWrapper";
+import { TagIcon } from "@/components/common/Icons";
 
 const learningItems = [
   {
@@ -39,25 +40,7 @@ const learningItems = [
   },
 ];
 
-// Checkmark Icon Component
-const CheckmarkIcon = () => (
-  <svg
-    width="21"
-    height="21"
-    viewBox="0 0 21 21"
-    fill="none"
-    xmlns="http://www.w3.org/2000/svg"
-    className="shrink-0"
-  >
-    <path
-      d="M17.5 5.25L8.75 14L4.375 9.625"
-      stroke="#513392"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    />
-  </svg>
-);
+
 
 export default function WhatWillYouLearn() {
   return (
@@ -79,7 +62,7 @@ export default function WhatWillYouLearn() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-[120px]">
             <div className="flex gap-[10px] items-start">
               <div className="shrink-0 mt-1">
-                <CheckmarkIcon />
+                <TagIcon />
               </div>
               <div className="flex flex-col gap-[18px]">
                 <h3 className="font-helvetica font-medium leading-[28px] text-[#162447] text-[20px] tracking-[-0.4px]">
@@ -92,7 +75,7 @@ export default function WhatWillYouLearn() {
             </div>
             <div className="flex gap-[10px] items-start">
               <div className="shrink-0 mt-1">
-                <CheckmarkIcon />
+                <TagIcon />
               </div>
               <div className="flex flex-col gap-[18px]">
                 <h3 className="font-helvetica font-medium leading-[28px] text-[#162447] text-[20px] tracking-[-0.4px]">
@@ -109,7 +92,7 @@ export default function WhatWillYouLearn() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-[120px]">
             <div className="flex gap-[10px] items-start">
               <div className="shrink-0 mt-1">
-                <CheckmarkIcon />
+                <TagIcon />
               </div>
               <div className="flex flex-col gap-[18px]">
                 <h3 className="font-helvetica font-medium leading-[28px] text-[#162447] text-[20px] tracking-[-0.4px]">
@@ -122,7 +105,7 @@ export default function WhatWillYouLearn() {
             </div>
             <div className="flex gap-[10px] items-start">
               <div className="shrink-0 mt-1">
-                <CheckmarkIcon />
+                <TagIcon />
               </div>
               <div className="flex flex-col gap-[18px]">
                 <h3 className="font-helvetica font-medium leading-[28px] text-[#162447] text-[20px] tracking-[-0.4px]">
@@ -139,7 +122,7 @@ export default function WhatWillYouLearn() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-[120px]">
             <div className="flex gap-[10px] items-start">
               <div className="shrink-0 mt-1">
-                <CheckmarkIcon />
+                <TagIcon />
               </div>
               <div className="flex flex-col gap-[18px]">
                 <h3 className="font-helvetica font-medium leading-[28px] text-[#162447] text-[20px] tracking-[-0.4px]">
@@ -152,7 +135,7 @@ export default function WhatWillYouLearn() {
             </div>
             <div className="flex gap-[10px] items-start">
               <div className="shrink-0 mt-1">
-                <CheckmarkIcon />
+                <TagIcon />
               </div>
               <div className="flex flex-col gap-[18px]">
                 <h3 className="font-helvetica font-medium leading-[28px] text-[#162447] text-[20px] tracking-[-0.4px]">

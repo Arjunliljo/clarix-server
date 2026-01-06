@@ -158,3 +158,33 @@ export type { HeadphoneIconProps } from "./HeadphoneIcon";
 
 export { default as LogoutIcon } from "./LogoutIcon";
 export type { LogoutIconProps } from "./LogoutIcon";
+
+export { default as DownloadIcon } from "./DownloadIcon";
+export type { DownloadIconProps } from "./DownloadIcon";
+
+export { default as DescriptionIcon } from "./DescriptionIcon";
+export type { DescriptionIconProps } from "./DescriptionIcon";
+
+export { default as HighlightsIcon } from "./HighlightsIcon";
+export type { HighlightsIconProps } from "./HighlightsIcon";
+
+export { default as KeyTakeawaysIcon } from "./KeyTakeawaysIcon";
+export type { KeyTakeawaysIconProps } from "./KeyTakeawaysIcon";
+
+export { default as SyllabusIcon } from "./SyllabusIcon";
+export type { SyllabusIconProps } from "./SyllabusIcon";
+
+export { default as CareerPathsIcon } from "./CareerPathsIcon";
+export type { CareerPathsIconProps } from "./CareerPathsIcon";
+
+export { default as CollegesIcon } from "./CollegesIcon";
+export type { CollegesIconProps } from "./CollegesIcon";
+
+export { default as ReviewsIcon } from "./ReviewsIcon";
+export type { ReviewsIconProps } from "./ReviewsIcon";
+
+export { default as FAQIcon } from "./FAQIcon";
+export type { FAQIconProps } from "./FAQIcon";
+
+export { default as TagIcon } from "./TagIcon";
+export type { TagIconProps } from "./TagIcon";
