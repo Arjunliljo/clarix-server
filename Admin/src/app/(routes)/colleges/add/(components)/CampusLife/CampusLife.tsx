@@ -3,6 +3,7 @@ import { Input } from "@/src/components/ui/input";
 import { Select } from "@/src/components/ui/Selector";
 import { ChevronRight, FileText } from "lucide-react";
 import { useState } from "react";
+import { ViewCampusLifeDrawer } from "./modals/ViewCampusLifeDrawer";
 
 const facilityOptions = [
     { label: "Library", value: "library" },
@@ -23,6 +24,7 @@ export default function CampusLife() {
     const [facilities, setFacilities] = useState("");
     const [clubs, setClubs] = useState("");
     const [selectedFile, setSelectedFile] = useState<string | null>(null);
+    const [isDrawerOpen, setIsDrawerOpen] = useState(false);
 
     return (
         <div className="space-y-6 w-full pb-6">
@@ -105,11 +107,17 @@ export default function CampusLife() {
 
             <button
                 type="button"
+                onClick={() => setIsDrawerOpen(true)}
                 className="flex items-center justify-center gap-2 w-full py-4 text-gray-600 hover:text-gray-900 transition-colors group"
             >
                 <span className="text-sm font-semibold">View Added Campus Life</span>
                 <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
             </button>
+
+            <ViewCampusLifeDrawer
+                open={isDrawerOpen}
+                onOpenChange={setIsDrawerOpen}
+            />
         </div>
     );
 }
