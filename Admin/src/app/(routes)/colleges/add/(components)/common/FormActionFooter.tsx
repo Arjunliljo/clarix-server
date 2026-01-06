@@ -2,7 +2,7 @@ import { ArrowLeft, ArrowRight, Save } from "lucide-react";
 
 export default function FormActionFooter() {
     return (
-        <div className="flex items-center justify-between pt-6 bg-white">
+        <div className="flex items-center justify-between bg-white py-4">
             <button className="flex items-center gap-2 text-gray-700 hover:text-black">
                 <ArrowLeft className="w-4 h-4" />
                 <span className="text-sm font-medium">Back</span>

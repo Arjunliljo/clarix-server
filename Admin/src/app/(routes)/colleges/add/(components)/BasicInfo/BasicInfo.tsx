@@ -10,7 +10,7 @@ import {
 } from "lucide-react";
 import { UploadProgress } from "./(components)/UploadSection";
 import { useRef } from "react";
-import FormActionFooter from "../common/FormActionFooter";
+
 
 export default function BasicInfo() {
   const logoInputRef = useRef<HTMLInputElement | null>(null);
@@ -74,11 +74,11 @@ export default function BasicInfo() {
           </FormField>
         </div>
         <div className="w-1/2">
-          <FormField label="State" name="state">
+          <FormField label="City" name="city">
             <Select
               value=""
               onValueChange={() => { }}
-              placeholder="Select State"
+              placeholder="Select City"
               options={[
                 { label: "Kerala", value: "kerala" },
                 { label: "Karnataka", value: "karnataka" },
@@ -91,82 +91,44 @@ export default function BasicInfo() {
       </div>
       <div className="flex w-full gap-4">
         <div className="w-1/2">
-          <FormField label="State" name="state">
+          <FormField label="College Type" name="collegeType">
             <Select
               value=""
               onValueChange={() => { }}
-              placeholder="Select State"
+              placeholder="Select College Type"
               options={[
-                { label: "Kerala", value: "kerala" },
-                { label: "Karnataka", value: "karnataka" },
-                { label: "Tamil Nadu", value: "tamil-nadu" },
-                { label: "Telangana", value: "telangana" },
+                { label: "Public", value: "public" },
+                { label: "Private", value: "private" },
               ]}
             />
           </FormField>
         </div>
         <div className="w-1/2">
-          <FormField label="State" name="state">
-            <Select
-              value=""
-              onValueChange={() => { }}
-              placeholder="Select State"
-              options={[
-                { label: "Kerala", value: "kerala" },
-                { label: "Karnataka", value: "karnataka" },
-                { label: "Tamil Nadu", value: "tamil-nadu" },
-                { label: "Telangana", value: "telangana" },
-              ]}
+          <FormField label="Established Year" name="establishedYear">
+            <Input
+              id="establishedYear"
+              name="establishedYear"
+              type="number"
+              value={""}
+              placeholder="Eg: 2000"
+              onChange={() => { }}
+              required={true}
+              disabled={false}
+              className="h-10 rounded-lg border border-black/10 bg-white/70 placeholder:text-gray-400 focus-visible:ring-0 focus-visible:ring-offset-0"
             />
           </FormField>
         </div>
       </div>
-      <div className="flex w-full gap-4">
-        <div className="w-1/2">
-          <FormField label="State" name="state">
-            <Select
-              value=""
-              onValueChange={() => { }}
-              placeholder="Select State"
-              options={[
-                { label: "Kerala", value: "kerala" },
-                { label: "Karnataka", value: "karnataka" },
-                { label: "Tamil Nadu", value: "tamil-nadu" },
-                { label: "Telangana", value: "telangana" },
-              ]}
-            />
-          </FormField>
-        </div>
-        <div className="w-1/2">
-          <FormField label="State" name="state">
-            <Select
-              value=""
-              onValueChange={() => { }}
-              placeholder="Select State"
-              options={[
-                { label: "Kerala", value: "kerala" },
-                { label: "Karnataka", value: "karnataka" },
-                { label: "Tamil Nadu", value: "tamil-nadu" },
-                { label: "Telangana", value: "telangana" },
-              ]}
-            />
-          </FormField>
-        </div>
-      </div>
-
       <div className="flex w-full gap-4">
         <div className="w-1/2">
           <FormField label="Accreditations & Rankings" name="accreditations">
             <Select
               value=""
               onValueChange={() => { }}
-              placeholder="Select State"
+              placeholder="Select Accreditation"
               options={[
-                { label: "A", value: "a" },
-                { label: "B", value: "b" },
-                { label: "C", value: "c" },
-                { label: "D", value: "d" },
-                { label: "E", value: "e" },
+                { label: "Nirf", value: "nirf" },
+                { label: "UGC", value: "ugc" },
               ]}
             />
           </FormField>
@@ -217,7 +179,6 @@ export default function BasicInfo() {
       />
 
       <UploadProgress />
-      <FormActionFooter />
     </div>
   );
 }

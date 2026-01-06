@@ -35,25 +35,32 @@ export default function AddCollegePage() {
         />
       </div>
 
-      <div className="flex flex-1 rounded-xl border border-black/10 bg-white">
+      <div className="flex flex-1 rounded-xl border border-black/10 bg-white overflow-hidden">
         <AddSidebar activeTab={activeTab} setActiveTab={setActiveTab} />
 
         {/* right section */}
-        <div className="flex-1 p-6 flex flex-col">
-          {activeTab === "Basic Information" && <BasicInfo />}
-          {activeTab === "Overview" && <Overview />}
-          {activeTab === "Courses & Programs" && <Course />}
-          {activeTab === "Admissions & Exams" && <Admission />}
-          {activeTab === "Fees & Scholarships" && <Fee />}
-          {activeTab === "Placements" && <Placement />}
-          {activeTab === "Campus Life" && <CampusLife />}
-          {activeTab === "Gallery" && <Gallery />}
-          {activeTab === "FAQs" && <FAQ />}
-          
+        <div className="flex-1 flex flex-col min-h-0 overflow-hidden">
+          {/* Scrollable content area */}
+          <div className="flex-1 p-6 overflow-y-auto">
+            {activeTab === "Basic Information" && <BasicInfo />}
+            {activeTab === "Overview" && <Overview />}
+            {activeTab === "Courses & Programs" && <Course />}
+            {activeTab === "Admissions & Exams" && <Admission />}
+            {activeTab === "Fees & Scholarships" && <Fee />}
+            {activeTab === "Placements" && <Placement />}
+            {activeTab === "Campus Life" && <CampusLife />}
+            {activeTab === "Gallery" && <Gallery />}
+            {activeTab === "FAQs" && <FAQ />}
+          </div>
+
+          {/* Sticky footer */}
+          <div className="sticky bottom-0 border-t border-black/10 px-6 bg-white shrink-0">
+            <FormActionFooter />
+          </div>
         </div>
       </div>
 
-        
+
     </div>
   )
 }
