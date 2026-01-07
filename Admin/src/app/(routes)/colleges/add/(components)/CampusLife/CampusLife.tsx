@@ -108,7 +108,7 @@ export default function CampusLife() {
             <button
                 type="button"
                 onClick={() => setIsDrawerOpen(true)}
-                className="flex items-center justify-center gap-2 w-full py-4 text-gray-600 hover:text-gray-900 transition-colors group"
+                className="flex items-center justify-center gap-2 w-full py-4 text-gray-600 hover:text-gray-900 transition-colors group cursor-pointer"
             >
                 <span className="text-sm font-semibold">View Added Campus Life</span>
                 <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />

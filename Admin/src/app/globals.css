@@ -1,16 +1,10 @@
 @import "tailwindcss";
-*{
+@plugin "tailwindcss-animate";
+
+* {
     box-sizing: border-box;
 }
 
-body{
+body {
     background-color: #1C1D1D;
 }
-
-
-
-
-
-
-
-
