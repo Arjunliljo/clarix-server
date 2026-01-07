@@ -2,6 +2,7 @@
 
 import { Pencil, Plus, Trash2 } from "lucide-react";
 import { useState } from "react";
+import AddCourseDrawer from "./modals/AddCourseDrawer";
 
 interface CourseData {
     id: string;
@@ -12,6 +13,7 @@ export default function Course() {
     const [courses, setCourses] = useState<CourseData[]>([
         { id: "1", name: "B.Tech in Electronics & Communication" }
     ]);
+    const [isDrawerOpen, setIsDrawerOpen] = useState(false);
 
     return (
         <div className="space-y-6 w-full pb-6">
@@ -40,11 +42,17 @@ export default function Course() {
 
             <button
                 type="button"
+                onClick={() => setIsDrawerOpen(true)}
                 className="w-full h-14 flex items-center justify-center gap-2 border-2 border-dashed border-emerald-500/20 rounded-2xl bg-white hover:bg-emerald-50/20 hover:border-emerald-500/40 transition-all group cursor-pointer"
             >
                 <Plus className="w-5 h-5 text-emerald-600/60 group-hover:scale-110 transition-transform" />
                 <span className="text-sm font-semibold text-gray-500">Add New Course</span>
             </button>
+
+            <AddCourseDrawer
+                isOpen={isDrawerOpen}
+                onClose={() => setIsDrawerOpen(false)}
+            />
         </div>
     );
 }
