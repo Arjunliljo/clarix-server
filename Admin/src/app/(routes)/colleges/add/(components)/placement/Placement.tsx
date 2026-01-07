@@ -3,10 +3,9 @@ import { FormField } from "@/src/components/ui/FormField";
 import { ChevronDown, ChevronRight, Plus } from "lucide-react";
 import PlacementTrendRow from "./components/PlacementTrendRow";
 import RecruiterRow from "./components/RecruiterRow";
-
-
-
-
+import { useState } from "react";
+import { ViewRecruitersDrawer } from "./modals/ViewRecruitersDrawer";
+import { AddRecruiterModal } from "./modals/AddRecruiterModal";
 
 const placementTrends = [
     { year: "YYYY", percentage: 66, package: "₹00.LPA" },
@@ -25,6 +24,8 @@ const recruiters = [
 ];
 
 export default function Placement() {
+    const [isDrawerOpen, setIsDrawerOpen] = useState(false);
+    const [isAddModalOpen, setIsAddModalOpen] = useState(false);
     return (
         <div className="space-y-8 w-full">
             {/* Year Placement Trends */}
@@ -40,13 +41,7 @@ export default function Placement() {
                         />
                     ))}
                 </div>
-                <button
-                    type="button"
-                    className="flex items-center justify-center gap-2 w-full py-2.5 text-gray-400 hover:text-gray-600 transition-colors"
-                >
-                    <span className="text-sm font-medium">View Added Recuiters</span>
-                    <ChevronDown className="w-4 h-4" />
-                </button>
+
             </div>
 
             {/* Package Statistics */}
@@ -85,10 +80,11 @@ export default function Placement() {
                 {/* Add New Review Button */}
                 <button
                     type="button"
-                    className="flex items-center justify-center gap-2 w-full py-3.5 text-gray-400 hover:text-emerald-500 hover:bg-emerald-50 transition-all border border-dashed border-black/10 rounded-xl mt-2 group"
+                    onClick={() => setIsAddModalOpen(true)}
+                    className="flex items-center justify-center gap-2 w-full py-3.5 text-gray-400 hover:text-emerald-500 hover:bg-emerald-50 transition-all border border-dashed border-black/10 rounded-xl mt-2 group cursor-pointer"
                 >
                     <Plus className="w-4 h-4 group-hover:scale-110 transition-transform" />
-                    <span className="text-sm font-medium">Add New Review</span>
+                    <span className="text-sm font-medium">Add New Recruiter</span>
                 </button>
             </div>
 
@@ -96,12 +92,23 @@ export default function Placement() {
             <div className="pt-2">
                 <button
                     type="button"
-                    className="flex items-center justify-center gap-2 w-full py-4 text-gray-500 hover:text-emerald-600 transition-all decoration-gray-300 group"
+                    onClick={() => setIsDrawerOpen(true)}
+                    className="flex items-center justify-center gap-2 w-full py-4 text-gray-500 hover:text-emerald-600 transition-all decoration-gray-300 group cursor-pointer"
                 >
                     <span className="text-sm font-semibold">View All Recruiters</span>
                     <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                 </button>
             </div>
+
+            <ViewRecruitersDrawer
+                open={isDrawerOpen}
+                onOpenChange={setIsDrawerOpen}
+            />
+
+            <AddRecruiterModal
+                isOpen={isAddModalOpen}
+                onClose={() => setIsAddModalOpen(false)}
+            />
         </div>
     );
 }
