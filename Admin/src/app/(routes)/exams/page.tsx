@@ -11,7 +11,7 @@ import {
 import { cn } from "@/lib/utils";
 import { dummyExamTableData } from "@/src/lib/dummyData";
 import { ExamData } from "./types/type";
-import { filterOptions, MatixItems } from "./constants/data";
+import { filterOptions, MatixItems } from "./data/data";
 
 const columns: Column<ExamData>[] = [
   {

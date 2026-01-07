@@ -4,6 +4,7 @@ import { useState } from "react";
 import { collegesDummyData } from "@/src/lib/dummyData";
 import { SearchAndFilterBar } from "./SearchAndFilterBar";
 import { CollegeListItem } from "./CollegeListItem";
+import { SectionContainer } from "@/src/components/ui/SectionContainer";
 
 export function CollegesList() {
   const [activeTab, setActiveTab] = useState<"Colleges" | "Courses">(
@@ -20,11 +21,10 @@ export function CollegesList() {
   };
 
   return (
-    <div className="bg-white border border-[#a6c3b9]/30 border-solid rounded-[18px] p-5 ">
+    <SectionContainer>
       <div className="flex flex-col gap-4">
         <SearchAndFilterBar activeTab={activeTab} onTabChange={setActiveTab} />
 
-        {/* Colleges List */}
         <div className="flex flex-col gap-2">
           {collegesDummyData.map((college, index) => (
             <CollegeListItem
@@ -37,6 +37,6 @@ export function CollegesList() {
           ))}
         </div>
       </div>
-    </div>
+    </SectionContainer>
   );
 }

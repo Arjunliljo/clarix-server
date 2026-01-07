@@ -10,7 +10,7 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { ScholarshipData } from "./types/type";
-import { MatrixItems } from "./constants/data";
+import { MatrixItems } from "./data/data";
 import { dummyscholarshipData } from "@/src/lib/dummyData";
 
 

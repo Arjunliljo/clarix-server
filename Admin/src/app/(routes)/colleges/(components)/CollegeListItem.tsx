@@ -1,25 +1,11 @@
 import { MapPin, MoreVertical } from "lucide-react";
 import { StatusBadge } from "./StatusBadge";
 import { CollegeStats } from "./CollegeStats";
+import { CollegeListItemProps } from "../types/type";
 
-export interface College {
-  id: string;
-  name: string;
-  location: string;
-  type: string;
-  status: string;
-  courses: number;
-  students: number;
-  rating: number;
-  image: string;
-}
 
-interface CollegeListItemProps {
-  college: College;
-  isSelected: boolean;
-  onToggleSelection: (id: string) => void;
-  showDivider: boolean;
-}
+
+
 
 export function CollegeListItem({
   college,
@@ -30,7 +16,6 @@ export function CollegeListItem({
   return (
     <div>
       <div className="flex items-center justify-between w-full py-2">
-        {/* Left Section: Checkbox, Image, Info */}
         <div className="flex gap-3 items-center flex-1">
           <input
             type="checkbox"
@@ -39,7 +24,6 @@ export function CollegeListItem({
             className="w-3.5 h-3.5 border-[0.5px] border-[#a6c3b9] border-solid rounded-[3px] cursor-pointer"
           />
           <div className="flex gap-3 items-center">
-            {/* College Image */}
             <div className="h-12 w-12 rounded-xl overflow-hidden bg-gray-200 flex-shrink-0">
               <img
                 src={college.image}
