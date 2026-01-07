@@ -127,6 +127,6 @@
 }
 
 body {
-    background-color: white;
-    color: var(--foreground);
+    background-color: #1c1d1d;
+    color: #AAC4BC;
 }

@@ -7,11 +7,14 @@ import { DataTable, Column } from "@/src/components/ui/DataTable";
 import { Filter } from "@/src/components/ui/Filter";
 import {
   Calendar as CalendarIcon,
+  PlusIcon,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { dummyExamTableData } from "@/src/lib/dummyData";
 import { ExamData } from "./types/type";
 import { filterOptions, MatixItems } from "./data/data";
+import { Button } from "@/src/components/ui/button";
+import { useRouter } from "next/navigation";
 
 const columns: Column<ExamData>[] = [
   {
@@ -66,14 +69,24 @@ const columns: Column<ExamData>[] = [
 ];
 
 export default function ExamsPage() {
+  const router = useRouter()
   return (
     <div className="flex flex-col gap-6">
       <AdminHeader />
-      <SectionHeading
-        title="Entrance Exams"
-        description="Manage entrance exams, eligibility criteria, and admission schedules"
-      />
+      <div className="flex justify-between">
+        <SectionHeading
+          title="Entrance Exams"
+          description="Manage entrance exams, eligibility criteria, and admission schedules"
+        />
+        <Button onClick={() => router.push("/exams/add")}>
+          <PlusIcon className="w-4 h-4" />
+          Add Exam
+        </Button>
+      </div>
       <SectionMatrix items={MatixItems} />
+
+
+
       <DataTable
         columns={columns}
         data={dummyExamTableData}
