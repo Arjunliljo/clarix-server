@@ -3,40 +3,65 @@
 import { AdminHeader } from "@/src/components/common/AdminHeader";
 import { SectionHeading } from "@/src/components/ui/SectionHeading";
 import { SectionMatrix } from "@/src/components/ui/SectionMatrix";
+import { DataTable, Column } from "@/src/components/ui/DataTable";
+import { Filter } from "@/src/components/ui/Filter";
 import {
-  FileText,
-  Users,
-  Calendar,
+  Calendar as CalendarIcon,
 } from "lucide-react";
+import { cn } from "@/lib/utils";
+import { dummyExamTableData } from "@/src/lib/dummyData";
+import { ExamData } from "./types/type";
+import { filterOptions, MatixItems } from "./constants/data";
 
-const items = [
+const columns: Column<ExamData>[] = [
   {
-    value: 245,
-    label: "Total Exams",
-    change: 12,
-    color: "#0dba85",
-    icon: FileText,
+    header: "Exam Name",
+    accessorKey: "name",
+    subKey: "description",
   },
   {
-    value: 156,
-    label: "Active Exams",
-    change: 8,
-    color: "#1e56a0",
-    icon: FileText,
+    header: "Type",
+    accessorKey: "type",
   },
   {
-    value: "54.1K",
-    label: "Registered Students",
-    change: 8,
-    color: "#a01e68",
-    icon: Users,
+    header: "Conducted By",
+    accessorKey: "conductedBy",
   },
   {
-    value: 32,
-    label: "Upcoming",
-    change: 8,
-    color: "#a01e1e",
-    icon: Calendar,
+    header: "Frequency",
+    accessorKey: "frequency",
+  },
+  {
+    header: "Next Date",
+    render: (_, item) => (
+      <div className="flex items-center gap-2">
+        <CalendarIcon className="w-4 h-4 text-gray-300" />
+        {item.nextDate}
+      </div>
+    ),
+  },
+  {
+    header: "Registered",
+    accessorKey: "registered",
+  },
+  {
+    header: "Status",
+    accessorKey: "status",
+    render: (status: string) => {
+      const colors = {
+        Active: "bg-emerald-50 text-emerald-600 border-emerald-100",
+        Closed: "bg-red-50 text-red-600 border-red-100",
+        Upcoming: "bg-blue-50 text-blue-600 border-blue-100",
+      };
+      return (
+        <span className={cn(
+          "px-3 py-1 rounded-[10px] text-[12px] font-bold border inline-block text-center min-w-[85px]",
+          colors[status as keyof typeof colors]
+        )}>
+          {status}
+        </span>
+      );
+    },
   },
 ];
 
@@ -48,7 +73,17 @@ export default function ExamsPage() {
         title="Entrance Exams"
         description="Manage entrance exams, eligibility criteria, and admission schedules"
       />
-      <SectionMatrix items={items} />
+      <SectionMatrix items={MatixItems} />
+      <DataTable
+        columns={columns}
+        data={dummyExamTableData}
+        searchPlaceholder="Search exams..."
+        filters={
+          <Filter
+            options={filterOptions}
+          />
+        }
+      />
     </div>
   );
 }
