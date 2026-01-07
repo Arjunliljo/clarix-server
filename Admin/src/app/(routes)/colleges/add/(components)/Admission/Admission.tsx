@@ -26,44 +26,7 @@ const admissionModes = [
 export default function Admission() {
     return (
         <div className="space-y-6 w-full">
-            {/* Admissions Open */}
-            <div className="space-y-3">
-                <h3 className="text-sm font-medium text-gray-700">Admissions Open</h3>
-                <div className="flex gap-3">
-                    <div className="w-24">
-                        <Input
-                            id="days"
-                            name="days"
-                            type="number"
-                            placeholder="Days"
-                            min={0}
-                            className="h-10 rounded-lg border border-black/10 bg-white/70 placeholder:text-gray-400 focus-visible:ring-0 focus-visible:ring-offset-0 text-center"
-                        />
-                    </div>
-                    <div className="w-24">
-                        <Input
-                            id="hours"
-                            name="hours"
-                            type="number"
-                            placeholder="Hours"
-                            min={0}
-                            max={23}
-                            className="h-10 rounded-lg border border-black/10 bg-white/70 placeholder:text-gray-400 focus-visible:ring-0 focus-visible:ring-offset-0 text-center"
-                        />
-                    </div>
-                    <div className="w-24">
-                        <Input
-                            id="mins"
-                            name="mins"
-                            type="number"
-                            placeholder="Mins"
-                            min={0}
-                            max={59}
-                            className="h-10 rounded-lg border border-black/10 bg-white/70 placeholder:text-gray-400 focus-visible:ring-0 focus-visible:ring-offset-0 text-center"
-                        />
-                    </div>
-                </div>
-            </div>
+
 
             {/* Admission Timeline */}
             <div className="space-y-3">

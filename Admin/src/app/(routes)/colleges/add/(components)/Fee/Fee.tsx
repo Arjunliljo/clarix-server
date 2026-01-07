@@ -1,5 +1,7 @@
+import { useState } from "react";
 import AnnualFeeField from "./(components)/AnnualFeeField";
 import FeeTable from "./(components)/FeeTable";
+import { FeeBreakdownDrawer } from "./modals/FeeBreakdownDrawer";
 
 const tuitionFeeData = [
     { course: "B.Tech (CSE)", fee: "₹120,000", duration: "4 years" },
@@ -24,6 +26,20 @@ const annualFeeFields = [
 ];
 
 export default function Fee() {
+    const [drawerState, setDrawerState] = useState<{
+        open: boolean;
+        title: string;
+        data: { course: string; fee: string; duration: string }[];
+    }>({
+        open: false,
+        title: "",
+        data: [],
+    });
+
+    const openDrawer = (title: string, data: { course: string; fee: string; duration: string }[]) => {
+        setDrawerState({ open: true, title, data });
+    };
+
     return (
         <div className="space-y-6 w-full">
             {/* Tuition Fee Breakdown */}
@@ -31,6 +47,7 @@ export default function Fee() {
                 title="Tuition Fee Breakdown"
                 headers={["Course", "Annual Tuition Fee", "Duration"]}
                 rows={tuitionFeeData}
+                onAddClick={() => openDrawer("Tuition Fee Breakdown", tuitionFeeData)}
             />
 
             {/* Scholarships & Financial Aid */}
@@ -38,6 +55,7 @@ export default function Fee() {
                 title="Scholarships & Financial Aid"
                 headers={["Course", "Annual Tuition Fee", "Duration"]}
                 rows={scholarshipData}
+                onAddClick={() => openDrawer("Scholarships & Financial Aid", scholarshipData)}
             />
 
             {/* Annual Fee Breakdown */}
@@ -58,6 +76,13 @@ export default function Fee() {
                     </div>
                 ))}
             </div>
+
+            <FeeBreakdownDrawer
+                open={drawerState.open}
+                onOpenChange={(open) => setDrawerState({ ...drawerState, open })}
+                title={drawerState.title}
+                initialData={drawerState.data}
+            />
         </div>
     );
 }
