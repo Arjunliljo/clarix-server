@@ -78,7 +78,7 @@ export default function ExamsPage() {
           title="Entrance Exams"
           description="Manage entrance exams, eligibility criteria, and admission schedules"
         />
-        <Button onClick={() => router.push("/exams/add")}>
+        <Button>
           <PlusIcon className="w-4 h-4" />
           Add Exam
         </Button>
