@@ -23,7 +23,7 @@ export default function BlogCard({
   const router = useRouter();
   return (
     <article
-      className={`bg-white group flex flex-col items-stretch pb-[34px] pt-[16px] px-[16px] rounded-[20px] shadow-[1px_6px_41px_rgba(0,0,0,0.04)] font-poppins w-full max-w-[320px] ${className}`}
+      className={`bg-white group flex flex-col items-stretch pb-[34px] pt-[16px] px-[16px] rounded-[20px] shadow-[1px_6px_41px_rgba(0,0,0,0.04)] font-poppins w-full md:max-w-[320px] ${className}`}
     >
       {/* Thumbnail */}
       <div className="relative h-[258px] w-full rounded-[10px] overflow-hidden mb-4">
@@ -53,7 +53,7 @@ export default function BlogCard({
       </div>
 
       {/* Title */}
-      <h3 className="font-helvetica text-[20px] leading-[28px] tracking-[-0.4px] text-[#162447]">
+      <h3 className="font-helvetica text-[18px] md:text-[20px] leading-[28px] tracking-[-0.4px] text-[#162447]">
         {title}
       </h3>
     </article>

@@ -206,10 +206,10 @@ export default function BlogDetailPage() {
           <div className="flex flex-col gap-[30px] max-w-[930px]">
             {blog.additionalContent?.map((section, index) => (
               <div key={index} className="flex flex-col gap-[30px]">
-                <h2 className="font-helvetica font-medium leading-[28px] text-[#162447] text-[24px] tracking-[-0.48px]">
+                <h2 className="font-helvetica font-medium leading-[28px] text-[#162447] text-[20px] md:text-[24px] tracking-[-0.48px]">
                   {section.title}
                 </h2>
-                <p className="font-helvetica font-normal leading-[28px] text-[#767e92] text-[20px] tracking-[-0.4px]">
+                <p className="font-helvetica font-normal leading-[28px] text-[#767e92] text-[16px] md:text-[20px] tracking-[-0.4px]">
                   {section.content}
                 </p>
               </div>
@@ -223,7 +223,7 @@ export default function BlogDetailPage() {
 
           {/* Conclusion */}
           {blog.conclusion && (
-            <p className="font-helvetica font-normal leading-[28px] text-[#767e92] text-[20px] tracking-[-0.4px] max-w-[930px]">
+            <p className="font-helvetica font-normal leading-[28px] text-[#767e92] text-[16px] md:text-[20px] tracking-[-0.4px] max-w-[930px]">
               {blog.conclusion}
             </p>
           )}

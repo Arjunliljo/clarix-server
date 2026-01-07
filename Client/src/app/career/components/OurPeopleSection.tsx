@@ -16,10 +16,10 @@ export default function OurPeopleSection() {
     <section className="bg-white py-20">
       <ContentWrapper className="flex flex-col gap-[60px]">
         <div className="flex flex-col gap-[30px] max-w-[742px]">
-          <h2 className="font-helvetica font-medium leading-[48px] text-[#162447] text-[48px] tracking-[-0.96px] max-w-[375px]">
+          <h2 className="font-helvetica font-medium leading-[48px] text-[#162447] text-[24px] md:text-[48px] tracking-[-0.96px] max-w-[375px]">
             Our People Make Clarix What It Is
           </h2>
-          <div className="font-poppins leading-[20px] text-[#767e92] text-[16px] space-y-4">
+          <div className="font-poppins leading-[20px] text-[#767e92] text-[14px] md:text-[16px] space-y-4">
             <p>
               At Clarix, our strength lies in our people — a young, energetic,
               and purpose-driven team committed to improving how students across

@@ -18,7 +18,7 @@ export default function BlogDetailHero({
   const router = useRouter();
 
   return (
-    <div className="relative h-[560px] w-full overflow-hidden">
+    <div className="relative h-[400px]! md:h-[560px] w-full overflow-hidden">
       {/* Gradient Background */}
       <div
         className="absolute inset-0"
@@ -56,9 +56,9 @@ export default function BlogDetailHero({
           {/* Back Button */}
           <button
             onClick={() => router.back()}
-            className="flex items-center gap-[2px] mb-8 group"
+            className="hidden md:flex items-center gap-[2px] mb-8 group"
           >
-            <div className="rotate-180 scale-y-[-100%]">
+            <div className="scale-y-[-100%]">
               <ChevronLeftIcon
                 width={12}
                 height={12}
@@ -83,7 +83,7 @@ export default function BlogDetailHero({
                 {date}
               </p>
             </div>
-            <h1 className="font-helvetica font-medium leading-[36px] sm:leading-[42px] md:leading-[48px] text-white text-[32px] sm:text-[40px] md:text-[48px] tracking-[-0.96px]">
+            <h1 className="font-helvetica font-medium leading-[36px] sm:leading-[42px] md:leading-[48px] text-white  text-[32px] sm:text-[40px] md:text-[48px] tracking-[-0.96px]">
               {title}
             </h1>
           </div>
