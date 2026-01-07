@@ -6,12 +6,9 @@ import { Calendar as CalendarIcon } from "lucide-react"
 
 import { cn } from "@/lib/utils"
 import DatePickerCalendar from "./DatePickerCalendar"
+import { TimelineFieldProps } from "../../../../types/type"
 
-type TimelineFieldProps = {
-    id: string;
-    name: string;
-    placeholder: string;
-};
+
 
 export default function TimelineField({ id, name, placeholder }: TimelineFieldProps) {
     const [date, setDate] = React.useState<Date | null>(null)

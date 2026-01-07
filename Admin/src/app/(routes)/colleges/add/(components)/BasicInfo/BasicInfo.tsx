@@ -4,9 +4,6 @@ import { Select } from "@/src/components/ui/Selector";
 import {
   ImageIcon,
   UploadCloud,
-  ArrowLeft,
-  Save,
-  ArrowRight,
 } from "lucide-react";
 import { UploadProgress } from "./(components)/UploadSection";
 import { useRef } from "react";
@@ -38,7 +35,6 @@ export default function BasicInfo() {
     if (!file) return;
 
     console.log("Brochure selected:", file);
-    // TODO: upload or preview
   }
 
   return (

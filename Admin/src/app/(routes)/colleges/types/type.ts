@@ -16,3 +16,23 @@ export interface CollegeListItemProps {
     onToggleSelection: (id: string) => void;
     showDivider: boolean;
 }
+
+export type FormActionFooterProps = {
+    onBack?: () => void;
+    onNext?: () => void;
+    isFirstTab?: boolean;
+    isLastTab?: boolean;
+};
+
+
+export interface CourseData {
+    id: string;
+    name: string;
+}
+
+
+export type TimelineFieldProps = {
+    id: string;
+    name: string;
+    placeholder: string;
+};

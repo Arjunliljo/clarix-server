@@ -15,18 +15,8 @@ import CampusLife from "./(components)/CampusLife/CampusLife";
 import Gallery from "./(components)/Gallery/Gallery";
 import FAQ from "./(components)/FAQ/Faq";
 import FormActionFooter from "./(components)/common/FormActionFooter";
+import { tabs } from "./data/data";
 
-const tabs = [
-  "Basic Information",
-  "Overview",
-  "Courses & Programs",
-  "Admissions & Exams",
-  "Fees & Scholarships",
-  "Placements",
-  "Campus Life",
-  "Gallery",
-  "FAQs",
-];
 
 export default function AddCollegePage() {
   const router = useRouter();
@@ -40,7 +30,6 @@ export default function AddCollegePage() {
     if (!isLastTab) {
       setActiveTab(tabs[currentTabIndex + 1]);
     } else {
-      // Handle submit logic here
       console.log("Form submitted!");
     }
   };
@@ -70,9 +59,7 @@ export default function AddCollegePage() {
       <div className="flex flex-1 rounded-xl border border-black/10 bg-white overflow-hidden">
         <AddSidebar activeTab={activeTab} setActiveTab={setActiveTab} />
 
-        {/* right section */}
         <div className="flex-1 flex flex-col min-h-0 overflow-hidden">
-          {/* Scrollable content area */}
           <div className="flex-1 p-6 overflow-y-auto">
             {activeTab === "Basic Information" && <BasicInfo />}
             {activeTab === "Overview" && <Overview />}
@@ -85,7 +72,6 @@ export default function AddCollegePage() {
             {activeTab === "FAQs" && <FAQ />}
           </div>
 
-          {/* Sticky footer */}
           <div className="sticky bottom-0 border-t border-black/10 px-6 bg-white shrink-0">
             <FormActionFooter
               onBack={handleBack}

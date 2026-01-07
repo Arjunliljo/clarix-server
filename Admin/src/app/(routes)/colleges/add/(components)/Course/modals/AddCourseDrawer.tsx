@@ -11,7 +11,7 @@ import { Input } from "@/src/components/ui/input";
 import { Select as CustomSelect } from "@/src/components/ui/Selector";
 import { X, Image as ImageIcon } from "lucide-react";
 import { useState } from "react";
-import { cn } from "@/lib/utils";
+
 
 interface AddCourseDrawerProps {
     isOpen: boolean;
@@ -31,7 +31,6 @@ const PROGRAM_TYPE_OPTIONS = [
 ];
 
 export default function AddCourseDrawer({ isOpen, onClose }: AddCourseDrawerProps) {
-    const [selectedImage, setSelectedImage] = useState<string | null>(null);
     const [stream, setStream] = useState("");
     const [programType, setProgramType] = useState("");
 
@@ -133,7 +132,7 @@ export default function AddCourseDrawer({ isOpen, onClose }: AddCourseDrawerProp
                     </div>
                 </div>
 
-                {/* Footer */}
+
                 <div className="p-3 border-t border-gray-100/80 flex justify-end">
                     <Button
                         onClick={onClose}

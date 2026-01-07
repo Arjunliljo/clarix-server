@@ -1,12 +1,8 @@
 import { ArrowLeft, ArrowRight, Save } from "lucide-react";
 import { Button } from "@/src/components/ui/button";
+import { FormActionFooterProps } from "../../../types/type";
 
-type FormActionFooterProps = {
-    onBack?: () => void;
-    onNext?: () => void;
-    isFirstTab?: boolean;
-    isLastTab?: boolean;
-};
+
 
 export default function FormActionFooter({
     onBack,
