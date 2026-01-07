@@ -5,10 +5,11 @@ import {
     SheetContent,
     SheetClose,
 } from "@/src/components/ui/sheet";
+import { Button } from "@/src/components/ui/button";
 import { FormField } from "@/src/components/ui/FormField";
 import { Input } from "@/src/components/ui/input";
 import { Select as CustomSelect } from "@/src/components/ui/Selector";
-import { X, Image as ImageIcon, ChevronUp, ChevronDown } from "lucide-react";
+import { X, Image as ImageIcon } from "lucide-react";
 import { useState } from "react";
 import { cn } from "@/lib/utils";
 
@@ -38,17 +39,17 @@ export default function AddCourseDrawer({ isOpen, onClose }: AddCourseDrawerProp
         <Sheet open={isOpen} onOpenChange={onClose}>
             <SheetContent
                 side="right"
-                className="sm:max-w-[700px] p-0 border-none bg-white rounded-l-[32px] overflow-hidden flex flex-col"
+                className="sm:max-w-[700px] p-0 border-none bg-white overflow-hidden flex flex-col"
             >
                 {/* Header */}
-                <div className="flex items-center justify-between px-8 py-6 border-b border-gray-100/80">
+                <div className="flex items-center justify-between py-2 px-4 border-b border-gray-100/80">
                     <span className="text-[18px] font-bold text-gray-800">Course 1</span>
                     <SheetClose className="w-10 h-10 flex items-center justify-center rounded-full bg-gray-50 hover:bg-gray-100 transition-colors">
                         <X className="w-5 h-5 text-gray-500" />
                     </SheetClose>
                 </div>
 
-                <div className="flex-1 overflow-y-auto p-8 pt-6">
+                <div className="flex-1 overflow-y-auto px-5 py-2">
                     <div className="grid grid-cols-2 gap-x-8 gap-y-7">
                         {/* Stream */}
                         <FormField label="Stream" name="stream" className="space-y-2.5">
@@ -133,13 +134,12 @@ export default function AddCourseDrawer({ isOpen, onClose }: AddCourseDrawerProp
                 </div>
 
                 {/* Footer */}
-                <div className="px-8 py-6 border-t border-gray-100/80 flex justify-end">
-                    <button
+                <div className="p-3 border-t border-gray-100/80 flex justify-end">
+                    <Button
                         onClick={onClose}
-                        className="bg-emerald-500 hover:bg-emerald-600 text-white px-10 py-3.5 rounded-xl font-bold text-[15px] shadow-lg shadow-emerald-500/20 transition-all active:scale-95"
                     >
                         Save
-                    </button>
+                    </Button>
                 </div>
             </SheetContent>
         </Sheet>

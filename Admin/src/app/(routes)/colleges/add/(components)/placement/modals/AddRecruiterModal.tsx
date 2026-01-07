@@ -2,7 +2,9 @@
 
 import { Modal } from "@/src/components/ui/Modal";
 import { Input } from "@/src/components/ui/input";
-import { Image as ImageIcon, X } from "lucide-react";
+import { Button } from "@/src/components/ui/button";
+import { FormField } from "@/src/components/ui/FormField";
+import { Image as ImageIcon } from "lucide-react";
 import { useState } from "react";
 
 interface AddRecruiterModalProps {
@@ -17,25 +19,22 @@ export function AddRecruiterModal({ isOpen, onClose }: AddRecruiterModalProps) {
         <Modal isOpen={isOpen} onClose={onClose} title="Top Recruiters" className="sm:max-w-[750px]">
             <div className="space-y-6">
                 <div className="grid grid-cols-2 gap-x-8 gap-y-6">
-                    <div className="space-y-1.5 text-left">
+                    <FormField label="Company Name" name="companyName" className="text-left">
                         <Input
                             placeholder="Company name"
-                            className="h-14 rounded-[14px] border border-black/5 bg-[#F9FAFB] px-5 placeholder:text-gray-400 focus-visible:ring-emerald-500/20 focus-visible:border-emerald-500 transition-all text-[15px]"
                         />
-                    </div>
-                    <div className="space-y-1.5 text-left">
+                    </FormField>
+                    <FormField label="Job Title" name="jobTitle" className="text-left">
                         <Input
                             placeholder="Job Title"
-                            className="h-14 rounded-[14px] border border-black/5 bg-[#F9FAFB] px-5 placeholder:text-gray-400 focus-visible:ring-emerald-500/20 focus-visible:border-emerald-500 transition-all text-[15px]"
                         />
-                    </div>
+                    </FormField>
 
-                    <div className="space-y-1.5 text-left">
+                    <FormField label="Hiring Duration" name="hiringDuration" className="text-left">
                         <Input
                             placeholder="Hiring Last (DD)"
-                            className="h-14 rounded-[14px] border border-black/5 bg-[#F9FAFB] px-5 placeholder:text-gray-400 focus-visible:ring-emerald-500/20 focus-visible:border-emerald-500 transition-all text-[15px]"
                         />
-                    </div>
+                    </FormField>
 
                     <div className="relative">
                         <input
@@ -66,12 +65,11 @@ export function AddRecruiterModal({ isOpen, onClose }: AddRecruiterModalProps) {
                 </div>
 
                 <div className="flex justify-end pt-4">
-                    <button
+                    <Button
                         onClick={onClose}
-                        className="bg-[#10B981] hover:bg-[#059669] text-white px-10 py-3.5 rounded-xl font-bold text-[15px] transition-all active:scale-95 cursor-pointer shadow-sm"
                     >
                         Save
-                    </button>
+                    </Button>
                 </div>
             </div>
         </Modal>

@@ -53,7 +53,6 @@ export default function BasicInfo() {
           onChange={() => { }}
           required={true}
           disabled={false}
-          className="h-10 rounded-lg border border-black/10 bg-white/70 placeholder:text-gray-400 focus-visible:ring-0 focus-visible:ring-offset-0"
         />
       </FormField>
 
@@ -114,7 +113,6 @@ export default function BasicInfo() {
               onChange={() => { }}
               required={true}
               disabled={false}
-              className="h-10 rounded-lg border border-black/10 bg-white/70 placeholder:text-gray-400 focus-visible:ring-0 focus-visible:ring-offset-0"
             />
           </FormField>
         </div>

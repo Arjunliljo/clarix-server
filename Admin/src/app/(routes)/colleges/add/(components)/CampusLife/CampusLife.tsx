@@ -52,19 +52,15 @@ export default function CampusLife() {
                 <div className="grid grid-cols-2 gap-3">
                     <Input
                         placeholder="eg:Technical Clubs"
-                        className="h-10 rounded-lg border border-black/10 bg-white/70 placeholder:text-gray-400 focus-visible:ring-0 focus-visible:ring-offset-0"
                     />
                     <Input
                         placeholder="eg:Technical Clubs"
-                        className="h-10 rounded-lg border border-black/10 bg-white/70 placeholder:text-gray-400 focus-visible:ring-0 focus-visible:ring-offset-0"
                     />
                     <Input
                         placeholder="eg:Technical Clubs"
-                        className="h-10 rounded-lg border border-black/10 bg-white/70 placeholder:text-gray-400 focus-visible:ring-0 focus-visible:ring-offset-0"
                     />
                     <Input
                         placeholder="eg:Technical Clubs"
-                        className="h-10 rounded-lg border border-black/10 bg-white/70 placeholder:text-gray-400 focus-visible:ring-0 focus-visible:ring-offset-0"
                     />
                 </div>
             </div>

@@ -1,4 +1,5 @@
 import { ArrowLeft, ArrowRight, Save } from "lucide-react";
+import { Button } from "@/src/components/ui/button";
 
 type FormActionFooterProps = {
     onBack?: () => void;
@@ -31,13 +32,14 @@ export default function FormActionFooter({
                     <span className="text-sm font-medium">Save Draft</span>
                 </button>
 
-                <button
+                <Button
                     onClick={onNext}
-                    className="flex items-center gap-2 bg-emerald-500 text-white px-4 h-9 rounded-lg hover:bg-emerald-600"
+                    size="sm"
+                    className="gap-2"
                 >
                     <span className="text-sm font-medium">{isLastTab ? "Submit" : "Next"}</span>
                     <ArrowRight className="w-4 h-4" />
-                </button>
+                </Button>
             </div>
         </div>
     );

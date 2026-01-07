@@ -9,6 +9,7 @@ import {
 } from "@/src/components/ui/sheet";
 import { Plus, Trash2, X } from "lucide-react";
 import { useState, useEffect } from "react";
+import { Button } from "@/src/components/ui/button";
 
 interface FeeRow {
     id: string;
@@ -63,7 +64,7 @@ export function FeeBreakdownDrawer({ open, onOpenChange, title, initialData }: F
                     </div>
                 </SheetHeader>
 
-                <div className="flex-1 overflow-y-auto px-8 pb-32">
+                <div className="flex-1 overflow-y-auto px-4">
                     <div className="rounded-xl border border-gray-100 overflow-hidden shadow-sm">
                         {/* Table Header */}
                         <div className="flex bg-gray-50/50 border-b border-gray-100">
@@ -128,13 +129,13 @@ export function FeeBreakdownDrawer({ open, onOpenChange, title, initialData }: F
                 </div>
 
                 {/* Footer Save Button */}
-                <div className="absolute bottom-0 left-0 right-0 p-8 bg-white/80 backdrop-blur-md border-t border-gray-100 flex justify-end">
-                    <button
+                <div className="p-4 border-t border-gray-100 flex justify-end">
+                    <Button
                         onClick={() => onOpenChange(false)}
-                        className="bg-[#10B981] hover:bg-[#059669] text-white px-10 py-3 rounded-xl font-bold text-[15px] transition-all active:scale-95 cursor-pointer shadow-lg shadow-emerald-500/10"
+                        className="px-10"
                     >
                         Save
-                    </button>
+                    </Button>
                 </div>
             </SheetContent>
         </Sheet>

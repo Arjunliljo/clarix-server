@@ -25,7 +25,6 @@ export default function Overview() {
                             name="founded"
                             type="text"
                             placeholder="Founded"
-                            className="h-10 rounded-lg border border-black/10 bg-white/70 placeholder:text-gray-400 focus-visible:ring-0 focus-visible:ring-offset-0"
                         />
                     </div>
                     <div className="w-1/3">
@@ -34,7 +33,6 @@ export default function Overview() {
                             name="affiliatedUniversity"
                             type="text"
                             placeholder="Affiliated University"
-                            className="h-10 rounded-lg border border-black/10 bg-white/70 placeholder:text-gray-400 focus-visible:ring-0 focus-visible:ring-offset-0"
                         />
                     </div>
                     <div className="w-1/3">
@@ -43,7 +41,6 @@ export default function Overview() {
                             name="students"
                             type="text"
                             placeholder="Students"
-                            className="h-10 rounded-lg border border-black/10 bg-white/70 placeholder:text-gray-400 focus-visible:ring-0 focus-visible:ring-offset-0"
                         />
                     </div>
                 </div>
@@ -54,7 +51,6 @@ export default function Overview() {
                             name="accreditation"
                             type="text"
                             placeholder="Accreditation"
-                            className="h-10 rounded-lg border border-black/10 bg-white/70 placeholder:text-gray-400 focus-visible:ring-0 focus-visible:ring-offset-0"
                         />
                     </div>
                     <div className="w-1/3">
@@ -63,7 +59,6 @@ export default function Overview() {
                             name="type"
                             type="text"
                             placeholder="Type"
-                            className="h-10 rounded-lg border border-black/10 bg-white/70 placeholder:text-gray-400 focus-visible:ring-0 focus-visible:ring-offset-0"
                         />
                     </div>
                     <div className="w-1/3">
@@ -72,7 +67,6 @@ export default function Overview() {
                             name="campusSize"
                             type="text"
                             placeholder="Campus Size"
-                            className="h-10 rounded-lg border border-black/10 bg-white/70 placeholder:text-gray-400 focus-visible:ring-0 focus-visible:ring-offset-0"
                         />
                     </div>
                 </div>
@@ -87,7 +81,6 @@ export default function Overview() {
                             name="averagePlacement"
                             type="text"
                             placeholder="Average Placement"
-                            className="h-10 rounded-lg border border-black/10 bg-white/70 placeholder:text-gray-400 focus-visible:ring-0 focus-visible:ring-offset-0"
                         />
                     </div>
                     <div className="w-1/2">
@@ -96,7 +89,6 @@ export default function Overview() {
                             name="placementRate"
                             type="text"
                             placeholder="Placement Rate"
-                            className="h-10 rounded-lg border border-black/10 bg-white/70 placeholder:text-gray-400 focus-visible:ring-0 focus-visible:ring-offset-0"
                         />
                     </div>
                 </div>
@@ -107,7 +99,6 @@ export default function Overview() {
                             name="highestPackage"
                             type="text"
                             placeholder="Highest Package"
-                            className="h-10 rounded-lg border border-black/10 bg-white/70 placeholder:text-gray-400 focus-visible:ring-0 focus-visible:ring-offset-0"
                         />
                     </div>
                     <div className="w-1/2">
@@ -116,7 +107,6 @@ export default function Overview() {
                             name="topRecruiters"
                             type="text"
                             placeholder="Top Recruiters"
-                            className="h-10 rounded-lg border border-black/10 bg-white/70 placeholder:text-gray-400 focus-visible:ring-0 focus-visible:ring-offset-0"
                         />
                     </div>
                 </div>

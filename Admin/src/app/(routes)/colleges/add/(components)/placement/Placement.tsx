@@ -58,7 +58,6 @@ export default function Placement() {
                             name={stat.name}
                             type="number"
                             placeholder={stat.placeholder}
-                            className="h-11 rounded-xl border border-black/10 bg-white/70 placeholder:text-gray-300 text-gray-400 focus-visible:ring-0 focus-visible:ring-offset-0 shadow-sm"
                         />
                     </FormField>
                 ))}
