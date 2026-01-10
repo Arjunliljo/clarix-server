@@ -31,7 +31,7 @@ export default function Checkbox({
         checked={checked}
         onChange={onChange}
         required={required}
-        className="h-4 w-4 rounded border-[var(--input-border)] text-[var(--color-primary)] focus:ring-[var(--primary-light)] focus:ring-2"
+        className="h-4 w-4 rounded border-[var(--input-border)] text-[var(--color-primary)] focus:ring-[var(--primary-light)] focus:ring-2 cursor-pointer"
       />
       <span>
         {label}
@@ -40,5 +40,3 @@ export default function Checkbox({
     </label>
   );
 }
-
-

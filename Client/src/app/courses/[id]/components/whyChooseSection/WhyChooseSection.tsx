@@ -41,7 +41,7 @@ const features = [
 
 export default function WhyChooseSection() {
   return (
-    <section className="w-full bg-[#f6f7ff] py-16">
+    <section className="w-full bg-[#f6f7ff] py-8  md:py-16">
       <ContentWrapper className="flex flex-col gap-10">
         {/* Header */}
         <div className="flex flex-col gap-6 items-center text-center">
@@ -58,7 +58,7 @@ export default function WhyChooseSection() {
           {features.map((feature) => (
             <div
               key={feature.id}
-              className="bg-white rounded-[26px] p-[34px] h-[300px] flex flex-col gap-6 shadow-[0px_6px_42.4px_0px_rgba(0,0,0,0.03)] overflow-hidden"
+              className="bg-white rounded-[26px] p-[34px] h-auto md:h-[300px] flex flex-col gap-6 shadow-[0px_6px_42.4px_0px_rgba(0,0,0,0.03)] md:overflow-hidden"
             >
               <h3 className="font-helvetica font-medium leading-[28px] text-[#162447] text-[24px] tracking-[-0.48px]">
                 {feature.title}

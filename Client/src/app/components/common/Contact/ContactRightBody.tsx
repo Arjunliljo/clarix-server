@@ -260,7 +260,7 @@ export default function ContactRightBody() {
 
       <button
         type="submit"
-        className="w-full bg-[var(--color-primary)] text-white font-poppins text-[16px] leading-[20px] py-3 px-6 rounded-[12px] hover:bg-[var(--primary-hover)] transition-colors focus:outline-none focus:ring-2 focus:ring-[var(--primary-light)]"
+        className="w-full bg-[var(--color-primary)] text-white font-poppins text-[16px] leading-[20px] py-3 px-6 rounded-[12px] hover:bg-[var(--primary-hover)] transition-colors focus:outline-none focus:ring-2 focus:ring-[var(--primary-light)] cursor-pointer"
       >
         Submit
       </button>

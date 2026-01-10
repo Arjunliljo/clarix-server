@@ -17,7 +17,10 @@ type FAQProps = {
   variant?: "default" | "accordion";
 };
 
-export default function FAQ({ questions = faqsDummyData, variant = "default" }: FAQProps) {
+export default function FAQ({
+  questions = faqsDummyData,
+  variant = "default",
+}: FAQProps) {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   const toggleIndex = (index: number) => {
@@ -59,7 +62,7 @@ export default function FAQ({ questions = faqsDummyData, variant = "default" }: 
 
   // Default variant - two column layout
   return (
-    <section className="w-full py-16">
+    <section className="w-full py-4 md:py-24 px-[16px] md:px-0">
       <ContentWrapper className="grid grid-cols-1 gap-10 md:grid-cols-[minmax(0,420px)_minmax(0,1fr)] items-start !px-0">
         {/* Left column – heading & description */}
         <div className="space-y-4">
@@ -71,7 +74,7 @@ export default function FAQ({ questions = faqsDummyData, variant = "default" }: 
         </div>
 
         {/* Right column – FAQ list */}
-        <div className="space-y-3">
+        <div className="space-y-3 ">
           {questions?.map((item, index) => {
             const isOpen = openIndex === index;
             return (
@@ -88,4 +91,3 @@ export default function FAQ({ questions = faqsDummyData, variant = "default" }: 
     </section>
   );
 }
-

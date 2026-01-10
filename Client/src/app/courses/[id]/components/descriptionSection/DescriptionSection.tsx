@@ -1,4 +1,6 @@
 import ContentWrapper from "@/components/Ui/ContentWrapper";
+import Image from "next/image";
+import DescriptionImg from "../../../../../../public/images/coursedescr.png";
 
 export default function DescriptionSection() {
   return (
@@ -34,12 +36,11 @@ export default function DescriptionSection() {
 
         <div className="w-full lg:w-[557px] h-[260px] md:h-[320px] lg:h-[377px] rounded-[20px] overflow-hidden">
           <div className="relative w-full h-full rounded-[20px] bg-gradient-to-br from-[#160340] to-[#513392]">
-            <div
-              className="absolute inset-0 rounded-[20px] bg-cover bg-center opacity-90"
-              style={{
-                backgroundImage:
-                  "url('http://localhost:3845/assets/da7bcc6a56d5a0705b06e3e3aab7be4a39006289.png')",
-              }}
+            <Image
+              src={DescriptionImg}
+              alt="Course description"
+              fill
+              className="rounded-[20px] object-cover opacity-90"
             />
           </div>
         </div>

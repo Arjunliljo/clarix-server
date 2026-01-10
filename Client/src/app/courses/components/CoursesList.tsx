@@ -48,11 +48,11 @@ export default function CoursesList({
   return (
     <>
       {/* Header Section */}
-      <div className="flex flex-col gap-[30px] items-start">
-        <h1 className="font-helvetica font-medium leading-[48px] text-[#162447] text-[48px] tracking-[-0.96px] max-w-[501px]">
+      <div className="flex flex-col gap-[12px] md:gap-[30px] items-start">
+        <h1 className="font-helvetica font-medium leading-[24px] md:leading-[48px] text-[#162447] text-[24px] md:text-[48px] tracking-[-0.48px] md:tracking-[-0.96px] max-w-[501px]">
           Explore Courses Across Every Stream
         </h1>
-        <div className="font-poppins leading-5 text-[#767e92] text-[16px] max-w-[763px]">
+        <div className="font-poppins leading-5 text-[#767e92] text-[12px] md:text-[16px] max-w-[763px]">
           <p className="mb-0">
             Discover 500+ undergraduate, postgraduate, diploma and certification
             programs across Engineering, Medical, Management, Arts, Commerce,
@@ -64,7 +64,7 @@ export default function CoursesList({
       {/* Courses Grid */}
       <div
         ref={coursesGridRef}
-        className="grid grid-cols-1 lg:grid-cols-2 gap-[14px] w-full"
+        className="grid grid-cols-1 lg:grid-cols-2 gap-[8px] md:gap-[14px] w-full mt-4 md:mt-8"
       >
         {courses.map((course) => (
           <CourseCardDetailed

@@ -35,7 +35,7 @@ const testimonials = [
 export default function StudentStories() {
   return (
     <section className="w-full bg-[#F6F7FF] py-4 sm:py-16">
-      <ContentWrapper className="px-10">
+      <ContentWrapper className="px-4 md:px-10">
         {/* Top label */}
         <div className="mb-6 flex justify-center">
           <span className="inline-flex rounded-full bg-white px-4 py-1 text-xs font-poppins uppercase tracking-[0.12em] text-[#767E92] shadow-sm">

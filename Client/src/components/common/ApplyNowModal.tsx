@@ -300,7 +300,7 @@ export default function ApplyNowModal({
         >
           <div className="flex flex-col gap-5">
             {/* First Row */}
-            <div className="flex gap-5">
+            <div className="flex flex-col md:flex-row gap-5">
               <FormField
                 label={
                   <span className="font-poppins text-[#162447] text-[16px] leading-[20px]">
@@ -351,7 +351,7 @@ export default function ApplyNowModal({
             </div>
 
             {/* Second Row */}
-            <div className="flex gap-5">
+            <div className="flex flex-col md:flex-row gap-5">
               <FormField
                 label={
                   <span className="font-poppins text-[#162447] text-[16px] leading-[20px]">
@@ -397,7 +397,7 @@ export default function ApplyNowModal({
             </div>
 
             {/* Third Row */}
-            <div className="flex gap-5">
+            <div className="flex flex-col md:flex-row gap-5">
               <FormField
                 label={
                   <span className="font-poppins text-[#162447] text-[16px] leading-[20px]">

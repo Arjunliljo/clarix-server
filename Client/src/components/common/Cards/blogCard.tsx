@@ -1,6 +1,6 @@
 import React from "react";
-import { BookmarkIcon } from "../Icons";
-
+import { ChevronRight } from "lucide-react";
+import { useRouter } from "next/navigation";
 const defaultImage = "/dummyimg/blogcard.png";
 
 export interface BlogCardProps {
@@ -20,9 +20,10 @@ export default function BlogCard({
   title = "List of Colleges for 60-70 Percentile in JEE Main 2026",
   className = "",
 }: BlogCardProps) {
+  const router = useRouter();
   return (
     <article
-      className={`bg-white flex flex-col items-stretch pb-[34px] pt-[16px] px-[16px] rounded-[20px] shadow-[1px_6px_41px_rgba(0,0,0,0.04)] font-poppins w-full max-w-[320px] ${className}`}
+      className={`bg-white group flex flex-col items-stretch pb-[34px] pt-[16px] px-[16px] rounded-[20px] shadow-[1px_6px_41px_rgba(0,0,0,0.04)] font-poppins w-full md:max-w-[320px] ${className}`}
     >
       {/* Thumbnail */}
       <div className="relative h-[258px] w-full rounded-[10px] overflow-hidden mb-4">
@@ -41,19 +42,18 @@ export default function BlogCard({
         <button
           type="button"
           aria-label="Bookmark blog post"
-          className="flex items-center justify-center rounded-full border border-[#dac9ff] p-1 size-[32px]"
+          className="flex items-center justify-center rounded-full border border-[#dac9ff] p-1 size-[32px] cursor-pointer transition-colors group-hover:bg-[#513392]"
+          onClick={() => router.push(`/blog/${1}`)}
         >
-          <BookmarkIcon
-            width={24}
-            height={24}
-            fill="none"
-            className="stroke-[#513392]"
+          <ChevronRight
+            strokeWidth={2}
+            className="text-current group-hover:text-white"
           />
         </button>
       </div>
 
       {/* Title */}
-      <h3 className="font-helvetica text-[20px] leading-[28px] tracking-[-0.4px] text-[#162447]">
+      <h3 className="font-helvetica text-[18px] md:text-[20px] leading-[28px] tracking-[-0.4px] text-[#162447]">
         {title}
       </h3>
     </article>

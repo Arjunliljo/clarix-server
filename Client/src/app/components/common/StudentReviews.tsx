@@ -166,14 +166,13 @@ export default function StudentReviews() {
         {/* Load More Button */}
         <div className="flex justify-center">
           <Button
-            variant="outline"
             size="md"
-            className="bg-[#f6f7ff] border-0 rounded-[30px] px-[14px] py-[10px] flex items-center gap-[10px] text-[16px] leading-[20px] hover:bg-[#e8e9f5] transition-colors"
+            className="bg-[#f6f7ff] border-0 rounded-[30px] px-[14px] py-[10px] flex items-center gap-[10px] text-[16px] leading-[20px] hover:bg-[#e8e9f5] transition-colors text-[#ffffff] mt-4 "
           >
-            <span className="font-poppins text-[#162447]">
+            <span className=" ">
               Load More Reviews
             </span>
-            <ArrowRightIcon width={18} height={18} fill="#162447" />
+            <ArrowRightIcon width={18} height={18} fill="#ffffff" />
           </Button>
         </div>
       </div>

@@ -8,6 +8,6 @@ export default function ContentWrapper({
   className?: string;
 }) {
   return (
-    <div className={`w-full max-w-[1440px] mx-auto px-2 lg:px-10 mt-2 md:mt-10 ${className}`}>{children}</div>
+    <div className={`w-full max-w-[1440px] mx-auto px-4 lg:px-10 mt-2 md:mt-10 ${className}`}>{children}</div>
   );
 }

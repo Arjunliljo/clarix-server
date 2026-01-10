@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Image from "next/image";
 import BlogCardDetailed from "@/components/common/Cards/BlogCardDetailed";
 import BlogCardHorizontal from "@/components/common/Cards/BlogCardHorizontal";
 import { Button } from "@/components/common/Button";
@@ -32,7 +33,7 @@ export default function FeaturedBlogSection({
   onBookmark,
 }: FeaturedBlogSectionProps) {
   return (
-    <section className="flex gap-5 items-start w-full">
+    <section className="flex flex-col lg:flex-row gap-5 items-start w-full">
       {/* Featured Blog Card */}
       <BlogCardDetailed
         id={featuredBlog.id}
@@ -46,26 +47,34 @@ export default function FeaturedBlogSection({
       />
 
       {/* Right Column: Newsletter + Horizontal Cards */}
-      <div className="flex flex-col gap-5 flex-1">
+      <div className="flex flex-col gap-5 flex-1 w-full">
         {/* Newsletter Card */}
-        <div className="border-[10px] border-[rgba(147,97,255,0.2)] rounded-[20px] h-[250px] relative overflow-hidden shadow-[1px_6px_41px_0px_rgba(0,0,0,0.04)] bg-gradient-to-br from-[#8554ef] via-[#6b44c0] to-[#513392]">
-          <div className="absolute left-[34px] top-1/2 -translate-y-1/2 flex flex-col gap-[22px] max-w-[434px]">
-            <div className="flex flex-col gap-[10px] text-white">
-              <h3 className="font-helvetica font-medium leading-[28px] text-[24px] tracking-[-0.48px] line-clamp-2">
+        <div className="border-[6px] md:border-[10px] border-[#d5c2ff] rounded-[20px] min-h-[200px] md:min-h-[250px] relative overflow-hidden shadow-[0px_0px_24px_0px_rgba(178,144,252,0.6)] bg-gradient-to-br from-[#8554ef] via-[#6b44c0] to-[#513392] flex flex-col justify-center px-5 py-6 md:px-[34px] md:py-0">
+          <Image
+            src="/images/blogSecImag.png"
+            alt="Newsletter"
+            width={0}
+            height={0}
+            sizes="100vw"
+            className="hidden lg:block absolute right-0 bottom-0 h-full w-auto object-contain pointer-events-none"
+          />
+          <div className="flex flex-col gap-[22px] max-w-[430px] w-full relative z-10">
+            <div className="flex flex-col gap-[8px] md:gap-[10px] text-white">
+              <h3 className="font-helvetica font-medium leading-[24px] md:leading-[28px] text-[18px] md:text-[22px] tracking-[-0.48px] line-clamp-2">
                 Stay Ahead in Your Education Journey !
               </h3>
-              <p className="font-poppins text-[16px] leading-[20px] opacity-80">
+              <p className="font-poppins text-[12px] md:text-[14px] leading-[18px] md:leading-[20px] opacity-80">
                 Subscribe to the newsletter for the latest news
               </p>
             </div>
-            <div className="bg-[#f6f7ff] border-[0.5px] border-[rgba(147,97,255,0.2)] rounded-[90px] h-[47px] flex items-center pl-5 pr-1 py-1 gap-[131px]">
-              <p className="font-poppins text-[16px] leading-[20px] text-[#767e92]">
+            <div className="bg-[#f6f7ff] border-[0.5px] border-[rgba(147,97,255,0.2)] rounded-[90px] flex items-center pl-4 md:pl-5 pr-1 py-1 justify-between w-full">
+              <p className="font-poppins text-[14px] md:text-[16px] leading-[20px] text-[#767e92] truncate mr-2">
                 Your email address
               </p>
               <Button
                 variant="primary"
                 size="sm"
-                className="bg-[#513392] rounded-[50px] px-[22px] py-[14px] text-white"
+                className="bg-[#513392] rounded-[50px] px-[16px] md:px-[20px] py-[8px] md:py-[12px] text-[14px] md:text-[16px] text-white whitespace-nowrap"
               >
                 Subscribe
               </Button>

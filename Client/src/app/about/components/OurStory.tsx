@@ -1,12 +1,13 @@
 "use client";
 
 import React from "react";
+import Image from "next/image";
 import ContentWrapper from "@/components/Ui/ContentWrapper";
 
 export default function OurStory() {
   return (
     <section className="w-full py-16">
-      <ContentWrapper className="flex flex-col lg:flex-row gap-[314px] items-center">
+      <ContentWrapper className="flex flex-col lg:flex-row gap-8 md:gap-[314px] items-center">
         {/* Left: Content */}
         <div className="flex flex-col gap-[30px] flex-1 max-w-[543px]">
           <h2 className="font-helvetica font-medium leading-[48px] text-[#162447] text-[40px] sm:text-[48px] tracking-[-0.96px]">
@@ -24,10 +25,13 @@ export default function OurStory() {
         </div>
 
         {/* Right: Image */}
-        <div className="h-[315px] w-full lg:w-[546px] rounded-[20px] overflow-hidden flex-shrink-0">
-          <div className="w-full h-full bg-gradient-to-br from-[#513392] to-[#6a46c0] flex items-center justify-center">
-            <span className="text-white text-lg">Our Story Image</span>
-          </div>
+        <div className="relative h-[315px] w-full lg:w-[546px] rounded-[20px] overflow-hidden flex-shrink-0">
+          <Image
+            src="/images/ourstory.png"
+            alt="Our Story"
+            fill
+            className="object-cover"
+          />
         </div>
       </ContentWrapper>
     </section>

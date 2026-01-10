@@ -98,13 +98,53 @@ const footerSections: FooterSection[] = [
   },
 ];
 
+interface SocialMedia {
+  name: string;
+  href: string;
+  icon: string;
+  ariaLabel: string;
+}
+
+const socialMediaLinks: SocialMedia[] = [
+  {
+    name: "Facebook",
+    href: "#",
+    icon: "/icon/darkfacebook.svg",
+    ariaLabel: "Facebook",
+  },
+  {
+    name: "LinkedIn",
+    href: "#",
+    icon: "/icon/greylinked.svg",
+    ariaLabel: "LinkedIn",
+  },
+  {
+    name: "Instagram",
+    href: "#",
+    icon: "/icon/greyinstagram.svg",
+    ariaLabel: "Instagram",
+  },
+  {
+    name: "YouTube",
+    href: "#",
+    icon: "/icon/greyyoutube.svg",
+    ariaLabel: "YouTube",
+  },
+  {
+    name: "Twitter",
+    href: "#",
+    icon: "/icon/greytwitter.svg",
+    ariaLabel: "Twitter",
+  },
+];
+
 export default function FooterMain() {
   const year = new Date().getFullYear();
 
   return (
-    <div className="flex flex-col gap-10 items-start relative w-full py-8 pt-16">
+    <div className="flex flex-col gap-4 md:gap-10 items-start relative w-full py-8 pt-4 md:pt-16">
       {/* Top Section: Logo and Navigation Links */}
-      <div className="flex flex-col gap-11 items-end relative w-full">
+      <div className="flex flex-col gap-4 md:gap-10 items-end relative w-full">
         <div className="flex flex-col md:flex-row gap-8 md:gap-12 items-start relative w-full">
           {/* Logo */}
           <div className="h-[50px] relative shrink-0 w-[130px]">
@@ -116,7 +156,7 @@ export default function FooterMain() {
           </div>
 
           {/* Navigation Columns */}
-          <div className="flex flex-nowrap gap-6 md:gap-8 items-start justify-between relative flex-1">
+          <div className="grid grid-cols-2 xl:flex xl:flex-nowrap gap-4 md:gap-8 xl:gap-8 items-start xl:justify-between relative flex-1">
             {footerSections.map((section, index) => (
               <div
                 key={index}
@@ -150,7 +190,7 @@ export default function FooterMain() {
         </div>
 
         {/* Email Subscription */}
-        <div className="bg-[#f6f7ff] border-[0.5px] border-[rgba(147,97,255,0.2)] border-solid flex flex-col sm:flex-row gap-3 items-center justify-center pl-5 pr-1 py-1 relative rounded-[90px] shrink-0 w-full sm:w-auto sm:min-w-[500px]">
+        <div className="bg-[#f6f7ff] border-[0.5px] border-[rgba(147,97,255,0.2)] border-solid flex flex-row gap-3 items-center justify-center pl-5 pr-1 py-1 relative rounded-[90px] shrink-0 w-full sm:w-auto sm:min-w-[500px]">
           <input
             type="email"
             placeholder="Your email address"
@@ -165,35 +205,35 @@ export default function FooterMain() {
       </div>
 
       {/* Bottom Section: Copyright and Social Media */}
-      <div className="flex flex-wrap gap-10 items-end relative shrink-0 w-full">
+      <div className="flex flex-wrap gap-4 md:gap-10 items-end relative shrink-0 w-full">
         {/* Divider Line */}
         <div className="h-px bg-[#767e92] opacity-20 w-full"></div>
 
         {/* Copyright and Social Links */}
-        <div className="flex flex-col sm:flex-row gap-6 sm:gap-[89px] items-start sm:items-center justify-between w-full">
+        <div className="flex  flex-col-reverse md:flex-row gap-6 sm:gap-[89px] items-start sm:items-center justify-between w-full">
           {/* Copyright and Legal Links */}
-          <div className="flex flex-wrap gap-6 items-center">
-            <p className="font-poppins font-normal leading-5 relative shrink-0 text-[#767e92] text-base whitespace-nowrap">
+          <div className="flex flex-wrap gap-2 md:gap-6 items-center">
+            <p className="font-poppins font-normal leading-5 relative shrink-0 text-[#767e92] text-sm whitespace-nowrap">
               © {year} Clarix Education. All rights reserved.
             </p>
             <div className="h-3 w-px bg-[#767e92] opacity-50"></div>
             <Link
               href="#"
-              className="font-poppins font-normal leading-5 relative shrink-0 text-[#767e92] text-base whitespace-nowrap hover:text-[#513392] transition-colors"
+              className="font-poppins font-normal leading-5 relative shrink-0 text-[#767e92] text-sm whitespace-nowrap hover:text-[#513392] transition-colors"
             >
               Privacy Policy
             </Link>
             <div className="h-3 w-px bg-[#767e92] opacity-50"></div>
             <Link
               href="#"
-              className="font-poppins font-normal leading-5 relative shrink-0 text-[#767e92] text-base whitespace-nowrap hover:text-[#513392] transition-colors"
+              className="font-poppins font-normal leading-5 relative shrink-0 text-[#767e92] text-sm whitespace-nowrap hover:text-[#513392] transition-colors"
             >
               Terms & Conditions
             </Link>
             <div className="h-3 w-px bg-[#767e92] opacity-50"></div>
             <Link
               href="#"
-              className="font-poppins font-normal leading-5 relative shrink-0 text-[#767e92] text-base whitespace-nowrap hover:text-[#513392] transition-colors"
+              className="font-poppins font-normal leading-5 relative shrink-0 text-[#767e92] text-sm whitespace-nowrap hover:text-[#513392] transition-colors"
             >
               Disclaimer
             </Link>
@@ -201,70 +241,20 @@ export default function FooterMain() {
 
           {/* Social Media Icons */}
           <div className="flex gap-[26px] items-center relative shrink-0">
-            {/* Facebook */}
-            <a
-              href="#"
-              className="relative shrink-0 size-5 hover:opacity-70 transition-opacity"
-              aria-label="Facebook"
-            >
-              <img
-                alt="Facebook"
-                className="block max-w-none size-full"
-                src="/icon/darkfacebook.svg"
-              />
-            </a>
-
-            {/* LinkedIn */}
-            <a
-              href="#"
-              className="relative shrink-0 size-5 hover:opacity-70 transition-opacity"
-              aria-label="LinkedIn"
-            >
-              <img
-                alt="LinkedIn"
-                className="block max-w-none size-full"
-                src="/icon/greylinked.svg"
-              />
-            </a>
-
-            {/* Instagram */}
-            <a
-              href="#"
-              className="relative shrink-0 size-5 hover:opacity-70 transition-opacity"
-              aria-label="Instagram"
-            >
-              <img
-                alt="Instagram"
-                className="block max-w-none size-full"
-                src="/icon/greyinstagram.svg"
-              />
-            </a>
-
-            {/* YouTube */}
-            <a
-              href="#"
-              className="relative shrink-0 size-5 hover:opacity-70 transition-opacity"
-              aria-label="YouTube"
-            >
-              <img
-                alt="YouTube"
-                className="block max-w-none size-full"
-                src="/icon/greyyoutube.svg"
-              />
-            </a>
-
-            {/* Twitter/X */}
-            <a
-              href="#"
-              className="relative shrink-0 size-5 hover:opacity-70 transition-opacity"
-              aria-label="Twitter"
-            >
-              <img
-                alt="Twitter"
-                className="block max-w-none size-full"
-                src="/icon/greytwitter.svg"
-              />
-            </a>
+            {socialMediaLinks.map((social) => (
+              <a
+                key={social.name}
+                href={social.href}
+                className="relative shrink-0 size-5 hover:opacity-70 transition-opacity"
+                aria-label={social.ariaLabel}
+              >
+                <img
+                  alt={social.name}
+                  className="block max-w-none size-full"
+                  src={social.icon}
+                />
+              </a>
+            ))}
           </div>
         </div>
       </div>

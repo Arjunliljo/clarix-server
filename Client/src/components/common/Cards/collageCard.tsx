@@ -58,7 +58,7 @@ export default function CollegeCard({
     router.push(`/colleges/2`);
   };
   return (
-    <div className="bg-white rounded-[20px] shadow-[1px_6px_41px_rgba(0,0,0,0.04)] p-4 w-full max-w-[340px] font-poppins">
+    <div className="bg-white rounded-[20px] shadow-[1px_6px_41px_rgba(0,0,0,0.04)] p-4 w-full md:max-w-[340px] font-poppins">
       {/* Banner */}
       <div className="relative h-[160px] w-full rounded-[10px] overflow-hidden mb-4">
         <img

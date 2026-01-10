@@ -2,6 +2,14 @@
 
 import React from "react";
 import ContentWrapper from "@/components/Ui/ContentWrapper";
+import {
+  Search,
+  LineChart,
+  MessageSquareText,
+  Calendar,
+  Briefcase,
+  Sparkles,
+} from "lucide-react";
 
 interface Feature {
   id: number;
@@ -16,49 +24,55 @@ const features: Feature[] = [
     title: "Search Colleges & Courses",
     description:
       "Discover the perfect college and course with advanced filters and personalized recommendations.",
+    icon: <Search size={32} strokeWidth={1.5} color="#513392" />,
   },
   {
     id: 2,
     title: "Compare Instantly",
     description:
       "Side-by-side comparison of colleges, fees, placements, and more to make informed choices.",
+    icon: <LineChart size={32} strokeWidth={1.5} color="#513392" />,
   },
   {
     id: 3,
     title: "Verified Student Reviews",
     description:
       "Real experiences from real students to help you understand campus life and academics.",
+    icon: <MessageSquareText size={32} strokeWidth={1.5} color="#513392" />,
   },
   {
     id: 4,
     title: "Exam & Scholarship Tracker",
     description:
       "Never miss important dates with our comprehensive exam calendar and scholarship alerts.",
+    icon: <Calendar size={32} strokeWidth={1.5} color="#513392" />,
   },
   {
     id: 5,
     title: "Jobs & Internships",
     description:
       "Connect with career opportunities tailored to your field of study and interests.",
+    icon: <Briefcase size={32} strokeWidth={1.5} color="#513392" />,
   },
   {
     id: 6,
     title: "AI-Powered Recommendations",
     description:
       "Smart suggestions based on your profile, preferences, and career goals.",
+    icon: <Sparkles size={32} strokeWidth={1.5} color="#513392" />,
   },
 ];
 
 export default function WhatClarixOffers() {
   return (
-    <section className="w-full py-16 bg-[#f6f7ff]">
+    <section className="w-full py-6 md:py-16 bg-[#f6f7ff]">
       <ContentWrapper className="flex flex-col gap-16">
         {/* Header */}
-        <div className="flex flex-col gap-6 items-center text-center">
-          <h2 className="font-helvetica font-medium leading-[48px] text-[#162447] text-[40px] sm:text-[48px] tracking-[-0.96px]">
+        <div className="flex flex-col gap-2 md:gap-6 items-center text-center">
+          <h2 className="font-helvetica font-medium leading-[48px] text-[#162447] text-[32px] md:text-[40px] tracking-[-0.96px]">
             What Clarix Offers
           </h2>
-          <p className="font-poppins text-[16px] leading-[20px] text-[#767e92] max-w-[416px]">
+          <p className="font-poppins text-[14px] md:text-[16px] leading-[20px] md:leading-[24px] text-[#767e92] max-w-[416px]">
             Smart tools, verified data, and student-first features designed to
             simplify your education journey.
           </p>
@@ -74,7 +88,7 @@ export default function WhatClarixOffers() {
               {/* Icon */}
               <div className="border border-[#f2f2f2] rounded-[10px] p-[5px] w-fit">
                 <div className="bg-[#faf9f6] border border-[#f2f2f2] rounded-[10px] w-[55px] h-[55px] flex items-center justify-center">
-                  <div className="w-[40px] h-[40px] rounded-[8px] bg-gradient-to-br from-[#513392] to-[#6a46c0]"></div>
+                  {feature.icon}
                 </div>
               </div>
 

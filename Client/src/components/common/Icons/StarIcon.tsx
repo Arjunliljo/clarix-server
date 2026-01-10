@@ -11,31 +11,18 @@ const StarIcon = React.memo<StarIconProps>(
     const gradientId = useId();
 
     return (
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        width={width}
-        height={height}
-        viewBox="0 0 20 19"
-        fill="none"
-        className={className}
-        {...props}
-      >
-        <path
-          d="M9.51059 14.8L3.63272 18.0902L4.94549 11.4832L0 6.90983L6.6892 6.11672L9.51059 0L12.3319 6.11672L19.0211 6.90983L14.0757 11.4832L15.3884 18.0902L9.51059 14.8Z"
-          fill={`url(#${gradientId})`}
-        />
+      <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 12 12" fill="none">
+        <g clip-path="url(#clip0_541_6623)">
+          <path d="M5.97111 9.08609L2.46182 11.0504L3.24559 7.10588L0.292969 4.3754L4.28664 3.90188L5.97111 0.25L7.65553 3.90188L11.6492 4.3754L8.69661 7.10588L9.48037 11.0504L5.97111 9.08609Z" fill="url(#paint0_linear_541_6623)" />
+        </g>
         <defs>
-          <linearGradient
-            id={gradientId}
-            x1="6.51025"
-            y1="6.5835"
-            x2="15.0103"
-            y2="18.0835"
-            gradientUnits="userSpaceOnUse"
-          >
-            <stop stopColor="#FFD966" />
-            <stop offset="1" stopColor="#FFC106" />
+          <linearGradient id="paint0_linear_541_6623" x1="4.1798" y1="4.18056" x2="9.25458" y2="11.0464" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#FFD966" />
+            <stop offset="1" stop-color="#FFC106" />
           </linearGradient>
+          <clipPath id="clip0_541_6623">
+            <rect width="11.9407" height="11.9407" fill="white" />
+          </clipPath>
         </defs>
       </svg>
     );

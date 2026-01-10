@@ -130,7 +130,7 @@ export default function BlogPage() {
       <BlogHero />
 
       {/* Main Content */}
-      <ContentWrapper className="flex flex-col gap-16 py-16">
+      <ContentWrapper className="flex flex-col gap-8 md:gap-16 py-4 md:py-16">
         {/* Featured Blog Section */}
         <FeaturedBlogSection
           featuredBlog={featuredBlog}

@@ -1,4 +1,4 @@
-import React from "react";
+"use client";
 import SectionHeading from "@/components/common/Section/SectionHeading";
 import SectionDescription from "@/components/common/Section/SectionDescription";
 import { Button } from "@/components/common/Button";
@@ -11,6 +11,7 @@ import {
   ShieldIcon,
 } from "@/components/common/Icons";
 import ContentWrapper from "@/components/Ui/ContentWrapper";
+import { useRouter } from "next/navigation";
 const collegeCards = [
   {
     id: 1,
@@ -43,6 +44,7 @@ const collegeCards = [
 ];
 
 export default function ExploreColleges() {
+  const router = useRouter();
   return (
     <section className="w-full bg-white py-4 sm:py-16">
       <ContentWrapper className="px-4 sm:px-10">
@@ -67,6 +69,7 @@ export default function ExploreColleges() {
             <Button
               variant="primary"
               className="flex items-center gap-2 px-5 py-[10px] rounded-[30px] font-poppins text-[16px] leading-[20px] w-fit"
+              onClick={() => router.push("/colleges")}
             >
               View All Colleges
               <ArrowRightIcon width={24} height={24} />

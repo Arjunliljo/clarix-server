@@ -219,10 +219,10 @@ export default function Hero() {
                   <button
                     key={tab.id}
                     onClick={() => setActiveTab(tab.id)}
-                    className={`flex gap-[2.4px] sm:gap-[4px] items-center justify-center px-2 py-2 sm:px-6 sm:py-2 h-[28px] sm:h-[32px] rounded-[20px] sm:rounded-[30px] transition-all shrink-0 ${
+                    className={`flex gap-[2.4px]  sm:gap-[4px] items-center justify-center px-2 py-2 sm:px-6 sm:py-2 h-[28px] sm:h-[32px] rounded-[20px] sm:rounded-[30px] transition-all shrink-0 ${
                       isActive
                         ? "border-[0.5px] bg-[#513392] text-white"
-                        : "border-[0.5px] border-[#e2e4e8] text-[#767e92]"
+                        : "border-[0.5px] border-[#e2e4e8] text-[#767e92] cursor-pointer"
                     }`}
                   >
                     <span className="text-[7px] sm:text-[14px]">
@@ -397,7 +397,10 @@ export default function Hero() {
             </button>
 
             {/* Compare Colleges Button */}
-            <button className="bg-white rounded-[32px] px-3 py-2 flex items-center gap-1.5 hover:opacity-90 transition-opacity">
+            <button
+              className="bg-white rounded-[32px] px-3 py-2 flex items-center gap-1.5 hover:opacity-90 transition-opacity cursor-pointer"
+              onClick={() => router.push("/colleges/compare")}
+            >
               <BranchIcon width={16} height={16} fill="#513392" />
               <p className="font-poppins text-[14px] leading-[18px] text-[#513392] whitespace-nowrap">
                 Compare Colleges
