@@ -50,13 +50,13 @@ const columns: Column<ScholarshipData>[] = [
     accessorKey: "status",
     render: (status: string) => {
       const colors = {
-        Active: "bg-emerald-50 text-emerald-600 border-emerald-100",
-        Closed: "bg-red-50 text-red-600 border-red-100",
-        Upcoming: "bg-blue-50 text-blue-600 border-blue-100",
+        Active: "bg-[#CEFFDD] text-emerald-600",
+        Closed: "bg-[#FFCECE] text-red-600",
+        Upcoming: "bg-[#CEE7FF] text-blue-600",
       };
       return (
         <span className={cn(
-          "px-3 py-1 rounded-[10px] text-[12px] font-bold border inline-block text-center min-w-[85px]",
+          "px-3 py-1 rounded-[40px] text-[12px] font-bold inline-block text-center min-w-[85px]",
           colors[status as keyof typeof colors]
         )}>
           {status}

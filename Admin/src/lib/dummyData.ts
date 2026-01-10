@@ -1,5 +1,6 @@
 import { ExamData } from "../app/(routes)/exams/types/type";
 import { ScholarshipData } from "../app/(routes)/scholarships/types/type";
+import { JobData } from "../app/(routes)/jobs/types/type";
 
 
 
@@ -264,5 +265,105 @@ export const dummyscholarshipData: ScholarshipData[] = [
     deadline: "2024-09-10",
     applicants: "800",
     status: "Active",
+  },
+];
+
+
+export const dummyJobData: JobData[] = [
+  {
+    id: "1",
+    role: "Senior Software Engineer",
+    company: "Tech Solutions Inc.",
+    type: "Full Time",
+    location: "Bangalore",
+    postedDate: "2024-03-15",
+    applicants: "145",
+    status: "Active",
+    salary: "₹50,000 - ₹1,00,000",
+    experience: "Fresher's"
+  },
+  {
+    id: "2",
+    role: "Product Designer Intern",
+    company: "Creative Studio",
+    type: "Internship",
+    location: "Mumbai",
+    postedDate: "2024-03-20",
+    applicants: "89",
+    status: "Active",
+    salary: "₹50,000 - ₹1,00,000",
+    experience: "Fresher's"
+
+  },
+  {
+    id: "3",
+    role: "Marketing Manager",
+    company: "Global Brands",
+    type: "Full Time",
+    location: "Delhi",
+    postedDate: "2024-03-10",
+    applicants: "230",
+    status: "Closed",
+    salary: "₹50,000 - ₹1,00,000",
+    experience: "Fresher's"
+  },
+  {
+    id: "4",
+    role: "Data Scientist",
+    company: "Analytics Co.",
+    type: "Full Time",
+    location: "Hyderabad",
+    postedDate: "2024-03-18",
+    applicants: "67",
+    status: "Draft",
+    salary: "₹50,000 - ₹1,00,000",
+    experience: "Fresher's"
+  },
+  {
+    id: "5",
+    role: "Frontend Developer",
+    company: "WebWorks",
+    type: "Contract",
+    location: "Remote",
+    postedDate: "2024-03-22",
+    applicants: "112",
+    status: "Active",
+    salary: "₹50,000 - ₹1,00,000",
+    experience: "Fresher's"
+  },
+  {
+    id: "6",
+    role: "HR Executive",
+    company: "People First",
+    type: "Full Time",
+    location: "Pune",
+    postedDate: "2024-03-05",
+    applicants: "45",
+    status: "Closed",
+    salary: "₹50,000 - ₹1,00,000",
+    experience: "Fresher's"
+  },
+  {
+    id: "7",
+    role: "Sales Associate",
+    company: "Retail Giants",
+    type: "Part Time",
+    location: "Chennai",
+    postedDate: "2024-03-25",
+    applicants: "34",
+    status: "Active",
+    experience: "Fresher's"
+  },
+  {
+    id: "8",
+    role: "Content Writer",
+    company: "Media House",
+    type: "Freelance",
+    location: "Remote",
+    postedDate: "2024-03-12",
+    applicants: "156",
+    status: "Active",
+    salary: "₹50,000 - ₹1,00,000",
+    experience: "Fresher's"
   },
 ];
