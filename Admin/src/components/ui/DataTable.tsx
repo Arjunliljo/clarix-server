@@ -2,14 +2,12 @@
 
 import React, { useState } from "react";
 import {
-    Search,
     ChevronDown,
     MoreVertical,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { Input } from "./input";
 import { SectionContainer } from "./SectionContainer";
-import { Filter, FilterOption } from "./Filter";
+import SectionSearchAndFilterHeader from "../common/SectionSearchAndFilterHeader";
 
 export interface Column<T> {
     header: string;
@@ -41,24 +39,18 @@ export function DataTable<T extends { id: string | number }>({
 
     return (
         <SectionContainer noPadding className={cn("pt-8", className)}>
-            <div className="flex items-start justify-between gap-6 px-8 mb-6 flex-wrap">
-                <div className="relative w-full max-w-[400px] shrink-0">
-                    <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
-                    <Input
-                        placeholder={searchPlaceholder}
-                        className="pl-11 h-11 bg-[#F9FAFB] border-black/5 rounded-xl focus:bg-white transition-all shadow-none"
-                        value={searchTerm}
-                        onChange={(e) => {
-                            setSearchTerm(e.target.value);
-                            onSearchChange?.(e.target.value);
-                        }}
-                    />
-                </div>
-
-                <div className="flex items-center gap-3 flex-wrap justify-end">
-                    {filters}
-                </div>
-            </div>
+            <SectionSearchAndFilterHeader
+                className="px-8"
+                searchValue={searchTerm}
+                onSearchChange={(e) => {
+                    setSearchTerm(e.target.value);
+                    onSearchChange?.(e.target.value);
+                }}
+                searchPlaceholder={searchPlaceholder}
+                showSelectAll={false}
+            >
+                {filters}
+            </SectionSearchAndFilterHeader>
 
 
             <div className="overflow-x-auto border-t border-gray-50">

@@ -2,14 +2,14 @@
 
 import { useState } from "react";
 import { collegesDummyData } from "@/src/lib/dummyData";
-import { SearchAndFilterBar } from "./SearchAndFilterBar";
 import { CollegeListItem } from "./CollegeListItem";
 import { SectionContainer } from "@/src/components/ui/SectionContainer";
+import SectionSearchAndFilterHeader from "@/src/components/common/SectionSearchAndFilterHeader";
+import { filterOptions } from "../../exams/data/data";
+import { Filter } from "@/src/components/ui/Filter";
+import CollegeCourseToggle from "./CollegeCourseToggle";
 
 export function CollegesList() {
-  const [activeTab, setActiveTab] = useState<"Colleges" | "Courses">(
-    "Colleges"
-  );
   const [selectedColleges, setSelectedColleges] = useState<string[]>([]);
 
   const toggleSelection = (id: string) => {
@@ -23,7 +23,16 @@ export function CollegesList() {
   return (
     <SectionContainer>
       <div className="flex flex-col gap-4">
-        <SearchAndFilterBar activeTab={activeTab} onTabChange={setActiveTab} />
+        <SectionSearchAndFilterHeader
+          headerMiddleContent={<CollegeCourseToggle />}
+        >
+          <Filter
+            options={filterOptions}
+          />
+          <Filter
+            options={filterOptions}
+          />
+        </SectionSearchAndFilterHeader>
 
         <div className="flex flex-col gap-2">
           {collegesDummyData.map((college, index) => (
