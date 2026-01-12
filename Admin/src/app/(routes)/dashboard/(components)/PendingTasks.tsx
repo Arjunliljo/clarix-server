@@ -35,7 +35,7 @@ export default function PendingTasks() {
                 {tasks.map((task) => (
                     <div
                         key={task.id}
-                        className="p-4 rounded-xl hover:bg-gray-50 transition-colors cursor-pointer group"
+                        className="p-4 rounded-xl hover:bg-gray-50 transition-colors cursor-pointer group border border-gray-100/80"
                     >
                         <h4 className="text-sm font-medium text-[#364440] mb-2">{task.title}</h4>
                         <span className={`text-[10px] font-semibold px-2 py-1 rounded-md ${task.priority === "High Priority"
