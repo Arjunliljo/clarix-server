@@ -11,6 +11,9 @@ import {
   Clock,
   Briefcase,
 } from "lucide-react";
+import LeftBody from "./(components)/LeftBody";
+import Chart from "./(components)/Chart";
+import PendingTasks from "./(components)/PendingTasks";
 
 const items = [
   {
@@ -66,6 +69,13 @@ export default function DashboardScreen() {
         description="Welcome back! Here's what's happening with Clarix Education today."
       />
       <SectionMatrix items={items} />
+      <div className="grid grid-cols-2 gap-6 items-start">
+        <LeftBody />
+        <div className="flex flex-col bg-white rounded-[18px] shadow-sm ">
+          <Chart />
+          <PendingTasks />
+        </div>
+      </div>
     </div>
   );
 }
