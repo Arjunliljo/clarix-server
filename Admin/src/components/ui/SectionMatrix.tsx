@@ -5,16 +5,18 @@ import { LucideIcon, TrendingUp, TrendingDown } from "lucide-react";
 export interface MatrixItem {
   value: number | string;
   label: string;
-  change: number;
+  change?: number;
   color?: string;
   icon?: LucideIcon;
+
 }
 
 interface SectionMatrixProps {
   items: MatrixItem[];
+  width?: string
 }
 
-export function SectionMatrix({ items }: SectionMatrixProps) {
+export function SectionMatrix({ items, width = "140px" }: SectionMatrixProps) {
   const formatValue = (value: number | string) => {
     if (typeof value === "number") {
       return value.toLocaleString();
@@ -38,7 +40,7 @@ export function SectionMatrix({ items }: SectionMatrixProps) {
   return (
     <div className="flex items-center">
       {items.map((item, index) => {
-        const defaultStyle = getDefaultStyle(item.change);
+        const defaultStyle = getDefaultStyle(item?.change || 0);
         const Icon = item.icon || defaultStyle.icon;
         const color = item.color || defaultStyle.color;
         const isLast = index === items.length - 1;
@@ -47,9 +49,8 @@ export function SectionMatrix({ items }: SectionMatrixProps) {
         return (
           <div key={index} className="flex items-center">
             <div
-              className={`flex flex-col items-start py-2 rounded-lg w-[140px] ${
-                isFirst ? "pl-0 pr-3" : "px-3"
-              }`}
+              className={`flex flex-col items-start py-2 rounded-lg w-${width} ${isFirst ? "pl-0 pr-3" : "px-3"
+                }`}
             >
               <div className="flex flex-col gap-1.5 items-start w-full">
                 <div className="flex gap-3 items-center w-full">
@@ -63,12 +64,14 @@ export function SectionMatrix({ items }: SectionMatrixProps) {
                     >
                       <Icon className="size-3 text-white" />
                     </div>
-                    <p
-                      className="font-medium leading-5 text-xs whitespace-nowrap"
-                      style={{ color }}
-                    >
-                      {formatChange(item.change)}
-                    </p>
+                    {
+                      item.change && <p
+                        className="font-medium leading-5 text-xs whitespace-nowrap"
+                        style={{ color }}
+                      >
+                        {formatChange(item?.change)}
+                      </p>
+                    }
                   </div>
                 </div>
                 <p className="font-medium leading-4 text-xs text-[#868f8b] w-full">

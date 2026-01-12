@@ -26,10 +26,18 @@ const statusStyles: Record<string, string> = {
     // Yellow/Orange
     Pending: "bg-[#FFEECE] text-[#AB5F08]",
     pending: "bg-[#FFEECE] text-[#AB5F08]",
+    Draft: "bg-[#FFF4E5] text-[#B95000]",
+    draft: "bg-[#FFF4E5] text-[#B95000]",
 
     // Gray
-    Draft: "bg-gray-100 text-gray-600",
-    draft: "bg-gray-100 text-gray-600",
+    // Draft: "bg-gray-100 text-gray-600", // Moved to Orange
+    // draft: "bg-gray-100 text-gray-600",
+
+    // Green
+    Published: "bg-[rgba(11,255,84,0.2)] text-[#0B9F3F]",
+
+    // Blue
+    Scheduled: "bg-[#CEE7FF] text-[#1D4ED8]",
 };
 
 export function StatusBadge({ status, className }: StatusBadgeProps) {
