@@ -4,6 +4,7 @@ import { AdminHeader } from "@/src/components/common/AdminHeader";
 import { SectionHeading } from "@/src/components/ui/SectionHeading";
 import { SectionMatrix } from "@/src/components/ui/SectionMatrix";
 import { MatrixData } from "./data/data";
+import ReviewList from "./components/ReviewList";
 
 
 export default function ReviewsPage() {
@@ -15,6 +16,7 @@ export default function ReviewsPage() {
         description="Manage reviews and ratings for colleges and courses"
       />
       <SectionMatrix items={MatrixData} />
+      <ReviewList />
     </div>
   );
 }
