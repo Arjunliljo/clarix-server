@@ -70,7 +70,7 @@ interface ViewCampusLifeDrawerProps {
 export function ViewCampusLifeDrawer({ open, onOpenChange }: ViewCampusLifeDrawerProps) {
     return (
         <Sheet open={open} onOpenChange={onOpenChange}>
-            <SheetContent className="p-0 flex flex-col h-full bg-white border-none sm:max-w-[700px] gap-0">
+            <SheetContent hideClose={true} className="p-0 flex flex-col h-full bg-white border-none sm:max-w-[700px] gap-0">
                 <SheetHeader className="p-5">
                     <div className="flex items-center justify-between border-b pb-4">
                         <SheetTitle className="text-xl font-semibold text-gray-800">All</SheetTitle>

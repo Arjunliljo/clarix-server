@@ -54,7 +54,7 @@ export function FeeBreakdownDrawer({ open, onOpenChange, title, initialData }: F
 
     return (
         <Sheet open={open} onOpenChange={onOpenChange}>
-            <SheetContent className="p-0 flex flex-col h-full bg-white border-none sm:max-w-[700px] gap-0">
+            <SheetContent hideClose={true} className="p-0 flex flex-col h-full bg-white border-none sm:max-w-[700px] gap-0">
                 <SheetHeader className="p-6">
                     <div className="flex items-center justify-between">
                         <SheetTitle className="text-xl font-semibold text-gray-800">{title}</SheetTitle>

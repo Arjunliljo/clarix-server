@@ -37,6 +37,7 @@ export default function AddCourseDrawer({ isOpen, onClose }: AddCourseDrawerProp
     return (
         <Sheet open={isOpen} onOpenChange={onClose}>
             <SheetContent
+                hideClose={true}
                 side="right"
                 className="sm:max-w-[700px] p-0 border-none bg-white overflow-hidden flex flex-col"
             >
