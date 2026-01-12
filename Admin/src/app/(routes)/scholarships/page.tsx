@@ -1,5 +1,7 @@
 "use client";
 
+import { useState } from "react";
+
 import { AdminHeader } from "@/src/components/common/AdminHeader";
 import { SectionHeading } from "@/src/components/ui/SectionHeading";
 import { SectionMatrix } from "@/src/components/ui/SectionMatrix";
@@ -7,13 +9,16 @@ import { DataTable, Column } from "@/src/components/ui/DataTable";
 import { Filter } from "@/src/components/ui/Filter";
 import {
   Calendar as CalendarIcon,
-  Eye, Pencil, Trash2, Upload, Ban, FileText, MoreVertical, CheckCircle
+  Eye, Pencil, Trash2, Upload, Ban, FileText, MoreVertical, CheckCircle,
+  PlusIcon
 } from "lucide-react";
 import { ActionMenu } from "@/src/components/common/ActionMenu";
 import { ScholarshipData } from "./types/type";
 import { MatrixItems } from "./data/data";
 import { dummyscholarshipData } from "@/src/lib/dummyData";
 import { StatusBadge } from "@/src/components/common/StatusBadge";
+import { Button } from "@/src/components/ui/button";
+import { AddScholarshipDrawer } from "./components/AddScholarshipDrawer";
 
 
 const columns: Column<ScholarshipData>[] = [
@@ -55,13 +60,21 @@ const columns: Column<ScholarshipData>[] = [
 ];
 
 export default function ScholarshipsPage() {
+  const [isDrawerOpen, setIsDrawerOpen] = useState(false);
+
   return (
     <div className="flex flex-col gap-6">
       <AdminHeader />
-      <SectionHeading
-        title="Scholarships"
-        description="Manage scholarship opportunities for students"
-      />
+      <div className="flex justify-between">
+        <SectionHeading
+          title="Scholarships"
+          description="Manage scholarship opportunities for students"
+        />
+        <Button onClick={() => setIsDrawerOpen(true)}>
+          <PlusIcon className="w-4 h-4" />
+          Add New Scholarship
+        </Button>
+      </div>
       <SectionMatrix items={MatrixItems} />
       <DataTable
         columns={columns}
@@ -95,6 +108,10 @@ export default function ScholarshipsPage() {
             ]}
           />
         }
+      />
+      <AddScholarshipDrawer
+        open={isDrawerOpen}
+        onOpenChange={setIsDrawerOpen}
       />
     </div>
   );
