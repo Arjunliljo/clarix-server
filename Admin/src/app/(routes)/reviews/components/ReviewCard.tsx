@@ -1,4 +1,5 @@
-import { Building2, Calendar, Check, Star, X } from "lucide-react";
+import { Building2, Calendar, Check, Star, X, MoreVertical, Trash2 } from "lucide-react";
+import { ActionMenu } from "@/src/components/common/ActionMenu";
 import { Button } from "@/src/components/ui/button";
 import { StatusBadge } from "@/src/components/common/StatusBadge";
 
@@ -41,7 +42,19 @@ export default function ReviewCard() {
 
 
                         </div>
-                        <StatusBadge status="Pending" />
+                        <div className="flex items-center gap-2">
+                            <StatusBadge status="Pending" />
+                            <ActionMenu
+                                trigger={
+                                    <button className="w-6 h-6 flex items-center justify-center cursor-pointer rounded">
+                                        <MoreVertical className="w-4 h-4 text-[#364440]" />
+                                    </button>
+                                }
+                                items={[
+                                    { label: "Delete", icon: Trash2, danger: true, onClick: () => { } },
+                                ]}
+                            />
+                        </div>
                     </div>
 
 

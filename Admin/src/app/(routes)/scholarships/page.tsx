@@ -7,7 +7,9 @@ import { DataTable, Column } from "@/src/components/ui/DataTable";
 import { Filter } from "@/src/components/ui/Filter";
 import {
   Calendar as CalendarIcon,
+  Eye, Pencil, Trash2, Upload, Ban, FileText, MoreVertical, CheckCircle
 } from "lucide-react";
+import { ActionMenu } from "@/src/components/common/ActionMenu";
 import { ScholarshipData } from "./types/type";
 import { MatrixItems } from "./data/data";
 import { dummyscholarshipData } from "@/src/lib/dummyData";
@@ -72,6 +74,24 @@ export default function ScholarshipsPage() {
               { label: "Active", value: "active" },
               { label: "Closed", value: "closed" },
               { label: "Upcoming", value: "upcoming" },
+            ]}
+          />
+        }
+        moreOptions={
+          <ActionMenu
+            trigger={
+              <button className="w-8 h-8 flex items-center justify-center cursor-pointer hover:bg-gray-100 rounded-full transition-colors">
+                <MoreVertical className="w-4 h-4 text-[#364440]" />
+              </button>
+            }
+            items={[
+              { label: "Select", icon: CheckCircle, onClick: () => { } },
+              { label: "View", icon: Eye, onClick: () => { } },
+              { label: "Publish", icon: Upload, onClick: () => { } },
+              { label: "UnPublish", icon: Ban, onClick: () => { } },
+              { label: "Draft", icon: FileText, onClick: () => { } },
+              { label: "Edit", icon: Pencil, onClick: () => { } },
+              { label: "Delete", icon: Trash2, danger: true, onClick: () => { } },
             ]}
           />
         }

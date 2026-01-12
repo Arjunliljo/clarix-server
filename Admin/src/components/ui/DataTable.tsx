@@ -25,6 +25,7 @@ interface DataTableProps<T> {
     onSearchChange?: (value: string) => void;
     filters?: React.ReactNode;
     className?: string;
+    moreOptions?: React.ReactNode;
 }
 
 export function DataTable<T extends { id: string | number }>({
@@ -33,7 +34,8 @@ export function DataTable<T extends { id: string | number }>({
     searchPlaceholder = "Search",
     onSearchChange,
     filters,
-    className
+    className,
+    moreOptions
 }: DataTableProps<T>) {
     const [searchTerm, setSearchTerm] = useState("");
 
@@ -110,9 +112,7 @@ export function DataTable<T extends { id: string | number }>({
                                     </td>
                                 ))}
                                 <td className="py-5 px-8 text-center">
-                                    <button className="text-gray-400 hover:text-gray-600 p-1 rounded-lg hover:bg-gray-100 transition-all cursor-pointer">
-                                        <MoreVertical className="w-5 h-5" />
-                                    </button>
+                                    {moreOptions}
                                 </td>
                             </tr>
                         ))}

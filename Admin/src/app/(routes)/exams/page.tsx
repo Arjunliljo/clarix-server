@@ -14,6 +14,8 @@ import { dummyExamTableData } from "@/src/lib/dummyData";
 import { ExamData } from "./types/type";
 import { filterOptions, MatixItems } from "./data/data";
 import { Button } from "@/src/components/ui/button";
+import { ActionMenu } from "@/src/components/common/ActionMenu";
+import { Eye, Pencil, Trash2, Upload, Ban, FileText, MoreVertical } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { StatusBadge } from "@/src/components/common/StatusBadge";
 
@@ -81,6 +83,23 @@ export default function ExamsPage() {
         filters={
           <Filter
             options={filterOptions}
+          />
+        }
+        moreOptions={
+          <ActionMenu
+            trigger={
+              <button className="w-8 h-8 flex items-center justify-center cursor-pointer hover:bg-gray-100 rounded-full transition-colors">
+                <MoreVertical className="w-4 h-4 text-[#364440]" />
+              </button>
+            }
+            items={[
+              { label: "Publish", icon: Upload, onClick: () => { } },
+              { label: "UnPublish", icon: Ban, onClick: () => { } },
+              { label: "Draft", icon: FileText, onClick: () => { } },
+              { label: "View", icon: Eye, onClick: () => { } },
+              { label: "Edit", icon: Pencil, onClick: () => { } },
+              { label: "Delete", icon: Trash2, danger: true, onClick: () => { } },
+            ]}
           />
         }
       />

@@ -1,4 +1,5 @@
-import { MapPin, MoreVertical } from "lucide-react";
+import { MapPin, MoreVertical, Eye, Pencil, Ban, FileText, Share2, Trash2 } from "lucide-react";
+import { ActionMenu, ActionMenuItem } from "@/src/components/common/ActionMenu";
 import { StatusBadge } from "@/src/components/common/StatusBadge";
 import { CollegeStats } from "./CollegeStats";
 import { CollegeListItemProps } from "../types/type";
@@ -64,10 +65,22 @@ export function CollegeListItem({
             rating={college.rating}
           />
 
-          {/* Options Menu */}
-          <button className="w-5 h-5 flex items-center justify-center cursor-pointer">
-            <MoreVertical className="w-5 h-5 text-[#364440]" />
-          </button>
+
+          <ActionMenu
+            trigger={
+              <button className="w-5 h-5 flex items-center justify-center cursor-pointer rounded">
+                <MoreVertical className="w-5 h-5 text-[#364440]" />
+              </button>
+            }
+            items={[
+              { label: "View", icon: Eye, onClick: () => { } },
+              { label: "Edit", icon: Pencil, onClick: () => { } },
+              { label: "Suspend", icon: Ban, onClick: () => { } },
+              { label: "Draft", icon: FileText, onClick: () => { } },
+              { label: "Share", icon: Share2, onClick: () => { } },
+              { label: "Delete", icon: Trash2, danger: true, onClick: () => { } },
+            ]}
+          />
         </div>
       </div>
 

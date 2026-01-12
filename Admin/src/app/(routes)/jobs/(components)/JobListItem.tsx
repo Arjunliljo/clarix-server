@@ -1,6 +1,6 @@
-
-import { MapPin, MoreVertical, Building2, IndianRupee } from "lucide-react";
+import { MapPin, MoreVertical, Building2, IndianRupee, Pencil, Trash2 } from "lucide-react";
 import { StatusBadge } from "@/src/components/common/StatusBadge";
+import { ActionMenu } from "@/src/components/common/ActionMenu";
 
 interface JobListItemProps {
     selectedJobs: boolean;
@@ -105,9 +105,17 @@ export default function JobListItem({ selectedJobs, setSelectedJobs, data, showD
                     </div>
 
                     {/* Options Menu */}
-                    <button className="w-5 h-5 flex items-center justify-center cursor-pointer">
-                        <MoreVertical className="w-5 h-5 text-[#364440]" />
-                    </button>
+                    <ActionMenu
+                        trigger={
+                            <button className="w-5 h-5 flex items-center justify-center cursor-pointer rounded">
+                                <MoreVertical className="w-5 h-5 text-[#364440]" />
+                            </button>
+                        }
+                        items={[
+                            { label: "Edit", icon: Pencil, onClick: () => { } },
+                            { label: "Delete", icon: Trash2, danger: true, onClick: () => { } },
+                        ]}
+                    />
                 </div>
 
             </div>
