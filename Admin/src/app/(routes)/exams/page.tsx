@@ -15,6 +15,7 @@ import { ExamData } from "./types/type";
 import { filterOptions, MatixItems } from "./data/data";
 import { Button } from "@/src/components/ui/button";
 import { useRouter } from "next/navigation";
+import { StatusBadge } from "@/src/components/common/StatusBadge";
 
 const columns: Column<ExamData>[] = [
   {
@@ -50,21 +51,7 @@ const columns: Column<ExamData>[] = [
   {
     header: "Status",
     accessorKey: "status",
-    render: (status: string) => {
-      const colors = {
-        Active: "bg-[#CEFFDD] text-emerald-600 ",
-        Closed: "bg-[#FFCECE] text-red-600 ",
-        Upcoming: "bg-[#CEE7FF] text-blue-600 ",
-      };
-      return (
-        <span className={cn(
-          "px-3 py-1 rounded-[40px] text-[12px] font-bold inline-block text-center min-w-[85px]",
-          colors[status as keyof typeof colors]
-        )}>
-          {status}
-        </span>
-      );
-    },
+    render: (status: string) => <StatusBadge status={status} />,
   },
 ];
 

@@ -1,5 +1,5 @@
 import { MapPin, MoreVertical } from "lucide-react";
-import { StatusBadge } from "./StatusBadge";
+import { StatusBadge } from "@/src/components/common/StatusBadge";
 import { CollegeStats } from "./CollegeStats";
 import { CollegeListItemProps } from "../types/type";
 
@@ -38,7 +38,7 @@ export function CollegeListItem({
                 <h3 className="font-medium text-base leading-5 text-[#364440] whitespace-nowrap">
                   {college.name}
                 </h3>
-                <StatusBadge status={college.status} />
+                <StatusBadge status={college.status} className="min-w-0" />
               </div>
               <div className="flex gap-2 items-center">
                 <div className="flex gap-0.5 items-center h-4">

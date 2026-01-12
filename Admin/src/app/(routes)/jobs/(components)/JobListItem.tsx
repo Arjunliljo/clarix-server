@@ -1,6 +1,6 @@
 
 import { MapPin, MoreVertical, Building2, IndianRupee } from "lucide-react";
-import { StatusBadge } from "./StatusBadge";
+import { StatusBadge } from "@/src/components/common/StatusBadge";
 
 interface JobListItemProps {
     selectedJobs: boolean;
@@ -34,7 +34,7 @@ export default function JobListItem({ selectedJobs, setSelectedJobs, data, showD
                                 <h3 className="font-medium text-base leading-5 text-[#364440] whitespace-nowrap">
                                     {data?.role}
                                 </h3>
-                                <StatusBadge status={data?.status || "Draft"} />
+                                <StatusBadge status={data?.status || "Draft"} className="min-w-0" />
                             </div>
                             <div className="flex gap-2 items-center">
                                 <div className="flex gap-0.5 items-center h-4">

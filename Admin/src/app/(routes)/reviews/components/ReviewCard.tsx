@@ -1,5 +1,6 @@
 import { Building2, Calendar, Check, Star, X } from "lucide-react";
 import { Button } from "@/src/components/ui/button";
+import { StatusBadge } from "@/src/components/common/StatusBadge";
 
 export default function ReviewCard() {
     return (
@@ -40,9 +41,7 @@ export default function ReviewCard() {
 
 
                         </div>
-                        <div className="flex gap-[2px] px-[12px] py-[2px] bg-[#FFEECE] rounded-[40px] text-[#AB5F08] items-center text-sm">
-                            pending
-                        </div>
+                        <StatusBadge status="Pending" />
                     </div>
 
 

@@ -8,10 +8,10 @@ import { Filter } from "@/src/components/ui/Filter";
 import {
   Calendar as CalendarIcon,
 } from "lucide-react";
-import { cn } from "@/lib/utils";
 import { ScholarshipData } from "./types/type";
 import { MatrixItems } from "./data/data";
 import { dummyscholarshipData } from "@/src/lib/dummyData";
+import { StatusBadge } from "@/src/components/common/StatusBadge";
 
 
 const columns: Column<ScholarshipData>[] = [
@@ -48,21 +48,7 @@ const columns: Column<ScholarshipData>[] = [
   {
     header: "Status",
     accessorKey: "status",
-    render: (status: string) => {
-      const colors = {
-        Active: "bg-[#CEFFDD] text-emerald-600",
-        Closed: "bg-[#FFCECE] text-red-600",
-        Upcoming: "bg-[#CEE7FF] text-blue-600",
-      };
-      return (
-        <span className={cn(
-          "px-3 py-1 rounded-[40px] text-[12px] font-bold inline-block text-center min-w-[85px]",
-          colors[status as keyof typeof colors]
-        )}>
-          {status}
-        </span>
-      );
-    },
+    render: (status: string) => <StatusBadge status={status} />,
   },
 ];
 
