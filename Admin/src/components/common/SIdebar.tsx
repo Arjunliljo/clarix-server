@@ -26,7 +26,7 @@ const routes = [
   { label: "Scholarships", href: "/scholarships", icon: Award },
   { label: "Jobs & Internships", href: "/jobs", icon: Briefcase },
   { label: "Reviews", href: "/reviews", icon: Star },
-  { label: "Contact Management", href: "/contacts", icon: Users },
+  { label: "Content Management", href: "/content", icon: Users },
 ];
 
 export function Sidebar() {
