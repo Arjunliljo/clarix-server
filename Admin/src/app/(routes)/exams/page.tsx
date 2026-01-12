@@ -1,5 +1,7 @@
 "use client";
 
+import { useState } from "react";
+
 import { AdminHeader } from "@/src/components/common/AdminHeader";
 import { SectionHeading } from "@/src/components/ui/SectionHeading";
 import { SectionMatrix } from "@/src/components/ui/SectionMatrix";
@@ -18,6 +20,7 @@ import { ActionMenu } from "@/src/components/common/ActionMenu";
 import { Eye, Pencil, Trash2, Upload, Ban, FileText, MoreVertical } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { StatusBadge } from "@/src/components/common/StatusBadge";
+import { AddExamDrawer } from "./components/AddExamDrawer";
 
 const columns: Column<ExamData>[] = [
   {
@@ -58,7 +61,9 @@ const columns: Column<ExamData>[] = [
 ];
 
 export default function ExamsPage() {
-  const router = useRouter()
+  const router = useRouter();
+  const [isDrawerOpen, setIsDrawerOpen] = useState(false);
+
   return (
     <div className="flex flex-col gap-6">
       <AdminHeader />
@@ -67,7 +72,7 @@ export default function ExamsPage() {
           title="Entrance Exams"
           description="Manage entrance exams, eligibility criteria, and admission schedules"
         />
-        <Button>
+        <Button onClick={() => setIsDrawerOpen(true)}>
           <PlusIcon className="w-4 h-4" />
           Add Exam
         </Button>
@@ -102,6 +107,10 @@ export default function ExamsPage() {
             ]}
           />
         }
+      />
+      <AddExamDrawer
+        open={isDrawerOpen}
+        onOpenChange={setIsDrawerOpen}
       />
     </div>
   );
