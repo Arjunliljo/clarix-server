@@ -1,6 +1,6 @@
 import { cn } from "@/lib/utils";
 
-interface HomePageTabsProps {
+interface HeroSectionHeadersProps {
     activeTab: string;
     setActiveTab: (tab: string) => void;
 }
@@ -13,7 +13,7 @@ const tabs = [
     { id: "faq", label: "Faq" },
 ];
 
-export function HomePageTabs({ activeTab, setActiveTab }: HomePageTabsProps) {
+export function HeroSectionHeaders({ activeTab, setActiveTab }: HeroSectionHeadersProps) {
     return (
         <div className="flex justify-center py-6">
             <div className="flex items-center p-1 bg-white border border-[#E2E2E2] rounded-[10px] w-fit">
