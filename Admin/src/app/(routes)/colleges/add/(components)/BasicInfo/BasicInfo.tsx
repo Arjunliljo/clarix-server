@@ -5,7 +5,7 @@ import {
   ImageIcon,
   UploadCloud,
 } from "lucide-react";
-import { UploadProgress } from "./(components)/UploadSection";
+import { UploadProgress } from "@/src/components/ui/FileUpload";
 import { useRef } from "react";
 
 
@@ -172,7 +172,7 @@ export default function BasicInfo() {
         onChange={handleBrochureChange}
       />
 
-      <UploadProgress />
+      <UploadProgress progress={48} />
     </div>
   );
 }

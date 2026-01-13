@@ -1,8 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { HomePageHeader } from "./(components)/HomePageHeader";
-import { HomePageTabs } from "./(components)/HomePageTabs";
+import { HomePageHeader } from "./(components)/common/HomePageHeader";
+import { HomePageTabs } from "./(components)/common/HomePageTabs";
 import HeroSection from "./(components)/Herosection/HeroSection";
 
 export default function HomePage() {
