@@ -7,7 +7,8 @@ export const contentCardsData = [
         status: "Published",
         updatedAt: "2 hours ago",
         updateBy: "Priya Sharma",
-        Icon: Home
+        Icon: Home,
+        navigateTo: "/content/homepage"
     },
     {
         title: "Blog Page",
@@ -15,7 +16,8 @@ export const contentCardsData = [
         status: "Draft",
         updatedAt: "1 day ago",
         updateBy: "Rahul Verma",
-        Icon: BookOpen
+        Icon: BookOpen,
+        navigateTo: "/content/blogpage"
     },
     {
         title: "About Us",
@@ -23,7 +25,8 @@ export const contentCardsData = [
         status: "Published",
         updatedAt: "1 week ago",
         updateBy: "Admin",
-        Icon: Info
+        Icon: Info,
+        navigateTo: "/content/aboutus"
     },
     {
         title: "Careers Page",
@@ -31,7 +34,8 @@ export const contentCardsData = [
         status: "Scheduled",
         updatedAt: "3 days ago",
         updateBy: "HR Team",
-        Icon: Briefcase
+        Icon: Briefcase,
+        navigateTo: "/content/careerspage"
     },
     {
         title: "Content Blocks",
@@ -39,6 +43,7 @@ export const contentCardsData = [
         status: "Published",
         updatedAt: "1 week ago",
         updateBy: "Admin",
-        Icon: MessageSquare
+        Icon: MessageSquare,
+        navigateTo: "/content/contentblocks"
     },
 ];

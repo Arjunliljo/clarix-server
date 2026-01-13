@@ -2,6 +2,7 @@ import { ActionMenu } from "@/src/components/common/ActionMenu";
 import { StatusBadge } from "@/src/components/common/StatusBadge";
 import { Button } from "@/src/components/ui/button";
 import { Calendar, Eye, Home, MoreVertical, Pencil } from "lucide-react";
+import { useRouter } from "next/navigation";
 
 interface ContentManagementCardProps {
     title?: string;
@@ -10,6 +11,7 @@ interface ContentManagementCardProps {
     updatedAt?: string;
     updateBy?: string;
     Icon?: any;
+    navigateTo?: string;
 }
 
 export default function ContentManagementCard({
@@ -18,8 +20,11 @@ export default function ContentManagementCard({
     status = "Published",
     updatedAt = "2 hours ago",
     updateBy = "Priya Sharma",
-    Icon = Home
+    Icon = Home,
+    navigateTo = "/content/homepage"
 }: ContentManagementCardProps) {
+
+    const router = useRouter()
     return (
         <div className="bg-white border rounded-[20px] p-4 shadow-[1px_6px_41px_0px_rgba(0,0,0,0.04)] border-[#DEE7E4]">
             <div className="flex items-start justify-between mb-3">
@@ -56,7 +61,7 @@ export default function ContentManagementCard({
             </p>
 
             <div className="flex items-center gap-3">
-                <Button className="flex-1 bg-[#10B981] hover:bg-[#059669] text-white rounded-lg h-9 gap-2 text-xs">
+                <Button className="flex-1 bg-[#10B981] hover:bg-[#059669] text-white rounded-lg h-9 gap-2 text-xs" onClick={() => router.push(navigateTo)}>
                     <Pencil className="w-3.5 h-3.5" />
                     Edit Content
                 </Button>
