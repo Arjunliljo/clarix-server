@@ -55,10 +55,18 @@ export function ContentSection({
                     </div>
 
                     <div className="flex items-center gap-3 mr-4 ml-auto" onClick={(e) => e.stopPropagation()}>
-                        <button
+                        <div
+                            role="button"
+                            tabIndex={0}
                             onClick={() => onToggle?.(!isEnabled)}
+                            onKeyDown={(e) => {
+                                if (e.key === 'Enter' || e.key === ' ') {
+                                    e.preventDefault();
+                                    onToggle?.(!isEnabled);
+                                }
+                            }}
                             className={cn(
-                                "relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full transition-colors focus-visible:outline-none",
+                                "relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#10B981] focus-visible:ring-offset-2",
                                 isEnabled ? "bg-[#10B981]" : "bg-gray-200"
                             )}
                         >
@@ -68,7 +76,7 @@ export function ContentSection({
                                     isEnabled ? "translate-x-5" : "translate-x-0"
                                 )}
                             />
-                        </button>
+                        </div>
                         <span className="text-sm font-normal text-[#868F8B]">Enabled</span>
                     </div>
                 </AccordionTrigger>
