@@ -3,6 +3,8 @@ import Hero from "./components/Hero/Hero";
 import { HeroSectionHeaders } from "./components/Hero/components/HeroSectionTabs";
 import Streams from "./components/streams/Streams";
 import ContentBlock from "./components/ContentBlock/ContentBlock";
+import CareerHub from "./components/CareerHub/CareerHub";
+import FAQ from "./components/FAQ/FAQ";
 
 
 export default function HeroSection() {
@@ -16,16 +18,8 @@ export default function HeroSection() {
             {activeTab === "hero" && <Hero />}
             {activeTab === "streams" && <Streams />}
             {activeTab === "blocks" && <ContentBlock />}
-            {activeTab === "career" && (
-                <div className="flex flex-col items-center justify-center py-20 bg-white border border-dashed border-gray-200 rounded-2xl">
-                    <p className="text-gray-400">Career Hub Section Editor Placeholder</p>
-                </div>
-            )}
-            {activeTab === "faq" && (
-                <div className="flex flex-col items-center justify-center py-20 bg-white border border-dashed border-gray-200 rounded-2xl">
-                    <p className="text-gray-400">FAQ Section Editor Placeholder</p>
-                </div>
-            )}
+            {activeTab === "career" && <CareerHub />}
+            {activeTab === "faq" && <FAQ />}
         </div>
     );
 }
