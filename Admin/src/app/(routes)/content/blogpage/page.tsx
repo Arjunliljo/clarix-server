@@ -3,8 +3,8 @@
 import { useState } from "react";
 import { PageHeader } from "@/src/components/common/PageHeader";
 import { BlogSectionTabs } from "./(components)/BlogSectionTabs";
-import Headline from "./(components)/HeroSection/(components)/Headline";
 import HeroSection from "./(components)/HeroSection/HeroSection";
+import CreateBlog from "./(components)/CreateBlog/CreateBlog";
 
 export default function BlogPage() {
     const [activeTab, setActiveTab] = useState("hero");
@@ -20,11 +20,7 @@ export default function BlogPage() {
                 />
 
                 {activeTab === "hero" && <HeroSection />}
-                {activeTab === "create" && (
-                    <div className="text-center py-10 text-gray-400">
-                        Create a Blog Form
-                    </div>
-                )}
+                {activeTab === "create" && <CreateBlog />}
             </div>
         </div>
     );
