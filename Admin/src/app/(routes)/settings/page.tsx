@@ -16,11 +16,11 @@ export default function SettingsPage() {
                 title="Settings"
                 description="Configure platform settings and preferences"
             />
-            <div className="py-4">
+            <div className="py-2">
                 <SettingsTabs activeTab={activeTab} onTabChange={setActiveTab} />
             </div>
 
-            <div className="mt-4">
+            <div className="">
                 {activeTab === "general" && (
                     <General />
                 )}

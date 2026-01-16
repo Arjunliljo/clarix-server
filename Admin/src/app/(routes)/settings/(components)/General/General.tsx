@@ -3,7 +3,7 @@ import PlatformConfiguration from "./components/PlatformConfiguration";
 
 export default function General() {
     return (
-        <div>
+        <div className="flex flex-col gap-3">
             <PlatformConfiguration />
             <DataAndPrivacy />
         </div>
