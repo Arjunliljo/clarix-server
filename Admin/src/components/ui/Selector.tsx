@@ -28,16 +28,19 @@ export const Select = React.forwardRef<
       <SelectPrimitive.Trigger
         ref={ref}
         className={cn(
-          "flex h-10 w-full items-center justify-between rounded-lg",
-          "border border-black/10 bg-white/70 px-3 text-sm text-gray-400",
-          "placeholder:text-gray-400",
-          "focus-visible:ring-0 focus-visible:ring-offset-0",
+          "flex h-10 w-full items-center justify-between rounded-lg px-3 py-2 text-sm",
+          "border border-black/10 bg-white/70",
+          "focus:outline-none focus:ring-2 focus:ring-[#10B981] focus:ring-offset-2",
           "disabled:cursor-not-allowed disabled:opacity-50",
+          !value && "text-gray-400",
+          value && "text-[#364440]",
           className
         )}
       >
         <SelectPrimitive.Value placeholder={placeholder ?? "Select"} />
-        <ChevronDown className="h-4 w-4 text-gray-500" />
+        <SelectPrimitive.Icon asChild>
+          <ChevronDown className="h-4 w-4 text-[#868F8B]" />
+        </SelectPrimitive.Icon>
       </SelectPrimitive.Trigger>
 
       {/* Dropdown — same width as trigger */}

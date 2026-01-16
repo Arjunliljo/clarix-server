@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import { useState } from "react";
 import { BarChart3 } from "lucide-react";
 import { ContentSection } from "@/src/components/ui/ContentSection";
 import { Input } from "@/src/components/ui/input";
@@ -56,11 +56,3 @@ export default function KeyStatistics() {
         </ContentSection>
     );
 }
-
-interface StatsStates {
-    stat1: string;
-    stat2: string;
-    stat3: string;
-    stat4: string;
-}
-

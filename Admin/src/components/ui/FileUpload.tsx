@@ -75,8 +75,8 @@ interface UploadZoneProps {
     onFileSelect?: (file: File) => void;
     accept?: string;
     multiple?: boolean;
-    title?: string;
-    description?: string;
+    title?: React.ReactNode;
+    description?: React.ReactNode;
     icon?: React.ReactNode;
     className?: string;
 }
@@ -138,13 +138,22 @@ export function UploadZone({
                 className="hidden"
                 onChange={handleChange}
             />
-            <div className="w-12 h-12 rounded-xl bg-white border border-[#F3F4F6] flex items-center justify-center shadow-sm">
-                {icon || <ImageIcon className="w-6 h-6 text-[#10B981]" />}
+            <div className="flex items-center justify-center">
+                {icon || (
+                    <div className="w-12 h-12 rounded-xl bg-white border border-[#F3F4F6] flex items-center justify-center shadow-sm">
+                        <ImageIcon className="w-6 h-6 text-[#10B981]" />
+                    </div>
+                )}
             </div>
             <div className="text-center">
-                <p className="text-sm font-semibold text-[#374151]">{title}</p>
-                <p className="text-[11px] text-[#6B7280] mt-1">{description}</p>
+                {typeof title === 'string' ? (
+                    <p className="text-sm font-semibold text-[#374151]">{title}</p>
+                ) : title}
+                {typeof description === 'string' ? (
+                    <p className="text-[11px] text-[#6B7280] mt-1">{description}</p>
+                ) : description}
             </div>
         </div>
     );
 }
+
