@@ -5,6 +5,7 @@ import { AdminHeader } from "@/src/components/common/AdminHeader";
 import { SectionHeading } from "@/src/components/ui/SectionHeading";
 import { SettingsTabs } from "./(components)/SettingsTabs";
 import General from "./(components)/General/General";
+import Notification from "./(components)/Notification/Notification";
 
 export default function SettingsPage() {
     const [activeTab, setActiveTab] = useState("general");
@@ -25,7 +26,7 @@ export default function SettingsPage() {
                     <General />
                 )}
                 {activeTab === "notifications" && (
-                    <div className="text-[#364440]">Notifications Settings Content</div>
+                    <Notification />
                 )}
             </div>
         </div>
