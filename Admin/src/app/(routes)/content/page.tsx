@@ -12,7 +12,7 @@ import {
   Briefcase,
 } from "lucide-react";
 import ContentManagementCard from "./(components)/ContentManagementCard";
-import { contentCardsData } from "./data/data";
+import { contentCardsData } from "./(data)/data";
 
 const items = [
   {
