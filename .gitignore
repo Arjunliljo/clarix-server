@@ -1,7 +1,7 @@
 node_modules/
+Server/node_modules/
+.env
 dist/
 build/
-.env
-.DS_Store
 coverage/
 .vscode/
