@@ -1,56 +1,84 @@
-import mongoose from "mongoose";
+import { Schema, model } from 'mongoose';
 
-const ImageSchema = new mongoose.Schema({
-  url: { type: String, required: true },
-  alt: { type: String }
-});
+interface ImageItem {
+    url: string;
+    alt?: string;
+}
 
-const HeroSectionSchema = new mongoose.Schema({
-  enabled: { type: Boolean, default: true },
-  primaryHeadline: { type: String, maxLength: 100 },
-  subHeadline: { type: String, maxLength: 350 }
-});
+interface HeroSection {
+    enabled: boolean;
+    primaryHeadline?: string;
+    subHeadline?: string;
+}
 
-const SecondSectionSchema = new mongoose.Schema({
-  enabled: { type: Boolean, default: true },
-  primaryHeadline: { type: String, maxLength: 100 },
-  paragraph: { type: String, maxLength: 1000 },
-  images: [ImageSchema]   // 3 images upload
-});
+interface SecondSection {
+    enabled: boolean;
+    primaryHeadline?: string;
+    paragraph?: string;
+    images: ImageItem[];
+}
 
-const JobSchema = new mongoose.Schema({
-  enabled: { type: Boolean, default: true },
+interface JobItem {
+    enabled: boolean;
+    jobTitle: string;
+    companyName: string;
+    jobType: 'Full Time' | 'Part Time' | 'Internship' | 'Contract' | 'Freelance';
+    location: string;
+    companyWebsite?: string;
+    aboutJob?: string;
+    aboutYou: string[];
+}
 
-  jobTitle: { type: String, required: true },
-  companyName: { type: String, required: true },
+interface ICareersPage {
+    heroSection: HeroSection;
+    secondSection: SecondSection;
+    jobs: JobItem[];
+}
 
-  jobType: {
-    type: String,
-    enum: ["Full Time", "Part Time", "Internship", "Contract", "Freelance"],
-    required: true
-  },
+const careersPageSchema = new Schema<ICareersPage>(
+    {
+        heroSection: {
+            enabled: { type: Boolean, default: true },
+            primaryHeadline: { type: String, maxLength: 100 },
+            subHeadline: { type: String, maxLength: 350 },
+        },
 
-  location: { type: String, required: true },
-  companyWebsite: { type: String },
+        secondSection: {
+            enabled: { type: Boolean, default: true },
+            primaryHeadline: { type: String, maxLength: 100 },
+            paragraph: { type: String, maxLength: 1000 },
+            images: [
+                {
+                    url: { type: String, required: true },
+                    alt: String,
+                },
+            ],
+        },
 
-  aboutJob: { type: String, maxLength: 1000 },
-  aboutYou: [{ type: String }]  // bullet points
-});
-
-const CareersPageSchema = new mongoose.Schema(
-  {
-    heroSection: HeroSectionSchema,
-    secondSection: SecondSectionSchema,
-
-    jobs: [JobSchema],
-
-    status: {
-      type: String,
-      enum: ["draft", "published"],
-      default: "draft"
-    }
-  },
-  { timestamps: true }
+        jobs: [
+            {
+                enabled: { type: Boolean, default: true },
+                jobTitle: { type: String, required: true },
+                companyName: { type: String, required: true },
+                jobType: {
+                    type: String,
+                    enum: [
+                        'Full Time',
+                        'Part Time',
+                        'Internship',
+                        'Contract',
+                        'Freelance',
+                    ],
+                    required: true,
+                },
+                location: { type: String, required: true },
+                companyWebsite: String,
+                aboutJob: { type: String, maxLength: 1000 },
+                aboutYou: [String],
+            },
+        ],
+    },
+    { timestamps: true }
 );
 
-export default mongoose.model("CareersPage", CareersPageSchema);
+export const CareersPage = model<ICareersPage>('CareersPage', careersPageSchema);
