@@ -1,0 +1,137 @@
+import { Schema, Types, model } from 'mongoose';
+
+export interface FAQItem {
+    question: string;
+    answer: string;
+}
+
+export interface College {
+    name?: string;
+    state?: string;
+    city?: string;
+    type?: 'public' | 'private';
+    establishedYear?: number;
+    accreditation?: 'AACSB' | 'EQUIS' | 'AMBA' | 'NIRF' | 'Other';
+    logo?: string;
+    brochure?: string;
+    description?: string;
+    university?: Types.ObjectId;
+    students?: number;
+    campusSize?: string;
+    averageSalary?: number;
+    placementPercentage?: number;
+    highestSalary?: number;
+    recruiters?: Types.ObjectId[];
+    courses?: Types.ObjectId[];
+    applicationOpeningDate?: Date;
+    applicationClosingDate?: Date;
+    entranceExam?: Types.ObjectId;
+    entranceExamDate?: Date;
+    meritListAnnouncementDate?: Date;
+    counsellingStartsFrom?: Date;
+    accademicSectionStartsFrom?: Date;
+    admissionMode?: 'Merit List' | 'Entrance Exam' | 'Management Quota' | 'Other';
+    hostelFee?: string;
+    messFee?: string;
+    libraryFee?: string;
+    laboratoryFee?: string;
+    sportsFee?: string
+    facilities?: string[];
+    clubsandsocieties?: string[];
+    campusLifeDescription?: string;
+    scholarships: Types.ObjectId[];
+    campusImages: string[];
+    hostelImages: string[];
+    labsImages: string[];
+    eventsImages: string[];
+    admissionFaqs?: FAQItem[];
+    courseFaqs?: FAQItem[];
+    feesPaymentFaqs?: FAQItem[];
+    scholarshipFaqs?: FAQItem[];
+}
+
+
+const faqItemSchema = new Schema<FAQItem>(
+    {
+        question: { type: String, required: true, trim: true },
+        answer: { type: String, required: true, trim: true },
+    },
+    { _id: false },
+);
+
+const collegeSchema = new Schema<College>(
+    {
+        //basic details
+        name: { type: String, required: true, trim: true },
+        state: { type: String, required: true, trim: true },
+        city: { type: String, required: true, trim: true },
+        type: { type: String, required: true, enum: ['public', 'private'] },
+        establishedYear: { type: Number, required: true, min: 0 },
+        accreditation: {
+            type: String,
+            required: true,
+            enum: ['AACSB', 'EQUIS', 'AMBA', 'NIRF', 'Other'],
+        },
+        logo: { type: String, required: true, trim: true },
+        brochure: { type: String, required: true, trim: true },
+
+        //Overview
+        description: { type: String, required: true, trim: true },
+        university: { type: Schema.Types.ObjectId, ref: 'University', required: true },
+        students: { type: Number, required: true, min: 0 },
+        campusSize: { type: String, required: true, trim: true },
+
+        //placement details
+        averageSalary: { type: Number, required: true, min: 0 },
+        placementPercentage: { type: Number, required: true, min: 0, max: 100 },
+        highestSalary: { type: Number, required: true, min: 0 },
+        recruiters: { type: [Schema.Types.ObjectId], ref: 'Recruiter', required: true },
+
+
+        //courses
+        courses: { type: [Schema.Types.ObjectId], ref: 'Course' },
+
+        //admission and exams
+        applicationOpeningDate: { type: Date },
+        applicationClosingDate: { type: Date },
+        entranceExam: { type: Schema.Types.ObjectId, ref: 'EntranceExam' },
+        entranceExamDate: { type: Date },
+        meritListAnnouncementDate: { type: Date },
+        counsellingStartsFrom: { type: Date },
+        accademicSectionStartsFrom: { type: Date },
+        admissionMode: { type: String, enum: ['Merit List', 'Entrance Exam', 'Management Quota', 'Other'] },
+
+        //annual fee breakdown
+        hostelFee: { type: String },
+        messFee: { type: String },
+        libraryFee: { type: String },
+        laboratoryFee: { type: String },
+        sportsFee: { type: String },
+
+        //scholarship
+        scholarships: { type: [Schema.Types.ObjectId], ref: 'Scholarship' },
+
+        //campus Life
+        facilities: { type: [String], enum: ['Library', 'Laboratory', 'Sports', 'Other'] },
+        clubsandsocieties: { type: [String] },
+        campusLifeDescription: { type: String },
+
+        // gallery
+        campusImages: { type: [String] },
+        hostelImages: { type: [String] },
+        labsImages: { type: [String] },
+        eventsImages: { type: [String] },
+
+        // FAQs
+        admissionFaqs: { type: [faqItemSchema], default: [] },
+        courseFaqs: { type: [faqItemSchema], default: [] },
+        feesPaymentFaqs: { type: [faqItemSchema], default: [] },
+        scholarshipFaqs: { type: [faqItemSchema], default: [] },
+    },
+    {
+        timestamps: true,
+        versionKey: false,
+    },
+);
+
+export const College = model<College>('College', collegeSchema);
