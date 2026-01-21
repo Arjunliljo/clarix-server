@@ -1,5 +1,6 @@
 import { Request, Response, NextFunction } from 'express';
 import { asyncHandler, ApiResponse, ApiError } from '../../../utils';
+import { College } from '../models/collegeModel';
 
 const listColleges = asyncHandler(async (req: Request, res: Response) => {
     const colleges = [
@@ -16,25 +17,13 @@ const listColleges = asyncHandler(async (req: Request, res: Response) => {
 });
 
 const createCollege = asyncHandler(async (req: Request, res: Response) => {
+    const collegeData = req.body;
 
-    const { name, location, email, phone, website, establishedYear, type, description, address } = req.body;
+    const newCollege = new College({
+        ...collegeData,
+    });
 
-
-    const newCollege = {
-        id: Date.now(),
-        name,
-        location,
-        email,
-        phone,
-        website,
-        establishedYear,
-        type,
-        description,
-        address,
-        createdAt: new Date(),
-    };
-
-    console.log('Creating college:', newCollege);
+    await newCollege.save();
 
     return ApiResponse.created(
         res,

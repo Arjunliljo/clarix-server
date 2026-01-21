@@ -31,8 +31,24 @@ export const errorHandler = (
 
   else if (err.code === 11000) {
     statusCode = 409;
-    message = "Duplicate value entered";
-    details = err.keyValue;
+
+    // Extract the field name from the error
+    const keyValue = err.keyValue || {};
+    const field = Object.keys(keyValue)[0];
+    const value = field ? keyValue[field] : undefined;
+
+    // Create user-friendly message
+    if (field && value) {
+      message = `This ${field} is already in use: "${value}"`;
+      details = {
+        field,
+        value,
+        suggestion: `Please use a different ${field}`
+      };
+    } else {
+      message = "This record already exists in the database";
+      details = keyValue;
+    }
   }
 
   else if (err.name === "ValidationError") {
