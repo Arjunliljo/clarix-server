@@ -1,6 +1,6 @@
 import express, { Application } from "express";
 import helmet from "helmet";
-import cors  from "cors";
+import cors from "cors";
 import compression from "compression";
 import rateLimit from "express-rate-limit";
 import pinoHttp from "pino-http";
@@ -32,7 +32,7 @@ export const createExpressApp = (): Application => {
   app.use(express.json());
   app.use(express.urlencoded({ extended: true }));
 
- 
+
   app.use(
     rateLimit({
       windowMs: 15 * 60 * 1000,
@@ -41,9 +41,6 @@ export const createExpressApp = (): Application => {
       legacyHeaders: false,
     })
   );
-
-  app.use(notFoundHandler);
-  app.use(errorHandler);
 
   return app;
 };
