@@ -1,3 +1,5 @@
+import dotenv from "dotenv";
+dotenv.config();
 import app from "./app";
 
 import { connectDB, disconnectDB } from "./config/db";
@@ -5,8 +7,8 @@ import { logger } from "./utils/logger";
 
 const startServer = async () => {
   try {
-    // await connectDB();
-    
+    await connectDB();
+
     const server = app.listen(process.env.PORT, () => {
       logger.info(`🚀 Server running on port ${process.env.PORT}`);
     });
