@@ -16,7 +16,7 @@ const listColleges = asyncHandler(async (req: Request, res: Response) => {
     );
 });
 
-const createCollege = asyncHandler(async (req: Request, res: Response) => {
+const createCollege = asyncHandler(async (req: Request, res: Response) => { 
     const collegeData = req.body;
 
     const newCollege = new College({

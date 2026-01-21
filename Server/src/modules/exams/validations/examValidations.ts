@@ -1,0 +1,163 @@
+import { body, param, ValidationChain } from 'express-validator';
+
+/**
+ * Validation rules for creating an exam
+ */
+export const createExamValidation: ValidationChain[] = [
+    body('shortName')
+        .trim()
+        .notEmpty()
+        .withMessage('Short name is required')
+        .isLength({ min: 2, max: 20 })
+        .withMessage('Short name must be between 2 and 20 characters')
+        .escape(),
+
+    body('fullName')
+        .trim()
+        .notEmpty()
+        .withMessage('Full name is required')
+        .isLength({ min: 5, max: 200 })
+        .withMessage('Full name must be between 5 and 200 characters')
+        .escape(),
+
+    body('registrationDate')
+        .notEmpty()
+        .withMessage('Registration date is required')
+        .isISO8601()
+        .withMessage('Invalid registration date format')
+        .toDate(),
+
+    body('examDate')
+        .notEmpty()
+        .withMessage('Exam date is required')
+        .isISO8601()
+        .withMessage('Invalid exam date format')
+        .toDate(),
+
+    body('resultPublishDate')
+        .notEmpty()
+        .withMessage('Result publish date is required')
+        .isISO8601()
+        .withMessage('Invalid result publish date format')
+        .toDate(),
+
+    body('qualificationRequired')
+        .isArray({ min: 1 })
+        .withMessage('At least one qualification is required'),
+
+    body('collegesAccepting')
+        .notEmpty()
+        .withMessage('Colleges accepting count is required')
+        .isInt({ min: 0 })
+        .withMessage('Colleges accepting must be a positive integer')
+        .toInt(),
+
+    body('officialWebsite')
+        .trim()
+        .notEmpty()
+        .withMessage('Official website is required')
+        .isURL()
+        .withMessage('Invalid official website URL'),
+
+    body('description')
+        .trim()
+        .notEmpty()
+        .withMessage('Description is required')
+        .isLength({ min: 10 })
+        .withMessage('Description must be at least 10 characters')
+        .escape(),
+
+    body('logo')
+        .trim()
+        .notEmpty()
+        .withMessage('Logo URL is required')
+        .isURL()
+        .withMessage('Invalid logo URL'),
+];
+
+/**
+ * Validation rules for updating an exam
+ */
+export const updateExamValidation: ValidationChain[] = [
+    body('id')
+        .notEmpty()
+        .withMessage('Exam ID is required')
+        .isMongoId()
+        .withMessage('Invalid exam ID format'),
+
+    body('shortName')
+        .optional()
+        .trim()
+        .isLength({ min: 2, max: 20 })
+        .withMessage('Short name must be between 2 and 20 characters')
+        .escape(),
+
+    body('fullName')
+        .optional()
+        .trim()
+        .isLength({ min: 5, max: 200 })
+        .withMessage('Full name must be between 5 and 200 characters')
+        .escape(),
+
+    body('registrationDate')
+        .optional()
+        .isISO8601()
+        .withMessage('Invalid registration date format')
+        .toDate(),
+
+    body('examDate')
+        .optional()
+        .isISO8601()
+        .withMessage('Invalid exam date format')
+        .toDate(),
+
+    body('resultPublishDate')
+        .optional()
+        .isISO8601()
+        .withMessage('Invalid result publish date format')
+        .toDate(),
+
+    body('qualificationRequired')
+        .optional()
+        .isArray()
+        .withMessage('Qualifications must be an array'),
+
+    body('collegesAccepting')
+        .optional()
+        .isInt({ min: 0 })
+        .withMessage('Colleges accepting must be a positive integer')
+        .toInt(),
+
+    body('officialWebsite')
+        .optional()
+        .trim()
+        .isURL()
+        .withMessage('Invalid official website URL'),
+
+    body('description')
+        .optional()
+        .trim()
+        .escape(),
+
+    body('logo')
+        .optional()
+        .trim()
+        .isURL()
+        .withMessage('Invalid logo URL'),
+
+    body('isActive')
+        .optional()
+        .isBoolean()
+        .withMessage('isActive must be a boolean'),
+];
+
+/**
+ * Validation rules for operations by ID
+ */
+export const examIdValidation: ValidationChain[] = [
+    param('id')
+        .notEmpty()
+        .withMessage('Exam ID is required')
+        .isMongoId()
+        .withMessage('Invalid exam ID format'),
+];

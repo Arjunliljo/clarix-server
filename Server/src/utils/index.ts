@@ -2,3 +2,17 @@ export { asyncHandler } from './asyncHandler';
 export { ApiError } from './ApiError';
 export { ApiResponse } from './ApiResponse';
 export { logger } from './logger';
+export {
+    s3Client,
+    getFileUrl,
+    collegeLogoUploader,
+    collegeBrochureUploader,
+    collegeImagesUploader,
+    collegeDocumentsUploader,
+    courseDocumentsUploader,
+    courseImagesUploader,
+    examDocumentsUploader,
+    scholarshipDocumentsUploader,
+    galleryImagesUploader,
+    generalUploader
+} from './uploader';

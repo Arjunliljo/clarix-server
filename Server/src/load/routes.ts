@@ -1,8 +1,12 @@
 import { Router } from 'express';
 import collegeRoutes from '../modules/colleges/routes/collegeRoutes';
+import courseRoutes from '../modules/courses/routes/courseRoutes';
+import examRoutes from '../modules/exams/routes/examRoutes';
 
 const router = Router();
 
 router.use('/college', collegeRoutes);
+router.use('/course', courseRoutes);
+router.use('/exam', examRoutes);
 
 export default router;
