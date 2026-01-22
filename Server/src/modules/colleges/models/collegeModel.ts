@@ -9,7 +9,7 @@ export interface College {
     name?: string;
     state?: string;
     city?: string;
-    type?: 'public' | 'private';
+    type?: 'Public' | 'Private' | 'Government' | 'Deemed';
     establishedYear?: number;
     accreditation?: 'AACSB' | 'EQUIS' | 'AMBA' | 'NIRF' | 'Other';
     logo?: string;
@@ -65,7 +65,7 @@ const collegeSchema = new Schema<College>(
         name: { type: String, required: true, trim: true },
         state: { type: String, required: true, trim: true },
         city: { type: String, required: true, trim: true },
-        type: { type: String, required: true, enum: ['public', 'private'] },
+        type: { type: String, required: true, enum: ['Public', 'Private', 'Government', 'Deemed'] },
         establishedYear: { type: Number, required: true, min: 0 },
         accreditation: {
             type: String,

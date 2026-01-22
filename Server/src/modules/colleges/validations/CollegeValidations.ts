@@ -392,7 +392,7 @@ export const createCollegeValidation: ValidationChain[] = [
 
 
 export const updateCollegeValidation: ValidationChain[] = [
-    body('id')
+    param('id')
         .notEmpty()
         .withMessage('College ID is required')
         .isMongoId()
@@ -457,17 +457,17 @@ export const getCollegeByIdValidation: ValidationChain[] = [
 
 export const listCollegesValidation: ValidationChain[] = [
     query('page')
-        // .optional()
+        .optional()
         .isInt({ min: 1 })
         .withMessage('Page must be a positive integer'),
 
     query('limit')
-        // .optional()
+        .optional()
         .isInt({ min: 1, max: 100 })
         .withMessage('Limit must be between 1 and 100'),
 
     query('search')
-        // .optional()
+        .optional()
         .trim()
         .isLength({ max: 200 })
         .withMessage('Search query must not exceed 200 characters')

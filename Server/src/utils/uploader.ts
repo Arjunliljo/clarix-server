@@ -31,13 +31,13 @@ const sanitizeFilename = (filename: string): string => {
  */
 const createUploader = (
     module: string,
-    allowedTypes: string[] = ["application/pdf", "image/jpeg", "image/jpg", "image/png"],
+    allowedTypes: string[] = ["application/pdf", "image/jpeg", "image/jpg", "image/png", "image/webp"],
     maxSize: number = 10 * 1024 * 1024
 ) => {
     return multer({
         storage: multerS3({
             s3: s3Client,
-            bucket: process.env.DO_SPACES_BUCKET || "clarix-uploads",
+            bucket: "xaleassets",
             contentType: multerS3.AUTO_CONTENT_TYPE,
             acl: "public-read",
 

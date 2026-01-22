@@ -1,8 +1,40 @@
-import { body, param, ValidationChain } from 'express-validator';
+import { body, param, query, ValidationChain } from 'express-validator';
 
-/**
- * Validation rules for creating an exam
- */
+
+export const listExamsValidation: ValidationChain[] = [
+    query('page')
+        .optional()
+        .isInt({ min: 1 })
+        .withMessage('Page must be a positive integer'),
+
+    query('limit')
+        .optional()
+        .isInt({ min: 1, max: 100 })
+        .withMessage('Limit must be between 1 and 100'),
+
+    query('search')
+        .optional()
+        .trim()
+        .isLength({ max: 200 })
+        .withMessage('Search query must not exceed 200 characters')
+        .escape(),
+
+    query('status')
+        .optional()
+        .isIn(['active', 'inactive'])
+        .withMessage('Invalid status value'),
+
+    query('sortBy')
+        .optional()
+        .isIn(['fullName', 'shortName', 'registrationDate', 'examDate', 'createdAt', 'updatedAt'])
+        .withMessage('Invalid sort field'),
+
+    query('order')
+        .optional()
+        .isIn(['asc', 'desc'])
+        .withMessage('Order must be either asc or desc'),
+];
+
 export const createExamValidation: ValidationChain[] = [
     body('shortName')
         .trim()
@@ -79,7 +111,7 @@ export const createExamValidation: ValidationChain[] = [
  * Validation rules for updating an exam
  */
 export const updateExamValidation: ValidationChain[] = [
-    body('id')
+    param('id')
         .notEmpty()
         .withMessage('Exam ID is required')
         .isMongoId()

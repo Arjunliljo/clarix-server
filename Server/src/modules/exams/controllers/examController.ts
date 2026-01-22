@@ -3,12 +3,71 @@ import { asyncHandler, ApiResponse, ApiError } from '../../../utils';
 import { Exam } from '../model/examModel';
 
 const listExams = asyncHandler(async (req: Request, res: Response) => {
-    const exams = await Exam.find().sort({ createdAt: -1 });
+    const {
+        page = 1,
+        limit = 10,
+        search,
+        status,
+        sortBy = 'createdAt',
+        order = 'desc',
+    } = req.query;
+
+    const pageNum = Number(page);
+    const limitNum = Number(limit);
+    const skip = (pageNum - 1) * limitNum;
+
+    const pipeline: any[] = [];
+
+    // Match stage
+    const matchCriteria: any[] = [];
+
+    if (search) {
+        matchCriteria.push({
+            $or: [
+                { fullName: { $regex: search, $options: 'i' } },
+                { shortName: { $regex: search, $options: 'i' } },
+            ],
+        });
+    }
+
+    if (status) {
+        matchCriteria.push({ isActive: status === 'active' });
+    }
+
+    if (matchCriteria.length > 0) {
+        pipeline.push({ $match: { $and: matchCriteria } });
+    }
+
+    // Sort stage
+    const sortField = sortBy as string;
+    const sortOrder = order === 'desc' ? -1 : 1;
+    pipeline.push({ $sort: { [sortField]: sortOrder } });
+
+    // Facet for pagination and data
+    pipeline.push({
+        $facet: {
+            metadata: [{ $count: 'total' }],
+            data: [{ $skip: skip }, { $limit: limitNum }],
+        },
+    });
+
+    const [result] = await Exam.aggregate(pipeline);
+
+    const exams = result.data;
+    const total = result.metadata[0]?.total || 0;
 
     return ApiResponse.success(
         res,
         200,
-        exams,
+        {
+            exams,
+            pagination: {
+                total,
+                page: pageNum,
+                limit: limitNum,
+                totalPages: Math.ceil(total / limitNum),
+            },
+        },
         'Exams fetched successfully'
     );
 });
@@ -30,7 +89,8 @@ const createExam = asyncHandler(async (req: Request, res: Response) => {
 });
 
 const updateExam = asyncHandler(async (req: Request, res: Response) => {
-    const { id, ...updateData } = req.body;
+    const { ...updateData } = req.body;
+    const { id } = req.params;
 
     if (!id) {
         throw new ApiError(400, 'Exam ID is required');

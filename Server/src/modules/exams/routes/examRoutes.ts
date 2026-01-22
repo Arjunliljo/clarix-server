@@ -1,7 +1,8 @@
 import { Router } from 'express';
 import { examController } from '../controllers/examController';
-import { validate } from '../../../middlewares/validate.middleware';
+import { validate, validateFirst } from '../../../middlewares/validate.middleware';
 import {
+    listExamsValidation,
     createExamValidation,
     updateExamValidation,
     examIdValidation,
@@ -10,12 +11,12 @@ import {
 const router = Router();
 
 router.route('/')
-    .get(examController.listExams)
+    .get(listExamsValidation, validateFirst, examController.listExams)
     .post(createExamValidation, validate, examController.createExam)
-    .patch(updateExamValidation, validate, examController.updateExam);
 
 router.route('/:id')
     .get(examIdValidation, validate, examController.getExamById)
-    .delete(examIdValidation, validate, examController.deleteExam);
+    .patch(updateExamValidation, validate, examController.updateExam)
+    .delete(examIdValidation, validate, examController.deleteExam)
 
 export default router;
