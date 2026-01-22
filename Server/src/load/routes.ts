@@ -5,6 +5,7 @@ import examRoutes from '../modules/exams/routes/examRoutes';
 import scholarshipRoutes from '../modules/scholorship/routes/scholorshipRoutes';
 import recruitersRoutes from '../modules/recruiters/routes/recruitersRoutes';
 import jobRoutes from '../modules/jobs/routes/jobRoutes';
+import reviewRoutes from '../modules/reviews/routes/reviewRoutes';
 
 const router = Router();
 
@@ -14,5 +15,6 @@ router.use('/exam', examRoutes);
 router.use('/scholarship', scholarshipRoutes);
 router.use('/recruiter', recruitersRoutes);
 router.use('/job', jobRoutes);
+router.use('/review', reviewRoutes);
 
 export default router;
