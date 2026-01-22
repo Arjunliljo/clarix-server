@@ -83,10 +83,23 @@ const homePageSchema = new Schema<IHomePage>(
             enabled: { type: Boolean, default: true },
             title: String,
             paragraph: String,
+            items: [
+                {
+                    name: String,
+                    icon: String,
+                },
+            ],
         },
 
         contentBlocks: {
-            //need to clarify
+            enabled: { type: Boolean, default: true },
+            blocks: [
+                {
+                    title: String,
+                    description: String,
+                    image: String,
+                },
+            ],
         },
 
         careerHub: {
