@@ -9,6 +9,7 @@ import reviewRoutes from '../modules/reviews/routes/reviewRoutes';
 import homePageCMSRoutes from '../modules/contentManagement/Homepage/routes/homePageCMSRoutes';
 import blogCMSRoutes from '../modules/contentManagement/Blogpage/routes/blogCMSRoutes';
 import aboutCMSRoutes from '../modules/contentManagement/Aboutpage/routes/aboutCMSRoutes';
+import careerCMSRoutes from '../modules/contentManagement/Careerpage/routes/careerCMSRoutes';
 
 const router = Router();
 
@@ -22,5 +23,6 @@ router.use('/review', reviewRoutes);
 router.use('/cms/homepage', homePageCMSRoutes);
 router.use('/cms/blogpage', blogCMSRoutes);
 router.use('/cms/aboutpage', aboutCMSRoutes);
+router.use('/cms/careerpage', careerCMSRoutes);
 
 export default router;
