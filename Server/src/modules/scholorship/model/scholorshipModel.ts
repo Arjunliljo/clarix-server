@@ -21,6 +21,10 @@ interface IScholarship extends Document {
     description: string;
     officialWebsite: string;
     isActive: boolean;
+    status:
+    | "active"
+    | "closed"
+    | "upcoming"
     createdAt: Date;
     updatedAt: Date;
 }
@@ -81,6 +85,11 @@ const scholarshipSchema = new Schema<IScholarship>(
         isActive: {
             type: Boolean,
             default: true,
+        },
+        status: {
+            type: String,
+            enum: ["active", "closed", "upcoming"],
+            default: "active",
         },
     },
     { timestamps: true }
