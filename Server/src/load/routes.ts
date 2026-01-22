@@ -7,6 +7,7 @@ import recruitersRoutes from '../modules/recruiters/routes/recruitersRoutes';
 import jobRoutes from '../modules/jobs/routes/jobRoutes';
 import reviewRoutes from '../modules/reviews/routes/reviewRoutes';
 import homePageCMSRoutes from '../modules/contentManagement/Homepage/routes/homePageCMSRoutes';
+import blogCMSRoutes from '../modules/contentManagement/Blogpage/routes/blogCMSRoutes';
 
 const router = Router();
 
@@ -18,5 +19,6 @@ router.use('/recruiter', recruitersRoutes);
 router.use('/job', jobRoutes);
 router.use('/review', reviewRoutes);
 router.use('/cms/homepage', homePageCMSRoutes);
+router.use('/cms/blogpage', blogCMSRoutes);
 
 export default router;
