@@ -3,6 +3,7 @@ import collegeRoutes from '../modules/colleges/routes/collegeRoutes';
 import courseRoutes from '../modules/courses/routes/courseRoutes';
 import examRoutes from '../modules/exams/routes/examRoutes';
 import scholarshipRoutes from '../modules/scholorship/routes/scholorshipRoutes';
+import recruitersRoutes from '../modules/recruiters/routes/recruitersRoutes';
 
 const router = Router();
 
@@ -10,5 +11,6 @@ router.use('/college', collegeRoutes);
 router.use('/course', courseRoutes);
 router.use('/exam', examRoutes);
 router.use('/scholarship', scholarshipRoutes);
+router.use('/recruiter', recruitersRoutes);
 
 export default router;
