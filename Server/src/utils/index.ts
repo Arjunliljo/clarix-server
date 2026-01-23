@@ -9,6 +9,7 @@ export {
     collegeBrochureUploader,
     collegeImagesUploader,
     collegeDocumentsUploader,
+    collegeFilesUploader,
     courseDocumentsUploader,
     courseImagesUploader,
     examDocumentsUploader,

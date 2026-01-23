@@ -62,9 +62,8 @@ export const createCollegeValidation: ValidationChain[] = [
         .escape(),
 
     body('logo')
+        .optional()
         .trim()
-        .notEmpty()
-        .withMessage('Logo URL is required')
         .isURL({ protocols: ['http', 'https'] })
         .withMessage('Invalid logo URL format'),
 
@@ -121,26 +120,39 @@ export const createCollegeValidation: ValidationChain[] = [
         .withMessage('Highest salary must be a positive number')
         .toInt(),
 
+    // Recruiters - accept both array and JSON string (for multipart/form-data)
     body('recruiters')
         .optional()
-        .isArray()
-        .withMessage('Recruiters must be an array'),
+        .custom((value) => {
+            if (Array.isArray(value)) return true;
+            if (typeof value === 'string') {
+                try {
+                    const parsed = JSON.parse(value);
+                    return Array.isArray(parsed);
+                } catch {
+                    return false;
+                }
+            }
+            return false;
+        })
+        .withMessage('Recruiters must be an array or valid JSON array string'),
 
-    body('recruiters.*')
-        .optional()
-        .isMongoId()
-        .withMessage('Each recruiter ID must be a valid MongoDB ID'),
-
-    // Courses
+    // Courses - accept both array and JSON string
     body('courses')
         .optional()
-        .isArray()
-        .withMessage('Courses must be an array'),
-
-    body('courses.*')
-        .optional()
-        .isMongoId()
-        .withMessage('Each course ID must be a valid MongoDB ID'),
+        .custom((value) => {
+            if (Array.isArray(value)) return true;
+            if (typeof value === 'string') {
+                try {
+                    const parsed = JSON.parse(value);
+                    return Array.isArray(parsed);
+                } catch {
+                    return false;
+                }
+            }
+            return false;
+        })
+        .withMessage('Courses must be an array or valid JSON array string'),
 
     // Admission Dates
     body('applicationOpeningDate')
@@ -227,41 +239,55 @@ export const createCollegeValidation: ValidationChain[] = [
         .withMessage('Sports fee must not exceed 100 characters')
         .escape(),
 
-    // Scholarships
+    // Scholarships - accept both array and JSON string
     body('scholarships')
         .optional()
-        .isArray()
-        .withMessage('Scholarships must be an array'),
+        .custom((value) => {
+            if (Array.isArray(value)) return true;
+            if (typeof value === 'string') {
+                try {
+                    const parsed = JSON.parse(value);
+                    return Array.isArray(parsed);
+                } catch {
+                    return false;
+                }
+            }
+            return false;
+        })
+        .withMessage('Scholarships must be an array or valid JSON array string'),
 
-    body('scholarships.*')
-        .optional()
-        .isMongoId()
-        .withMessage('Each scholarship ID must be a valid MongoDB ID'),
-
-    // Facilities & Campus Life
+    // Facilities & Campus Life - accept both array and JSON string
     body('facilities')
         .optional()
-        .isArray()
-        .withMessage('Facilities must be an array'),
-
-    body('facilities.*')
-        .optional()
-        .trim()
-        .isLength({ min: 2, max: 100 })
-        .withMessage('Each facility must be between 2 and 100 characters')
-        .escape(),
+        .custom((value) => {
+            if (Array.isArray(value)) return true;
+            if (typeof value === 'string') {
+                try {
+                    const parsed = JSON.parse(value);
+                    return Array.isArray(parsed);
+                } catch {
+                    return false;
+                }
+            }
+            return false;
+        })
+        .withMessage('Facilities must be an array or valid JSON array string'),
 
     body('clubsandsocieties')
         .optional()
-        .isArray()
-        .withMessage('Clubs and societies must be an array'),
-
-    body('clubsandsocieties.*')
-        .optional()
-        .trim()
-        .isLength({ min: 2, max: 100 })
-        .withMessage('Each club/society must be between 2 and 100 characters')
-        .escape(),
+        .custom((value) => {
+            if (Array.isArray(value)) return true;
+            if (typeof value === 'string') {
+                try {
+                    const parsed = JSON.parse(value);
+                    return Array.isArray(parsed);
+                } catch {
+                    return false;
+                }
+            }
+            return false;
+        })
+        .withMessage('Clubs and societies must be an array or valid JSON array string'),
 
     body('campusLifeDescription')
         .optional()
@@ -270,130 +296,73 @@ export const createCollegeValidation: ValidationChain[] = [
         .withMessage('Campus life description must not exceed 2000 characters')
         .escape(),
 
-    // Images
-    body('campusImages')
-        .optional()
-        .isArray()
-        .withMessage('Campus images must be an array'),
+    // Images - handled by multer, will be populated in controller
+    // No validation needed here as multer handles file uploads
 
-    body('campusImages.*')
-        .optional()
-        .trim()
-        .isURL({ protocols: ['http', 'https'] })
-        .withMessage('Each campus image must be a valid URL'),
-
-    body('hostelImages')
-        .optional()
-        .isArray()
-        .withMessage('Hostel images must be an array'),
-
-    body('hostelImages.*')
-        .optional()
-        .trim()
-        .isURL({ protocols: ['http', 'https'] })
-        .withMessage('Each hostel image must be a valid URL'),
-
-    body('labsImages')
-        .optional()
-        .isArray()
-        .withMessage('Labs images must be an array'),
-
-    body('labsImages.*')
-        .optional()
-        .trim()
-        .isURL({ protocols: ['http', 'https'] })
-        .withMessage('Each lab image must be a valid URL'),
-
-    body('eventsImages')
-        .optional()
-        .isArray()
-        .withMessage('Events images must be an array'),
-
-    body('eventsImages.*')
-        .optional()
-        .trim()
-        .isURL({ protocols: ['http', 'https'] })
-        .withMessage('Each event image must be a valid URL'),
-
-    // FAQs - Admission
+    // FAQs - Accept JSON strings for multipart/form-data
     body('admissionFaqs')
         .optional()
-        .isArray()
-        .withMessage('Admission FAQs must be an array'),
+        .custom((value) => {
+            if (Array.isArray(value)) return true;
+            if (typeof value === 'string') {
+                try {
+                    const parsed = JSON.parse(value);
+                    return Array.isArray(parsed);
+                } catch {
+                    return false;
+                }
+            }
+            return false;
+        })
+        .withMessage('Admission FAQs must be an array or valid JSON array string'),
 
-    body('admissionFaqs.*.question')
-        .optional()
-        .trim()
-        .isLength({ min: 5, max: 500 })
-        .withMessage('FAQ question must be between 5 and 500 characters')
-        .escape(),
-
-    body('admissionFaqs.*.answer')
-        .optional()
-        .trim()
-        .isLength({ min: 5, max: 2000 })
-        .withMessage('FAQ answer must be between 5 and 2000 characters')
-        .escape(),
-
-    // FAQs - Course
     body('courseFaqs')
         .optional()
-        .isArray()
-        .withMessage('Course FAQs must be an array'),
+        .custom((value) => {
+            if (Array.isArray(value)) return true;
+            if (typeof value === 'string') {
+                try {
+                    const parsed = JSON.parse(value);
+                    return Array.isArray(parsed);
+                } catch {
+                    return false;
+                }
+            }
+            return false;
+        })
+        .withMessage('Course FAQs must be an array or valid JSON array string'),
 
-    body('courseFaqs.*.question')
-        .optional()
-        .trim()
-        .isLength({ min: 5, max: 500 })
-        .withMessage('FAQ question must be between 5 and 500 characters')
-        .escape(),
-
-    body('courseFaqs.*.answer')
-        .optional()
-        .trim()
-        .isLength({ min: 5, max: 2000 })
-        .withMessage('FAQ answer must be between 5 and 2000 characters')
-        .escape(),
-
-    // FAQs - Fees Payment
     body('feesPaymentFaqs')
         .optional()
-        .isArray()
-        .withMessage('Fees payment FAQs must be an array'),
+        .custom((value) => {
+            if (Array.isArray(value)) return true;
+            if (typeof value === 'string') {
+                try {
+                    const parsed = JSON.parse(value);
+                    return Array.isArray(parsed);
+                } catch {
+                    return false;
+                }
+            }
+            return false;
+        })
+        .withMessage('Fees payment FAQs must be an array or valid JSON array string'),
 
-    body('feesPaymentFaqs.*.question')
-        .optional()
-        .trim()
-        .isLength({ min: 5, max: 500 })
-        .withMessage('FAQ question must be between 5 and 500 characters')
-        .escape(),
-
-    body('feesPaymentFaqs.*.answer')
-        .optional()
-        .trim()
-        .isLength({ min: 5, max: 2000 })
-        .withMessage('FAQ answer must be between 5 and 2000 characters')
-        .escape(),
-
-    // FAQs - Scholarship
     body('scholarshipFaqs')
         .optional()
-        .isArray()
-        .withMessage('Scholarship FAQs must be an array'),
-
-    body('scholarshipFaqs.*.question')
-        .optional()
-        .trim()
-        .isLength({ min: 5, max: 500 })
-        .withMessage('FAQ question must be between 5 and 500 characters')
-        .escape(),
-
-    body('scholarshipFaqs.*.answer')
-        .optional()
-        .trim()
-        .isLength({ min: 5, max: 2000 })
-        .withMessage('FAQ answer must be between 5 and 2000 characters')
-        .escape(),
+        .custom((value) => {
+            if (Array.isArray(value)) return true;
+            if (typeof value === 'string') {
+                try {
+                    const parsed = JSON.parse(value);
+                    return Array.isArray(parsed);
+                } catch {
+                    return false;
+                }
+            }
+            return false;
+        })
+        .withMessage('Scholarship FAQs must be an array or valid JSON array string'),
 ];
 
 

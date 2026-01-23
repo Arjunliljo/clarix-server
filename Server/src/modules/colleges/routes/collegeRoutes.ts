@@ -8,13 +8,24 @@ import {
     getCollegeByIdValidation,
     deleteCollegeValidation,
 } from '../validations/CollegeValidations';
+import { collegeFilesUploader } from '../../../utils';
 
 const router = Router();
 
+// Upload middleware for college creation
+// Handles: logo, brochure, campusImages, hostelImages, labsImages, eventsImages
+const collegeUploadMiddleware = collegeFilesUploader.fields([
+    { name: 'logo', maxCount: 1 },
+    { name: 'brochure', maxCount: 1 },
+    { name: 'campusImages', maxCount: 10 },
+    { name: 'hostelImages', maxCount: 10 },
+    { name: 'labsImages', maxCount: 10 },
+    { name: 'eventsImages', maxCount: 10 }
+]);
 
 router.route('/')
     .get(listCollegesValidation, validateFirst, collegeController.listColleges)
-    .post(createCollegeValidation, validate, collegeController.createCollege)
+    .post(collegeUploadMiddleware, createCollegeValidation, validate, collegeController.createCollege)
 
 router.route('/:id')
     .get(getCollegeByIdValidation, validate, collegeController.getCollegeById)

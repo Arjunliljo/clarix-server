@@ -8,27 +8,20 @@ export const s3Client = new S3Client({
     region: process.env.DO_SPACES_REGION || "sgp1",
     endpoint: process.env.DO_SPACES_ENDPOINT || "https://sgp1.digitaloceanspaces.com",
     credentials: {
-        accessKeyId: process.env.DO_SPACES_ACCESS_KEY || "",
-        secretAccessKey: process.env.DO_SPACES_SECRET_KEY || "",
+        accessKeyId: process.env.DO_SPACES_ACCESS_KEY || "DO00DHYRJV8QXLULRKUA",
+        secretAccessKey: process.env.DO_SPACES_SECRET_KEY || "OQtJa5XyXaD6/dj4vIIwU0ijZzjThDW+iD8Iyeh/ga0",
     },
     forcePathStyle: false,
 });
 
-/**
- * Sanitize filename by replacing spaces and special characters
- */
+
 const sanitizeFilename = (filename: string): string => {
     return filename
         .replace(/\s+/g, "-")
         .replace(/[^a-zA-Z0-9.-]/g, "");
 };
 
-/**
- * Create uploader for specific module
- * @param module - Module name (colleges, courses, exams, scholarships, etc.)
- * @param allowedTypes - Allowed MIME types
- * @param maxSize - Max file size in bytes
- */
+
 const createUploader = (
     module: string,
     allowedTypes: string[] = ["application/pdf", "image/jpeg", "image/jpg", "image/png", "image/webp"],
@@ -37,7 +30,7 @@ const createUploader = (
     return multer({
         storage: multerS3({
             s3: s3Client,
-            bucket: "xaleassets",
+            bucket: "xalesassets",
             contentType: multerS3.AUTO_CONTENT_TYPE,
             acl: "public-read",
 
@@ -103,7 +96,7 @@ const createUploader = (
  */
 export const collegeLogoUploader = createUploader(
     "colleges",
-    ["image/jpeg", "image/jpg", "image/png"],
+    ["image/jpeg", "image/jpg", "image/png", "image/webp"],
     5 * 1024 * 1024 // 5MB
 );
 
@@ -125,7 +118,7 @@ export const collegeBrochureUploader = createUploader(
  */
 export const collegeImagesUploader = createUploader(
     "colleges",
-    ["image/jpeg", "image/jpg", "image/png"],
+    ["image/jpeg", "image/jpg", "image/png", "image/webp"],
     5 * 1024 * 1024 // 5MB per image
 );
 
@@ -138,6 +131,17 @@ export const collegeDocumentsUploader = createUploader(
     "colleges",
     ["application/pdf"],
     10 * 1024 * 1024 // 10MB
+);
+
+/**
+ * College Files Uploader (Combined for logo, brochure, and images)
+ * Usage: collegeFilesUploader.fields([...])
+ * Accepts: Images (logo, gallery) and PDFs (brochure)
+ */
+export const collegeFilesUploader = createUploader(
+    "colleges",
+    ["image/jpeg", "image/jpg", "image/png", "image/webp", "application/pdf"],
+    10 * 1024 * 1024 // 10MB max
 );
 
 // ==================== COURSE UPLOADERS ====================
@@ -160,7 +164,7 @@ export const courseDocumentsUploader = createUploader(
  */
 export const courseImagesUploader = createUploader(
     "courses",
-    ["image/jpeg", "image/jpg", "image/png"],
+    ["image/jpeg", "image/jpg", "image/png", "image/webp"],
     5 * 1024 * 1024
 );
 
@@ -199,7 +203,7 @@ export const scholarshipDocumentsUploader = createUploader(
  */
 export const galleryImagesUploader = createUploader(
     "gallery",
-    ["image/jpeg", "image/jpg", "image/png"],
+    ["image/jpeg", "image/jpg", "image/png", "image/webp"],
     5 * 1024 * 1024
 );
 
@@ -211,7 +215,7 @@ export const galleryImagesUploader = createUploader(
  */
 export const generalUploader = createUploader(
     "general",
-    ["application/pdf", "image/jpeg", "image/jpg", "image/png"],
+    ["application/pdf", "image/jpeg", "image/jpg", "image/png", "image/webp"],
     10 * 1024 * 1024
 );
 

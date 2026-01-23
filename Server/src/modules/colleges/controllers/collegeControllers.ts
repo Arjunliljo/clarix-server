@@ -96,11 +96,73 @@ const listColleges = asyncHandler(async (req: Request, res: Response) => {
 
 const createCollege = asyncHandler(async (req: Request, res: Response) => {
     const collegeData = req.body;
+    const files = req.files as { [fieldname: string]: Express.MulterS3.File[] };
 
-    const newCollege = new College({
+    // Helper function to safely parse JSON strings
+    const parseJSON = (value: any) => {
+        if (!value) return undefined;
+        if (typeof value === 'string') {
+            try {
+                return JSON.parse(value);
+            } catch {
+                return value;
+            }
+        }
+        return value;
+    };
+
+    // Helper to capitalize first letter (for enum values)
+    const capitalize = (str: string) => {
+        if (!str) return str;
+        return str.charAt(0).toUpperCase() + str.slice(1).toLowerCase();
+    };
+
+    // Extract file URLs from uploaded files
+    const logo = files?.logo?.[0]?.location;
+    const brochure = files?.brochure?.[0]?.location;
+    const campusImages = files?.campusImages?.map(file => file.location) || [];
+    const hostelImages = files?.hostelImages?.map(file => file.location) || [];
+    const labsImages = files?.labsImages?.map(file => file.location) || [];
+    const eventsImages = files?.eventsImages?.map(file => file.location) || [];
+
+    // Parse JSON string fields
+    const recruiters = parseJSON(collegeData.recruiters);
+    const courses = parseJSON(collegeData.courses);
+    const scholarships = parseJSON(collegeData.scholarships);
+    const facilities = parseJSON(collegeData.facilities);
+    const clubsandsocieties = parseJSON(collegeData.clubsandsocieties);
+    const admissionFaqs = parseJSON(collegeData.admissionFaqs);
+    const courseFaqs = parseJSON(collegeData.courseFaqs);
+    const feesPaymentFaqs = parseJSON(collegeData.feesPaymentFaqs);
+    const scholarshipFaqs = parseJSON(collegeData.scholarshipFaqs);
+
+    // Prepare college data with processed values
+    const processedData = {
         ...collegeData,
-    });
+        // Fix enum values
+        type: capitalize(collegeData.type),
+        // File URLs
+        logo,
+        brochure,
+        // Gallery images (individual arrays)
+        campusImages,
+        hostelImages,
+        labsImages,
+        eventsImages,
+        // Parsed arrays
+        recruiters,
+        courses,
+        scholarships,
+        facilities,
+        clubsandsocieties,
+        // FAQs
+        admissionFaqs,
+        courseFaqs,
+        feesPaymentFaqs,
+        scholarshipFaqs,
+    };
 
+    const newCollege = new College(processedData);
     await newCollege.save();
 
     return ApiResponse.created(
