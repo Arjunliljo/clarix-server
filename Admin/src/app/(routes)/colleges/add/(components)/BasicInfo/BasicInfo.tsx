@@ -9,7 +9,12 @@ import { UploadProgress } from "@/src/components/ui/FileUpload";
 import { useRef } from "react";
 
 
-export default function BasicInfo() {
+interface BasicInfoProps {
+  formData: any;
+  onUpdate: (field: string, value: any) => void;
+}
+
+export default function BasicInfo({ formData, onUpdate }: BasicInfoProps) {
   const logoInputRef = useRef<HTMLInputElement | null>(null);
 
   function handleLogoClick() {
@@ -20,8 +25,7 @@ export default function BasicInfo() {
     const file = e.target.files?.[0];
     if (!file) return;
 
-    console.log("Logo selected:", file);
-
+    onUpdate("logo", file);
   }
 
   const brochureInputRef = useRef<HTMLInputElement | null>(null);
@@ -34,7 +38,7 @@ export default function BasicInfo() {
     const file = e.target.files?.[0];
     if (!file) return;
 
-    console.log("Brochure selected:", file);
+    onUpdate("brochure", file);
   }
 
   return (
@@ -43,12 +47,12 @@ export default function BasicInfo() {
         <div className="w-1/2">
           <FormField label="College Name" name="College Name">
             <Input
-              id="College Name"
-              name="College Name"
+              id="name"
+              name="name"
               type="text"
-              value={""}
+              value={formData.name}
               placeholder="Eg: Indian Institute of Technology, Bombay"
-              onChange={() => { }}
+              onChange={(e) => onUpdate("name", e.target.value)}
               required={true}
               disabled={false}
             />
@@ -58,8 +62,8 @@ export default function BasicInfo() {
         <div className="w-1/2">
           <FormField label="College Type" name="collegeType">
             <Select
-              value=""
-              onValueChange={() => { }}
+              value={formData.type}
+              onValueChange={(value) => onUpdate("type", value)}
               placeholder="Select College Type"
               options={[
                 { label: "Public", value: "public" },
@@ -78,8 +82,8 @@ export default function BasicInfo() {
         <div className="w-1/2">
           <FormField label="State" name="state">
             <Select
-              value=""
-              onValueChange={() => { }}
+              value={formData.state}
+              onValueChange={(value) => onUpdate("state", value)}
               placeholder="Select State"
               options={[
                 { label: "Kerala", value: "kerala" },
@@ -94,8 +98,8 @@ export default function BasicInfo() {
         <div className="w-1/2">
           <FormField label="City" name="city">
             <Select
-              value=""
-              onValueChange={() => { }}
+              value={formData.city}
+              onValueChange={(value) => onUpdate("city", value)}
               placeholder="Select City"
               options={[
                 { label: "Kerala", value: "kerala" },
@@ -115,9 +119,9 @@ export default function BasicInfo() {
               id="establishedYear"
               name="establishedYear"
               type="number"
-              value={""}
+              value={formData.establishedYear}
               placeholder="Eg: 2000"
-              onChange={() => { }}
+              onChange={(e) => onUpdate("establishedYear", e.target.value)}
               required={true}
               disabled={false}
             />
@@ -126,29 +130,31 @@ export default function BasicInfo() {
         <div className="w-1/2">
           <FormField label="Rating" name="Rating">
             <Input
-              id="Rating"
-              name="Rating"
+              id="rating"
+              name="rating"
               type="number"
-              value={""}
+              value={formData.rating}
               placeholder="Eg: 4.8"
-              onChange={() => { }}
+              onChange={(e) => onUpdate("rating", e.target.value)}
               required={true}
               disabled={false}
             />
           </FormField>
-
         </div>
       </div>
       <div className="flex w-full gap-4">
         <div className="w-1/2">
           <FormField label="Accreditations & Rankings" name="accreditations">
             <Select
-              value=""
-              onValueChange={() => { }}
+              value={formData.accreditation}
+              onValueChange={(value) => onUpdate("accreditation", value)}
               placeholder="Select Accreditation"
               options={[
-                { label: "Nirf", value: "nirf" },
-                { label: "UGC", value: "ugc" },
+                { label: "NIRF", value: "NIRF" },
+                { label: "AACSB", value: "AACSB" },
+                { label: "EQUIS", value: "EQUIS" },
+                { label: "AMBA", value: "AMBA" },
+                { label: "Other", value: "Other" },
               ]}
             />
           </FormField>

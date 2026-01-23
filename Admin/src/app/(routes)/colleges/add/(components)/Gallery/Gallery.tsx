@@ -7,9 +7,26 @@ type GalleryCategory = "Campus" | "Hostel" | "Labs" | "Events";
 
 const categories: GalleryCategory[] = ["Campus", "Hostel", "Labs", "Events"];
 
-export default function Gallery() {
+interface GalleryProps {
+    formData: any;
+    onUpdate: (field: string, value: any) => void;
+}
+
+export default function Gallery({ formData, onUpdate }: GalleryProps) {
     const [activeCategory, setActiveCategory] = useState<GalleryCategory>("Campus");
     const [isGalleryModalOpen, setIsGalleryModalOpen] = useState(false);
+
+    const handleUpload = (files: FileList | null) => {
+        if (!files) return;
+        const fieldMap: any = {
+            Campus: "campusImages",
+            Hostel: "hostelImages",
+            Labs: "labsImages",
+            Events: "eventsImages",
+        };
+        const field = fieldMap[activeCategory];
+        onUpdate(field, [...(formData[field] || []), ...Array.from(files)]);
+    };
 
     return (
         <div className="space-y-10 w-full pb-6">

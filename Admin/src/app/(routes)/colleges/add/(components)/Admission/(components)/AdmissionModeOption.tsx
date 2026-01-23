@@ -3,15 +3,19 @@ type AdmissionModeOptionProps = {
     label: string;
     description: string;
     name: string;
+    checked?: boolean;
+    onChange?: () => void;
 };
 
-export default function AdmissionModeOption({ value, label, description, name }: AdmissionModeOptionProps) {
+export default function AdmissionModeOption({ value, label, description, name, checked, onChange }: AdmissionModeOptionProps) {
     return (
         <label className="flex items-center gap-3 p-3 rounded-lg border border-black/10 bg-white/70 cursor-pointer hover:bg-gray-50 transition-colors">
             <input
                 type="radio"
                 name={name}
                 value={value}
+                checked={checked}
+                onChange={onChange}
                 className="w-5 h-5 text-emerald-500 border-2 border-gray-300 focus:ring-emerald-500 focus:ring-offset-0 accent-emerald-500"
             />
             <div className="flex items-center gap-2">

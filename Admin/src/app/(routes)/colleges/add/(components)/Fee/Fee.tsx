@@ -25,7 +25,24 @@ const annualFeeFields = [
     ],
 ];
 
-export default function Fee() {
+interface FeeProps {
+    formData: any;
+    onUpdate: (field: string, value: any) => void;
+}
+
+export default function Fee({ formData, onUpdate }: FeeProps) {
+    const handleFeeChange = (field: string, value: string) => {
+        // Map UI field names to API if needed
+        const fieldMap: any = {
+            hostelFees: "hostelFee",
+            messCharges: "messFee",
+            libraryFees: "libraryFee",
+            laboratoryFees: "laboratoryFee",
+            sportsFees: "sportsFee",
+        };
+        onUpdate(fieldMap[field] || field, value);
+    };
+
     const [drawerState, setDrawerState] = useState<{
         open: boolean;
         title: string;
@@ -69,6 +86,8 @@ export default function Fee() {
                                 id={field.id}
                                 name={field.name}
                                 placeholder={field.placeholder}
+                                value={formData[field.id as keyof typeof formData] || ""}
+                                onChange={(e: any) => handleFeeChange(field.id, e.target.value)}
                             />
                         ))}
                         {/* Add empty placeholder if only one field in row */}

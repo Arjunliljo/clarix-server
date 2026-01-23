@@ -23,9 +23,23 @@ const recruiters = [
     { company: "App Station", roles: "Data Scientist, Strategist.....", logo: "appstation" },
 ];
 
-export default function Placement() {
+interface PlacementProps {
+    formData: any;
+    onUpdate: (field: string, value: any) => void;
+}
+
+export default function Placement({ formData, onUpdate }: PlacementProps) {
     const [isDrawerOpen, setIsDrawerOpen] = useState(false);
     const [isAddModalOpen, setIsAddModalOpen] = useState(false);
+
+    const handleStatChange = (fieldId: string, value: string) => {
+        const fieldMap: any = {
+            avgPackage: "averageSalary",
+            highestPackage: "highestSalary",
+            placementPercent: "placementPercentage",
+        };
+        onUpdate(fieldMap[fieldId] || fieldId, value);
+    };
     return (
         <div className="space-y-8 w-full">
             {/* Year Placement Trends */}
@@ -58,6 +72,8 @@ export default function Placement() {
                             name={stat.name}
                             type="number"
                             placeholder={stat.placeholder}
+                            value={formData[stat.id === "avgPackage" ? "averageSalary" : stat.id === "highestPackage" ? "highestSalary" : "placementPercentage"]}
+                            onChange={(e) => handleStatChange(stat.id, e.target.value)}
                         />
                     </FormField>
                 ))}

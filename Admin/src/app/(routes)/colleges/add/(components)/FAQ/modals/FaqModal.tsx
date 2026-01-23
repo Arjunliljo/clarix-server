@@ -1,17 +1,36 @@
 import { Modal } from "@/src/components/ui/Modal";
 import { Input } from "@/src/components/ui/input";
 import { Button } from "@/src/components/ui/button";
-import { cn } from "@/lib/utils";
+import { Textarea } from "@/src/components/ui/textarea";
+import { useState, useEffect } from "react";
 
 interface FaqModalProps {
     isOpen: boolean;
     onClose: () => void;
+    onSubmit: (faq: any) => void;
     title: string;
     editMode: boolean;
-    selectedQuestion: string;
+    selectedFaq: any;
 }
 
-export default function FaqModal({ isOpen, onClose, title, editMode, selectedQuestion }: FaqModalProps) {
+export default function FaqModal({ isOpen, onClose, onSubmit, title, editMode, selectedFaq }: FaqModalProps) {
+    const [question, setQuestion] = useState("");
+    const [answer, setAnswer] = useState("");
+
+    useEffect(() => {
+        if (editMode && selectedFaq) {
+            setQuestion(selectedFaq.question || selectedFaq);
+            setAnswer(selectedFaq.answer || "");
+        } else {
+            setQuestion("");
+            setAnswer("");
+        }
+    }, [editMode, selectedFaq, isOpen]);
+
+    const handleSave = () => {
+        onSubmit({ question, answer });
+    };
+
     return (
         <Modal
             isOpen={isOpen}
@@ -21,15 +40,18 @@ export default function FaqModal({ isOpen, onClose, title, editMode, selectedQue
             <div className="space-y-4">
                 <Input
                     placeholder="Write FAQs"
-                    defaultValue={editMode ? selectedQuestion : ""}
+                    value={question}
+                    onChange={(e) => setQuestion(e.target.value)}
                 />
-                <textarea
+                <Textarea
                     placeholder="Answer...."
-                    className="w-full min-h-[120px] p-4 rounded-lg border border-black/10 bg-white/70 text-sm placeholder:text-gray-400 text-gray-600 focus:outline-none focus:ring-0 transition-all resize-none"
+                    value={answer}
+                    onChange={(e) => setAnswer(e.target.value)}
+                    className="min-h-[120px]"
                 />
                 <div className="flex justify-end pt-2">
                     <Button
-                        onClick={onClose}
+                        onClick={handleSave}
                     >
                         Save
                     </Button>

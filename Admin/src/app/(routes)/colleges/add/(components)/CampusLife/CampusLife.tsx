@@ -1,6 +1,7 @@
 import { FormField } from "@/src/components/ui/FormField";
 import { Input } from "@/src/components/ui/input";
 import { Select } from "@/src/components/ui/Selector";
+import { Textarea } from "@/src/components/ui/textarea";
 import { ChevronRight, FileText } from "lucide-react";
 import { useState } from "react";
 import { ViewCampusLifeDrawer } from "./modals/ViewCampusLifeDrawer";
@@ -20,27 +21,36 @@ const clubOptions = [
     { label: "Sports Clubs", value: "sports_club" },
 ];
 
-export default function CampusLife() {
-    const [facilities, setFacilities] = useState("");
-    const [clubs, setClubs] = useState("");
-    const [selectedFile, setSelectedFile] = useState<string | null>(null);
+interface CampusLifeProps {
+    formData: any;
+    onUpdate: (field: string, value: any) => void;
+}
+
+export default function CampusLife({ formData, onUpdate }: CampusLifeProps) {
     const [isDrawerOpen, setIsDrawerOpen] = useState(false);
+
+    const handleSelectUpdate = (field: string, value: string) => {
+        // Since facilities/clubs are arrays in model but selects here, 
+        // we'll handle them as single values or push to array depending on UI intent.
+        // Assuming single select for now to match UI.
+        onUpdate(field, [value]);
+    };
 
     return (
         <div className="space-y-6 w-full pb-6">
             <div className="grid grid-cols-2 gap-4">
                 <FormField label="Facilities" name="facilities">
                     <Select
-                        value={facilities}
-                        onValueChange={setFacilities}
+                        value={formData.facilities?.[0] || ""}
+                        onValueChange={(val) => handleSelectUpdate("facilities", val)}
                         placeholder="Select Facilities"
                         options={facilityOptions}
                     />
                 </FormField>
                 <FormField label="Clubs & Societies" name="clubs">
                     <Select
-                        value={clubs}
-                        onValueChange={setClubs}
+                        value={formData.clubsandsocieties?.[0] || ""}
+                        onValueChange={(val) => handleSelectUpdate("clubsandsocieties", val)}
                         placeholder="Select Clubs & Societies"
                         options={clubOptions}
                     />
@@ -66,10 +76,12 @@ export default function CampusLife() {
             </div>
 
             <FormField label="Description" name="description">
-                <textarea
+                <Textarea
                     id="description"
+                    value={formData.campusLifeDescription}
+                    onChange={(e) => onUpdate("campusLifeDescription", e.target.value)}
                     placeholder="Write a short Description"
-                    className="w-full min-h-[120px] p-3 rounded-lg border border-black/10 bg-white/70 text-sm placeholder:text-gray-400 focus:outline-none focus:ring-0 transition-all resize-none"
+                    className="min-h-[120px]"
                 />
             </FormField>
 
@@ -81,7 +93,7 @@ export default function CampusLife() {
                     onChange={(e) => {
                         const file = e.target.files?.[0];
                         if (file) {
-                            setSelectedFile(file.name);
+                            onUpdate("brochure", file);
                         }
                     }}
                 />
@@ -94,7 +106,7 @@ export default function CampusLife() {
                     </div>
                     <div className="text-center">
                         <p className="text-sm font-medium text-gray-700">
-                            {selectedFile ? selectedFile : "Drag & drop your brochure here"}
+                            {formData.brochure?.name ? formData.brochure.name : "Drag & drop your brochure here"}
                         </p>
                         <p className="text-xs text-gray-400">Max size: 10 MB</p>
                     </div>

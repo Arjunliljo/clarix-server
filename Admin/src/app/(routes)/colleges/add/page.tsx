@@ -21,6 +21,58 @@ import { tabs } from "./data/data";
 export default function AddCollegePage() {
   const router = useRouter();
   const [activeTab, setActiveTab] = useState("Basic Information");
+  const [formData, setFormData] = useState({
+    name: "",
+    state: "",
+    city: "",
+    type: "",
+    establishedYear: "",
+    rating: "",
+    accreditation: "",
+    logo: null,
+    brochure: null,
+    description: "",
+    university: "",
+    students: "",
+    campusSize: "",
+    averageSalary: "",
+    placementPercentage: "",
+    highestSalary: "",
+    recruiters: [],
+    courses: [],
+    applicationOpeningDate: "",
+    applicationClosingDate: "",
+    entranceExam: "",
+    entranceExamDate: "",
+    meritListAnnouncementDate: "",
+    counsellingStartsFrom: "",
+    accademicSectionStartsFrom: "",
+    admissionMode: "",
+    hostelFee: "",
+    messFee: "",
+    libraryFee: "",
+    laboratoryFee: "",
+    sportsFee: "",
+    scholarships: [],
+    facilities: [],
+    clubsandsocieties: [],
+    campusLifeDescription: "",
+    campusImages: [],
+    hostelImages: [],
+    labsImages: [],
+    eventsImages: [],
+    admissionFaqs: [],
+    courseFaqs: [],
+    feesPaymentFaqs: [],
+    scholarshipFaqs: [],
+  });
+
+  const handleInputChange = (field: string, value: any) => {
+    setFormData((prev) => ({
+      ...prev,
+      [field]: value,
+    }));
+  };
 
   const currentTabIndex = tabs.indexOf(activeTab);
   const isFirstTab = currentTabIndex === 0;
@@ -30,7 +82,7 @@ export default function AddCollegePage() {
     if (!isLastTab) {
       setActiveTab(tabs[currentTabIndex + 1]);
     } else {
-      console.log("Form submitted!");
+      console.log("Form submitted and Data is : ", formData);
     }
   };
 
@@ -61,15 +113,33 @@ export default function AddCollegePage() {
 
         <div className="flex-1 flex flex-col min-h-0 overflow-hidden">
           <div className="flex-1 p-6 overflow-y-auto">
-            {activeTab === "Basic Information" && <BasicInfo />}
-            {activeTab === "Overview" && <Overview />}
-            {activeTab === "Courses & Programs" && <Course />}
-            {activeTab === "Admissions & Exams" && <Admission />}
-            {activeTab === "Fees & Scholarships" && <Fee />}
-            {activeTab === "Placements" && <Placement />}
-            {activeTab === "Campus Life" && <CampusLife />}
-            {activeTab === "Gallery" && <Gallery />}
-            {activeTab === "FAQs" && <FAQ />}
+            {activeTab === "Basic Information" && (
+              <BasicInfo formData={formData} onUpdate={handleInputChange} />
+            )}
+            {activeTab === "Overview" && (
+              <Overview formData={formData} onUpdate={handleInputChange} />
+            )}
+            {activeTab === "Courses & Programs" && (
+              <Course formData={formData} onUpdate={handleInputChange} />
+            )}
+            {activeTab === "Admissions & Exams" && (
+              <Admission formData={formData} onUpdate={handleInputChange} />
+            )}
+            {activeTab === "Fees & Scholarships" && (
+              <Fee formData={formData} onUpdate={handleInputChange} />
+            )}
+            {activeTab === "Placements" && (
+              <Placement formData={formData} onUpdate={handleInputChange} />
+            )}
+            {activeTab === "Campus Life" && (
+              <CampusLife formData={formData} onUpdate={handleInputChange} />
+            )}
+            {activeTab === "Gallery" && (
+              <Gallery formData={formData} onUpdate={handleInputChange} />
+            )}
+            {activeTab === "FAQs" && (
+              <FAQ formData={formData} onUpdate={handleInputChange} />
+            )}
           </div>
 
           <div className="sticky bottom-0 border-t border-black/10 px-6 bg-white shrink-0">

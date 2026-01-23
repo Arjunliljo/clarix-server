@@ -5,16 +5,19 @@ import { useState } from "react";
 import AddCourseDrawer from "./modals/AddCourseDrawer";
 import { CourseData } from "../../../(types)/type";
 
-export default function Course() {
-    const [courses, setCourses] = useState<CourseData[]>([
-        { id: "1", name: "B.Tech in Electronics & Communication" }
-    ]);
+interface CourseProps {
+    formData: any;
+    onUpdate: (field: string, value: any) => void;
+}
+
+export default function Course({ formData, onUpdate }: CourseProps) {
+    const courses = formData.courses || [];
     const [isDrawerOpen, setIsDrawerOpen] = useState(false);
 
     return (
         <div className="space-y-6 w-full pb-6">
             <div className="space-y-4">
-                {courses.map((course, index) => (
+                {courses.map((course: CourseData, index: number) => (
                     <div key={course.id} className="space-y-3">
                         <label className="text-sm font-medium text-gray-700 ml-1">
                             Course {index + 1}

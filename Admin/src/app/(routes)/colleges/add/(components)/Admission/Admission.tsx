@@ -22,11 +22,27 @@ const admissionModes = [
     { value: "management", label: "Management Quota", description: "Admission based Management" },
 ];
 
-export default function Admission() {
+interface AdmissionProps {
+    formData: any;
+    onUpdate: (field: string, value: any) => void;
+}
+
+export default function Admission({ formData, onUpdate }: AdmissionProps) {
+    const handleTimelineChange = (field: string, value: string) => {
+        // Map UI field names to API field names if necessary
+        const fieldMap: any = {
+            applicationOpens: "applicationOpeningDate",
+            applicationDeadline: "applicationClosingDate",
+            entranceExam: "entranceExamDate",
+            meritListAnnouncement: "meritListAnnouncementDate",
+            counsellingRounds: "counsellingStartsFrom",
+            academicSessionStarts: "accademicSectionStartsFrom",
+        };
+        onUpdate(fieldMap[field] || field, value);
+    };
+
     return (
         <div className="space-y-6 w-full">
-
-
             {/* Admission Timeline */}
             <div className="space-y-3">
                 <h3 className="text-sm font-medium text-gray-700">Admission Timeline</h3>
@@ -38,6 +54,8 @@ export default function Admission() {
                                 id={field.id}
                                 name={field.name}
                                 placeholder={field.placeholder}
+                                value={formData[field.id as keyof typeof formData] || ""}
+                                onChange={(e: any) => handleTimelineChange(field.id, e.target.value)}
                             />
                         ))}
                     </div>
@@ -55,6 +73,8 @@ export default function Admission() {
                             label={mode.label}
                             description={mode.description}
                             name="admissionMode"
+                            checked={formData.admissionMode === mode.label}
+                            onChange={() => onUpdate("admissionMode", mode.label)}
                         />
                     ))}
                 </div>

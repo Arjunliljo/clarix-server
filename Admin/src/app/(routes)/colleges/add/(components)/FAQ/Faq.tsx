@@ -1,26 +1,31 @@
 import FaqSection from "./(components)/FaqSection";
 
-export default function FAQ() {
+interface FAQProps {
+    formData: any;
+    onUpdate: (field: string, value: any) => void;
+}
+
+export default function FAQ({ formData, onUpdate }: FAQProps) {
     const sections = [
         {
             title: "Admission FAQs",
-            questions: [
-                "How can I apply for admission to this college?",
-                "How can I apply for admission to this college?",
-                "How can I apply for admission to this college?",
-            ],
+            field: "admissionFaqs",
+            questions: formData.admissionFaqs || [],
         },
         {
             title: "Courses FAQs",
-            questions: ["How can I apply for admission to this college?"],
+            field: "courseFaqs",
+            questions: formData.courseFaqs || [],
         },
         {
             title: "Fees & Payment — FAQs",
-            questions: [],
+            field: "feesPaymentFaqs",
+            questions: formData.feesPaymentFaqs || [],
         },
         {
             title: "Scholarships — FAQs",
-            questions: [],
+            field: "scholarshipFaqs",
+            questions: formData.scholarshipFaqs || [],
         },
     ];
 
@@ -31,6 +36,7 @@ export default function FAQ() {
                     key={index}
                     title={section.title}
                     questions={section.questions}
+                    onUpdate={(qs: any) => onUpdate(section.field, qs)}
                 />
             ))}
         </div>

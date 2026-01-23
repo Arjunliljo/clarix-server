@@ -5,24 +5,36 @@ import FaqModal from "../modals/FaqModal";
 
 type FaqSectionProps = {
     title: string;
-    questions?: string[];
+    questions?: any[];
+    onUpdate?: (questions: any[]) => void;
 };
 
-export default function FaqSection({ title, questions = [] }: FaqSectionProps) {
+export default function FaqSection({ title, questions = [], onUpdate }: FaqSectionProps) {
     const [isModalOpen, setIsModalOpen] = useState(false);
     const [editMode, setEditMode] = useState(false);
-    const [selectedQuestion, setSelectedQuestion] = useState("");
+    const [selectedFaq, setSelectedFaq] = useState<any>(null);
 
     const handleAdd = () => {
         setEditMode(false);
-        setSelectedQuestion("");
+        setSelectedFaq(null);
         setIsModalOpen(true);
     };
 
-    const handleEdit = (question: string) => {
+    const handleEdit = (faq: any) => {
         setEditMode(true);
-        setSelectedQuestion(question);
+        setSelectedFaq(faq);
         setIsModalOpen(true);
+    };
+
+    const handleSubmit = (faq: any) => {
+        let newQuestions;
+        if (editMode) {
+            newQuestions = questions.map(q => q === selectedFaq ? faq : q);
+        } else {
+            newQuestions = [...questions, faq];
+        }
+        onUpdate?.(newQuestions);
+        setIsModalOpen(false);
     };
 
     return (
@@ -30,7 +42,7 @@ export default function FaqSection({ title, questions = [] }: FaqSectionProps) {
             <h3 className="text-sm font-bold text-gray-800 uppercase tracking-tight">{title}</h3>
             <div className="space-y-2">
                 {questions.map((q, index) => (
-                    <FaqItem key={index} question={q} onEdit={() => handleEdit(q)} />
+                    <FaqItem key={index} question={q.question || q} onEdit={() => handleEdit(q)} />
                 ))}
             </div>
             <button
@@ -45,9 +57,10 @@ export default function FaqSection({ title, questions = [] }: FaqSectionProps) {
             <FaqModal
                 isOpen={isModalOpen}
                 onClose={() => setIsModalOpen(false)}
+                onSubmit={handleSubmit}
                 title={title}
                 editMode={editMode}
-                selectedQuestion={selectedQuestion}
+                selectedFaq={selectedFaq}
             />
         </div>
     );
