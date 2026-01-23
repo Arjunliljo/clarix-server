@@ -20,11 +20,11 @@ export const useColleges = (overrides: UseCollegesParams = {}) => {
         ...overrides,
     };
 
-    const { data, isLoading, error } = useQuery({
+    const { data, isLoading, error, refetch } = useQuery({
         queryKey: ['colleges', params],
         queryFn: () => fetchColleges(params),
         placeholderData: (previousData) => previousData,
     });
 
-    return { data, isLoading, error };
+    return { data, isLoading, error, refetch };
 };

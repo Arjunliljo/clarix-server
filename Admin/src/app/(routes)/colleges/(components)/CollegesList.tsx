@@ -11,10 +11,12 @@ import { useColleges } from "@/src/servicesHooks/collegeHooks/useCollege";
 import Loader from "@/src/components/common/Loader";
 import { setCurrentType } from "@/src/store/slices/collegeSlice";
 import { useAppDispatch } from "@/src/store/hooks";
+import NoData from "@/src/components/common/NoData";
+import ErrorPage from "@/src/components/common/ErrorPage";
 
 export function CollegesList() {
   const dispatch = useAppDispatch();
-  const { data, isLoading, error } = useColleges();
+  const { data, isLoading, error, refetch } = useColleges();
   const colleges = data?.data?.colleges;
   const [selectedColleges, setSelectedColleges] = useState<string[]>([]);
 
@@ -43,7 +45,23 @@ export function CollegesList() {
           />
         </SectionSearchAndFilterHeader>
 
-        {isLoading && <Loader />}
+        {isLoading && <Loader className="py-20" />}
+
+        {error && (
+          <ErrorPage
+            message={error.message || "Failed to fetch colleges. Please try again."}
+            onRetry={() => refetch()}
+            className="my-8"
+          />
+        )}
+
+        {!isLoading && !error && colleges?.length === 0 && (
+          <NoData
+            title="No Colleges Found"
+            description="We couldn't find any colleges matching your criteria. Try different filters or add a new college."
+            className="my-8"
+          />
+        )}
 
         <div className="flex flex-col gap-2">
           {colleges?.map((college, index) => (
