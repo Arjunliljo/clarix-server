@@ -1,5 +1,5 @@
 export interface College {
-    id: string;
+    _id: string;
     name: string;
     location: string;
     type: string;
@@ -11,7 +11,7 @@ export interface College {
 }
 
 export interface CollegeListItemProps {
-    college: College;
+    college: any;
     isSelected: boolean;
     onToggleSelection: (id: string) => void;
     showDivider: boolean;

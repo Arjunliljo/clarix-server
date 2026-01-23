@@ -48,6 +48,7 @@ export interface College {
     courseFaqs?: FAQItem[];
     feesPaymentFaqs?: FAQItem[];
     scholarshipFaqs?: FAQItem[];
+    rating?: number;
 }
 
 
@@ -66,6 +67,7 @@ const collegeSchema = new Schema<College>(
         state: { type: String, required: true, trim: true },
         city: { type: String, required: true, trim: true },
         type: { type: String, required: true, enum: ['Public', 'Private', 'Government', 'Deemed'] },
+        rating: { type: Number, default: 0, min: 0, max: 5 },
         establishedYear: { type: Number, required: true, min: 0 },
         accreditation: {
             type: String,

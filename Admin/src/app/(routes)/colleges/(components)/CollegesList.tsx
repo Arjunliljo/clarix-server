@@ -8,8 +8,11 @@ import SectionSearchAndFilterHeader from "@/src/components/common/SectionSearchA
 import { filterOptions } from "../../exams/data/data";
 import { Filter } from "@/src/components/ui/Filter";
 import CollegeCourseToggle from "./CollegeCourseToggle";
+import { useColleges } from "@/src/servicesHooks/collegeHooks/useCollege";
 
 export function CollegesList() {
+  const { data, isLoading, error } = useColleges();
+  const colleges = data?.data?.colleges;
   const [selectedColleges, setSelectedColleges] = useState<string[]>([]);
 
   const toggleSelection = (id: string) => {
@@ -35,11 +38,11 @@ export function CollegesList() {
         </SectionSearchAndFilterHeader>
 
         <div className="flex flex-col gap-2">
-          {collegesDummyData.map((college, index) => (
+          {colleges?.map((college, index) => (
             <CollegeListItem
-              key={college.id}
+              key={college?._id}
               college={college}
-              isSelected={selectedColleges.includes(college.id)}
+              isSelected={selectedColleges.includes(college?._id)}
               onToggleSelection={toggleSelection}
               showDivider={index < collegesDummyData.length - 1}
             />

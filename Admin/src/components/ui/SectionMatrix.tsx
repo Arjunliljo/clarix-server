@@ -39,7 +39,7 @@ export function SectionMatrix({ items, width = "140px" }: SectionMatrixProps) {
 
   return (
     <div className="flex items-center">
-      {items.map((item, index) => {
+      {items?.map((item, index) => {
         const defaultStyle = getDefaultStyle(item?.change || 0);
         const Icon = item.icon || defaultStyle.icon;
         const color = item.color || defaultStyle.color;
@@ -58,12 +58,14 @@ export function SectionMatrix({ items, width = "140px" }: SectionMatrixProps) {
                     {formatValue(item.value)}
                   </p>
                   <div className="flex gap-1 items-center">
-                    <div
-                      className="rounded-md size-4 flex items-center justify-center"
-                      style={{ backgroundColor: color }}
-                    >
-                      <Icon className="size-3 text-white" />
-                    </div>
+                    {(item.icon || item.change !== undefined) && (
+                      <div
+                        className="rounded-md size-4 flex items-center justify-center"
+                        style={{ backgroundColor: color }}
+                      >
+                        <Icon className="size-3 text-white" />
+                      </div>
+                    )}
                     {
                       item.change && <p
                         className="font-medium leading-5 text-xs whitespace-nowrap"

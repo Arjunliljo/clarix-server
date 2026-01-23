@@ -39,20 +39,42 @@ export default function BasicInfo() {
 
   return (
     <div className="space-y-4 w-full overflow-y-auto">
-      <FormField label="College Name" name="College Name">
-        <Input
-          id="College Name"
-          name="College Name"
-          type="text"
-          value={""}
-          placeholder="Eg: Indian Institute of Technology, Bombay"
-          onChange={() => { }}
-          required={true}
-          disabled={false}
-        />
-      </FormField>
+      <div className="flex w-full gap-4">
+        <div className="w-1/2">
+          <FormField label="College Name" name="College Name">
+            <Input
+              id="College Name"
+              name="College Name"
+              type="text"
+              value={""}
+              placeholder="Eg: Indian Institute of Technology, Bombay"
+              onChange={() => { }}
+              required={true}
+              disabled={false}
+            />
+          </FormField>
+        </div>
+
+        <div className="w-1/2">
+          <FormField label="College Type" name="collegeType">
+            <Select
+              value=""
+              onValueChange={() => { }}
+              placeholder="Select College Type"
+              options={[
+                { label: "Public", value: "public" },
+                { label: "Private", value: "private" },
+              ]}
+            />
+          </FormField>
+        </div>
+
+
+      </div>
 
       <div className="flex w-full gap-4">
+
+
         <div className="w-1/2">
           <FormField label="State" name="state">
             <Select
@@ -68,6 +90,7 @@ export default function BasicInfo() {
             />
           </FormField>
         </div>
+
         <div className="w-1/2">
           <FormField label="City" name="city">
             <Select
@@ -85,19 +108,7 @@ export default function BasicInfo() {
         </div>
       </div>
       <div className="flex w-full gap-4">
-        <div className="w-1/2">
-          <FormField label="College Type" name="collegeType">
-            <Select
-              value=""
-              onValueChange={() => { }}
-              placeholder="Select College Type"
-              options={[
-                { label: "Public", value: "public" },
-                { label: "Private", value: "private" },
-              ]}
-            />
-          </FormField>
-        </div>
+
         <div className="w-1/2">
           <FormField label="Established Year" name="establishedYear">
             <Input
@@ -111,6 +122,21 @@ export default function BasicInfo() {
               disabled={false}
             />
           </FormField>
+        </div>
+        <div className="w-1/2">
+          <FormField label="Rating" name="Rating">
+            <Input
+              id="Rating"
+              name="Rating"
+              type="number"
+              value={""}
+              placeholder="Eg: 4.8"
+              onChange={() => { }}
+              required={true}
+              disabled={false}
+            />
+          </FormField>
+
         </div>
       </div>
       <div className="flex w-full gap-4">

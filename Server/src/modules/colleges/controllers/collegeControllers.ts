@@ -1,6 +1,7 @@
 import { Request, Response, NextFunction } from 'express';
 import { asyncHandler, ApiResponse, ApiError } from '../../../utils';
 import { College } from '../models/collegeModel';
+import { Course } from '../../courses/models/courseModel';
 
 const listColleges = asyncHandler(async (req: Request, res: Response) => {
     const {
@@ -62,6 +63,7 @@ const listColleges = asyncHandler(async (req: Request, res: Response) => {
     });
 
     const [result] = await College.aggregate(pipeline);
+    const totalCourse = await Course.countDocuments();
 
     const colleges = result.data;
     const total = result.metadata[0]?.total || 0;
@@ -77,6 +79,16 @@ const listColleges = asyncHandler(async (req: Request, res: Response) => {
                 limit: limitNum,
                 totalPages: Math.ceil(total / limitNum),
             },
+            matrix: [
+                {
+                    label: "Total Colleges",
+                    value: total,
+                },
+                {
+                    label: "Total Courses",
+                    value: totalCourse,
+                }
+            ]
         },
         'Colleges fetched successfully'
     );

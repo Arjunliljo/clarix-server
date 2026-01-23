@@ -7,12 +7,17 @@ import { CollegesList } from "@/src/app/(routes)/colleges/(components)/CollegesL
 import { PlusIcon } from "lucide-react";
 import { Button } from "@/src/components/ui/button";
 import { useRouter } from "next/navigation";
-import { MatrixItems } from "./data/data";
+import { useColleges } from "@/src/servicesHooks/collegeHooks/useCollege";
 
 
 
 export default function CollegesPage() {
   const router = useRouter();
+  const { data, isLoading, error } = useColleges();
+
+
+  const matrix = data?.data?.matrix;                              
+
   return (
     <div className="flex flex-col gap-4">
       <AdminHeader />
@@ -26,7 +31,7 @@ export default function CollegesPage() {
           Add College
         </Button>
       </div>
-      <SectionMatrix items={MatrixItems as any} />
+      <SectionMatrix items={matrix as any} />
 
       <CollegesList />
     </div>

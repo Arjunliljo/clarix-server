@@ -40,6 +40,12 @@ export const createCollegeValidation: ValidationChain[] = [
         .isIn(['public', 'private', 'government', 'deemed'])
         .withMessage('College type must be one of: public, private, government, deemed'),
 
+    body('rating')
+        .optional()
+        .isFloat({ min: 0, max: 5 })
+        .withMessage('Rating must be between 0 and 5')
+        .toFloat(),
+
     body('establishedYear')
         .notEmpty()
         .withMessage('Established year is required')
@@ -443,6 +449,12 @@ export const updateCollegeValidation: ValidationChain[] = [
         .trim()
         .isIn(['Public', 'Private', 'Government', 'Deemed'])
         .withMessage('College type must be one of: Public, Private, Government, Deemed'),
+
+    body('rating')
+        .optional()
+        .isFloat({ min: 0, max: 5 })
+        .withMessage('Rating must be between 0 and 5')
+        .toFloat(),
 ];
 
 
