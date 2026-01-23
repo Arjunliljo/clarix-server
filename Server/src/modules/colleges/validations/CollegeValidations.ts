@@ -6,7 +6,7 @@ import { body, param, query, ValidationChain } from 'express-validator';
  */
 export const createCollegeValidation: ValidationChain[] = [
     // Basic Information
-    body('name')
+    body('name')    
         .trim()
         .notEmpty()
         .withMessage('College name is required')

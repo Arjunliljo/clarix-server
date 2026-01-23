@@ -22,6 +22,7 @@ export type FormActionFooterProps = {
     onNext?: () => void;
     isFirstTab?: boolean;
     isLastTab?: boolean;
+    isLoading?: boolean;
 };
 
 

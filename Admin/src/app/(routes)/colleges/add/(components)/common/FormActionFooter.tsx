@@ -9,6 +9,7 @@ export default function FormActionFooter({
     onNext,
     isFirstTab = false,
     isLastTab = false,
+    isLoading = false,
 }: FormActionFooterProps) {
     return (
         <div className="flex items-center justify-between bg-white py-4">
@@ -32,9 +33,12 @@ export default function FormActionFooter({
                     onClick={onNext}
                     size="sm"
                     className="gap-2"
+                    disabled={isLoading}
                 >
-                    <span className="text-sm font-medium">{isLastTab ? "Submit" : "Next"}</span>
-                    <ArrowRight className="w-4 h-4" />
+                    <span className="text-sm font-medium">
+                        {isLoading ? "Submitting..." : isLastTab ? "Submit" : "Next"}
+                    </span>
+                    {!isLoading && <ArrowRight className="w-4 h-4" />}
                 </Button>
             </div>
         </div>
