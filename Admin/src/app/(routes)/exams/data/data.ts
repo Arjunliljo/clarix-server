@@ -33,6 +33,8 @@ export const MatixItems = [
 
 export const filterOptions = [
   { label: "All Types", value: "all" },
-  { label: "Public", value: "public" },
-  { label: "Private", value: "private" },
-]
+  { label: "Public", value: "Public" },
+  { label: "Private", value: "Private" },
+  { label: "Government", value: "Government" },
+  { label: "Deemed", value: "Deemed" },
+];

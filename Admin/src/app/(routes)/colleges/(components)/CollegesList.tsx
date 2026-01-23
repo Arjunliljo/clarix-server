@@ -9,8 +9,11 @@ import { Filter } from "@/src/components/ui/Filter";
 import CollegeCourseToggle from "./CollegeCourseToggle";
 import { useColleges } from "@/src/servicesHooks/collegeHooks/useCollege";
 import Loader from "@/src/components/common/Loader";
+import { setCurrentType } from "@/src/store/slices/collegeSlice";
+import { useAppDispatch } from "@/src/store/hooks";
 
 export function CollegesList() {
+  const dispatch = useAppDispatch();
   const { data, isLoading, error } = useColleges();
   const colleges = data?.data?.colleges;
   const [selectedColleges, setSelectedColleges] = useState<string[]>([]);
@@ -23,6 +26,10 @@ export function CollegesList() {
     );
   };
 
+  const handleTypeSelection = (value: string) => {
+    dispatch(setCurrentType(value));
+  };
+
   return (
     <SectionContainer>
       <div className="flex flex-col gap-4">
@@ -32,6 +39,7 @@ export function CollegesList() {
           <Filter
             defaultValue="All Types"
             options={filterOptions}
+            onValueChange={handleTypeSelection}
           />
         </SectionSearchAndFilterHeader>
 

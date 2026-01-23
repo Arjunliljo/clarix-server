@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import ReactQueryProvider from "../providers/ReactQueryProvider";
+import ReduxProvider from "../providers/ReduxProvider";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -18,9 +19,6 @@ export const metadata: Metadata = {
   description: "Clarix Admin Panel",
 };
 
-
-
-
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -31,9 +29,11 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased text-white`}
       >
-        <ReactQueryProvider>
-          {children}
-        </ReactQueryProvider>
+        <ReduxProvider>
+          <ReactQueryProvider>
+            {children}
+          </ReactQueryProvider>
+        </ReduxProvider>
       </body>
     </html>
   );
