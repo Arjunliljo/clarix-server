@@ -6,6 +6,7 @@ import { useState } from "react";
 import {
   LayoutDashboard,
   GraduationCap,
+  BookOpen,
   FileText,
   Award,
   Briefcase,
@@ -22,6 +23,7 @@ import { useRouter } from "next/navigation";
 const routes = [
   { label: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
   { label: "Colleges", href: "/colleges", icon: GraduationCap },
+  { label: "Courses", href: "/courses", icon: BookOpen },
   { label: "Exams", href: "/exams", icon: FileText },
   { label: "Scholarships", href: "/scholarships", icon: Award },
   { label: "Jobs & Internships", href: "/jobs", icon: Briefcase },
