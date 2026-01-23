@@ -2,7 +2,7 @@ import { MapPin, MoreVertical, Eye, Pencil, Ban, FileText, Share2, Trash2 } from
 import { ActionMenu, ActionMenuItem } from "@/src/components/common/ActionMenu";
 import { StatusBadge } from "@/src/components/common/StatusBadge";
 import { CollegeStats } from "./CollegeStats";
-import { CollegeListItemProps } from "../types/type";
+import { CollegeListItemProps } from "../(types)/type";
 
 
 

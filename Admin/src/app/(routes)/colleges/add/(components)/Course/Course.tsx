@@ -3,7 +3,7 @@
 import { Pencil, Plus, Trash2 } from "lucide-react";
 import { useState } from "react";
 import AddCourseDrawer from "./modals/AddCourseDrawer";
-import { CourseData } from "../../../types/type";
+import { CourseData } from "../../../(types)/type";
 
 export default function Course() {
     const [courses, setCourses] = useState<CourseData[]>([

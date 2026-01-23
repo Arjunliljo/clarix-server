@@ -8,6 +8,7 @@ import { PlusIcon } from "lucide-react";
 import { Button } from "@/src/components/ui/button";
 import { useRouter } from "next/navigation";
 import { useColleges } from "@/src/servicesHooks/collegeHooks/useCollege";
+import Loader from "@/src/components/common/Loader";
 
 
 
@@ -16,7 +17,9 @@ export default function CollegesPage() {
   const { data, isLoading, error } = useColleges();
 
 
-  const matrix = data?.data?.matrix;                              
+  const matrix = data?.data?.matrix;
+
+
 
   return (
     <div className="flex flex-col gap-4">

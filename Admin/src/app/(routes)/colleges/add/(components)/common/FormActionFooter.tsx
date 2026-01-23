@@ -1,6 +1,6 @@
 import { ArrowLeft, ArrowRight, Save } from "lucide-react";
 import { Button } from "@/src/components/ui/button";
-import { FormActionFooterProps } from "../../../types/type";
+import { FormActionFooterProps } from "../../../(types)/type";
 
 
 

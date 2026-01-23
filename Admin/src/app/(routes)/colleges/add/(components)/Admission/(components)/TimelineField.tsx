@@ -6,7 +6,7 @@ import { Calendar as CalendarIcon } from "lucide-react"
 
 import { cn } from "@/lib/utils"
 import DatePickerCalendar from "./DatePickerCalendar"
-import { TimelineFieldProps } from "../../../../types/type"
+import { TimelineFieldProps } from "../../../../(types)/type"
 
 
 

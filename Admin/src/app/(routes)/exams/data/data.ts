@@ -32,8 +32,7 @@ export const MatixItems = [
 ];
 
 export const filterOptions = [
-  { label: "All Status", value: "all" },
-  { label: "Active", value: "active" },
-  { label: "Closed", value: "closed" },
-  { label: "Upcoming", value: "upcoming" },
+  { label: "All Types", value: "all" },
+  { label: "Public", value: "public" },
+  { label: "Private", value: "private" },
 ]
