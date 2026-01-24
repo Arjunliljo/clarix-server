@@ -1,52 +1,107 @@
 "use client"
-
-import { Pencil, Plus, Trash2 } from "lucide-react";
+import { Pencil, Plus, Trash2, Check, Search } from "lucide-react";
 import { useState } from "react";
 import AddCourseDrawer from "./modals/AddCourseDrawer";
 import { CourseData } from "../../../(types)/type";
+import { useCourses } from "@/src/servicesHooks/courseHooks/useCourse";
+import { Input } from "@/src/components/ui/input";
+import { Button } from "@/src/components/ui/button";
+import { Filter } from "@/src/components/ui/Filter";
 
 interface CourseProps {
     formData: any;
     onUpdate: (field: string, value: any) => void;
 }
 
+const FILTER_OPTIONS = [
+    { label: "All Streams", value: "all" },
+    { label: "Engineering", value: "engineering" },
+    { label: "Management", value: "management" },
+    { label: "Medical", value: "medical" },
+];
+
 export default function Course({ formData, onUpdate }: CourseProps) {
-    const courses = formData.courses || [];
+    const [searchTerm, setSearchTerm] = useState("");
+    const [filterType, setFilterType] = useState("all");
+
+    // Pass type to hook only if not 'all'
+    const { data, isLoading, error, refetch } = useCourses({
+        search: searchTerm,
+        type: filterType === 'all' ? undefined : filterType
+    });
+
+    console.log(data, "Data in courses>>>>");
     const [isDrawerOpen, setIsDrawerOpen] = useState(false);
 
+    const courses = data?.data || [];
+
     return (
-        <div className="space-y-6 w-full pb-6">
-            <div className="space-y-4">
-                {courses.map((course: CourseData, index: number) => (
-                    <div key={course.id} className="space-y-3">
-                        <label className="text-sm font-medium text-gray-700 ml-1">
-                            Course {index + 1}
-                        </label>
-                        <div className="flex items-center justify-between px-5 py-3 bg-white border border-black/5 rounded-2xl shadow-sm hover:border-black/10 transition-all group">
-                            <span className="text-[14px] text-gray-600 font-medium leading-none">
-                                {course.name}
-                            </span>
-                            <div className="flex items-center gap-2">
-                                <button className="p-2 text-gray-400 hover:text-gray-600 transition-colors">
-                                    <Pencil className="w-4.5 h-4.5 stroke-[1.5]" />
-                                </button>
-                                <button className="p-2 text-red-400 hover:text-red-500 transition-colors">
-                                    <Trash2 className="w-4.5 h-4.5 stroke-[1.5]" />
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                ))}
+        <div className="space-y-6 w-full pb-6 h-full flex flex-col">
+            {/* Header: Search, Filter and Add Button */}
+            <div className="flex items-center gap-3 sticky top-0 bg-white z-10 py-1">
+                <div className="relative flex-1">
+                    <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400" />
+                    <Input
+                        placeholder="Search courses..."
+                        className="pl-9 bg-gray-50 border-gray-200"
+                        value={searchTerm}
+                        onChange={(e) => setSearchTerm(e.target.value)}
+                    />
+                </div>
+                <Filter
+                    defaultValue="All Streams"
+                    options={FILTER_OPTIONS}
+                    onValueChange={setFilterType}
+                    className="w-[180px] min-w-[180px] max-w-[180px]"
+                />
+                <Button
+                    onClick={() => setIsDrawerOpen(true)}
+                    variant="default"
+                    className="shrink-0"
+                >
+                    <Plus className="w-4 h-4" />
+                    Add Course
+                </Button>
             </div>
 
-            <button
-                type="button"
-                onClick={() => setIsDrawerOpen(true)}
-                className="w-full h-14 flex items-center justify-center gap-2 border-2 border-dashed border-emerald-500/20 rounded-2xl bg-white hover:bg-emerald-50/20 hover:border-emerald-500/40 transition-all group cursor-pointer"
-            >
-                <Plus className="w-5 h-5 text-emerald-600/60 group-hover:scale-110 transition-transform" />
-                <span className="text-sm font-semibold text-gray-500">Add New Course</span>
-            </button>
+            {/* Course List */}
+            <div className="space-y-3 flex-1 overflow-y-auto pr-1">
+                {isLoading ? (
+                    <div className="text-center py-10 text-gray-400">Loading courses...</div>
+                ) : courses.length === 0 ? (
+                    <div className="text-center py-10 text-gray-400">No courses found</div>
+                ) : (
+                    courses.map((course: any, index: number) => {
+                        const isSelected = (formData.courses || []).includes(course?._id);
+                        return (
+                            <div key={course?._id} className={`flex items-center justify-between px-5 py-3 bg-white border rounded-xl shadow-sm transition-all group cursor-pointer ${isSelected ? 'border-emerald-500 bg-emerald-50/10' : 'border-black/5 hover:border-black/10'}`}
+                                onClick={() => {
+                                    const currentSelected = formData.courses || [];
+                                    const newSelected = isSelected
+                                        ? currentSelected.filter((id: string) => id !== course?._id)
+                                        : [...currentSelected, course?._id];
+                                    onUpdate("courses", newSelected);
+                                }}
+                            >
+                                <div className="flex items-center gap-4">
+                                    <div className={`w-5 h-5 rounded-md border flex items-center justify-center transition-colors ${isSelected ? 'bg-emerald-500 border-emerald-500' : 'border-gray-300 bg-white'}`}>
+                                        {isSelected && <Check className="w-3.5 h-3.5 text-white stroke-[3]" />}
+                                    </div>
+                                    <div className="flex flex-col gap-0.5">
+                                        <span className={`text-[14px] font-medium leading-none ${isSelected ? 'text-emerald-900' : 'text-gray-600'}`}>
+                                            {course?.courseName || course?.name}
+                                        </span>
+                                        {course?.stream && (
+                                            <span className="text-[11px] text-gray-400 font-normal">
+                                                {course.stream.title || "Stream"}
+                                            </span>
+                                        )}
+                                    </div>
+                                </div>
+                            </div>
+                        );
+                    }))}
+            </div>
 
             <AddCourseDrawer
                 isOpen={isDrawerOpen}

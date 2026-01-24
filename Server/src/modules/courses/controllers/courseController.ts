@@ -3,8 +3,7 @@ import { asyncHandler, ApiResponse, ApiError } from '../../../utils';
 import { Course } from '../models/courseModel';
 
 const listCourses = asyncHandler(async (req: Request, res: Response) => {
-    // Basic implementation for now, can be expanded with pagination/search later
-    const courses = await Course.find().populate('stream');
+    const courses = await Course.find();
 
     return ApiResponse.success(
         res,

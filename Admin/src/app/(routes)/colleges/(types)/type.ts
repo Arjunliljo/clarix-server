@@ -27,7 +27,7 @@ export type FormActionFooterProps = {
 
 
 export interface CourseData {
-    id: string;
+    _id: string;
     name: string;
 }
 
