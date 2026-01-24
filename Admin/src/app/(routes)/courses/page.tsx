@@ -6,7 +6,7 @@ import { SectionMatrix } from "@/src/components/ui/SectionMatrix";
 import { CoursesList } from "./(components)/CoursesList";
 import { PlusIcon } from "lucide-react";
 import { Button } from "@/src/components/ui/button";
-import AddCourseDrawer from "../colleges/add/(components)/Course/modals/AddCourseDrawer";
+import AddCourseDrawer from "./modals/AddCourseDrawer";
 import { useState } from "react";
 
 const dummyMatrix = [

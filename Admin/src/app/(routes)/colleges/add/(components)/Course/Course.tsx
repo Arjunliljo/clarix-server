@@ -1,7 +1,7 @@
 "use client"
 import { Pencil, Plus, Trash2, Check, Search } from "lucide-react";
 import { useState } from "react";
-import AddCourseDrawer from "./modals/AddCourseDrawer";
+import AddCourseDrawer from "../../../../courses/modals/AddCourseDrawer";
 import { CourseData } from "../../../(types)/type";
 import { useCourses } from "@/src/servicesHooks/courseHooks/useCourse";
 import { Input } from "@/src/components/ui/input";

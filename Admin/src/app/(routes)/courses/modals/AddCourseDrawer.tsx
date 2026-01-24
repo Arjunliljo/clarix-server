@@ -18,8 +18,8 @@ import { Select as CustomSelect } from "@/src/components/ui/Selector";
 import { X, Image as ImageIcon } from "lucide-react";
 import { useState } from "react";
 import { useAddCourse } from "@/src/servicesHooks/courseHooks/useAddCourse";
-import Description from "../components/Description";
-import Why from "../components/Why";
+import Description from "../../colleges/add/(components)/Course/components/Description";
+import Why from "../../colleges/add/(components)/Course/components/Why";
 
 interface AddCourseDrawerProps {
     isOpen: boolean;
