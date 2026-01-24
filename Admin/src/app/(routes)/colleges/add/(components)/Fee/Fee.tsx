@@ -60,20 +60,20 @@ export default function Fee({ formData, onUpdate }: FeeProps) {
     return (
         <div className="space-y-6 w-full">
             {/* Tuition Fee Breakdown */}
-            <FeeTable
+            {/* <FeeTable
                 title="Tuition Fee Breakdown"
                 headers={["Course", "Annual Tuition Fee", "Duration"]}
                 rows={tuitionFeeData}
                 onAddClick={() => openDrawer("Tuition Fee Breakdown", tuitionFeeData)}
-            />
+            /> */}
 
             {/* Scholarships & Financial Aid */}
-            <FeeTable
+            {/* <FeeTable
                 title="Scholarships & Financial Aid"
                 headers={["Course", "Annual Tuition Fee", "Duration"]}
                 rows={scholarshipData}
                 onAddClick={() => openDrawer("Scholarships & Financial Aid", scholarshipData)}
-            />
+            /> */}
 
             {/* Annual Fee Breakdown */}
             <div className="space-y-3">
