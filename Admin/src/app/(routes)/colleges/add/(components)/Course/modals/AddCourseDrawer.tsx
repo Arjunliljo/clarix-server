@@ -19,6 +19,7 @@ import { X, Image as ImageIcon } from "lucide-react";
 import { useState } from "react";
 import { useAddCourse } from "@/src/servicesHooks/courseHooks/useAddCourse";
 import Description from "../components/Description";
+import Why from "../components/Why";
 
 interface AddCourseDrawerProps {
     isOpen: boolean;
@@ -112,44 +113,7 @@ export default function AddCourseDrawer({ isOpen, onClose }: AddCourseDrawerProp
                         <Description />
 
                         {/* Specifications Section */}
-                        <AccordionItem value="specs" className="bg-white rounded-2xl border border-gray-100 px-1 shadow-sm overflow-hidden">
-                            <AccordionTrigger className="hover:no-underline px-4 py-3 text-base font-semibold text-gray-800">
-                                Course Specifications
-                            </AccordionTrigger>
-                            <AccordionContent className="px-4 pb-5 pt-1">
-                                <div className="grid grid-cols-2 gap-5">
-                                    <FormField label="Duration" name="duration" className="space-y-2">
-                                        <Input
-                                            name="duration"
-                                            value={values.duration}
-                                            onChange={handleChange}
-                                            placeholder="e.g., 4 years"
-                                            className="h-11 bg-gray-50/50 border-gray-200"
-                                        />
-                                    </FormField>
-                                    <FormField label="Intake Capacity" name="intakeCapacity" className="space-y-2">
-                                        <Input
-                                            name="intakeCapacity"
-                                            value={values.intakeCapacity}
-                                            onChange={handleChange}
-                                            placeholder="e.g., 60 seats"
-                                            className="h-11 bg-gray-50/50 border-gray-200"
-                                        />
-                                    </FormField>
-                                </div>
-                                <div className="mt-5">
-                                    <FormField label="Eligibility Criteria" name="eligibility" className="space-y-2">
-                                        <Input
-                                            name="eligibility"
-                                            value={values.eligibility}
-                                            onChange={handleChange}
-                                            placeholder="e.g., 10+2 with 50% aggregate"
-                                            className="h-11 bg-gray-50/50 border-gray-200"
-                                        />
-                                    </FormField>
-                                </div>
-                            </AccordionContent>
-                        </AccordionItem>
+                        <Why />
 
                         {/* Fees Section */}
                         <AccordionItem value="fees" className="bg-white rounded-2xl border border-gray-100 px-1 shadow-sm overflow-hidden">
