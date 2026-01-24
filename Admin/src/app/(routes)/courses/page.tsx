@@ -6,9 +6,9 @@ import { SectionMatrix } from "@/src/components/ui/SectionMatrix";
 import { CoursesList } from "./(components)/CoursesList";
 import { PlusIcon } from "lucide-react";
 import { Button } from "@/src/components/ui/button";
-import { useRouter } from "next/navigation";
+import AddCourseDrawer from "../colleges/add/(components)/Course/modals/AddCourseDrawer";
+import { useState } from "react";
 
-// Dummy matrix data
 const dummyMatrix = [
     { label: "Total Courses", value: "1,234" },
     { label: "Active Programs", value: "987" },
@@ -17,7 +17,7 @@ const dummyMatrix = [
 ];
 
 export default function CoursesPage() {
-    const router = useRouter();
+    const [isDrawerOpen, setIsDrawerOpen] = useState(false);
 
     return (
         <div className="flex flex-col gap-4">
@@ -27,7 +27,7 @@ export default function CoursesPage() {
                     title="Courses & Programs"
                     description="Manage academic courses, programs, and curriculum across institutions"
                 />
-                <Button onClick={() => router.push("/courses/add")}>
+                <Button onClick={() => setIsDrawerOpen(true)}>
                     <PlusIcon className="w-4 h-4" />
                     Add Course
                 </Button>
@@ -35,6 +35,11 @@ export default function CoursesPage() {
             <SectionMatrix items={dummyMatrix} />
 
             <CoursesList />
+
+            <AddCourseDrawer
+                isOpen={isDrawerOpen}
+                onClose={() => setIsDrawerOpen(false)}
+            />
         </div>
     );
 }

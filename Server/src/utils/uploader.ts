@@ -30,7 +30,7 @@ const createUploader = (
     return multer({
         storage: multerS3({
             s3: s3Client,
-            bucket: "xalesassets",
+            bucket: process.env.DO_SPACES_BUCKET || "xalesassets",
             contentType: multerS3.AUTO_CONTENT_TYPE,
             acl: "public-read",
 
@@ -89,130 +89,76 @@ const createUploader = (
 
 // ==================== COLLEGE UPLOADERS ====================
 
-/**
- * College Logo Uploader
- * Usage: collegeLogoUploader.single('logo')
- * Category: logos
- */
 export const collegeLogoUploader = createUploader(
     "colleges",
     ["image/jpeg", "image/jpg", "image/png", "image/webp"],
     5 * 1024 * 1024 // 5MB
 );
 
-/**
- * College Brochure Uploader
- * Usage: collegeBrochureUploader.single('brochure')
- * Category: brochures
- */
+
 export const collegeBrochureUploader = createUploader(
     "colleges",
     ["application/pdf"],
     10 * 1024 * 1024 // 10MB
 );
 
-/**
- * College Images Uploader (Campus, Hostel, Labs, Events)
- * Usage: collegeImagesUploader.array('campusImages', 10)
- * Categories: campus, hostel, labs, events
- */
+
 export const collegeImagesUploader = createUploader(
     "colleges",
     ["image/jpeg", "image/jpg", "image/png", "image/webp"],
     5 * 1024 * 1024 // 5MB per image
 );
 
-/**
- * College Documents Uploader (Certificates, Accreditations)
- * Usage: collegeDocumentsUploader.array('documents', 5)
- * Category: documents
- */
+
 export const collegeDocumentsUploader = createUploader(
     "colleges",
     ["application/pdf"],
     10 * 1024 * 1024 // 10MB
 );
 
-/**
- * College Files Uploader (Combined for logo, brochure, and images)
- * Usage: collegeFilesUploader.fields([...])
- * Accepts: Images (logo, gallery) and PDFs (brochure)
- */
+
 export const collegeFilesUploader = createUploader(
     "colleges",
     ["image/jpeg", "image/jpg", "image/png", "image/webp", "application/pdf"],
     10 * 1024 * 1024 // 10MB max
 );
 
-// ==================== COURSE UPLOADERS ====================
 
-/**
- * Course Documents Uploader
- * Usage: courseDocumentsUploader.single('syllabus')
- * Categories: syllabus, curriculum, brochures
- */
 export const courseDocumentsUploader = createUploader(
     "courses",
     ["application/pdf"],
     10 * 1024 * 1024
 );
 
-/**
- * Course Images Uploader
- * Usage: courseImagesUploader.array('images', 5)
- * Category: images
- */
+
 export const courseImagesUploader = createUploader(
     "courses",
     ["image/jpeg", "image/jpg", "image/png", "image/webp"],
     5 * 1024 * 1024
 );
 
-// ==================== EXAM UPLOADERS ====================
 
-/**
- * Exam Documents Uploader
- * Usage: examDocumentsUploader.single('pattern')
- * Categories: patterns, syllabus, sample-papers
- */
 export const examDocumentsUploader = createUploader(
     "exams",
     ["application/pdf"],
     10 * 1024 * 1024
 );
 
-// ==================== SCHOLARSHIP UPLOADERS ====================
 
-/**
- * Scholarship Documents Uploader
- * Usage: scholarshipDocumentsUploader.single('document')
- * Categories: guidelines, forms
- */
 export const scholarshipDocumentsUploader = createUploader(
     "scholarships",
     ["application/pdf"],
     10 * 1024 * 1024
 );
 
-// ==================== GALLERY UPLOADERS ====================
 
-/**
- * Gallery Images Uploader
- * Usage: galleryImagesUploader.array('images', 20)
- * Categories: events, campus, activities
- */
 export const galleryImagesUploader = createUploader(
     "gallery",
     ["image/jpeg", "image/jpg", "image/png", "image/webp"],
     5 * 1024 * 1024
 );
 
-// ==================== GENERAL UPLOADER ====================
 
-/**
- * General Purpose Uploader
- * Usage: generalUploader.single('file')
- */
 export const generalUploader = createUploader(
     "general",
     ["application/pdf", "image/jpeg", "image/jpg", "image/png", "image/webp"],
