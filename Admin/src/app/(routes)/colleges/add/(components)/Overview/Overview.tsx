@@ -8,6 +8,16 @@ interface OverviewProps {
     onUpdate: (field: string, value: any) => void;
 }
 
+import { SearchableSelect } from "@/src/components/ui/SearchableSelect";
+
+const universityOptions = [
+    { label: "University of Delhi", value: "65f12ab2349f3a0012abc999" },
+    { label: "Anna University", value: "65f12ab2349f3a0012abd000" },
+    { label: "Mumbai University", value: "65f12ab2349f3a0012abd001" },
+    { label: "Savitribai Phule Pune University", value: "65f12ab2349f3a0012abd002" },
+    { label: "Jawaharlal Nehru University", value: "65f12ab2349f3a0012abd003" },
+];
+
 export default function Overview({ formData, onUpdate }: OverviewProps) {
     return (
         <div className="space-y-6 w-full overflow-y-auto">
@@ -26,13 +36,12 @@ export default function Overview({ formData, onUpdate }: OverviewProps) {
                 <h3 className="text-sm font-medium text-gray-700">Key Highlights</h3>
                 <div className="flex w-full gap-3">
                     <div className="w-1/3">
-                        <Input
-                            id="university"
-                            name="university"
-                            type="text"
+                        <SearchableSelect
+                            options={universityOptions}
                             value={formData.university}
-                            onChange={(e) => onUpdate("university", e.target.value)}
-                            placeholder="University"
+                            onValueChange={(value) => onUpdate("university", value)}
+                            placeholder="Select University"
+                            searchPlaceholder="Search university..."
                         />
                     </div>
                     <div className="w-1/3">
