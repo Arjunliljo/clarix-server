@@ -16,7 +16,7 @@ export const tabs = [
 export const sidebarItems = [
     { label: "Basic Information", icon: Info },
     { label: "Overview", icon: FileText },
-    { label: "Courses & Programs", icon: BookOpen },
+    { label: "Courses", icon: BookOpen },
     { label: "Admissions & Exams", icon: GraduationCap },
     { label: "Fees", icon: BadgeCheck },
     { label: "Placements", icon: Briefcase },

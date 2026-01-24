@@ -193,14 +193,14 @@ export default function AddCollegePage() {
             {activeTab === "Overview" && (
               <Overview formData={formData} onUpdate={handleInputChange} />
             )}
-            {activeTab === "Courses & Programs" && (
+            {activeTab === "Courses" && (
               <Course formData={formData} onUpdate={handleInputChange} />
             )}
             {activeTab === "Admissions & Exams" && (
               <Admission formData={formData} onUpdate={handleInputChange} />
             )}
             {activeTab === "Fees" && (
-              <Fee formData={formData} onUpdate={handleInputChange} />                            
+              <Fee formData={formData} onUpdate={handleInputChange} />
             )}
             {activeTab === "Placements" && (
               <Placement formData={formData} onUpdate={handleInputChange} />
