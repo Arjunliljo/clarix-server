@@ -10,7 +10,7 @@ import {
     AccordionTrigger,
 } from "@/src/components/ui/accordion";
 
-export default function BasicInfo() {
+export default function Description() {
     const [description, setDescription] = useState("");
     const maxLength = 100;
 
