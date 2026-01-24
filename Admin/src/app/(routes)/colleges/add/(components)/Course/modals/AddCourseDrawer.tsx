@@ -1,6 +1,12 @@
 "use client"
 
 import {
+    Accordion,
+    AccordionContent,
+    AccordionItem,
+    AccordionTrigger,
+} from "@/src/components/ui/accordion";
+import {
     Sheet,
     SheetContent,
     SheetClose,
@@ -12,7 +18,8 @@ import { Select as CustomSelect } from "@/src/components/ui/Selector";
 import { X, Image as ImageIcon } from "lucide-react";
 import { useState } from "react";
 import { useAddCourse } from "@/src/servicesHooks/courseHooks/useAddCourse";
-
+import ModalSection from "../components/ModalSections";
+import BasicInfo from "../components/BasicInfo";
 
 interface AddCourseDrawerProps {
     isOpen: boolean;
@@ -73,14 +80,14 @@ export default function AddCourseDrawer({ isOpen, onClose }: AddCourseDrawerProp
         }
         console.log(formData, "formData inside the drawer");
 
-        // addCourse(formData, {
-        //     onSuccess: () => {
-        //         onClose();
-        //     },
-        //     onError: (error) => {
-        //         console.error("Failed to add course", error);
-        //     }
-        // });
+        addCourse(formData, {
+            onSuccess: () => {
+                onClose();
+            },
+            onError: (error) => {
+                console.error("Failed to add course", error);
+            }
+        });
     };
 
     return (
@@ -88,126 +95,133 @@ export default function AddCourseDrawer({ isOpen, onClose }: AddCourseDrawerProp
             <SheetContent
                 hideClose={true}
                 side="right"
-                className="sm:max-w-[700px] p-0 border-none bg-white overflow-hidden flex flex-col"
+                className="sm:max-w-[700px] p-0 border-none bg-white overflow-hidden flex flex-col font-sans"
             >
                 {/* Header */}
-                <div className="flex items-center justify-between py-2 px-4 border-b border-gray-100/80">
-                    <span className="text-[18px] font-bold text-gray-800">Add New Course</span>
-                    <SheetClose className="w-10 h-10 flex items-center justify-center rounded-full bg-gray-50 hover:bg-gray-100 transition-colors">
+                <div className="flex items-center justify-between py-4 px-6 bg-white border-b border-gray-100">
+                    <span className="text-[20px] font-bold text-gray-900 tracking-tight">Add New Course</span>
+                    <SheetClose className="w-9 h-9 flex items-center justify-center rounded-full bg-gray-50 hover:bg-gray-100 transition-all">
                         <X className="w-5 h-5 text-gray-500" />
                     </SheetClose>
                 </div>
 
-                <div className="flex-1 overflow-y-auto px-5 py-2">
-                    <div className="grid grid-cols-2 gap-x-8 gap-y-7">
-                        {/* Stream */}
-                        <FormField label="Stream" name="stream" className="space-y-2.5">
-                            <CustomSelect
-                                value={values.stream}
-                                onValueChange={(val) => handleSelectChange("stream", val)}
-                                options={STREAM_OPTIONS}
-                                placeholder="Select Stream"
-                            />
-                        </FormField>
 
-                        {/* Course Name */}
-                        <FormField label="Course Name" name="courseName" className="space-y-2.5">
-                            <Input
-                                type="text"
-                                name="courseName"
-                                value={values.courseName}
-                                onChange={handleChange}
-                                placeholder="e.g., B.Tech Computer Science"
-                            />
-                        </FormField>
+                <div className="flex-1 overflow-y-auto px-6 py-6 scrollbar-hide">
+                    <Accordion type="multiple" defaultValue={["basic", "specs", "fees", "media"]} className="space-y-4">
 
-                        {/* Program Type */}
-                        <FormField label="Program Type" name="programType" className="space-y-2.5">
-                            <CustomSelect
-                                value={values.programType}
-                                onValueChange={(val) => handleSelectChange("programType", val)}
-                                options={PROGRAM_TYPE_OPTIONS}
-                                placeholder="Select Type"
-                            />
-                        </FormField>
+                        {/* Basic Details Section */}
+                        <BasicInfo />
 
-                        {/* Duration */}
-                        <FormField label="Duration" name="duration" className="space-y-2.5">
-                            <Input
-                                type="text"
-                                name="duration"
-                                value={values.duration}
-                                onChange={handleChange}
-                                placeholder="e.g., 4 years"
-                            />
-                        </FormField>
+                        {/* Specifications Section */}
+                        <AccordionItem value="specs" className="bg-white rounded-2xl border border-gray-100 px-1 shadow-sm overflow-hidden">
+                            <AccordionTrigger className="hover:no-underline px-4 py-3 text-base font-semibold text-gray-800">
+                                Course Specifications
+                            </AccordionTrigger>
+                            <AccordionContent className="px-4 pb-5 pt-1">
+                                <div className="grid grid-cols-2 gap-5">
+                                    <FormField label="Duration" name="duration" className="space-y-2">
+                                        <Input
+                                            name="duration"
+                                            value={values.duration}
+                                            onChange={handleChange}
+                                            placeholder="e.g., 4 years"
+                                            className="h-11 bg-gray-50/50 border-gray-200"
+                                        />
+                                    </FormField>
+                                    <FormField label="Intake Capacity" name="intakeCapacity" className="space-y-2">
+                                        <Input
+                                            name="intakeCapacity"
+                                            value={values.intakeCapacity}
+                                            onChange={handleChange}
+                                            placeholder="e.g., 60 seats"
+                                            className="h-11 bg-gray-50/50 border-gray-200"
+                                        />
+                                    </FormField>
+                                </div>
+                                <div className="mt-5">
+                                    <FormField label="Eligibility Criteria" name="eligibility" className="space-y-2">
+                                        <Input
+                                            name="eligibility"
+                                            value={values.eligibility}
+                                            onChange={handleChange}
+                                            placeholder="e.g., 10+2 with 50% aggregate"
+                                            className="h-11 bg-gray-50/50 border-gray-200"
+                                        />
+                                    </FormField>
+                                </div>
+                            </AccordionContent>
+                        </AccordionItem>
 
-                        {/* Course Fees */}
-                        <FormField label="Course Fees" name="courseFees" className="space-y-2.5">
-                            <Input
-                                type="text"
-                                name="courseFees"
-                                value={values.courseFees}
-                                onChange={handleChange}
-                                placeholder="e.g., 2 LPA"
-                            />
-                        </FormField>
+                        {/* Fees Section */}
+                        <AccordionItem value="fees" className="bg-white rounded-2xl border border-gray-100 px-1 shadow-sm overflow-hidden">
+                            <AccordionTrigger className="hover:no-underline px-4 py-3 text-base font-semibold text-gray-800">
+                                Financials
+                            </AccordionTrigger>
+                            <AccordionContent className="px-4 pb-5 pt-1">
+                                <FormField label="Total Course Fees" name="courseFees" className="space-y-2">
+                                    <Input
+                                        name="courseFees"
+                                        value={values.courseFees}
+                                        onChange={handleChange}
+                                        placeholder="e.g., ₹ 4,50,000"
+                                        className="h-11 bg-gray-50/50 border-gray-200"
+                                    />
+                                </FormField>
+                            </AccordionContent>
+                        </AccordionItem>
 
-                        {/* Intake Capacity */}
-                        <FormField label="Intake Capacity" name="intakeCapacity" className="space-y-2.5">
-                            <Input
-                                type="text"
-                                name="intakeCapacity"
-                                value={values.intakeCapacity}
-                                onChange={handleChange}
-                                placeholder="e.g., 30 seats"
-                            />
-                        </FormField>
+                        {/* Media Section */}
+                        <AccordionItem value="media" className="bg-white rounded-2xl border border-gray-100 px-1 shadow-sm overflow-hidden">
+                            <AccordionTrigger className="hover:no-underline px-4 py-3 text-base font-semibold text-gray-800">
+                                Course Media
+                            </AccordionTrigger>
+                            <AccordionContent className="px-4 pb-5 pt-1">
+                                <div className="w-full h-48 border-2 border-dashed border-gray-200 rounded-[20px] bg-gray-50/50 flex flex-col items-center justify-center gap-3 group hover:border-emerald-500/30 hover:bg-emerald-50/10 transition-all cursor-pointer relative overflow-hidden">
+                                    <input
+                                        type="file"
+                                        accept="image/*"
+                                        onChange={handleImageChange}
+                                        className="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10"
+                                    />
+                                    {imagePreview ? (
+                                        <div className="w-full h-full relative">
+                                            <img src={imagePreview} alt="Preview" className="w-full h-full object-cover" />
+                                            <div className="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                                                <p className="text-white font-medium">Click to change</p>
+                                            </div>
+                                        </div>
+                                    ) : (
+                                        <>
+                                            <div className="w-12 h-12 rounded-2xl bg-white border border-gray-100 flex items-center justify-center shadow-sm group-hover:scale-110 transition-transform">
+                                                <ImageIcon className="w-6 h-6 text-emerald-600" />
+                                            </div>
+                                            <div className="text-center">
+                                                <p className="text-sm font-semibold text-gray-700">Upload Course Image</p>
+                                                <p className="text-xs text-gray-400 mt-1">SVG, PNG, JPG or GIF (max. 800x400px)</p>
+                                            </div>
+                                        </>
+                                    )}
+                                </div>
+                            </AccordionContent>
+                        </AccordionItem>
 
-                        {/* Eligibility */}
-                        <FormField label="Eligibility" name="eligibility" className="space-y-2.5">
-                            <Input
-                                type="text"
-                                name="eligibility"
-                                value={values.eligibility}
-                                onChange={handleChange}
-                                placeholder="e.g., M.Tech/M.Sc. in relevant field (60%)"
-                            />
-                        </FormField>
-                    </div>
-
-                    {/* Image Upload Area */}
-                    <div className="mt-10">
-                        <div className="relative w-full h-40 border-2 border-dashed border-gray-100 rounded-[24px] bg-gray-50/30 flex flex-col items-center justify-center gap-3 group hover:border-emerald-500/30 hover:bg-emerald-50/10 transition-all cursor-pointer overflow-hidden">
-                            <input
-                                type="file"
-                                accept="image/*"
-                                onChange={handleImageChange}
-                                className="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10"
-                            />
-                            {imagePreview ? (
-                                <img src={imagePreview} alt="Preview" className="w-full h-full object-cover" />
-                            ) : (
-                                <>
-                                    <div className="w-12 h-12 rounded-2xl bg-emerald-500 flex items-center justify-center shadow-lg shadow-emerald-500/20 group-hover:scale-110 transition-transform">
-                                        <ImageIcon className="w-6 h-6 text-white" />
-                                    </div>
-                                    <div className="text-center">
-                                        <p className="text-[14px] font-bold text-gray-800">Drag & drop Course Image here</p>
-                                        <p className="text-[12px] text-gray-400 font-medium">Max size: 10 MB</p>
-                                    </div>
-                                </>
-                            )}
-                        </div>
-                    </div>
+                    </Accordion>
                 </div>
 
-                <div className="p-3 border-t border-gray-100/80 flex justify-end">
+                <div className="p-4 bg-white border-t border-gray-100 flex justify-end gap-3">
+                    <Button
+                        variant="ghost"
+                        onClick={onClose}
+                        className="text-gray-500 hover:text-gray-700 hover:bg-gray-50"
+                    >
+                        Cancel
+                    </Button>
                     <Button
                         onClick={handleSubmit}
                         disabled={isPending}
+                        className="bg-emerald-600 hover:bg-emerald-700 text-white min-w-[120px]"
                     >
-                        {isPending ? "Saving..." : "Save"}
+                        {isPending ? "Saving..." : "Save Course"}
                     </Button>
                 </div>
             </SheetContent>
