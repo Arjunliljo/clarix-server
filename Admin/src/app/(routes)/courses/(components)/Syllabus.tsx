@@ -46,38 +46,38 @@ export default function Syllabus() {
     return (
         <AccordionItem
             value="syllabus"
-            className="bg-white rounded-[16px] border !border-gray-400 px-4 py-2"
+            className="bg-white rounded-[12px] px-4 py-2 !border-b-0"
         >
-            <AccordionTrigger className="hover:no-underline data-[state=open]:border-b rounded-none py-2 text-[18px] font-medium text-black !border-gray-200">
+            <AccordionTrigger className="hover:no-underline data-[state=open]:border-b rounded-none py-2 text-[15px] font-medium text-black !border-gray-200">
                 Syllabus
             </AccordionTrigger>
             <AccordionContent className="pt-4 pb-2 px-1">
-                <div className="flex flex-col gap-4">
+                <div className="flex flex-col gap-3">
                     {/* Global Title Field */}
                     <div className="flex flex-col gap-2">
                         <Label
                             htmlFor="syllabus-title"
-                            className="text-[14px] font-medium text-[#364440]"
+                            className="text-[12px] font-medium text-[#364440]"
                         >
                             Title
                         </Label>
                         <Input
                             id="syllabus-title"
                             placeholder="Title"
-                            className="h-[45px] border-[#d3e0dc] rounded-[8px] !border-gray-400"
+                            className="h-[38px] border-[#d3e0dc] rounded-[8px] !border-gray-400 text-[13px]"
                         />
                     </div>
 
                     {/* Semesters List */}
                     <div className="flex flex-col gap-2">
-                        <Label className="text-[14px] font-medium text-[#364440]">
+                        <Label className="text-[12px] font-medium text-[#364440]">
                             Semesters
                         </Label>
                         <div className="flex flex-col gap-4">
                             {semesters.map((semester, index) => (
                                 <div
                                     key={index}
-                                    className="flex flex-col gap-3 p-4 border !border-gray-200 rounded-[8px] relative"
+                                    className="flex flex-col gap-3 p-4 border !border-gray-400 rounded-[8px] relative"
                                 >
                                     <div className="flex flex-col gap-2">
                                         <Label className="text-[12px] font-medium text-[#364440]">
@@ -89,7 +89,7 @@ export default function Syllabus() {
                                                 handleSemesterChange(index, "title", e.target.value)
                                             }
                                             placeholder="e.g. Semester 1"
-                                            className="h-[45px] border-[#d3e0dc] rounded-[8px] !border-gray-400"
+                                            className="h-[38px] border-[#d3e0dc] rounded-[8px] !border-gray-400 text-[13px]"
                                         />
                                     </div>
                                     <div className="flex flex-col gap-2">
@@ -102,7 +102,7 @@ export default function Syllabus() {
                                                 handleSemesterChange(index, "topics", e.target.value)
                                             }
                                             placeholder="List topics..."
-                                            className="min-h-[80px] border-[#d3e0dc] rounded-[8px] !border-gray-400 resize-none"
+                                            className="min-h-[80px] border-[#d3e0dc] rounded-[8px] !border-gray-400 resize-none text-[13px]"
                                         />
                                     </div>
                                     {semesters.length > 1 && (
@@ -124,7 +124,7 @@ export default function Syllabus() {
                             <Button
                                 variant="outline"
                                 onClick={addSemester}
-                                className="w-full"
+                                className="w-full text-[13px]"
                             >
                                 <Plus className="w-4 h-4" />
                                 Add semester

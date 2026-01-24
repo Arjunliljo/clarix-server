@@ -1,102 +1,33 @@
 "use client"
 
-import {
-    Accordion,
-    AccordionContent,
-    AccordionItem,
-    AccordionTrigger,
-} from "@/src/components/ui/accordion";
+import { Accordion } from "@/src/components/ui/accordion";
 import {
     Sheet,
     SheetContent,
     SheetClose,
 } from "@/src/components/ui/sheet";
 import { Button } from "@/src/components/ui/button";
-import { FormField } from "@/src/components/ui/FormField";
-import { Input } from "@/src/components/ui/input";
-import { Select as CustomSelect } from "@/src/components/ui/Selector";
-import { X, Image as ImageIcon } from "lucide-react";
-import { useState } from "react";
-import { useAddCourse } from "@/src/servicesHooks/courseHooks/useAddCourse";
+import { X } from "lucide-react";
 import Description from "../(components)/Description";
 import Why from "../(components)/Why";
 import Syllabus from "../(components)/Syllabus";
+import Opportunities from "../(components)/Opportunities";
+import BasicInfo from "../(components)/BasicInfo";
 
 interface AddCourseDrawerProps {
     isOpen: boolean;
     onClose: () => void;
 }
 
-const STREAM_OPTIONS = [
-    { label: "Engineering", value: "engineering" },
-    { label: "Management", value: "management" },
-    { label: "Medical", value: "medical" },
-];
-
-const PROGRAM_TYPE_OPTIONS = [
-    { label: "Full Time", value: "full-time" },
-    { label: "Part Time", value: "part-time" },
-    { label: "Online", value: "online" },
-];
-
 export default function AddCourseDrawer({ isOpen, onClose }: AddCourseDrawerProps) {
-    const [values, setValues] = useState({
-        stream: "",
-        programType: "",
-        courseName: "",
-        duration: "",
-        courseFees: "",
-        intakeCapacity: "",
-        eligibility: "",
-    });
-    const [image, setImage] = useState<File | null>(null);
-    const [imagePreview, setImagePreview] = useState<string | null>(null);
-
-    const { addCourse, isPending } = useAddCourse();
-
-    const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-        const { name, value } = e.target;
-        setValues((prev) => ({ ...prev, [name]: value }));
-    };
-
-    const handleSelectChange = (name: string, value: string) => {
-        setValues((prev) => ({ ...prev, [name]: value }));
-    };
-
-    const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-        if (e.target.files && e.target.files[0]) {
-            const file = e.target.files[0];
-            setImage(file);
-            setImagePreview(URL.createObjectURL(file));
-        }
-    };
-
-    const handleSubmit = () => {
-        const formData = new FormData();
-        Object.entries(values).forEach(([key, value]) => {
-            formData.append(key, value);
-        });
-        if (image) {
-            formData.append("image", image);
-        }
-        console.log(formData, "formData inside the drawer");
-
-        addCourse(formData, {
-            onSuccess: () => {
-                onClose();
-            },
-            onError: (error) => {
-                console.error("Failed to add course", error);
-            }
-        });
-    };
+    // TODO: Implement form state management (e.g., React Hook Form + Context) to aggregate data from subcomponents
 
     return (
         <Sheet open={isOpen} onOpenChange={onClose}>
             <SheetContent
                 hideClose={true}
                 side="right"
-                className="sm:max-w-[700px] p-0 border-none bg-white overflow-hidden flex flex-col font-sans"
+                className="sm:max-w-[700px] p-0 border-none bg-[#F5F5F5] overflow-hidden flex flex-col font-sans"
             >
                 {/* Header */}
                 <div className="flex items-center justify-between py-4 px-6 bg-white border-b border-gray-100">
@@ -106,67 +37,17 @@ export default function AddCourseDrawer({ isOpen, onClose }: AddCourseDrawerProp
                     </SheetClose>
                 </div>
 
-
-                <div className="flex-1 overflow-y-auto px-6 py-6 scrollbar-hide">
-                    <Accordion type="multiple" defaultValue={["basic", "specs", "fees", "media"]} className="space-y-4">
-
+                <div className="flex-1 overflow-y-auto p-3 pb-20 scrollbar-hide">
+                    <Accordion
+                        type="multiple"
+                        defaultValue={["basic-info", "basic", "why", "syllabus", "opportunities"]}
+                        className="space-y-4"
+                    >
+                        <BasicInfo />
                         <Description />
                         <Why />
                         <Syllabus />
-
-                        {/* Fees Section */}
-                        <AccordionItem value="fees" className="bg-white rounded-2xl border border-gray-100 px-1 shadow-sm overflow-hidden">
-                            <AccordionTrigger className="hover:no-underline px-4 py-3 text-base font-semibold text-gray-800">
-                                Financials
-                            </AccordionTrigger>
-                            <AccordionContent className="px-4 pb-5 pt-1">
-                                <FormField label="Total Course Fees" name="courseFees" className="space-y-2">
-                                    <Input
-                                        name="courseFees"
-                                        value={values.courseFees}
-                                        onChange={handleChange}
-                                        placeholder="e.g., ₹ 4,50,000"
-                                        className="h-11 bg-gray-50/50 border-gray-200"
-                                    />
-                                </FormField>
-                            </AccordionContent>
-                        </AccordionItem>
-
-                        {/* Media Section */}
-                        <AccordionItem value="media" className="bg-white rounded-2xl border border-gray-100 px-1 shadow-sm overflow-hidden">
-                            <AccordionTrigger className="hover:no-underline px-4 py-3 text-base font-semibold text-gray-800">
-                                Course Media
-                            </AccordionTrigger>
-                            <AccordionContent className="px-4 pb-5 pt-1">
-                                <div className="w-full h-48 border-2 border-dashed border-gray-200 rounded-[20px] bg-gray-50/50 flex flex-col items-center justify-center gap-3 group hover:border-emerald-500/30 hover:bg-emerald-50/10 transition-all cursor-pointer relative overflow-hidden">
-                                    <input
-                                        type="file"
-                                        accept="image/*"
-                                        onChange={handleImageChange}
-                                        className="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10"
-                                    />
-                                    {imagePreview ? (
-                                        <div className="w-full h-full relative">
-                                            <img src={imagePreview} alt="Preview" className="w-full h-full object-cover" />
-                                            <div className="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
-                                                <p className="text-white font-medium">Click to change</p>
-                                            </div>
-                                        </div>
-                                    ) : (
-                                        <>
-                                            <div className="w-12 h-12 rounded-2xl bg-white border border-gray-100 flex items-center justify-center shadow-sm group-hover:scale-110 transition-transform">
-                                                <ImageIcon className="w-6 h-6 text-emerald-600" />
-                                            </div>
-                                            <div className="text-center">
-                                                <p className="text-sm font-semibold text-gray-700">Upload Course Image</p>
-                                                <p className="text-xs text-gray-400 mt-1">SVG, PNG, JPG or GIF (max. 800x400px)</p>
-                                            </div>
-                                        </>
-                                    )}
-                                </div>
-                            </AccordionContent>
-                        </AccordionItem>
-
+                        <Opportunities />
                     </Accordion>
                 </div>
 
@@ -179,11 +60,10 @@ export default function AddCourseDrawer({ isOpen, onClose }: AddCourseDrawerProp
                         Cancel
                     </Button>
                     <Button
-                        onClick={handleSubmit}
-                        disabled={isPending}
+                        // onClick={handleSubmit} // Re-enable when form context is ready
                         className="bg-emerald-600 hover:bg-emerald-700 text-white min-w-[120px]"
                     >
-                        {isPending ? "Saving..." : "Save Course"}
+                        Save Course
                     </Button>
                 </div>
             </SheetContent>

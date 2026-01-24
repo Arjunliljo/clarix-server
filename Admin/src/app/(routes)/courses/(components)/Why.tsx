@@ -48,25 +48,25 @@ export default function Why() {
     return (
         <AccordionItem
             value="why"
-            className="bg-white rounded-[16px] border !border-gray-400 px-4 py-2"
+            className="bg-white rounded-[12px] px-4 py-2 !border-b-0"
         >
-            <AccordionTrigger className="hover:no-underline data-[state=open]:border-b rounded-none py-2 text-[18px] font-medium text-black !border-gray-200">
+            <AccordionTrigger className="hover:no-underline data-[state=open]:border-b rounded-none py-2 text-[15px] font-medium text-black !border-gray-200">
                 Why
             </AccordionTrigger>
             <AccordionContent className="pt-4 pb-2 px-1">
-                <div className="flex flex-col gap-4">
+                <div className="flex flex-col gap-3">
                     {/* Title Field */}
                     <div className="flex flex-col gap-2">
                         <Label
                             htmlFor="why-title"
-                            className="text-[14px] font-medium text-[#364440]"
+                            className="text-[12px] font-medium text-[#364440]"
                         >
                             Title
                         </Label>
                         <Input
                             id="why-title"
                             placeholder="Title"
-                            className="h-[45px] border-[#d3e0dc] rounded-[8px] !border-gray-400"
+                            className="h-[38px] border-[#d3e0dc] rounded-[8px] !border-gray-400 text-[13px]"
                         />
                     </div>
 
@@ -74,7 +74,7 @@ export default function Why() {
                     <div className="flex flex-col gap-2">
                         <Label
                             htmlFor="why-description"
-                            className="text-[14px] font-medium text-[#364440]"
+                            className="text-[12px] font-medium text-[#364440]"
                         >
                             Description
                         </Label>
@@ -82,7 +82,7 @@ export default function Why() {
                             <Textarea
                                 id="why-description"
                                 placeholder="Write a short description..."
-                                className="bg-transparent border-none focus-visible:ring-0 text-[14px] text-[#364440] placeholder:text-[#868f8b] shadow-none min-h-[80px] resize-none"
+                                className="bg-transparent border-none focus-visible:ring-0 text-[13px] text-[#364440] placeholder:text-[#868f8b] shadow-none min-h-[80px] resize-none"
                                 value={description}
                                 onChange={(e) => setDescription(e.target.value)}
                                 maxLength={maxLength}
@@ -95,14 +95,14 @@ export default function Why() {
 
                     {/* Reasons List */}
                     <div className="flex flex-col gap-2">
-                        <Label className="text-[14px] font-medium text-[#364440]">
+                        <Label className="text-[12px] font-medium text-[#364440]">
                             Why Choose This Course?
                         </Label>
                         <div className="flex flex-col gap-4">
                             {reasons.map((reason, index) => (
                                 <div
                                     key={index}
-                                    className="flex flex-col gap-3 p-4 border !border-gray-100 rounded-[8px] relative"
+                                    className="flex flex-col gap-3 p-4 border !border-gray-400 rounded-[8px] relative"
                                 >
                                     <div className="flex flex-col gap-2">
                                         <Label className="text-[12px] font-medium text-[#364440]">
@@ -114,7 +114,7 @@ export default function Why() {
                                                 handleReasonChange(index, "title", e.target.value)
                                             }
                                             placeholder="Heading"
-                                            className="h-[45px] border-[#d3e0dc] rounded-[8px] !border-gray-400"
+                                            className="h-[38px] border-[#d3e0dc] rounded-[8px] !border-gray-400 text-[13px]"
                                         />
                                     </div>
                                     <div className="flex flex-col gap-2">
@@ -127,7 +127,7 @@ export default function Why() {
                                                 handleReasonChange(index, "description", e.target.value)
                                             }
                                             placeholder="Description"
-                                            className="min-h-[80px] border-[#d3e0dc] rounded-[8px] !border-gray-400 resize-none"
+                                            className="min-h-[80px] border-[#d3e0dc] rounded-[8px] !border-gray-400 resize-none text-[13px]"
                                         />
                                     </div>
                                     {reasons.length > 1 && (
@@ -149,7 +149,7 @@ export default function Why() {
                             <Button
                                 variant="outline"
                                 onClick={addReason}
-                                className="w-full border-dotted"
+                                className="w-full"
                             >
                                 <Plus className="w-4 h-4" />
                                 Add reason

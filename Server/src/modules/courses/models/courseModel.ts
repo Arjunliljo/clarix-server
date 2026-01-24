@@ -5,14 +5,47 @@ export interface Course {
     stream: Types.ObjectId;
     type: 'Full Time' | 'Part Time' | 'Online' | 'Distance' | 'Other';
     duration: string;
-    fees: number;
-    intakeCapacity: number;
+    fees: string;
+    intakeCapacity: string;
     eligibility: string;
-    images: string[];
+
+    // Images
+    cardImage: string;
+    heroImage: string;
+
+    // Sections
+    description: {
+        title: string;
+        content: string;
+        image: string;
+    };
+    whyChoose: {
+        title: string;
+        description: string;
+        reasons: {
+            title: string;
+            description: string;
+        }[];
+    };
+    syllabus: {
+        title: string;
+        semesters: {
+            title: string;
+            topics: string;
+        }[];
+    };
+    careerOpportunities: {
+        title: string;
+        items: {
+            title: string;
+            description: string;
+        }[];
+    };
 }
 
 const courseSchema = new Schema<Course>(
     {
+        // Basic Info
         name: { type: String, required: true, trim: true },
         stream: { type: Schema.Types.ObjectId, ref: 'Stream', required: true },
         type: {
@@ -21,10 +54,46 @@ const courseSchema = new Schema<Course>(
             enum: ['Full Time', 'Part Time', 'Online', 'Distance', 'Other'],
         },
         duration: { type: String, required: true, trim: true },
-        fees: { type: Number, required: true, min: 0 },
-        intakeCapacity: { type: Number, required: true, min: 0 },
+        fees: { type: String, required: true, trim: true },
+        intakeCapacity: { type: String, required: true, trim: true },
         eligibility: { type: String, required: true, trim: true },
-        images: { type: [String], required: true, default: [] },
+        cardImage: { type: String, required: false },
+        heroImage: { type: String, required: false },
+
+        // Description Section
+        description: {
+            title: { type: String, default: '' },
+            content: { type: String, default: '' },
+            image: { type: String, default: '' },
+        },
+
+        // Why Section
+        whyChoose: {
+            title: { type: String, default: '' },
+            description: { type: String, default: '' },
+            reasons: [{
+                title: { type: String, required: true },
+                description: { type: String, required: true },
+            }],
+        },
+
+        // Syllabus Section
+        syllabus: {
+            title: { type: String, default: '' },
+            semesters: [{
+                title: { type: String, required: true },
+                topics: { type: String, required: true },
+            }],
+        },
+
+        // Opportunities Section
+        careerOpportunities: {
+            title: { type: String, default: '' },
+            items: [{
+                title: { type: String, required: true },
+                description: { type: String, required: true },
+            }],
+        },
     },
     {
         timestamps: true,
