@@ -147,9 +147,9 @@ export default function Why() {
                         {/* Add Reason Button */}
                         <div className="mt-1">
                             <Button
-                                variant="ghost"
+                                variant="outline"
                                 onClick={addReason}
-                                className="flex items-center gap-2 text-[#0dba85] hover:text-[#0a9e71] hover:bg-transparent p-0 h-auto font-normal text-[14px] w-full"
+                                className="w-full border-dotted"
                             >
                                 <Plus className="w-4 h-4" />
                                 Add reason
