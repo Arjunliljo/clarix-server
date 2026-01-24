@@ -37,7 +37,7 @@ export default function AddCourseDrawer({ isOpen, onClose }: AddCourseDrawerProp
                     </SheetClose>
                 </div>
 
-                <div className="flex-1 overflow-y-auto p-3 pb-20 scrollbar-hide">
+                <div className="flex-1 overflow-y-auto p-3 [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-thumb]:bg-gray-200 [&::-webkit-scrollbar-thumb]:rounded-full hover:[&::-webkit-scrollbar-thumb]:bg-gray-300">
                     <Accordion
                         type="multiple"
                         defaultValue={["basic-info", "basic", "why", "syllabus", "opportunities"]}
