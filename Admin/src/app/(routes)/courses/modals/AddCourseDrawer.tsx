@@ -18,8 +18,9 @@ import { Select as CustomSelect } from "@/src/components/ui/Selector";
 import { X, Image as ImageIcon } from "lucide-react";
 import { useState } from "react";
 import { useAddCourse } from "@/src/servicesHooks/courseHooks/useAddCourse";
-import Description from "../../colleges/add/(components)/Course/components/Description";
-import Why from "../../colleges/add/(components)/Course/components/Why";
+import Description from "../(components)/Description";
+import Why from "../(components)/Why";
+import Syllabus from "../(components)/Syllabus";
 
 interface AddCourseDrawerProps {
     isOpen: boolean;
@@ -109,11 +110,9 @@ export default function AddCourseDrawer({ isOpen, onClose }: AddCourseDrawerProp
                 <div className="flex-1 overflow-y-auto px-6 py-6 scrollbar-hide">
                     <Accordion type="multiple" defaultValue={["basic", "specs", "fees", "media"]} className="space-y-4">
 
-                        {/* Basic Details Section */}
                         <Description />
-
-                        {/* Specifications Section */}
                         <Why />
+                        <Syllabus />
 
                         {/* Fees Section */}
                         <AccordionItem value="fees" className="bg-white rounded-2xl border border-gray-100 px-1 shadow-sm overflow-hidden">

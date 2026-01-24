@@ -12,129 +12,104 @@ import {
     AccordionTrigger,
 } from "@/src/components/ui/accordion";
 
-interface Reason {
+interface Semester {
     title: string;
-    description: string;
+    topics: string;
 }
 
-export default function Why() {
-    const [reasons, setReasons] = useState<Reason[]>([
-        { title: "", description: "" },
+export default function Syllabus() {
+    const [semesters, setSemesters] = useState<Semester[]>([
+        { title: "", topics: "" },
     ]);
-    const [description, setDescription] = useState("");
-    const maxLength = 100;
 
-    const handleReasonChange = (
+    const handleSemesterChange = (
         index: number,
-        field: keyof Reason,
+        field: keyof Semester,
         value: string
     ) => {
-        const newReasons = [...reasons];
-        newReasons[index] = { ...newReasons[index], [field]: value };
-        setReasons(newReasons);
+        const newSemesters = [...semesters];
+        newSemesters[index] = { ...newSemesters[index], [field]: value };
+        setSemesters(newSemesters);
     };
 
-    const addReason = () => {
-        setReasons([...reasons, { title: "", description: "" }]);
+    const addSemester = () => {
+        setSemesters([...semesters, { title: "", topics: "" }]);
     };
 
-    const removeReason = (index: number) => {
-        if (reasons.length > 1) {
-            const newReasons = reasons.filter((_, i) => i !== index);
-            setReasons(newReasons);
+    const removeSemester = (index: number) => {
+        if (semesters.length > 1) {
+            const newSemesters = semesters.filter((_, i) => i !== index);
+            setSemesters(newSemesters);
         }
     };
 
     return (
         <AccordionItem
-            value="why"
+            value="syllabus"
             className="bg-white rounded-[16px] border !border-gray-400 px-4 py-2"
         >
-            <AccordionTrigger className="hover:no-underline data-[state=open]:border-b rounded-none py-2 text-[18px] font-medium text-black !border-gray-400">
-                Why
+            <AccordionTrigger className="hover:no-underline data-[state=open]:border-b rounded-none py-2 text-[18px] font-medium text-black !border-gray-200">
+                Syllabus
             </AccordionTrigger>
             <AccordionContent className="pt-4 pb-2 px-1">
                 <div className="flex flex-col gap-4">
-                    {/* Title Field */}
+                    {/* Global Title Field */}
                     <div className="flex flex-col gap-2">
                         <Label
-                            htmlFor="why-title"
+                            htmlFor="syllabus-title"
                             className="text-[14px] font-medium text-[#364440]"
                         >
                             Title
                         </Label>
                         <Input
-                            id="why-title"
+                            id="syllabus-title"
                             placeholder="Title"
                             className="h-[45px] border-[#d3e0dc] rounded-[8px] !border-gray-400"
                         />
                     </div>
 
-                    {/* Description Field */}
-                    <div className="flex flex-col gap-2">
-                        <Label
-                            htmlFor="why-description"
-                            className="text-[14px] font-medium text-[#364440]"
-                        >
-                            Description
-                        </Label>
-                        <div className="border !border-gray-400 rounded-[8px] p-1">
-                            <Textarea
-                                id="why-description"
-                                placeholder="Write a short description..."
-                                className="bg-transparent border-none focus-visible:ring-0 text-[14px] text-[#364440] placeholder:text-[#868f8b] shadow-none min-h-[80px] resize-none"
-                                value={description}
-                                onChange={(e) => setDescription(e.target.value)}
-                                maxLength={maxLength}
-                            />
-                            <div className="text-right px-2 pb-1 text-[12px] text-[#364440]">
-                                {description.length}/{maxLength}
-                            </div>
-                        </div>
-                    </div>
-
-                    {/* Reasons List */}
+                    {/* Semesters List */}
                     <div className="flex flex-col gap-2">
                         <Label className="text-[14px] font-medium text-[#364440]">
-                            Why Choose This Course?
+                            Semesters
                         </Label>
                         <div className="flex flex-col gap-4">
-                            {reasons.map((reason, index) => (
+                            {semesters.map((semester, index) => (
                                 <div
                                     key={index}
-                                    className="flex flex-col gap-3 p-4 border !border-gray-100 rounded-[8px] relative"
+                                    className="flex flex-col gap-3 p-4 border !border-gray-200 rounded-[8px] relative"
                                 >
                                     <div className="flex flex-col gap-2">
                                         <Label className="text-[12px] font-medium text-[#364440]">
-                                            Heading
+                                            Semester Title
                                         </Label>
                                         <Input
-                                            value={reason.title}
+                                            value={semester.title}
                                             onChange={(e) =>
-                                                handleReasonChange(index, "title", e.target.value)
+                                                handleSemesterChange(index, "title", e.target.value)
                                             }
-                                            placeholder="Heading"
+                                            placeholder="e.g. Semester 1"
                                             className="h-[45px] border-[#d3e0dc] rounded-[8px] !border-gray-400"
                                         />
                                     </div>
                                     <div className="flex flex-col gap-2">
                                         <Label className="text-[12px] font-medium text-[#364440]">
-                                            Description
+                                            Topics
                                         </Label>
                                         <Textarea
-                                            value={reason.description}
+                                            value={semester.topics}
                                             onChange={(e) =>
-                                                handleReasonChange(index, "description", e.target.value)
+                                                handleSemesterChange(index, "topics", e.target.value)
                                             }
-                                            placeholder="Description"
+                                            placeholder="List topics..."
                                             className="min-h-[80px] border-[#d3e0dc] rounded-[8px] !border-gray-400 resize-none"
                                         />
                                     </div>
-                                    {reasons.length > 1 && (
+                                    {semesters.length > 1 && (
                                         <Button
                                             variant="ghost"
                                             size="icon"
-                                            onClick={() => removeReason(index)}
+                                            onClick={() => removeSemester(index)}
                                             className="absolute top-2 right-2 text-gray-400 hover:text-red-500 h-8 w-8"
                                         >
                                             <Trash2 className="w-4 h-4" />
@@ -144,15 +119,15 @@ export default function Why() {
                             ))}
                         </div>
 
-                        {/* Add Reason Button */}
+                        {/* Add Semester Button */}
                         <div className="mt-1">
                             <Button
                                 variant="outline"
-                                onClick={addReason}
-                                className="w-full border-dotted"
+                                onClick={addSemester}
+                                className="w-full"
                             >
                                 <Plus className="w-4 h-4" />
-                                Add reason
+                                Add semester
                             </Button>
                         </div>
                     </div>

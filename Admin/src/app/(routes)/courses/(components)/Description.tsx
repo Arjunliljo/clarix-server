@@ -19,7 +19,7 @@ export default function Description() {
             value="basic"
             className="bg-white rounded-[16px] border !border-gray-400 px-4 py-2"
         >
-            <AccordionTrigger className="hover:no-underline data-[state=open]:border-b rounded-none py-2 text-[18px] font-medium text-black !border-gray-400">
+            <AccordionTrigger className="hover:no-underline data-[state=open]:border-b rounded-none py-2 text-[18px] font-medium text-black !border-gray-200">
                 Description
             </AccordionTrigger>
             <AccordionContent className="pt-4 pb-2 px-1">
