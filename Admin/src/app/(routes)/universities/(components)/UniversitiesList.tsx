@@ -5,71 +5,42 @@ import { SectionContainer } from "@/src/components/ui/SectionContainer";
 import SectionSearchAndFilterHeader from "@/src/components/common/SectionSearchAndFilterHeader";
 import { Filter } from "@/src/components/ui/Filter";
 import { UniversityListItem } from "./UniversityListItem";
+import { Loader2 } from "lucide-react";
 
-// Dummy filter options
+interface University {
+    _id: string;
+    name: string;
+    shortName?: string;
+    type: string;
+    state: string;
+    city: string;
+    establishedYear: number;
+    logo?: string;
+    website?: string;
+    email?: string;
+    phone?: string;
+    description?: string;
+    accreditation?: string[];
+    affiliatedColleges?: number;
+    enabled: boolean;
+}
+
+interface UniversitiesListProps {
+    universities: University[];
+    isLoading: boolean;
+    onRefresh: () => void;
+}
+
 const filterOptions = [
     { label: "All Types", value: "all" },
-    { label: "Central", value: "central" },
-    { label: "State", value: "state" },
-    { label: "Private", value: "private" },
-    { label: "Deemed", value: "deemed" },
+    { label: "Central", value: "Central" },
+    { label: "State", value: "State" },
+    { label: "Private", value: "Private" },
+    { label: "Public", value: "Public" },
+    { label: "Deemed", value: "Deemed" },
 ];
 
-// Dummy universities data
-const dummyUniversities = [
-    {
-        _id: "1",
-        name: "University of Delhi",
-        location: "New Delhi, Delhi",
-        type: "Central",
-        affiliatedColleges: 91,
-        students: 132000,
-        established: 1922,
-        rating: 4.5,
-    },
-    {
-        _id: "2",
-        name: "Anna University",
-        location: "Chennai, Tamil Nadu",
-        type: "State",
-        affiliatedColleges: 589,
-        students: 250000,
-        established: 1978,
-        rating: 4.3,
-    },
-    {
-        _id: "3",
-        name: "Savitribai Phule Pune University",
-        location: "Pune, Maharashtra",
-        type: "State",
-        affiliatedColleges: 612,
-        students: 307000,
-        established: 1949,
-        rating: 4.2,
-    },
-    {
-        _id: "4",
-        name: "Manipal Academy of Higher Education",
-        location: "Manipal, Karnataka",
-        type: "Deemed",
-        affiliatedColleges: 28,
-        students: 60000,
-        established: 1953,
-        rating: 4.6,
-    },
-    {
-        _id: "5",
-        name: "Lovely Professional University",
-        location: "Phagwara, Punjab",
-        type: "Private",
-        affiliatedColleges: 0,
-        students: 30000,
-        established: 2005,
-        rating: 4.1,
-    },
-];
-
-export function UniversitiesList() {
+export function UniversitiesList({ universities, isLoading, onRefresh }: UniversitiesListProps) {
     const [selectedUniversities, setSelectedUniversities] = useState<string[]>([]);
     const [currentFilter, setCurrentFilter] = useState("all");
 
@@ -88,9 +59,9 @@ export function UniversitiesList() {
     // Filter universities based on selected type
     const filteredUniversities =
         currentFilter === "all"
-            ? dummyUniversities
-            : dummyUniversities.filter(
-                (university) => university.type.toLowerCase() === currentFilter
+            ? universities
+            : universities.filter(
+                (university) => university.type === currentFilter
             );
 
     return (
@@ -104,17 +75,52 @@ export function UniversitiesList() {
                     />
                 </SectionSearchAndFilterHeader>
 
-                <div className="flex flex-col gap-2">
-                    {filteredUniversities.map((university, index) => (
-                        <UniversityListItem
-                            key={university._id}
-                            university={university}
-                            isSelected={selectedUniversities.includes(university._id)}
-                            onToggleSelection={toggleSelection}
-                            showDivider={index < filteredUniversities.length - 1}
-                        />
-                    ))}
-                </div>
+                {/* Loading State */}
+                {isLoading ? (
+                    <div className="flex items-center justify-center py-12">
+                        <Loader2 className="w-8 h-8 animate-spin text-emerald-600" />
+                    </div>
+                ) : filteredUniversities.length === 0 ? (
+                    /* Empty State */
+                    <div className="flex flex-col items-center justify-center py-12 text-center">
+                        <div className="w-16 h-16 rounded-full bg-gray-100 flex items-center justify-center mb-4">
+                            <svg
+                                className="w-8 h-8 text-gray-400"
+                                fill="none"
+                                stroke="currentColor"
+                                viewBox="0 0 24 24"
+                            >
+                                <path
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                    strokeWidth={2}
+                                    d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"
+                                />
+                            </svg>
+                        </div>
+                        <h3 className="text-lg font-semibold text-gray-900 mb-1">
+                            No universities found
+                        </h3>
+                        <p className="text-sm text-gray-500">
+                            {currentFilter === "all"
+                                ? "Get started by adding your first university"
+                                : `No ${currentFilter} universities available`}
+                        </p>
+                    </div>
+                ) : (
+                    /* Universities List */
+                    <div className="flex flex-col gap-2">
+                        {filteredUniversities.map((university, index) => (
+                            <UniversityListItem
+                                key={university._id}
+                                university={university}
+                                isSelected={selectedUniversities.includes(university._id)}
+                                onToggleSelection={toggleSelection}
+                                showDivider={index < filteredUniversities.length - 1}
+                            />
+                        ))}
+                    </div>
+                )}
             </div>
         </SectionContainer>
     );

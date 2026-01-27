@@ -1,8 +1,9 @@
-import { Building2, MoreVertical, Eye, Pencil, Ban, FileText, Share2, Trash2, MapPin, Calendar, Building } from "lucide-react";
+import { Building2, MoreVertical, Eye, Pencil, Trash2, MapPin, Calendar } from "lucide-react";
 import { ActionMenu } from "@/src/components/common/ActionMenu";
+import { University } from "@/src/servicesHooks/universityHooks/types/universityHooksType";
 
 interface UniversityListItemProps {
-    university: any;
+    university: University;
     isSelected: boolean;
     onToggleSelection: (id: string) => void;
     showDivider: boolean;
@@ -40,7 +41,7 @@ export function UniversityListItem({
                                 <div className="flex gap-0.5 items-center h-4">
                                     <MapPin className="w-4 h-4 text-[rgba(54,68,62,0.6)]" />
                                     <span className="text-xs font-normal leading-4 text-[rgba(54,68,62,0.6)] tracking-[-0.28px] whitespace-nowrap">
-                                        {university.location}
+                                        {university.city}, {university.state}
                                     </span>
                                 </div>
                                 <div className="w-1 h-1 rounded-full bg-[#868f8b]" />
@@ -57,54 +58,16 @@ export function UniversityListItem({
                     {/* University Stats */}
                     <div className="flex gap-6 items-center">
                         {/* Established */}
-                        <div className="flex flex-col gap-0.5 items-center min-w-[80px]">
+                        <div className="flex flex-col gap-0.5 items-center min-w-[100px]">
                             <div className="flex gap-1 items-center">
                                 <Calendar className="w-3.5 h-3.5 text-[#868f8b]" />
                                 <span className="text-xs font-medium leading-4 text-[#868f8b]">
-                                    Est.
+                                    Established
                                 </span>
                             </div>
                             <span className="text-sm font-semibold leading-5 text-[#364440]">
-                                {university.established}
+                                {university.establishedYear}
                             </span>
-                        </div>
-
-                        {/* Affiliated Colleges */}
-                        <div className="flex flex-col gap-0.5 items-center min-w-[80px]">
-                            <div className="flex gap-1 items-center">
-                                <Building className="w-3.5 h-3.5 text-[#868f8b]" />
-                                <span className="text-xs font-medium leading-4 text-[#868f8b]">
-                                    Colleges
-                                </span>
-                            </div>
-                            <span className="text-sm font-semibold leading-5 text-[#364440]">
-                                {university.affiliatedColleges}
-                            </span>
-                        </div>
-
-                        {/* Students */}
-                        <div className="flex flex-col gap-0.5 items-center min-w-[80px]">
-                            <span className="text-xs font-medium leading-4 text-[#868f8b]">
-                                Students
-                            </span>
-                            <span className="text-sm font-semibold leading-5 text-[#364440]">
-                                {university.students >= 1000
-                                    ? `${(university.students / 1000).toFixed(0)}K`
-                                    : university.students}
-                            </span>
-                        </div>
-
-                        {/* Rating */}
-                        <div className="flex flex-col gap-0.5 items-center min-w-[60px]">
-                            <span className="text-xs font-medium leading-4 text-[#868f8b]">
-                                Rating
-                            </span>
-                            <div className="flex gap-1 items-center">
-                                <span className="text-sm font-semibold leading-5 text-[#364440]">
-                                    {university.rating}
-                                </span>
-                                <span className="text-xs text-[#868f8b]">★</span>
-                            </div>
                         </div>
                     </div>
 
@@ -117,9 +80,6 @@ export function UniversityListItem({
                         items={[
                             { label: "View", icon: Eye, onClick: () => { } },
                             { label: "Edit", icon: Pencil, onClick: () => { } },
-                            { label: "Suspend", icon: Ban, onClick: () => { } },
-                            { label: "Draft", icon: FileText, onClick: () => { } },
-                            { label: "Share", icon: Share2, onClick: () => { } },
                             { label: "Delete", icon: Trash2, danger: true, onClick: () => { } },
                         ]}
                     />
