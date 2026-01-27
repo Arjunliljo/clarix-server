@@ -1,5 +1,6 @@
 "use client"
 
+import { useState } from "react";
 import { Accordion } from "@/src/components/ui/accordion";
 import {
     Sheet,
@@ -13,6 +14,8 @@ import Why from "../(components)/Why";
 import Syllabus from "../(components)/Syllabus";
 import Opportunities from "../(components)/Opportunities";
 import BasicInfo from "../(components)/BasicInfo";
+import { CourseState, INITIAL_COURSE_STATE } from "../(components)/types";
+import { useAddCourse } from "@/src/servicesHooks/courseHooks/useAddCourse";
 
 interface AddCourseDrawerProps {
     isOpen: boolean;
@@ -20,7 +23,90 @@ interface AddCourseDrawerProps {
 }
 
 export default function AddCourseDrawer({ isOpen, onClose }: AddCourseDrawerProps) {
-    // TODO: Implement form state management (e.g., React Hook Form + Context) to aggregate data from subcomponents
+    const { addCourse, isPending, isError, error } = useAddCourse();
+    const [data, setData] = useState<CourseState>(INITIAL_COURSE_STATE);
+
+    const updateData = (updates: Partial<CourseState>) => {
+        setData((prev) => ({ ...prev, ...updates }));
+    };
+
+    const resetForm = () => {
+        setData(INITIAL_COURSE_STATE);
+    };
+
+    const handleSubmit = async () => {
+        console.log("Submitting Course Data:", data);
+
+        const formData = new FormData();
+
+        // Basic Info
+        formData.append("stream", "65f13cd2349f3a0012def111");
+        formData.append("name", data.courseName);
+        formData.append("type", data.programType);
+        formData.append("duration", data.duration);
+        formData.append("fees", data.courseFees);
+        formData.append("intakeCapacity", data.intakeCapacity);
+
+        // Eligibility - Send as JSON string array
+        const eligibilityItems = data.eligibility.split(',').map(item => item.trim()).filter(Boolean);
+        formData.append("eligibility", JSON.stringify(eligibilityItems));
+
+        // Helper function to append files
+        const appendFile = (key: string, file: any) => {
+            if (!file) return;
+            if (file instanceof File || file instanceof Blob) {
+                formData.append(key, file);
+            } else if (file.originFileObj) {
+                formData.append(key, file.originFileObj);
+            }
+        };
+
+        // Image Files
+        appendFile("cardImage", data.cardImage);
+        appendFile("heroImage", data.heroImage);
+        appendFile("descriptionImage", data.descriptionImage);
+
+        // Description - Send as JSON string
+        const descriptionObj = {
+            title: data.descriptionTitle,
+            content: data.description,
+            // image will be set by backend from uploaded file
+        };
+        formData.append("description", JSON.stringify(descriptionObj));
+
+        // Why Choose - Send as JSON string
+        const whyChooseObj = {
+            title: data.whyTitle,
+            description: data.whyDescription,
+            reasons: data.whyReasons.filter(r => r.title || r.description), // Filter out empty reasons
+        };
+        formData.append("whyChoose", JSON.stringify(whyChooseObj));
+
+        // Syllabus - Send as JSON string
+        const syllabusObj = {
+            title: data.syllabusTitle,
+            semesters: data.syllabusSemesters.filter(s => s.title || s.topics), // Filter out empty semesters
+        };
+        formData.append("syllabus", JSON.stringify(syllabusObj));
+
+        // Career Opportunities - Send as JSON string
+        const careerOpportunitiesObj = {
+            title: data.opportunitiesTitle,
+            items: data.opportunitiesItems.filter(i => i.title || i.description), // Filter out empty items
+        };
+        formData.append("careerOpportunities", JSON.stringify(careerOpportunitiesObj));
+
+        addCourse(formData, {
+            onSuccess: () => {
+                console.log("Course added successfully!");
+                resetForm();
+                onClose();
+            },
+            onError: (error: any) => {
+                console.error("Failed to add course:", error);
+            },
+        });
+    };
 
     return (
         <Sheet open={isOpen} onOpenChange={onClose}>
@@ -43,11 +129,11 @@ export default function AddCourseDrawer({ isOpen, onClose }: AddCourseDrawerProp
                         defaultValue={["basic-info", "basic", "why", "syllabus", "opportunities"]}
                         className="space-y-4"
                     >
-                        <BasicInfo />
-                        <Description />
-                        <Why />
-                        <Syllabus />
-                        <Opportunities />
+                        <BasicInfo data={data} updateData={updateData} />
+                        <Description data={data} updateData={updateData} />
+                        <Why data={data} updateData={updateData} />
+                        <Syllabus data={data} updateData={updateData} />
+                        <Opportunities data={data} updateData={updateData} />
                     </Accordion>
                 </div>
 
@@ -55,17 +141,26 @@ export default function AddCourseDrawer({ isOpen, onClose }: AddCourseDrawerProp
                     <Button
                         variant="ghost"
                         onClick={onClose}
+                        disabled={isPending}
                         className="text-gray-500 hover:text-gray-700 hover:bg-gray-50"
                     >
                         Cancel
                     </Button>
                     <Button
-                        // onClick={handleSubmit} // Re-enable when form context is ready
+                        onClick={handleSubmit}
+                        disabled={isPending}
                         className="bg-emerald-600 hover:bg-emerald-700 text-white min-w-[120px]"
                     >
-                        Save Course
+                        {isPending ? "Saving..." : "Save Course"}
                     </Button>
                 </div>
+                {isError && (
+                    <div className="px-4 pb-4">
+                        <p className="text-sm text-red-600">
+                            Error: {error instanceof Error ? error.message : "Failed to add course"}
+                        </p>
+                    </div>
+                )}
             </SheetContent>
         </Sheet>
     );

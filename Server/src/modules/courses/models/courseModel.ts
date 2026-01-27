@@ -7,7 +7,7 @@ export interface Course {
     duration: string;
     fees: string;
     intakeCapacity: string;
-    eligibility: string;
+    eligibility: string[];
 
     // Images
     cardImage: string;
@@ -56,7 +56,7 @@ const courseSchema = new Schema<Course>(
         duration: { type: String, required: true, trim: true },
         fees: { type: String, required: true, trim: true },
         intakeCapacity: { type: String, required: true, trim: true },
-        eligibility: { type: String, required: true, trim: true },
+        eligibility: { type: [String], required: true },
         cardImage: { type: String, required: false },
         heroImage: { type: String, required: false },
 

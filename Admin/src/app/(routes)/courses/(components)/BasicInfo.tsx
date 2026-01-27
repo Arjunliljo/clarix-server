@@ -1,6 +1,5 @@
 "use client";
 
-import { useState } from "react";
 import { Input } from "@/src/components/ui/input";
 import { Label } from "@/src/components/ui/label";
 import { Select } from "@/src/components/ui/Selector";
@@ -10,6 +9,12 @@ import {
     AccordionItem,
     AccordionTrigger,
 } from "@/src/components/ui/accordion";
+import { CourseState } from "./types";
+
+interface BasicInfoProps {
+    data: CourseState;
+    updateData: (updates: Partial<CourseState>) => void;
+}
 
 const STREAM_OPTIONS = [
     { label: "Engineering", value: "engineering" },
@@ -19,27 +24,16 @@ const STREAM_OPTIONS = [
 ];
 
 const PROGRAM_TYPE_OPTIONS = [
-    { label: "Full Time", value: "full-time" },
-    { label: "Part Time", value: "part-time" },
-    { label: "Distance", value: "distance" },
-    { label: "Online", value: "online" },
+    { label: "Full Time", value: "Full Time" },
+    { label: "Part Time", value: "Part Time" },
+    { label: "Distance", value: "Distance" },
+    { label: "Online", value: "Online" },
+    { label: "Other", value: "Other" },
 ];
 
-export default function BasicInfo() {
-    const [formData, setFormData] = useState({
-        stream: "",
-        courseName: "",
-        programType: "",
-        duration: "",
-        courseFees: "",
-        intakeCapacity: "",
-        eligibility: "",
-    });
-    const [cardImage, setCardImage] = useState<File | null>(null);
-    const [heroImage, setHeroImage] = useState<File | null>(null);
-
-    const handleChange = (field: string, value: string) => {
-        setFormData((prev) => ({ ...prev, [field]: value }));
+export default function BasicInfo({ data, updateData }: BasicInfoProps) {
+    const handleChange = (field: keyof CourseState, value: string) => {
+        updateData({ [field]: value });
     };
 
     return (
@@ -58,7 +52,7 @@ export default function BasicInfo() {
                             Stream
                         </Label>
                         <Select
-                            value={formData.stream}
+                            value={data.stream}
                             onValueChange={(val) => handleChange("stream", val)}
                             options={STREAM_OPTIONS}
                             placeholder="Select Stream"
@@ -70,7 +64,7 @@ export default function BasicInfo() {
                             Course Name
                         </Label>
                         <Input
-                            value={formData.courseName}
+                            value={data.courseName}
                             onChange={(e) => handleChange("courseName", e.target.value)}
                             placeholder="e.g., B.Tech Computer Science"
                             className="h-[38px] border-[#d3e0dc] rounded-[8px] !border-gray-400 text-[13px]"
@@ -83,7 +77,7 @@ export default function BasicInfo() {
                             Program Type
                         </Label>
                         <Select
-                            value={formData.programType}
+                            value={data.programType}
                             onValueChange={(val) => handleChange("programType", val)}
                             options={PROGRAM_TYPE_OPTIONS}
                             placeholder="Select Type"
@@ -95,7 +89,7 @@ export default function BasicInfo() {
                             Duration
                         </Label>
                         <Input
-                            value={formData.duration}
+                            value={data.duration}
                             onChange={(e) => handleChange("duration", e.target.value)}
                             placeholder="e.g., 4 years"
                             className="h-[38px] border-[#d3e0dc] rounded-[8px] !border-gray-400 text-[13px]"
@@ -108,7 +102,7 @@ export default function BasicInfo() {
                             Course Fees
                         </Label>
                         <Input
-                            value={formData.courseFees}
+                            value={data.courseFees}
                             onChange={(e) => handleChange("courseFees", e.target.value)}
                             placeholder="e.g., ₹2 LPA"
                             className="h-[38px] border-[#d3e0dc] rounded-[8px] !border-gray-400 text-[13px]"
@@ -119,7 +113,7 @@ export default function BasicInfo() {
                             Intake Capacity
                         </Label>
                         <Input
-                            value={formData.intakeCapacity}
+                            value={data.intakeCapacity}
                             onChange={(e) => handleChange("intakeCapacity", e.target.value)}
                             placeholder="e.g., 30 seats"
                             className="h-[38px] border-[#d3e0dc] rounded-[8px] !border-gray-400 text-[13px]"
@@ -132,7 +126,7 @@ export default function BasicInfo() {
                             Eligibility
                         </Label>
                         <Input
-                            value={formData.eligibility}
+                            value={data.eligibility}
                             onChange={(e) => handleChange("eligibility", e.target.value)}
                             placeholder="e.g., M.Tech/M.Sc. in relevant field (60%)"
                             className="h-[38px] border-[#d3e0dc] rounded-[8px] !border-gray-400 text-[13px]"
@@ -146,7 +140,9 @@ export default function BasicInfo() {
                         </Label>
                         <UploadZone
                             id="card-image-upload"
-                            onFileSelect={setCardImage}
+                            onFileSelect={(file) => updateData({ cardImage: file })}
+                            file={data.cardImage}
+                            onClear={() => updateData({ cardImage: null })}
                             title="Upload Card Image"
                             description="Recommended: 800x600px, max 2MB"
                             className="bg-white border-dashed !border-gray-400"
@@ -158,7 +154,9 @@ export default function BasicInfo() {
                         </Label>
                         <UploadZone
                             id="hero-image-upload"
-                            onFileSelect={setHeroImage}
+                            onFileSelect={(file) => updateData({ heroImage: file })}
+                            file={data.heroImage}
+                            onClear={() => updateData({ heroImage: null })}
                             title="Upload Hero Image"
                             description="Recommended: 1920x600px, max 5MB"
                             className="bg-white border-dashed !border-gray-400"
@@ -169,4 +167,5 @@ export default function BasicInfo() {
         </AccordionItem>
     );
 }
+
 

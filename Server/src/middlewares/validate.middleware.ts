@@ -5,6 +5,10 @@ import { ApiError } from '../utils';
 
 export const validate = (req: Request, res: Response, next: NextFunction) => {
     const errors = validationResult(req);
+    console.log(req.body, "Req.body>>>");
+
+    console.log(req.body.cardImage, "card Image")
+    console.log(req.body.heroImage, "hero Image")
 
     if (!errors.isEmpty()) {
         const formattedErrors = errors.array().map((error: ValidationError) => {
@@ -14,6 +18,7 @@ export const validate = (req: Request, res: Response, next: NextFunction) => {
                     message: error.msg,
                     value: error.value,
                 };
+                
             }
             return {
                 message: error.msg,

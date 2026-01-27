@@ -4,13 +4,13 @@ import { body, param, query, ValidationChain } from 'express-validator';
  * Validation rules for creating a course
  */
 export const createCourseValidation: ValidationChain[] = [
+    // Basic Info
     body('name')
         .trim()
         .notEmpty()
         .withMessage('Course name is required')
         .isLength({ min: 2, max: 200 })
-        .withMessage('Course name must be between 2 and 200 characters')
-        .escape(),
+        .withMessage('Course name must be between 2 and 200 characters'),
 
     body('stream')
         .notEmpty()
@@ -28,39 +28,61 @@ export const createCourseValidation: ValidationChain[] = [
     body('duration')
         .trim()
         .notEmpty()
-        .withMessage('Duration is required')
-        .escape(),
+        .withMessage('Duration is required'),
 
     body('fees')
+        .trim()
         .notEmpty()
-        .withMessage('Fees is required')
-        .isFloat({ min: 0 })
-        .withMessage('Fees must be a positive number')
-        .toFloat(),
+        .withMessage('Fees is required'),
 
     body('intakeCapacity')
+        .trim()
         .notEmpty()
-        .withMessage('Intake capacity is required')
-        .isInt({ min: 0 })
-        .withMessage('Intake capacity must be a positive integer')
-        .toInt(),
+        .withMessage('Intake capacity is required'),
 
     body('eligibility')
+        .isArray()
+        .withMessage('Eligibility must be an array of strings')
+        .notEmpty()
+        .withMessage('Eligibility criteria is required'),
+
+    body('eligibility.*')
         .trim()
         .notEmpty()
-        .withMessage('Eligibility criteria is required')
-        .escape(),
+        .withMessage('Eligibility items cannot be empty'),
 
-    body('images')
+    // Images
+    body('cardImage')
         .optional()
-        .isArray()
-        .withMessage('Images must be an array'),
+        .trim(),
 
-    body('images.*')
+    body('heroImage')
         .optional()
-        .trim()
-        .isURL({ protocols: ['http', 'https'] })
-        .withMessage('Each image must be a valid URL'),
+        .trim(),
+
+    // Description Section
+    body('description.title').optional().trim(),
+    body('description.content').optional().trim(),
+    body('description.image').optional().trim(),
+
+    // Why Choose Section
+    body('whyChoose.title').optional().trim(),
+    body('whyChoose.description').optional().trim(),
+    body('whyChoose.reasons').optional().isArray(),
+    body('whyChoose.reasons.*.title').notEmpty().withMessage('Reason title is required'),
+    body('whyChoose.reasons.*.description').notEmpty().withMessage('Reason description is required'),
+
+    // Syllabus Section
+    body('syllabus.title').optional().trim(),
+    body('syllabus.semesters').optional().isArray(),
+    body('syllabus.semesters.*.title').notEmpty().withMessage('Semester title is required'),
+    body('syllabus.semesters.*.topics').notEmpty().withMessage('Semester topics are required'),
+
+    // Career Opportunities Section
+    body('careerOpportunities.title').optional().trim(),
+    body('careerOpportunities.items').optional().isArray(),
+    body('careerOpportunities.items.*.title').notEmpty().withMessage('Opportunity title is required'),
+    body('careerOpportunities.items.*.description').notEmpty().withMessage('Opportunity description is required'),
 ];
 
 /**
@@ -77,8 +99,7 @@ export const updateCourseValidation: ValidationChain[] = [
         .optional()
         .trim()
         .isLength({ min: 2, max: 200 })
-        .withMessage('Course name must be between 2 and 200 characters')
-        .escape(),
+        .withMessage('Course name must be between 2 and 200 characters'),
 
     body('stream')
         .optional()
@@ -89,40 +110,50 @@ export const updateCourseValidation: ValidationChain[] = [
         .optional()
         .trim()
         .isIn(['Full Time', 'Part Time', 'Online', 'Distance', 'Other'])
-        .withMessage('Course type must be one of: Full Time, Part Time, Online, Distance, Other'),
+        .withMessage('Invalid course type'),
 
-    body('duration')
-        .optional()
-        .trim()
-        .escape(),
-
-    body('fees')
-        .optional()
-        .isFloat({ min: 0 })
-        .withMessage('Fees must be a positive number')
-        .toFloat(),
-
-    body('intakeCapacity')
-        .optional()
-        .isInt({ min: 0 })
-        .withMessage('Intake capacity must be a positive integer')
-        .toInt(),
+    body('duration').optional().trim(),
+    body('fees').optional().trim(),
+    body('intakeCapacity').optional().trim(),
 
     body('eligibility')
         .optional()
-        .trim()
-        .escape(),
-
-    body('images')
-        .optional()
         .isArray()
-        .withMessage('Images must be an array'),
+        .withMessage('Eligibility must be an array'),
 
-    body('images.*')
+    body('eligibility.*')
         .optional()
         .trim()
-        .isURL({ protocols: ['http', 'https'] })
-        .withMessage('Each image must be a valid URL'),
+        .notEmpty(),
+
+    body('cardImage')
+        .optional()
+        .trim(),
+
+    body('heroImage')
+        .optional()
+        .trim(),
+
+    // Nested objects
+    body('description.title').optional().trim(),
+    body('description.content').optional().trim(),
+    body('description.image').optional().trim(),
+
+    body('whyChoose.title').optional().trim(),
+    body('whyChoose.description').optional().trim(),
+    body('whyChoose.reasons').optional().isArray(),
+    body('whyChoose.reasons.*.title').optional().notEmpty(),
+    body('whyChoose.reasons.*.description').optional().notEmpty(),
+
+    body('syllabus.title').optional().trim(),
+    body('syllabus.semesters').optional().isArray(),
+    body('syllabus.semesters.*.title').optional().notEmpty(),
+    body('syllabus.semesters.*.topics').optional().notEmpty(),
+
+    body('careerOpportunities.title').optional().trim(),
+    body('careerOpportunities.items').optional().isArray(),
+    body('careerOpportunities.items.*.title').optional().notEmpty(),
+    body('careerOpportunities.items.*.description').optional().notEmpty(),
 ];
 
 /**

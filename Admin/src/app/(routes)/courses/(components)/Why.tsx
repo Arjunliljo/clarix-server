@@ -1,6 +1,5 @@
 "use client";
 
-import { useState } from "react";
 import { Plus, Trash2 } from "lucide-react";
 import { Input } from "@/src/components/ui/input";
 import { Label } from "@/src/components/ui/label";
@@ -11,17 +10,14 @@ import {
     AccordionItem,
     AccordionTrigger,
 } from "@/src/components/ui/accordion";
+import { CourseState, Reason } from "./types";
 
-interface Reason {
-    title: string;
-    description: string;
+interface WhyProps {
+    data: CourseState;
+    updateData: (updates: Partial<CourseState>) => void;
 }
 
-export default function Why() {
-    const [reasons, setReasons] = useState<Reason[]>([
-        { title: "", description: "" },
-    ]);
-    const [description, setDescription] = useState("");
+export default function Why({ data, updateData }: WhyProps) {
     const maxLength = 100;
 
     const handleReasonChange = (
@@ -29,19 +25,19 @@ export default function Why() {
         field: keyof Reason,
         value: string
     ) => {
-        const newReasons = [...reasons];
+        const newReasons = [...data.whyReasons];
         newReasons[index] = { ...newReasons[index], [field]: value };
-        setReasons(newReasons);
+        updateData({ whyReasons: newReasons });
     };
 
     const addReason = () => {
-        setReasons([...reasons, { title: "", description: "" }]);
+        updateData({ whyReasons: [...data.whyReasons, { title: "", description: "" }] });
     };
 
     const removeReason = (index: number) => {
-        if (reasons.length > 1) {
-            const newReasons = reasons.filter((_, i) => i !== index);
-            setReasons(newReasons);
+        if (data.whyReasons.length > 1) {
+            const newReasons = data.whyReasons.filter((_, i) => i !== index);
+            updateData({ whyReasons: newReasons });
         }
     };
 
@@ -67,6 +63,8 @@ export default function Why() {
                             id="why-title"
                             placeholder="Title"
                             className="h-[38px] border-[#d3e0dc] rounded-[8px] !border-gray-400 text-[13px]"
+                            value={data.whyTitle}
+                            onChange={(e) => updateData({ whyTitle: e.target.value })}
                         />
                     </div>
 
@@ -83,12 +81,12 @@ export default function Why() {
                                 id="why-description"
                                 placeholder="Write a short description..."
                                 className="bg-transparent border-none focus-visible:ring-0 text-[13px] text-[#364440] placeholder:text-[#868f8b] shadow-none min-h-[80px] resize-none"
-                                value={description}
-                                onChange={(e) => setDescription(e.target.value)}
+                                value={data.whyDescription}
+                                onChange={(e) => updateData({ whyDescription: e.target.value })}
                                 maxLength={maxLength}
                             />
                             <div className="text-right px-2 pb-1 text-[12px] text-[#364440]">
-                                {description.length}/{maxLength}
+                                {data.whyDescription.length}/{maxLength}
                             </div>
                         </div>
                     </div>
@@ -99,7 +97,7 @@ export default function Why() {
                             Why Choose This Course?
                         </Label>
                         <div className="flex flex-col gap-4">
-                            {reasons.map((reason, index) => (
+                            {data.whyReasons.map((reason, index) => (
                                 <div
                                     key={index}
                                     className="flex flex-col gap-3 p-4 border !border-gray-400 rounded-[8px] relative"
@@ -130,7 +128,7 @@ export default function Why() {
                                             className="min-h-[80px] border-[#d3e0dc] rounded-[8px] !border-gray-400 resize-none text-[13px]"
                                         />
                                     </div>
-                                    {reasons.length > 1 && (
+                                    {data.whyReasons.length > 1 && (
                                         <Button
                                             variant="ghost"
                                             size="icon"

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { X, CirclePause, RotateCcw, UploadCloud, Image as ImageIcon, FileText } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -79,6 +79,8 @@ interface UploadZoneProps {
     description?: React.ReactNode;
     icon?: React.ReactNode;
     className?: string;
+    file?: File | string | null;
+    onClear?: () => void;
 }
 
 export function UploadZone({
@@ -90,8 +92,26 @@ export function UploadZone({
     description = "Recommended: 1920×750px, max 5MB",
     icon,
     className,
+    file,
+    onClear,
 }: UploadZoneProps) {
     const [isDragging, setIsDragging] = useState(false);
+    const [previewUrl, setPreviewUrl] = useState<string | null>(null);
+
+    useEffect(() => {
+        if (!file) {
+            setPreviewUrl(null);
+            return;
+        }
+
+        if (typeof file === "string") {
+            setPreviewUrl(file);
+        } else if (file instanceof File) {
+            const objectUrl = URL.createObjectURL(file);
+            setPreviewUrl(objectUrl);
+            return () => URL.revokeObjectURL(objectUrl);
+        }
+    }, [file]);
 
     const handleDragOver = (e: React.DragEvent) => {
         e.preventDefault();
@@ -118,6 +138,45 @@ export function UploadZone({
         }
     };
 
+    if (previewUrl) {
+        return (
+            <div className={cn("relative rounded-2xl overflow-hidden border border-gray-200 group h-[180px] flex items-center justify-center bg-gray-50", className)}>
+                <img
+                    src={previewUrl}
+                    alt="Preview"
+                    className="w-full h-full object-contain"
+                />
+                <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2">
+                    <button
+                        onClick={() => document.getElementById(id)?.click()}
+                        className="bg-white text-gray-700 px-3 py-1.5 rounded-lg text-sm font-medium hover:bg-gray-50"
+                    >
+                        Change
+                    </button>
+                    {onClear && (
+                        <button
+                            onClick={(e) => {
+                                e.stopPropagation();
+                                onClear();
+                            }}
+                            className="bg-white text-red-600 px-3 py-1.5 rounded-lg text-sm font-medium hover:bg-red-50"
+                        >
+                            Remove
+                        </button>
+                    )}
+                </div>
+                <input
+                    type="file"
+                    id={id}
+                    accept={accept}
+                    multiple={multiple}
+                    className="hidden"
+                    onChange={handleChange}
+                />
+            </div>
+        );
+    }
+
     return (
         <div
             onDragOver={handleDragOver}
@@ -125,7 +184,7 @@ export function UploadZone({
             onDrop={handleDrop}
             onClick={() => document.getElementById(id)?.click()}
             className={cn(
-                "border border-dashed rounded-2xl p-8 flex flex-col items-center justify-center gap-3 cursor-pointer transition-all",
+                "border border-dashed rounded-2xl h-[180px] flex flex-col items-center justify-center gap-3 cursor-pointer transition-all",
                 isDragging ? "border-[#10B981] bg-[#ECFDF5]" : "border-[#DEE7E4] bg-[#F9FAFB] hover:bg-[#F3F4F6]",
                 className
             )}

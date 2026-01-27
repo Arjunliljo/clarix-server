@@ -1,8 +1,12 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import api from "../../lib/api";
 
-const addCourseRequest = async (formData: any) => {
-    const { data } = await api.post("/course", formData);
+const addCourseRequest = async (formData: FormData) => {
+    const { data } = await api.post("/course", formData, {
+        headers: {
+            'Content-Type': 'multipart/form-data',
+        },
+    });
     return data;
 };
 
@@ -13,6 +17,10 @@ export const useAddCourse = () => {
         mutationFn: addCourseRequest,
         onSuccess: () => {
             queryClient.invalidateQueries({ queryKey: ["courses"] });
+            console.log("Course added successfully!");
+        },
+        onError: (error: any) => {
+            console.error("Error adding course:", error?.response?.data || error.message);
         },
     });
 

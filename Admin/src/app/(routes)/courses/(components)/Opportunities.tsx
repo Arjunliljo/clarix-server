@@ -1,6 +1,5 @@
 "use client";
 
-import { useState } from "react";
 import { Plus, Trash2 } from "lucide-react";
 import { Input } from "@/src/components/ui/input";
 import { Label } from "@/src/components/ui/label";
@@ -11,35 +10,33 @@ import {
     AccordionItem,
     AccordionTrigger,
 } from "@/src/components/ui/accordion";
+import { CourseState, Opportunity } from "./types";
 
-interface Opportunity {
-    title: string;
-    description: string;
+interface OpportunitiesProps {
+    data: CourseState;
+    updateData: (updates: Partial<CourseState>) => void;
 }
 
-export default function Opportunities() {
-    const [opportunities, setOpportunities] = useState<Opportunity[]>([
-        { title: "", description: "" },
-    ]);
+export default function Opportunities({ data, updateData }: OpportunitiesProps) {
 
     const handleOpportunityChange = (
         index: number,
         field: keyof Opportunity,
         value: string
     ) => {
-        const newOpportunities = [...opportunities];
+        const newOpportunities = [...data.opportunitiesItems];
         newOpportunities[index] = { ...newOpportunities[index], [field]: value };
-        setOpportunities(newOpportunities);
+        updateData({ opportunitiesItems: newOpportunities });
     };
 
     const addOpportunity = () => {
-        setOpportunities([...opportunities, { title: "", description: "" }]);
+        updateData({ opportunitiesItems: [...data.opportunitiesItems, { title: "", description: "" }] });
     };
 
     const removeOpportunity = (index: number) => {
-        if (opportunities.length > 1) {
-            const newOpportunities = opportunities.filter((_, i) => i !== index);
-            setOpportunities(newOpportunities);
+        if (data.opportunitiesItems.length > 1) {
+            const newOpportunities = data.opportunitiesItems.filter((_, i) => i !== index);
+            updateData({ opportunitiesItems: newOpportunities });
         }
     };
 
@@ -65,6 +62,8 @@ export default function Opportunities() {
                             id="opportunity-title"
                             placeholder="Title"
                             className="h-[38px] border-[#d3e0dc] rounded-[8px] !border-gray-400 text-[13px]"
+                            value={data.opportunitiesTitle}
+                            onChange={(e) => updateData({ opportunitiesTitle: e.target.value })}
                         />
                     </div>
 
@@ -74,7 +73,7 @@ export default function Opportunities() {
                             Opportunities
                         </Label>
                         <div className="flex flex-col gap-4">
-                            {opportunities.map((opportunity, index) => (
+                            {data.opportunitiesItems.map((opportunity, index) => (
                                 <div
                                     key={index}
                                     className="flex flex-col gap-3 p-4 border !border-gray-400 rounded-[8px] relative"
@@ -109,7 +108,7 @@ export default function Opportunities() {
                                             className="min-h-[80px] border-[#d3e0dc] rounded-[8px] !border-gray-400 resize-none text-[13px]"
                                         />
                                     </div>
-                                    {opportunities.length > 1 && (
+                                    {data.opportunitiesItems.length > 1 && (
                                         <Button
                                             variant="ghost"
                                             size="icon"

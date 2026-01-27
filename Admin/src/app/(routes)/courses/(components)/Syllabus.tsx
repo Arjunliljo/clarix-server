@@ -1,6 +1,5 @@
 "use client";
 
-import { useState } from "react";
 import { Plus, Trash2 } from "lucide-react";
 import { Input } from "@/src/components/ui/input";
 import { Label } from "@/src/components/ui/label";
@@ -11,35 +10,33 @@ import {
     AccordionItem,
     AccordionTrigger,
 } from "@/src/components/ui/accordion";
+import { CourseState, Semester } from "./types";
 
-interface Semester {
-    title: string;
-    topics: string;
+interface SyllabusProps {
+    data: CourseState;
+    updateData: (updates: Partial<CourseState>) => void;
 }
 
-export default function Syllabus() {
-    const [semesters, setSemesters] = useState<Semester[]>([
-        { title: "", topics: "" },
-    ]);
+export default function Syllabus({ data, updateData }: SyllabusProps) {
 
     const handleSemesterChange = (
         index: number,
         field: keyof Semester,
         value: string
     ) => {
-        const newSemesters = [...semesters];
+        const newSemesters = [...data.syllabusSemesters];
         newSemesters[index] = { ...newSemesters[index], [field]: value };
-        setSemesters(newSemesters);
+        updateData({ syllabusSemesters: newSemesters });
     };
 
     const addSemester = () => {
-        setSemesters([...semesters, { title: "", topics: "" }]);
+        updateData({ syllabusSemesters: [...data.syllabusSemesters, { title: "", topics: "" }] });
     };
 
     const removeSemester = (index: number) => {
-        if (semesters.length > 1) {
-            const newSemesters = semesters.filter((_, i) => i !== index);
-            setSemesters(newSemesters);
+        if (data.syllabusSemesters.length > 1) {
+            const newSemesters = data.syllabusSemesters.filter((_, i) => i !== index);
+            updateData({ syllabusSemesters: newSemesters });
         }
     };
 
@@ -65,6 +62,8 @@ export default function Syllabus() {
                             id="syllabus-title"
                             placeholder="Title"
                             className="h-[38px] border-[#d3e0dc] rounded-[8px] !border-gray-400 text-[13px]"
+                            value={data.syllabusTitle}
+                            onChange={(e) => updateData({ syllabusTitle: e.target.value })}
                         />
                     </div>
 
@@ -74,7 +73,7 @@ export default function Syllabus() {
                             Semesters
                         </Label>
                         <div className="flex flex-col gap-4">
-                            {semesters.map((semester, index) => (
+                            {data.syllabusSemesters.map((semester, index) => (
                                 <div
                                     key={index}
                                     className="flex flex-col gap-3 p-4 border !border-gray-400 rounded-[8px] relative"
@@ -105,7 +104,7 @@ export default function Syllabus() {
                                             className="min-h-[80px] border-[#d3e0dc] rounded-[8px] !border-gray-400 resize-none text-[13px]"
                                         />
                                     </div>
-                                    {semesters.length > 1 && (
+                                    {data.syllabusSemesters.length > 1 && (
                                         <Button
                                             variant="ghost"
                                             size="icon"

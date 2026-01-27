@@ -1,6 +1,5 @@
 "use client";
 
-import { useState } from "react";
 import { Input } from "@/src/components/ui/input";
 import { Label } from "@/src/components/ui/label";
 import { Textarea } from "@/src/components/ui/textarea";
@@ -10,10 +9,14 @@ import {
     AccordionItem,
     AccordionTrigger,
 } from "@/src/components/ui/accordion";
+import { CourseState } from "./types";
 
-export default function Description() {
-    const [description, setDescription] = useState("");
-    const [image, setImage] = useState<File | null>(null);
+interface DescriptionProps {
+    data: CourseState;
+    updateData: (updates: Partial<CourseState>) => void;
+}
+
+export default function Description({ data, updateData }: DescriptionProps) {
     const maxLength = 100;
 
     return (
@@ -38,6 +41,8 @@ export default function Description() {
                             id="title"
                             placeholder="Title"
                             className="h-[38px] border-[#d3e0dc] rounded-[8px] !border-gray-400 text-[13px]"
+                            value={data.descriptionTitle}
+                            onChange={(e) => updateData({ descriptionTitle: e.target.value })}
                         />
                     </div>
 
@@ -54,12 +59,12 @@ export default function Description() {
                                 id="description"
                                 placeholder="Write a description about the course..."
                                 className="bg-transparent border-none text-[13px]"
-                                value={description}
-                                onChange={(e) => setDescription(e.target.value)}
+                                value={data.description}
+                                onChange={(e) => updateData({ description: e.target.value })}
                                 maxLength={maxLength}
                             />
                             <div className="text-right px-2 pb-1 text-[12px] text-[#364440]">
-                                {description.length}/{maxLength}
+                                {data.description.length}/{maxLength}
                             </div>
                         </div>
                     </div>
@@ -71,7 +76,9 @@ export default function Description() {
                         </Label>
                         <UploadZone
                             id="description-image-upload"
-                            onFileSelect={setImage}
+                            onFileSelect={(file) => updateData({ descriptionImage: file })}
+                            file={data.descriptionImage}
+                            onClear={() => updateData({ descriptionImage: null })}
                             title="Upload Description Image"
                             description="Recommended: 800x400px, max 2MB"
                             className="bg-white border-dashed !border-gray-400"
