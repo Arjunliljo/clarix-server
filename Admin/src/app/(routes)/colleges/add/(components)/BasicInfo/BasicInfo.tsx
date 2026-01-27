@@ -4,6 +4,8 @@ import { Select } from "@/src/components/ui/Selector";
 import {
   ImageIcon,
   UploadCloud,
+  FileText,
+  X,
 } from "lucide-react";
 import { UploadProgress } from "@/src/components/ui/FileUpload";
 import { useRef } from "react";
@@ -185,16 +187,46 @@ export default function BasicInfo({ formData, onUpdate }: BasicInfoProps) {
       </div>
 
 
-      <div
-        onClick={handleBrochureClick}
-        className="rounded-lg border border-dashed border-emerald-300/60 bg-emerald-50/30 py-6 flex flex-col items-center justify-center cursor-pointer hover:bg-emerald-50"
-      >
-        <UploadCloud className="w-8 h-8 text-emerald-600 mb-2" />
-        <p className="text-sm text-gray-700 font-medium">
-          Drag & drop your brochure here
-        </p>
-        <p className="text-xs text-gray-500">Max size: 10 MB</p>
-      </div>
+      {formData.brochure ? (
+        <div className="rounded-lg border border-emerald-300/60 bg-emerald-50/30 py-6 px-4 flex items-center justify-between">
+          <div className="flex items-center gap-3">
+            <div className="w-12 h-12 rounded-lg bg-emerald-100 flex items-center justify-center">
+              <FileText className="w-6 h-6 text-emerald-600" />
+            </div>
+            <div>
+              <p className="text-sm text-gray-700 font-medium">
+                {formData.brochure?.name || "Brochure uploaded"}
+              </p>
+              <p className="text-xs text-gray-500">
+                {formData.brochure?.size
+                  ? `${(formData.brochure.size / 1024 / 1024).toFixed(2)} MB`
+                  : ""}
+              </p>
+            </div>
+          </div>
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              onUpdate("brochure", null);
+            }}
+            className="p-2 hover:bg-emerald-100 rounded-lg transition-colors"
+          >
+            <X className="w-4 h-4 text-gray-600" />
+          </button>
+        </div>
+      ) : (
+        <div
+          onClick={handleBrochureClick}
+          className="rounded-lg border border-dashed border-emerald-300/60 bg-emerald-50/30 py-6 flex flex-col items-center justify-center cursor-pointer hover:bg-emerald-50"
+        >
+          <UploadCloud className="w-8 h-8 text-emerald-600 mb-2" />
+          <p className="text-sm text-gray-700 font-medium">
+            Drag & drop your brochure here
+          </p>
+          <p className="text-xs text-gray-500">Max size: 10 MB</p>
+        </div>
+      )}
 
       <input
         ref={brochureInputRef}
@@ -204,7 +236,7 @@ export default function BasicInfo({ formData, onUpdate }: BasicInfoProps) {
         onChange={handleBrochureChange}
       />
 
-      <UploadProgress progress={48} />
+  
     </div>
   );
 }

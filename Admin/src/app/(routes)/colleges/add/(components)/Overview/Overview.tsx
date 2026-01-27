@@ -9,6 +9,7 @@ interface OverviewProps {
 }
 
 import { SearchableSelect } from "@/src/components/ui/SearchableSelect";
+import { useUniversities } from "@/src/servicesHooks/universityHooks/useUniversities";
 
 const universityOptions = [
     { label: "University of Delhi", value: "65f12ab2349f3a0012abc999" },
@@ -19,6 +20,8 @@ const universityOptions = [
 ];
 
 export default function Overview({ formData, onUpdate }: OverviewProps) {
+    const {data,isLoading} = useUniversities();
+    const universities = data?.data?.universities;
     return (
         <div className="space-y-6 w-full overflow-y-auto">
             <FormField label="College Overview" name="collegeOverview">
@@ -37,7 +40,7 @@ export default function Overview({ formData, onUpdate }: OverviewProps) {
                 <div className="flex w-full gap-3">
                     <div className="w-1/3">
                         <SearchableSelect
-                            options={universityOptions}
+                            options={universities?.map((university: any) => ({ label: university.name, value: university._id })) || []}
                             value={formData.university}
                             onValueChange={(value) => onUpdate("university", value)}
                             placeholder="Select University"

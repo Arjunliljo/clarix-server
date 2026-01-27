@@ -7,20 +7,17 @@ import { useCourses } from "@/src/servicesHooks/courseHooks/useCourse";
 import { Input } from "@/src/components/ui/input";
 import { Button } from "@/src/components/ui/button";
 import { Filter } from "@/src/components/ui/Filter";
+import { useStreams } from "@/src/servicesHooks/streamHooks/useStream";
 
 interface CourseProps {
     formData: any;
     onUpdate: (field: string, value: any) => void;
 }
 
-const FILTER_OPTIONS = [
-    { label: "All Streams", value: "all" },
-    { label: "Engineering", value: "engineering" },
-    { label: "Management", value: "management" },
-    { label: "Medical", value: "medical" },
-];
+
 
 export default function Course({ formData, onUpdate }: CourseProps) {
+
     const [searchTerm, setSearchTerm] = useState("");
     const [filterType, setFilterType] = useState("all");
 
@@ -30,7 +27,7 @@ export default function Course({ formData, onUpdate }: CourseProps) {
         type: filterType === 'all' ? undefined : filterType
     });
 
-    console.log(data, "Data in courses>>>>");
+  
     const [isDrawerOpen, setIsDrawerOpen] = useState(false);
 
     const courses = data?.data?.courses || [];
@@ -48,12 +45,7 @@ export default function Course({ formData, onUpdate }: CourseProps) {
                         onChange={(e) => setSearchTerm(e.target.value)}
                     />
                 </div>
-                <Filter
-                    defaultValue="All Streams"
-                    options={FILTER_OPTIONS}
-                    onValueChange={setFilterType}
-                    className="w-[180px] min-w-[180px] max-w-[180px]"
-                />
+                
                 <Button
                     onClick={() => setIsDrawerOpen(true)}
                     variant="default"

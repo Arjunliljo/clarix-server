@@ -199,7 +199,7 @@ export default function AddCollegePage() {
             {activeTab === "Admissions & Exams" && (
               <Admission formData={formData} onUpdate={handleInputChange} />
             )}
-            {activeTab === "Fees" && (
+            {activeTab === "Fees & Scholarships" && (
               <Fee formData={formData} onUpdate={handleInputChange} />
             )}
             {activeTab === "Placements" && (
