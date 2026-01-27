@@ -1,22 +1,28 @@
 import { Router } from 'express';
-import { recruitersController } from '../controllers/recruitersController';
+import { recruiterController } from '../controllers/recruiterController';
 import { validate, validateFirst } from '../../../middlewares/validate.middleware';
 import {
     listRecruitersValidation,
     createRecruiterValidation,
     updateRecruiterValidation,
-    recruiterIdValidation,
-} from '../validations/recruitersValidation';
+    getRecruiterByIdValidation,
+    deleteRecruiterValidation,
+} from '../validations/recruiterValidations';
+import { generalUploader } from '../../../utils';
 
 const router = Router();
 
+const recruiterUploadMiddleware = generalUploader.fields([
+    { name: 'logo', maxCount: 1 },
+]);
+
 router.route('/')
-    .get(listRecruitersValidation, validateFirst, recruitersController.listRecruiters)
-    .post(createRecruiterValidation, validate, recruitersController.createRecruiter);
+    .get(listRecruitersValidation, validateFirst, recruiterController.listRecruiters)
+    .post(recruiterUploadMiddleware, createRecruiterValidation, validate, recruiterController.createRecruiter);
 
 router.route('/:id')
-    .get(recruiterIdValidation, validate, recruitersController.getRecruiterById)
-    .patch(updateRecruiterValidation, validate, recruitersController.updateRecruiter)
-    .delete(recruiterIdValidation, validate, recruitersController.deleteRecruiter);
+    .get(getRecruiterByIdValidation, validate, recruiterController.getRecruiterById)
+    .patch(recruiterUploadMiddleware, updateRecruiterValidation, validate, recruiterController.updateRecruiter)
+    .delete(deleteRecruiterValidation, validate, recruiterController.deleteRecruiter);
 
 export default router;

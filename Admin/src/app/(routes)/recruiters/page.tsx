@@ -1,12 +1,13 @@
 "use client";
 
+import { useState } from "react";
 import { AdminHeader } from "@/src/components/common/AdminHeader";
 import { SectionHeading } from "@/src/components/ui/SectionHeading";
 import { SectionMatrix } from "@/src/components/ui/SectionMatrix";
 import { RecruitersList } from "./(components)/RecruitersList";
 import { PlusIcon } from "lucide-react";
 import { Button } from "@/src/components/ui/button";
-import { useRouter } from "next/navigation";
+import AddRecruiterDrawer from "./modals/AddRecruiterDrawer";
 
 // Dummy matrix data
 const dummyMatrix = [
@@ -17,7 +18,7 @@ const dummyMatrix = [
 ];
 
 export default function RecruitersPage() {
-    const router = useRouter();
+    const [isDrawerOpen, setIsDrawerOpen] = useState(false);
 
     return (
         <div className="flex flex-col gap-4">
@@ -27,7 +28,7 @@ export default function RecruitersPage() {
                     title="Recruiters & Companies"
                     description="Manage recruiting companies, job opportunities, and placement partnerships"
                 />
-                <Button onClick={() => router.push("/recruiters/add")}>
+                <Button onClick={() => setIsDrawerOpen(true)}>
                     <PlusIcon className="w-4 h-4" />
                     Add Recruiter
                 </Button>
@@ -35,6 +36,11 @@ export default function RecruitersPage() {
             <SectionMatrix items={dummyMatrix} />
 
             <RecruitersList />
+
+            <AddRecruiterDrawer
+                isOpen={isDrawerOpen}
+                onClose={() => setIsDrawerOpen(false)}
+            />
         </div>
     );
 }

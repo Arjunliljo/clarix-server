@@ -1,8 +1,7 @@
 import { Input } from "@/src/components/ui/input";
 import { FormField } from "@/src/components/ui/FormField";
-import { ChevronDown, ChevronRight, Plus, X } from "lucide-react";
+import {  ChevronRight, Plus, X } from "lucide-react";
 import PlacementTrendRow from "./components/PlacementTrendRow";
-import RecruiterRow from "./components/RecruiterRow";
 import { useState } from "react";
 import { ViewRecruitersDrawer } from "./modals/ViewRecruitersDrawer";
 import { AddRecruiterModal } from "./modals/AddRecruiterModal";
