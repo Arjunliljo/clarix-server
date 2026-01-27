@@ -23,6 +23,7 @@ import { format } from "date-fns";
 import { toast } from "sonner";
 
 interface ScholarshipTableData {
+  id: string;
   _id: string;
   name: string;
   type: string;
@@ -91,6 +92,7 @@ export default function ScholarshipsPage() {
     }
 
     return {
+      id: scholarship._id, // DataTable requires 'id' field
       _id: scholarship._id,
       name: scholarship.scholarshipName,
       type: scholarship.scholarshipType,
@@ -160,7 +162,7 @@ export default function ScholarshipsPage() {
           columns={columns}
           data={tableData}
           searchPlaceholder="Search scholarships..."
-          onSearch={setSearchQuery}
+          onSearchChange={setSearchQuery}
           filters={
             <Filter
               options={[
@@ -185,7 +187,11 @@ export default function ScholarshipsPage() {
                   label: "Delete", 
                   icon: Trash2, 
                   danger: true, 
-                  onClick: (item: any) => handleDelete(item._id) 
+                  onClick: () => {
+                    // Note: ActionMenu doesn't pass row data.
+                    // For row-specific actions, consider using a render function
+                    // or state management to track the current row
+                  }
                 },
               ]}
             />

@@ -6,24 +6,7 @@ import SectionSearchAndFilterHeader from "@/src/components/common/SectionSearchA
 import { Filter } from "@/src/components/ui/Filter";
 import { UniversityListItem } from "./UniversityListItem";
 import { Loader2 } from "lucide-react";
-
-interface University {
-    _id: string;
-    name: string;
-    shortName?: string;
-    type: string;
-    state: string;
-    city: string;
-    establishedYear: number;
-    logo?: string;
-    website?: string;
-    email?: string;
-    phone?: string;
-    description?: string;
-    accreditation?: string[];
-    affiliatedColleges?: number;
-    enabled: boolean;
-}
+import { University } from "@/src/servicesHooks/universityHooks/types/universityHooksType";
 
 interface UniversitiesListProps {
     universities: University[];

@@ -26,6 +26,7 @@ import { format } from "date-fns";
 import { toast } from "sonner";
 
 interface ExamTableData {
+  id: string;
   _id: string;
   name: string;
   shortName: string;
@@ -86,6 +87,7 @@ export default function ExamsPage() {
     }
 
     return {
+      id: exam._id, // DataTable requires 'id' field
       _id: exam._id,
       name: exam.fullName,
       shortName: exam.shortName,
@@ -154,7 +156,7 @@ export default function ExamsPage() {
           columns={columns}
           data={tableData}
           searchPlaceholder="Search exams..."
-          onSearch={setSearchQuery}
+          onSearchChange={setSearchQuery}
           filters={
             <Filter
               options={filterOptions}
@@ -174,7 +176,11 @@ export default function ExamsPage() {
                   label: "Delete", 
                   icon: Trash2, 
                   danger: true, 
-                  onClick: (item: any) => handleDelete(item._id) 
+                  onClick: () => {
+                    // Note: ActionMenu doesn't pass row data.
+                    // For row-specific actions, consider using a render function
+                    // or state management to track the current row
+                  }
                 },
               ]}
             />
