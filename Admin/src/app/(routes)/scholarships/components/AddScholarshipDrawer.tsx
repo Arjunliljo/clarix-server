@@ -13,25 +13,106 @@ import {
     ArrowLeft,
     ArrowRight,
     FileText,
-    Globe
+    Globe,
+    Loader2
 } from "lucide-react";
 import { FormField } from "@/src/components/ui/FormField";
 import { Input } from "@/src/components/ui/input";
 import { Textarea } from "@/src/components/ui/textarea";
 import { Select } from "@/src/components/ui/Selector";
-import { useRef, useState } from "react";
+import { useRef, useState, useEffect } from "react";
 import { Button } from "@/src/components/ui/button";
 import { format } from "date-fns";
 import { cn } from "@/lib/utils";
 import DatePickerCalendar from "../../colleges/add/(components)/Admission/(components)/DatePickerCalendar";
+import { useAddScholarship } from "@/src/servicesHooks/scholarshipHooks/useAddScholarship";
+import { toast } from "sonner";
 
 interface AddScholarshipDrawerProps {
     open: boolean;
     onOpenChange: (open: boolean) => void;
 }
 
+const scholarshipTypeOptions = [
+    { label: "Merit Based", value: "Merit Based" },
+    { label: "Need Based", value: "Need Based" },
+    { label: "Government", value: "Government" },
+    { label: "Private", value: "Private" },
+    { label: "Sports", value: "Sports" },
+    { label: "Minority", value: "Minority" },
+    { label: "International", value: "International" },
+];
+
+const fundingTypeOptions = [
+    { label: "Full Funding", value: "Full Funding" },
+    { label: "Partial Funding", value: "Partial Funding" },
+    { label: "Tuition Waiver", value: "Tuition Waiver" },
+    { label: "Stipend", value: "Stipend" },
+    { label: "One-Time Grant", value: "One-Time Grant" },
+];
+
 export function AddScholarshipDrawer({ open, onOpenChange }: AddScholarshipDrawerProps) {
+    const [scholarshipName, setScholarshipName] = useState("");
+    const [scholarshipType, setScholarshipType] = useState("");
+    const [fundingType, setFundingType] = useState("");
     const [deadlineDate, setDeadlineDate] = useState<Date | null>(null);
+    const [totalFundingAmount, setTotalFundingAmount] = useState("");
+    const [description, setDescription] = useState("");
+    const [officialWebsite, setOfficialWebsite] = useState("");
+    
+    const { addScholarship, isPending, isSuccess } = useAddScholarship();
+
+    // Reset form when drawer opens
+    useEffect(() => {
+        if (open) {
+            resetForm();
+        }
+    }, [open]);
+
+    // Close drawer on successful submission
+    useEffect(() => {
+        if (isSuccess) {
+            toast.success("Scholarship added successfully!");
+            onOpenChange(false);
+            resetForm();
+        }
+    }, [isSuccess, onOpenChange]);
+
+    function resetForm() {
+        setScholarshipName("");
+        setScholarshipType("");
+        setFundingType("");
+        setDeadlineDate(null);
+        setTotalFundingAmount("");
+        setDescription("");
+        setOfficialWebsite("");
+    }
+
+    function handleSubmit() {
+        // Validation
+        if (!scholarshipName || !scholarshipType || !fundingType || !deadlineDate || 
+            !totalFundingAmount || !description || !officialWebsite) {
+            toast.error("Please fill all required fields");
+            return;
+        }
+
+        const payload = {
+            scholarshipName,
+            scholarshipType,
+            fundingType,
+            deadline: deadlineDate.toISOString(),
+            totalFundingAmount: parseFloat(totalFundingAmount),
+            description,
+            officialWebsite,
+            status: "active",
+        };
+
+        addScholarship(payload, {
+            onError: (error: any) => {
+                toast.error(error?.response?.data?.message || "Failed to add scholarship");
+            },
+        });
+    }
 
     return (
         <Sheet open={open} onOpenChange={onOpenChange}>
@@ -51,7 +132,11 @@ export function AddScholarshipDrawer({ open, onOpenChange }: AddScholarshipDrawe
                 <div className="flex-1 overflow-y-auto px-8 py-4 space-y-6">
                     {/* Scholarship Name */}
                     <FormField label="Scholarship Name" name="scholarshipName">
-                        <Input placeholder="Eg: Indian Institute of Technology, Bombay" />
+                        <Input 
+                            placeholder="e.g., National Merit Scholarship Scheme" 
+                            value={scholarshipName}
+                            onChange={(e) => setScholarshipName(e.target.value)}
+                        />
                     </FormField>
 
                     {/* Scholarship Type & Funding Type */}
@@ -59,32 +144,26 @@ export function AddScholarshipDrawer({ open, onOpenChange }: AddScholarshipDrawe
                         <div className="w-1/2">
                             <FormField label="Scholarship Type" name="scholarshipType">
                                 <Select
-                                    value=""
-                                    onValueChange={() => { }}
+                                    value={scholarshipType}
+                                    onValueChange={setScholarshipType}
                                     placeholder="Select Type"
-                                    options={[
-                                        { label: "Merit-based", value: "merit" },
-                                        { label: "Need-based", value: "need" },
-                                    ]}
+                                    options={scholarshipTypeOptions}
                                 />
                             </FormField>
                         </div>
                         <div className="w-1/2">
                             <FormField label="Funding Type" name="fundingType">
                                 <Select
-                                    value=""
-                                    onValueChange={() => { }}
+                                    value={fundingType}
+                                    onValueChange={setFundingType}
                                     placeholder="Select Type"
-                                    options={[
-                                        { label: "Full Funding", value: "full" },
-                                        { label: "Partial Funding", value: "partial" },
-                                    ]}
+                                    options={fundingTypeOptions}
                                 />
                             </FormField>
                         </div>
                     </div>
 
-                    {/* Deadline (College Type in design) & Total Funding Amount */}
+                    {/* Deadline & Total Funding Amount */}
                     <div className="flex w-full gap-4">
                         <div className="w-1/2">
                             <FormField label="Deadline" name="deadline">
@@ -111,21 +190,36 @@ export function AddScholarshipDrawer({ open, onOpenChange }: AddScholarshipDrawe
                         </div>
                         <div className="w-1/2">
                             <FormField label="Total Funding Amount" name="amount">
-                                <Input placeholder="Eg:₹50,000" />
+                                <Input 
+                                    type="number"
+                                    placeholder="e.g., 50000" 
+                                    value={totalFundingAmount}
+                                    onChange={(e) => setTotalFundingAmount(e.target.value)}
+                                />
                             </FormField>
                         </div>
                     </div>
 
                     {/* Description */}
                     <FormField label="Description" name="description">
-                        <Textarea placeholder="eg: For UG students with 80%+ marks in 12th standard" />
+                        <Textarea 
+                            placeholder="e.g., For UG students with 80%+ marks in 12th standard" 
+                            rows={5}
+                            value={description}
+                            onChange={(e) => setDescription(e.target.value)}
+                        />
                     </FormField>
 
                     {/* Official Website */}
                     <FormField label="Official Website" name="website">
                         <div className="relative">
                             <Globe className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
-                            <Input placeholder="https://clarixedu.com" className="pl-9" />
+                            <Input 
+                                placeholder="https://example.com" 
+                                className="pl-9" 
+                                value={officialWebsite}
+                                onChange={(e) => setOfficialWebsite(e.target.value)}
+                            />
                         </div>
                     </FormField>
 
@@ -133,15 +227,30 @@ export function AddScholarshipDrawer({ open, onOpenChange }: AddScholarshipDrawe
 
                 {/* Footer Actions */}
                 <div className="p-3 border-t border-gray-50 flex items-center justify-end bg-white mt-auto">
-
                     <div className="flex items-center gap-3">
-                        <Button variant="ghost" className="text-gray-600 hover:bg-gray-50 hover:text-gray-900 gap-2">
-                            <FileText className="w-4 h-4" />
-                            Save Draft
+                        <Button 
+                            variant="ghost" 
+                            onClick={() => onOpenChange(false)}
+                            className="text-gray-600 hover:bg-gray-50 hover:text-gray-900 gap-2"
+                        >
+                            Cancel
                         </Button>
-                        <Button className="bg-[#10B981] hover:bg-[#059669] text-white gap-2 px-6">
-                            Save
-                            <ArrowRight className="w-4 h-4" />
+                        <Button 
+                            onClick={handleSubmit}
+                            disabled={isPending}
+                            className="bg-[#10B981] hover:bg-[#059669] text-white gap-2 px-6 disabled:opacity-50"
+                        >
+                            {isPending ? (
+                                <>
+                                    <Loader2 className="w-4 h-4 animate-spin" />
+                                    Saving...
+                                </>
+                            ) : (
+                                <>
+                                    Save
+                                    <ArrowRight className="w-4 h-4" />
+                                </>
+                            )}
                         </Button>
                     </div>
                 </div>
