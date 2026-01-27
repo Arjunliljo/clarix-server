@@ -1,10 +1,11 @@
 import { Input } from "@/src/components/ui/input";
 import { FormField } from "@/src/components/ui/FormField";
-import {  ChevronRight, Plus, X } from "lucide-react";
+import {  ChevronRight, Plus, X, Loader2 } from "lucide-react";
 import { useState } from "react";
-import { ViewRecruitersDrawer } from "./modals/ViewRecruitersDrawer";
-import { AddRecruiterModal } from "./modals/AddRecruiterModal";
 import { SearchableSelect } from "@/src/components/ui/SearchableSelect";
+import { useRecruiters } from "@/src/servicesHooks/recruiterHooks/useRecruiters";
+import { Recruiter } from "@/src/servicesHooks/recruiterHooks/types/recruiterHooksType";
+import AddRecruiterDrawer from "@/src/app/(routes)/recruiters/modals/AddRecruiterDrawer";
 
 interface PlacementTrend {
     year: string;
@@ -18,22 +19,6 @@ const packageStats = [
     { id: "placementPercent", name: "placementPercent", label: "Placement %", placeholder: "e.g.45%" },
 ];
 
-// Dummy recruiter database
-const AVAILABLE_RECRUITERS = [
-    { id: "1", company: "Google", roles: "Software Engineer, Product Manager, Data Analyst", logo: "GOOGLE", sector: "Technology" },
-    { id: "2", company: "Microsoft", roles: "Cloud Solutions Architect, Software Developer, AI Engineer", logo: "MSFT", sector: "Technology" },
-    { id: "3", company: "Amazon", roles: "Business Analyst, Operations Manager, Software Developer", logo: "AMZN", sector: "E-Commerce" },
-    { id: "4", company: "Infosys", roles: "Systems Engineer, Consultant, Project Manager", logo: "INFY", sector: "IT Services" },
-    { id: "5", company: "TCS", roles: "Software Developer, Business Analyst, QA Engineer", logo: "TCS", sector: "IT Services" },
-    { id: "6", company: "Wipro", roles: "Software Engineer, Data Scientist, Cloud Engineer", logo: "WIPRO", sector: "IT Services" },
-    { id: "7", company: "Accenture", roles: "Technology Consultant, Strategy Analyst, Developer", logo: "ACN", sector: "Consulting" },
-    { id: "8", company: "Deloitte", roles: "Business Consultant, Financial Analyst, Risk Manager", logo: "DLTE", sector: "Consulting" },
-    { id: "9", company: "Goldman Sachs", roles: "Financial Analyst, Investment Banker, Risk Analyst", logo: "GS", sector: "Finance" },
-    { id: "10", company: "HDFC Bank", roles: "Management Trainee, Relationship Manager, Credit Analyst", logo: "HDFC", sector: "Banking" },
-    { id: "11", company: "Flipkart", roles: "Product Manager, Software Engineer, Data Analyst", logo: "FLPKT", sector: "E-Commerce" },
-    { id: "12", company: "Paytm", roles: "Backend Developer, Product Analyst, Marketing Manager", logo: "PAYTM", sector: "Fintech" },
-];
-
 interface PlacementProps {
     formData: any;
     onUpdate: (field: string, value: any) => void;
@@ -43,8 +28,12 @@ export default function Placement({ formData, onUpdate }: PlacementProps) {
     const [isDrawerOpen, setIsDrawerOpen] = useState(false);
     const [isAddModalOpen, setIsAddModalOpen] = useState(false);
     const [selectedRecruiterId, setSelectedRecruiterId] = useState("");
-    const [selectedRecruiters, setSelectedRecruiters] = useState<typeof AVAILABLE_RECRUITERS>([]);
+    const [selectedRecruiters, setSelectedRecruiters] = useState<Recruiter[]>([]);
     
+    // Fetch recruiters from API
+    const { data: recruitersData, isLoading: isLoadingRecruiters } = useRecruiters({ limit: 100 });
+    const availableRecruiters = recruitersData?.data?.recruiters || [];
+
     // Placement trends state
     const [placementTrends, setPlacementTrends] = useState<PlacementTrend[]>([]);
     const [currentTrend, setCurrentTrend] = useState<PlacementTrend>({
@@ -77,17 +66,17 @@ export default function Placement({ formData, onUpdate }: PlacementProps) {
         onUpdate('placementTrends', updated);
     };
 
-    // Available recruiters (excluding already selected ones)
-    const availableRecruiterOptions = AVAILABLE_RECRUITERS
-        .filter(recruiter => !selectedRecruiters.find(r => r.id === recruiter.id))
+
+    const availableRecruiterOptions = availableRecruiters
+        .filter(recruiter => !selectedRecruiters.find(r => r._id === recruiter._id))
         .map(recruiter => ({
-            label: `${recruiter.company} - ${recruiter.sector}`,
-            value: recruiter.id
+            label: `${recruiter.companyName} - ${recruiter.industry || 'N/A'}`,
+            value: recruiter._id
         }));
 
     const handleAddRecruiter = () => {
         if (selectedRecruiterId) {
-            const recruiter = AVAILABLE_RECRUITERS.find(r => r.id === selectedRecruiterId);
+            const recruiter = availableRecruiters.find(r => r._id === selectedRecruiterId);
             if (recruiter) {
                 const updated = [...selectedRecruiters, recruiter];
                 setSelectedRecruiters(updated);
@@ -98,7 +87,7 @@ export default function Placement({ formData, onUpdate }: PlacementProps) {
     };
 
     const handleRemoveRecruiter = (recruiterId: string) => {
-        const updated = selectedRecruiters.filter(r => r.id !== recruiterId);
+        const updated = selectedRecruiters.filter(r => r._id !== recruiterId);
         setSelectedRecruiters(updated);
         onUpdate('recruiters', updated);
     };
@@ -219,95 +208,100 @@ export default function Placement({ formData, onUpdate }: PlacementProps) {
             <div className="space-y-4">
                 <h3 className="text-sm font-bold text-gray-800 uppercase tracking-tight">Select Recruiters</h3>
                 
-                {/* Search and Add Recruiter */}
-                <div className="flex gap-2">
-                    <div className="flex-1">
-                        <SearchableSelect
-                            options={availableRecruiterOptions}
-                            value={selectedRecruiterId}
-                            onValueChange={setSelectedRecruiterId}
-                            placeholder="Search and select recruiter..."
-                            searchPlaceholder="Search recruiters..."
-                            className="w-full"
-                        />
+                {isLoadingRecruiters ? (
+                    <div className="flex items-center justify-center py-8">
+                        <Loader2 className="w-6 h-6 animate-spin text-emerald-600" />
+                        <span className="ml-2 text-sm text-gray-600">Loading recruiters...</span>
                     </div>
-                    <button
-                        type="button"
-                        onClick={handleAddRecruiter}
-                        disabled={!selectedRecruiterId}
-                        className="px-4 h-10 bg-emerald-600 hover:bg-emerald-700 disabled:bg-gray-300 disabled:cursor-not-allowed text-white rounded-lg flex items-center gap-2 transition-colors"
-                    >
-                        <Plus className="w-4 h-4" />
-                        Add
-                    </button>
-                </div>
-
-                {/* Selected Recruiters */}
-                {selectedRecruiters.length > 0 && (
-                    <div className="space-y-3">
-                        {selectedRecruiters.map((recruiter) => (
-                            <div
-                                key={recruiter.id}
-                                className="group flex items-center justify-between p-3 rounded-xl border border-emerald-200 bg-emerald-50 hover:border-emerald-300 transition-all"
-                            >
-                                <div className="flex items-center gap-3 flex-1">
-                                    <div className="bg-white px-3 py-1.5 rounded-lg border border-emerald-200">
-                                        <span className="text-[10px] font-bold tracking-tighter text-gray-800 uppercase italic">
-                                            {recruiter.logo}
-                                            <span className="text-emerald-500 ml-0.5">^</span>
-                                        </span>
-                                    </div>
-                                    <div className="flex-1">
-                                        <div className="flex items-center gap-2">
-                                            <span className="text-sm font-semibold text-gray-800">{recruiter.company}</span>
-                                            <span className="px-2 py-0.5 text-xs font-medium bg-white text-emerald-700 rounded-full">
-                                                {recruiter.sector}
-                                            </span>
-                                        </div>
-                                        <span className="text-xs text-gray-600 font-medium">{recruiter.roles}</span>
-                                    </div>
-                                </div>
-                                <button
-                                    type="button"
-                                    onClick={() => handleRemoveRecruiter(recruiter.id)}
-                                    className="p-1.5 text-red-400 hover:text-red-600 hover:bg-red-100 rounded-md transition-all"
-                                >
-                                    <X className="w-4 h-4" />
-                                </button>
+                ) : (
+                    <>
+                        {/* Search and Add Recruiter */}
+                        <div className="flex gap-2">
+                            <div className="flex-1">
+                                <SearchableSelect
+                                    options={availableRecruiterOptions}
+                                    value={selectedRecruiterId}
+                                    onValueChange={setSelectedRecruiterId}
+                                    placeholder="Search and select recruiter..."
+                                    searchPlaceholder="Search recruiters..."
+                                    className="w-full"
+                                />
                             </div>
-                        ))}
-                    </div>
+                            <button
+                                type="button"
+                                onClick={handleAddRecruiter}
+                                disabled={!selectedRecruiterId}
+                                className="px-4 h-10 bg-emerald-600 hover:bg-emerald-700 disabled:bg-gray-300 disabled:cursor-not-allowed text-white rounded-lg flex items-center gap-2 transition-colors"
+                            >
+                                <Plus className="w-4 h-4" />
+                                Add
+                            </button>
+                        </div>
+
+                        {/* Selected Recruiters */}
+                        {selectedRecruiters.length > 0 && (
+                            <div className="space-y-3">
+                                {selectedRecruiters.map((recruiter) => {
+                                    // Generate initials from company name
+                                    const logoText = recruiter.companyName
+                                        .split(' ')
+                                        .map(word => word[0])
+                                        .join('')
+                                        .toUpperCase()
+                                        .slice(0, 4);
+                                    
+                                    return (
+                                        <div
+                                            key={recruiter._id}
+                                            className="group flex items-center justify-between p-3 rounded-xl border border-emerald-200 bg-emerald-50 hover:border-emerald-300 transition-all"
+                                        >
+                                            <div className="flex items-center gap-3 flex-1">
+                                                <div className="bg-white px-3 py-1.5 rounded-lg border border-emerald-200">
+                                                    <span className="text-[10px] font-bold tracking-tighter text-gray-800 uppercase italic">
+                                                        {logoText}
+                                                        <span className="text-emerald-500 ml-0.5">^</span>
+                                                    </span>
+                                                </div>
+                                                <div className="flex-1">
+                                                    <div className="flex items-center gap-2">
+                                                        <span className="text-sm font-semibold text-gray-800">{recruiter.companyName}</span>
+                                                        {recruiter.industry && (
+                                                            <span className="px-2 py-0.5 text-xs font-medium bg-white text-emerald-700 rounded-full">
+                                                                {recruiter.industry}
+                                                            </span>
+                                                        )}
+                                                    </div>
+                                                    <span className="text-xs text-gray-600 font-medium">{recruiter.jobTitle}</span>
+                                                </div>
+                                            </div>
+                                            <button
+                                                type="button"
+                                                onClick={() => handleRemoveRecruiter(recruiter._id)}
+                                                className="p-1.5 text-red-400 hover:text-red-600 hover:bg-red-100 rounded-md transition-all"
+                                            >
+                                                <X className="w-4 h-4" />
+                                            </button>
+                                        </div>
+                                    );
+                                })}
+                            </div>
+                        )}
+
+                        {/* Add New Recruiter Button */}
+                        <button
+                            type="button"
+                            onClick={() => setIsAddModalOpen(true)}
+                            className="flex items-center justify-center gap-2 w-full py-3.5 text-gray-400 hover:text-emerald-500 hover:bg-emerald-50 transition-all border border-dashed border-black/10 rounded-xl mt-2 group cursor-pointer"
+                        >
+                            <Plus className="w-4 h-4 group-hover:scale-110 transition-transform" />
+                            <span className="text-sm font-medium">Create New Recruiter</span>
+                        </button>
+                    </>
                 )}
-
-                {/* Add New Recruiter Button */}
-                <button
-                    type="button"
-                    onClick={() => setIsAddModalOpen(true)}
-                    className="flex items-center justify-center gap-2 w-full py-3.5 text-gray-400 hover:text-emerald-500 hover:bg-emerald-50 transition-all border border-dashed border-black/10 rounded-xl mt-2 group cursor-pointer"
-                >
-                    <Plus className="w-4 h-4 group-hover:scale-110 transition-transform" />
-                    <span className="text-sm font-medium">Create New Recruiter</span>
-                </button>
             </div>
 
-            {/* View All Recruiters */}
-            <div className="pt-2">
-                <button
-                    type="button"
-                    onClick={() => setIsDrawerOpen(true)}
-                    className="flex items-center justify-center gap-2 w-full py-4 text-gray-500 hover:text-emerald-600 transition-all decoration-gray-300 group cursor-pointer"
-                >
-                    <span className="text-sm font-semibold">View All Recruiters</span>
-                    <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                </button>
-            </div>
-
-            <ViewRecruitersDrawer
-                open={isDrawerOpen}
-                onOpenChange={setIsDrawerOpen}
-            />
-
-            <AddRecruiterModal
+        
+            <AddRecruiterDrawer
                 isOpen={isAddModalOpen}
                 onClose={() => setIsAddModalOpen(false)}
             />
