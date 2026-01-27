@@ -17,7 +17,6 @@ export const useAddCourse = () => {
         mutationFn: addCourseRequest,
         onSuccess: () => {
             queryClient.invalidateQueries({ queryKey: ["courses"] });
-            console.log("Course added successfully!");
         },
         onError: (error: any) => {
             console.error("Error adding course:", error?.response?.data || error.message);

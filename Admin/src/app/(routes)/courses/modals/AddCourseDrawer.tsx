@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Accordion } from "@/src/components/ui/accordion";
 import {
     Sheet,
@@ -34,9 +34,14 @@ export default function AddCourseDrawer({ isOpen, onClose }: AddCourseDrawerProp
         setData(INITIAL_COURSE_STATE);
     };
 
-    const handleSubmit = async () => {
-        console.log("Submitting Course Data:", data);
+    useEffect(() => {
+        if (!isOpen) {
+            resetForm();
+        }
+    }, [isOpen]);
 
+
+    const handleSubmit = async () => {
         const formData = new FormData();
 
         // Basic Info
@@ -70,7 +75,6 @@ export default function AddCourseDrawer({ isOpen, onClose }: AddCourseDrawerProp
         const descriptionObj = {
             title: data.descriptionTitle,
             content: data.description,
-            // image will be set by backend from uploaded file
         };
         formData.append("description", JSON.stringify(descriptionObj));
 

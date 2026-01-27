@@ -1,35 +1,38 @@
 import { useQuery } from '@tanstack/react-query';
 import api from '../../lib/api';
 import { CourseResponse, UseCoursesParams } from './types/courseHooksType';
-// import { useAppSelector } from '@/src/store/hooks';
 
-const fetchCourses = async (params: UseCoursesParams = {}) => {
+const fetchCourses = async (params: UseCoursesParams = {}): Promise<CourseResponse> => {
     const { data } = await api.get<CourseResponse>('/course', { params });
     return data;
 };
 
-export const useCourses = (overrides: UseCoursesParams = {}) => {
-    // const { currentType, searchQuery, page, limit } = useAppSelector((state) => state.course);
 
-    // Default values until redux slice is implemented
-    const page = 1;
-    const limit = 10;
-    const searchQuery = '';
-    const currentType = 'all';
+export const useCourses = (overrides: UseCoursesParams = {}) => {
+    const defaultParams: UseCoursesParams = {
+        page: 1,
+        limit: 10,
+        sortBy: 'createdAt',
+        order: 'desc',
+    };
 
     const params: UseCoursesParams = {
-        page,
-        limit,
-        ...(searchQuery ? { search: searchQuery } : {}),
-        ...(currentType !== 'all' ? { type: currentType } : {}),
+        ...defaultParams,
         ...overrides,
     };
 
-    const { data, isLoading, error, refetch } = useQuery({
+    const { data, isLoading, error, refetch, isFetching } = useQuery({
         queryKey: ['courses', params],
         queryFn: () => fetchCourses(params),
+        staleTime: 5 * 60 * 1000, // 5 minutes
         placeholderData: (previousData) => previousData,
     });
 
-    return { data, isLoading, error, refetch };
+    return { 
+        data, 
+        isLoading, 
+        isFetching,
+        error, 
+        refetch 
+    };
 };
