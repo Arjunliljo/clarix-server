@@ -7,7 +7,8 @@ import { SectionMatrix } from "@/src/components/ui/SectionMatrix";
 import { StreamsList } from "./(components)/StreamsList";
 import { PlusIcon } from "lucide-react";
 import { Button } from "@/src/components/ui/button";
-import AddStreamDrawer from "./(components)/modals/AddStreamDrawer";
+import AddStreamDrawer from "./modals/AddStreamDrawer";
+import { useStreams } from "@/src/servicesHooks/streamHooks/useStream";
 
 // Dummy matrix data
 const dummyMatrix = [
@@ -19,6 +20,7 @@ const dummyMatrix = [
 
 export default function StreamsPage() {
     const [isDrawerOpen, setIsDrawerOpen] = useState(false);
+    const { data, isLoading, refetch } = useStreams();
 
     return (
         <div className="flex flex-col gap-4">
@@ -35,7 +37,11 @@ export default function StreamsPage() {
             </div>
             <SectionMatrix items={dummyMatrix} />
 
-            <StreamsList />
+            <StreamsList 
+                streams={data?.data?.streams || []}
+                isLoading={isLoading}
+                onRefresh={refetch}
+            />
 
             <AddStreamDrawer
                 isOpen={isDrawerOpen}
