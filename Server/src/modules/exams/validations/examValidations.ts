@@ -74,7 +74,19 @@ export const createExamValidation: ValidationChain[] = [
         .toDate(),
 
     body('qualificationRequired')
-        .isArray({ min: 1 })
+        .custom((value) => {
+            // Parse if string (for multipart/form-data)
+            let parsed = value;
+            if (typeof value === 'string') {
+                try {
+                    parsed = JSON.parse(value);
+                } catch {
+                    return false;
+                }
+            }
+            // Check if array with at least one element
+            return Array.isArray(parsed) && parsed.length >= 1;
+        })
         .withMessage('At least one qualification is required'),
 
     body('collegesAccepting')
@@ -100,11 +112,16 @@ export const createExamValidation: ValidationChain[] = [
         .escape(),
 
     body('logo')
-        .trim()
-        .notEmpty()
-        .withMessage('Logo URL is required')
-        .isURL()
-        .withMessage('Invalid logo URL'),
+        .optional()
+        .custom((value) => {
+            // Skip validation if it's a file upload (multer will handle it)
+            // Only validate if it's a URL string (for updates without file)
+            if (typeof value === 'string' && value.length > 0) {
+                return value.startsWith('http://') || value.startsWith('https://');
+            }
+            return true;
+        })
+        .withMessage('Invalid logo URL format'),
 ];
 
 /**
@@ -151,7 +168,19 @@ export const updateExamValidation: ValidationChain[] = [
 
     body('qualificationRequired')
         .optional()
-        .isArray()
+        .custom((value) => {
+            // Parse if string (for multipart/form-data)
+            let parsed = value;
+            if (typeof value === 'string') {
+                try {
+                    parsed = JSON.parse(value);
+                } catch {
+                    return false;
+                }
+            }
+            // Check if array
+            return Array.isArray(parsed);
+        })
         .withMessage('Qualifications must be an array'),
 
     body('collegesAccepting')

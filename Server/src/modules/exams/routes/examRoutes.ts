@@ -7,16 +7,17 @@ import {
     updateExamValidation,
     examIdValidation,
 } from '../validations/examValidations';
+import { examLogoUploader } from '../../../utils';
 
 const router = Router();
 
 router.route('/')
     .get(listExamsValidation, validateFirst, examController.listExams)
-    .post(createExamValidation, validate, examController.createExam)
+    .post(examLogoUploader.single('logo'), createExamValidation, validate, examController.createExam)
 
 router.route('/:id')
     .get(examIdValidation, validate, examController.getExamById)
-    .patch(updateExamValidation, validate, examController.updateExam)
+    .patch(examLogoUploader.single('logo'), updateExamValidation, validate, examController.updateExam)
     .delete(examIdValidation, validate, examController.deleteExam)
 
 export default router;

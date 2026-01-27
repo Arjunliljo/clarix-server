@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import ReactQueryProvider from "../providers/ReactQueryProvider";
 import ReduxProvider from "../providers/ReduxProvider";
+import { Toaster } from "sonner";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -32,6 +33,7 @@ export default function RootLayout({
         <ReduxProvider>
           <ReactQueryProvider>
             {children}
+            <Toaster position="top-right" richColors />
           </ReactQueryProvider>
         </ReduxProvider>
       </body>

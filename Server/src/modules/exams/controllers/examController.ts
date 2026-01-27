@@ -74,9 +74,31 @@ const listExams = asyncHandler(async (req: Request, res: Response) => {
 
 const createExam = asyncHandler(async (req: Request, res: Response) => {
     const examData = req.body;
+    const file = req.file as Express.MulterS3.File | undefined;
+
+    // Helper function to safely parse JSON strings
+    const parseJSON = (value: any) => {
+        if (!value) return undefined;
+        if (typeof value === 'string') {
+            try {
+                return JSON.parse(value);
+            } catch {
+                return value;
+            }
+        }
+        return value;
+    };
+
+    // Extract logo URL from uploaded file
+    const logo = file?.location || examData.logo;
+
+    // Parse qualification required if it's a JSON string
+    const qualificationRequired = parseJSON(examData.qualificationRequired);
 
     const newExam = new Exam({
         ...examData,
+        logo,
+        qualificationRequired,
     });
 
     await newExam.save();
@@ -91,16 +113,48 @@ const createExam = asyncHandler(async (req: Request, res: Response) => {
 const updateExam = asyncHandler(async (req: Request, res: Response) => {
     const { ...updateData } = req.body;
     const { id } = req.params;
+    const file = req.file as Express.MulterS3.File | undefined;
 
     if (!id) {
         throw new ApiError(400, 'Exam ID is required');
     }
 
+    // Helper function to safely parse JSON strings
+    const parseJSON = (value: any) => {
+        if (!value) return undefined;
+        if (typeof value === 'string') {
+            try {
+                return JSON.parse(value);
+            } catch {
+                return value;
+            }
+        }
+        return value;
+    };
+
+    // Extract logo URL from uploaded file if provided
+    const logo = file?.location;
+    
+    // Parse qualification required if it's provided and is a JSON string
+    const qualificationRequired = updateData.qualificationRequired 
+        ? parseJSON(updateData.qualificationRequired) 
+        : undefined;
+
+    const dataToUpdate: any = {
+        ...updateData,
+    };
+
+    if (logo) {
+        dataToUpdate.logo = logo;
+    }
+
+    if (qualificationRequired) {
+        dataToUpdate.qualificationRequired = qualificationRequired;
+    }
+
     const updatedExam = await Exam.findByIdAndUpdate(
         id,
-        {
-            ...updateData,
-        },
+        dataToUpdate,
         { new: true, runValidators: true }
     );
 

@@ -7,16 +7,18 @@ import {
     SheetTitle,
     SheetClose,
 } from "@/src/components/ui/sheet";
-import { X, ImageIcon, UploadCloud, Calendar as CalendarIcon } from "lucide-react";
+import { X, ImageIcon, UploadCloud, Calendar as CalendarIcon, FileText, Loader2 } from "lucide-react";
 import { FormField } from "@/src/components/ui/FormField";
 import { Input } from "@/src/components/ui/input";
 import { Textarea } from "@/src/components/ui/textarea";
 import { Select } from "@/src/components/ui/Selector";
-import { useRef, useState } from "react";
+import { useRef, useState, useEffect } from "react";
 import { Button } from "@/src/components/ui/button";
 import { format } from "date-fns";
 import { cn } from "@/lib/utils";
 import DatePickerCalendar from "../../colleges/add/(components)/Admission/(components)/DatePickerCalendar";
+import { useAddExam } from "@/src/servicesHooks/examHooks/useAddExam";
+import { toast } from "sonner";
 
 interface AddExamDrawerProps {
     open: boolean;
@@ -27,17 +29,101 @@ export function AddExamDrawer({ open, onOpenChange }: AddExamDrawerProps) {
     const [examDate, setExamDate] = useState<Date | null>(null);
     const [registrationDate, setRegistrationDate] = useState<Date | null>(null);
     const [resultPublishDate, setResultPublishDate] = useState<Date | null>(null);
+    const [shortName, setShortName] = useState("");
+    const [fullName, setFullName] = useState("");
+    const [qualificationRequired, setQualificationRequired] = useState("");
+    const [collegesAccepting, setCollegesAccepting] = useState("");
+    const [officialWebsite, setOfficialWebsite] = useState("");
+    const [description, setDescription] = useState("");
+    const [logoFile, setLogoFile] = useState<File | null>(null);
+    
     const logoInputRef = useRef<HTMLInputElement | null>(null);
-    const brochureInputRef = useRef<HTMLInputElement | null>(null);
+    
+    const { addExam, isPending, isSuccess } = useAddExam();
 
-    function handleBrochureClick() {
-        brochureInputRef.current?.click();
+    // Reset form when drawer opens
+    useEffect(() => {
+        if (open) {
+            resetForm();
+        }
+    }, [open]);
+
+    // Close drawer on successful submission
+    useEffect(() => {
+        if (isSuccess) {
+            toast.success("Exam added successfully!");
+            onOpenChange(false);
+            resetForm();
+        }
+    }, [isSuccess, onOpenChange]);
+
+    function resetForm() {
+        setShortName("");
+        setFullName("");
+        setRegistrationDate(null);
+        setExamDate(null);
+        setResultPublishDate(null);
+        setQualificationRequired("");
+        setCollegesAccepting("");
+        setOfficialWebsite("");
+        setDescription("");
+        setLogoFile(null);
     }
 
-    function handleBrochureChange(e: React.ChangeEvent<HTMLInputElement>) {
+    function handleLogoClick() {
+        logoInputRef.current?.click();
+    }
+
+    function handleLogoChange(e: React.ChangeEvent<HTMLInputElement>) {
         const file = e.target.files?.[0];
         if (!file) return;
-        console.log("Brochure selected:", file);
+        setLogoFile(file);
+    }
+
+    function handleRemoveLogo() {
+        setLogoFile(null);
+        if (logoInputRef.current) {
+            logoInputRef.current.value = "";
+        }
+    }
+
+    async function handleSubmit() {
+        // Validation
+        if (!shortName || !fullName || !registrationDate || !examDate || !resultPublishDate || 
+            !qualificationRequired || !collegesAccepting || !officialWebsite || !description || !logoFile) {
+            toast.error("Please fill all required fields");
+            return;
+        }
+
+        // Convert qualification to array
+        const qualifications = qualificationRequired.split(',').map(q => q.trim()).filter(Boolean);
+        if (qualifications.length === 0) {
+            toast.error("Please provide at least one qualification");
+            return;
+        }
+
+        // Upload logo first (we'll need to implement this with FormData)
+        const formData = new FormData();
+        formData.append('logo', logoFile);
+        formData.append('shortName', shortName);
+        formData.append('fullName', fullName);
+        formData.append('registrationDate', registrationDate.toISOString());
+        formData.append('examDate', examDate.toISOString());
+        formData.append('resultPublishDate', resultPublishDate.toISOString());
+        formData.append('qualificationRequired', JSON.stringify(qualifications));
+        formData.append('collegesAccepting', collegesAccepting);
+        formData.append('officialWebsite', officialWebsite);
+        formData.append('description', description);
+
+        try {
+            addExam(formData as any, {
+                onError: (error: any) => {
+                    toast.error(error?.response?.data?.message || "Failed to add exam");
+                },
+            });
+        } catch (error) {
+            console.error("Error adding exam:", error);
+        }
     }
 
     return (
@@ -59,12 +145,20 @@ export function AddExamDrawer({ open, onOpenChange }: AddExamDrawerProps) {
                     <div className="flex w-full gap-4">
                         <div className="w-1/2">
                             <FormField label="Exam Short Name" name="examShortName">
-                                <Input placeholder="e.g., JEE Main, NEET, CAT" />
+                                <Input 
+                                    placeholder="e.g., JEE Main, NEET, CAT" 
+                                    value={shortName}
+                                    onChange={(e) => setShortName(e.target.value)}
+                                />
                             </FormField>
                         </div>
                         <div className="w-1/2">
                             <FormField label="Exam Full Name" name="examFullName">
-                                <Input placeholder="e.g., Joint Entrance Examination Main, National Eligibility cum Entrance Test, Common Admission Test" />
+                                <Input 
+                                    placeholder="e.g., Joint Entrance Examination Main" 
+                                    value={fullName}
+                                    onChange={(e) => setFullName(e.target.value)}
+                                />
                             </FormField>
                         </div>
                     </div>
@@ -146,47 +240,83 @@ export function AddExamDrawer({ open, onOpenChange }: AddExamDrawerProps) {
                         </div>
                         <div className="w-1/2">
                             <FormField label="Qualification Required" name="qualificationRequired">
-                                <Input placeholder="e.g. Joint Entrance Examination Main, National Eligibility cum Entrance Test, Common Admission Test" />
+                                <Input 
+                                    placeholder="e.g., 10+2, Graduate, Post-Graduate (comma-separated)" 
+                                    value={qualificationRequired}
+                                    onChange={(e) => setQualificationRequired(e.target.value)}
+                                />
                             </FormField>
                         </div>
                     </div>
                     <div className="flex w-full gap-4">
                         <div className="w-1/2">
                             <FormField label="Colleges accepting this exam" name="countofcolleges">
-                                <Input placeholder="eg:199+" />
+                                <Input 
+                                    type="number"
+                                    placeholder="eg: 199" 
+                                    value={collegesAccepting}
+                                    onChange={(e) => setCollegesAccepting(e.target.value)}
+                                />
                             </FormField>
                         </div>
                         <div className="w-1/2">
                             <FormField label="Official Website" name="website">
-                                <Input placeholder="e.g: https://clarixedu.com" />
+                                <Input 
+                                    placeholder="e.g: https://example.com" 
+                                    value={officialWebsite}
+                                    onChange={(e) => setOfficialWebsite(e.target.value)}
+                                />
                             </FormField>
                         </div>
                     </div>
 
 
                     <FormField label="Description" name="description">
-                        <Textarea placeholder="Description" rows={5} />
+                        <Textarea 
+                            placeholder="Description" 
+                            rows={5} 
+                            value={description}
+                            onChange={(e) => setDescription(e.target.value)}
+                        />
                     </FormField>
 
 
-                    {/* Upload Brochure */}
+                    {/* Upload Logo */}
                     <FormField label="Exam Logo" name="logo">
-                        <div
-                            onClick={handleBrochureClick}
-                            className="rounded-lg border border-dashed border-emerald-300/60 bg-emerald-50/30 py-6 flex flex-col items-center justify-center cursor-pointer hover:bg-emerald-50"
-                        >
-                            <UploadCloud className="w-8 h-8 text-emerald-600 mb-2" />
-                            <p className="text-sm text-gray-700 font-medium">
-                                Upload Exam logo
-                            </p>
-                            <p className="text-xs text-gray-500">JPG, PNG up to 5MB each</p>
-                        </div>
+                        {logoFile ? (
+                            <div className="flex items-center justify-between p-3 rounded-lg border border-emerald-200 bg-emerald-50/50">
+                                <div className="flex items-center gap-2">
+                                    <FileText className="w-5 h-5 text-emerald-600" />
+                                    <span className="text-sm font-medium text-gray-700 truncate">
+                                        {logoFile.name} ({(logoFile.size / (1024 * 1024)).toFixed(2)} MB)
+                                    </span>
+                                </div>
+                                <button
+                                    type="button"
+                                    onClick={handleRemoveLogo}
+                                    className="p-1 hover:bg-red-100 rounded-full transition-colors"
+                                >
+                                    <X className="w-4 h-4 text-red-600" />
+                                </button>
+                            </div>
+                        ) : (
+                            <div
+                                onClick={handleLogoClick}
+                                className="rounded-lg border border-dashed border-emerald-300/60 bg-emerald-50/30 py-6 flex flex-col items-center justify-center cursor-pointer hover:bg-emerald-50"
+                            >
+                                <UploadCloud className="w-8 h-8 text-emerald-600 mb-2" />
+                                <p className="text-sm text-gray-700 font-medium">
+                                    Upload Exam logo
+                                </p>
+                                <p className="text-xs text-gray-500">JPG, PNG up to 5MB</p>
+                            </div>
+                        )}
                         <input
-                            ref={brochureInputRef}
+                            ref={logoInputRef}
                             type="file"
-                            accept=".pdf,.doc,.docx,image/*"
+                            accept="image/*"
                             className="hidden"
-                            onChange={handleBrochureChange}
+                            onChange={handleLogoChange}
                         />
                     </FormField>
 
@@ -194,11 +324,26 @@ export function AddExamDrawer({ open, onOpenChange }: AddExamDrawerProps) {
 
                 {/* Action Buttons */}
                 <div className="p-3 border-t border-gray-50 flex items-center gap-3 bg-white mt-auto justify-end">
-                    <Button className="bg-emerald-500 hover:bg-emerald-600 text-white rounded-xl h-11">
-                        Save
+                    <Button 
+                        onClick={handleSubmit}
+                        disabled={isPending}
+                        className="bg-emerald-500 hover:bg-emerald-600 text-white rounded-xl h-11 disabled:opacity-50"
+                    >
+                        {isPending ? (
+                            <>
+                                <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                                Saving...
+                            </>
+                        ) : (
+                            "Save"
+                        )}
                     </Button>
-                    <Button variant="outline" className="border-gray-200 text-gray-700 hover:bg-gray-50 rounded-xl h-11">
-                        Save as Draft
+                    <Button 
+                        variant="outline" 
+                        onClick={() => onOpenChange(false)}
+                        className="border-gray-200 text-gray-700 hover:bg-gray-50 rounded-xl h-11"
+                    >
+                        Cancel
                     </Button>
                 </div>
             </SheetContent>

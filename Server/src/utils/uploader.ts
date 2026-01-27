@@ -145,6 +145,20 @@ export const examDocumentsUploader = createUploader(
 );
 
 
+export const examLogoUploader = createUploader(
+    "exams",
+    ["image/jpeg", "image/jpg", "image/png", "image/webp"],
+    5 * 1024 * 1024 // 5MB
+);
+
+
+export const examFilesUploader = createUploader(
+    "exams",
+    ["image/jpeg", "image/jpg", "image/png", "image/webp", "application/pdf"],
+    10 * 1024 * 1024 // 10MB max
+);
+
+
 export const scholarshipDocumentsUploader = createUploader(
     "scholarships",
     ["application/pdf"],

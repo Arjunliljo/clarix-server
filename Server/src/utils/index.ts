@@ -13,6 +13,8 @@ export {
     courseDocumentsUploader,
     courseImagesUploader,
     examDocumentsUploader,
+    examLogoUploader,
+    examFilesUploader,
     scholarshipDocumentsUploader,
     galleryImagesUploader,
     generalUploader
