@@ -1,16 +1,16 @@
 import { Input } from "@/src/components/ui/input";
 import { FormField } from "@/src/components/ui/FormField";
 import {  ChevronRight, Plus, X } from "lucide-react";
-import PlacementTrendRow from "./components/PlacementTrendRow";
 import { useState } from "react";
 import { ViewRecruitersDrawer } from "./modals/ViewRecruitersDrawer";
 import { AddRecruiterModal } from "./modals/AddRecruiterModal";
 import { SearchableSelect } from "@/src/components/ui/SearchableSelect";
 
-const placementTrends = [
-    { year: "YYYY", percentage: 66, package: "₹00.LPA" },
-    { year: "YYYY", percentage: 66, package: "₹00.LPA" },
-];
+interface PlacementTrend {
+    year: string;
+    avgSalary: string;
+    placementPercentage: string;
+}
 
 const packageStats = [
     { id: "avgPackage", name: "avgPackage", label: "Average Package (LPA)", placeholder: "e.g.45" },
@@ -44,6 +44,14 @@ export default function Placement({ formData, onUpdate }: PlacementProps) {
     const [isAddModalOpen, setIsAddModalOpen] = useState(false);
     const [selectedRecruiterId, setSelectedRecruiterId] = useState("");
     const [selectedRecruiters, setSelectedRecruiters] = useState<typeof AVAILABLE_RECRUITERS>([]);
+    
+    // Placement trends state
+    const [placementTrends, setPlacementTrends] = useState<PlacementTrend[]>([]);
+    const [currentTrend, setCurrentTrend] = useState<PlacementTrend>({
+        year: "",
+        avgSalary: "",
+        placementPercentage: "",
+    });
 
     const handleStatChange = (fieldId: string, value: string) => {
         const fieldMap: any = {
@@ -52,6 +60,21 @@ export default function Placement({ formData, onUpdate }: PlacementProps) {
             placementPercent: "placementPercentage",
         };
         onUpdate(fieldMap[fieldId] || fieldId, value);
+    };
+
+    const handleAddPlacementTrend = () => {
+        if (currentTrend.year && currentTrend.avgSalary && currentTrend.placementPercentage) {
+            const updated = [...placementTrends, currentTrend];
+            setPlacementTrends(updated);
+            setCurrentTrend({ year: "", avgSalary: "", placementPercentage: "" });
+            onUpdate('placementTrends', updated);
+        }
+    };
+
+    const handleRemovePlacementTrend = (index: number) => {
+        const updated = placementTrends.filter((_, i) => i !== index);
+        setPlacementTrends(updated);
+        onUpdate('placementTrends', updated);
     };
 
     // Available recruiters (excluding already selected ones)
@@ -81,41 +104,115 @@ export default function Placement({ formData, onUpdate }: PlacementProps) {
     };
     return (
         <div className="space-y-8 w-full">
-            {/* Year Placement Trends */}
-            <div className="space-y-4">
-                <h3 className="text-sm font-bold text-gray-800 uppercase tracking-tight">Year Placement Trends</h3>
+            {/* Year Placement Trends - Historical Data */}
+            <div className="space-y-4 p-5 bg-blue-50/50 border border-blue-200 rounded-xl">
+                <div className="flex items-center gap-2">
+                    <h3 className="text-sm font-bold text-gray-800 uppercase tracking-tight">Year Placement Trends</h3>
+                    <span className="text-xs text-gray-500 font-medium">(Historical yearly data)</span>
+                </div>
+                
+                {/* Input Fields */}
                 <div className="space-y-3">
-                    {placementTrends.map((trend, index) => (
-                        <PlacementTrendRow
-                            key={index}
-                            year={trend.year}
-                            percentage={trend.percentage}
-                            package={trend.package}
-                        />
-                    ))}
+                    <div className="flex gap-3 items-end">
+                        <FormField label="Year" name="year" className="flex-1">
+                            <Input
+                                type="text"
+                                placeholder="e.g., 2024"
+                                value={currentTrend.year}
+                                onChange={(e) => setCurrentTrend({ ...currentTrend, year: e.target.value })}
+                            />
+                        </FormField>
+                        <FormField label="Average Salary (LPA)" name="avgSalary" className="flex-1">
+                            <Input
+                                type="number"
+                                placeholder="e.g., 8.5"
+                                value={currentTrend.avgSalary}
+                                onChange={(e) => setCurrentTrend({ ...currentTrend, avgSalary: e.target.value })}
+                            />
+                        </FormField>
+                        <FormField label="Placement %" name="placementPercentage" className="flex-1">
+                            <Input
+                                type="number"
+                                placeholder="e.g., 85"
+                                value={currentTrend.placementPercentage}
+                                onChange={(e) => setCurrentTrend({ ...currentTrend, placementPercentage: e.target.value })}
+                            />
+                        </FormField>
+                        <button
+                            type="button"
+                            onClick={handleAddPlacementTrend}
+                            disabled={!currentTrend.year || !currentTrend.avgSalary || !currentTrend.placementPercentage}
+                            className="px-4 h-10 bg-emerald-600 hover:bg-emerald-700 disabled:bg-gray-300 disabled:cursor-not-allowed text-white rounded-lg flex items-center gap-2 transition-colors"
+                        >
+                            <Plus className="w-4 h-4" />
+                            Add
+                        </button>
+                    </div>
                 </div>
 
+                {/* Display Added Trends */}
+                {placementTrends.length > 0 && (
+                    <div className="space-y-2">
+                        <h4 className="text-xs font-medium text-gray-600 uppercase tracking-wide">Added Yearly Trends</h4>
+                        <div className="space-y-2">
+                            {placementTrends.map((trend, index) => (
+                                <div
+                                    key={index}
+                                    className="flex items-center justify-between p-3 bg-white border border-blue-200 rounded-lg"
+                                >
+                                    <div className="flex items-center gap-6">
+                                        <div>
+                                            <span className="text-xs text-gray-500 font-medium">Year</span>
+                                            <p className="text-sm font-semibold text-gray-900">{trend.year}</p>
+                                        </div>
+                                        <div>
+                                            <span className="text-xs text-gray-500 font-medium">Avg Salary</span>
+                                            <p className="text-sm font-semibold text-emerald-700">₹{trend.avgSalary} LPA</p>
+                                        </div>
+                                        <div>
+                                            <span className="text-xs text-gray-500 font-medium">Placement %</span>
+                                            <p className="text-sm font-semibold text-gray-900">{trend.placementPercentage}%</p>
+                                        </div>
+                                    </div>
+                                    <button
+                                        type="button"
+                                        onClick={() => handleRemovePlacementTrend(index)}
+                                        className="p-1 hover:bg-red-100 rounded-full transition-colors"
+                                    >
+                                        <X className="w-4 h-4 text-red-600" />
+                                    </button>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+                )}
             </div>
 
-            {/* Package Statistics */}
-            <div className="grid grid-cols-3 gap-4">
-                {packageStats.map((stat) => (
-                    <FormField
-                        key={stat.id}
-                        label={stat.label}
-                        name={stat.id}
-                        className="w-full"
-                    >
-                        <Input
-                            id={stat.id}
-                            name={stat.name}
-                            type="number"
-                            placeholder={stat.placeholder}
-                            value={formData[stat.id === "avgPackage" ? "averageSalary" : stat.id === "highestPackage" ? "highestSalary" : "placementPercentage"]}
-                            onChange={(e) => handleStatChange(stat.id, e.target.value)}
-                        />
-                    </FormField>
-                ))}
+            {/* Overall Package Statistics */}
+            <div className="space-y-4 p-5 bg-amber-50/50 border border-amber-200 rounded-xl">
+                <div className="flex items-center gap-2">
+                    <h3 className="text-sm font-bold text-gray-800 uppercase tracking-tight">Overall Package Statistics</h3>
+                    <span className="text-xs text-gray-500 font-medium">(Current overall stats)</span>
+                </div>
+                <div className="grid grid-cols-3 gap-4">
+                    {packageStats.map((stat) => (
+                        <FormField
+                            key={stat.id}
+                            label={stat.label}
+                            name={stat.id}
+                            className="w-full"
+                        >
+                            <Input
+                                id={stat.id}
+                                name={stat.name}
+                                type="number"
+                                placeholder={stat.placeholder}
+                                value={formData[stat.id === "avgPackage" ? "averageSalary" : stat.id === "highestPackage" ? "highestSalary" : "placementPercentage"]}
+                                onChange={(e) => handleStatChange(stat.id, e.target.value)}
+                            />
+                        </FormField>
+                    ))}
+                </div>
             </div>
 
             {/* Select Recruiters */}
