@@ -61,16 +61,30 @@ export const createCollegeValidation: ValidationChain[] = [
         .withMessage('Accreditation must be between 2 and 100 characters')
         .escape(),
 
+    // Logo and Brochure are handled by multer middleware
+    // The validation will occur in the controller after file upload
     body('logo')
         .optional()
-        .trim()
-        .isURL({ protocols: ['http', 'https'] })
+        .custom((value) => {
+            // Skip validation if it's a file upload (multer will handle it)
+            // Only validate if it's a URL string (for updates)
+            if (typeof value === 'string' && value.length > 0) {
+                return value.startsWith('http://') || value.startsWith('https://');
+            }
+            return true;
+        })
         .withMessage('Invalid logo URL format'),
 
     body('brochure')
         .optional()
-        .trim()
-        .isURL({ protocols: ['http', 'https'] })
+        .custom((value) => {
+            // Skip validation if it's a file upload (multer will handle it)
+            // Only validate if it's a URL string (for updates)
+            if (typeof value === 'string' && value.length > 0) {
+                return value.startsWith('http://') || value.startsWith('https://');
+            }
+            return true;
+        })
         .withMessage('Invalid brochure URL format'),
 
     // Description & Details
@@ -104,9 +118,9 @@ export const createCollegeValidation: ValidationChain[] = [
     // Placement Information
     body('averageSalary')
         .optional()
-        .isInt({ min: 0 })
+        .isFloat({ min: 0 })
         .withMessage('Average salary must be a positive number')
-        .toInt(),
+        .toFloat(),
 
     body('placementPercentage')
         .optional()
@@ -116,43 +130,64 @@ export const createCollegeValidation: ValidationChain[] = [
 
     body('highestSalary')
         .optional()
-        .isInt({ min: 0 })
+        .isFloat({ min: 0 })
         .withMessage('Highest salary must be a positive number')
-        .toInt(),
+        .toFloat(),
 
     // Recruiters - accept both array and JSON string (for multipart/form-data)
     body('recruiters')
         .optional()
         .custom((value) => {
-            if (Array.isArray(value)) return true;
+            // Parse if string
+            let parsed = value;
             if (typeof value === 'string') {
                 try {
-                    const parsed = JSON.parse(value);
-                    return Array.isArray(parsed);
+                    parsed = JSON.parse(value);
                 } catch {
                     return false;
                 }
             }
-            return false;
+            
+            // Check if array
+            if (!Array.isArray(parsed)) return false;
+            
+            // Allow empty array
+            if (parsed.length === 0) return true;
+            
+            // Validate each element is a string or number
+            return parsed.every((item: any) => {
+                return typeof item === 'string' || typeof item === 'number';
+            });
         })
-        .withMessage('Recruiters must be an array or valid JSON array string'),
+        .withMessage('Recruiters must be an array of strings or numbers'),
 
     // Courses - accept both array and JSON string
     body('courses')
         .optional()
         .custom((value) => {
-            if (Array.isArray(value)) return true;
+            // Parse if string
+            let parsed = value;
             if (typeof value === 'string') {
                 try {
-                    const parsed = JSON.parse(value);
-                    return Array.isArray(parsed);
+                    parsed = JSON.parse(value);
                 } catch {
                     return false;
                 }
             }
-            return false;
+            
+            // Check if array
+            if (!Array.isArray(parsed)) return false;
+            
+            // Allow empty array
+            if (parsed.length === 0) return true;
+            
+            // Validate each element is a valid MongoDB ObjectId (24 hex characters)
+            return parsed.every((id: any) => {
+                if (typeof id !== 'string') return false;
+                return /^[a-f\d]{24}$/i.test(id);
+            });
         })
-        .withMessage('Courses must be an array or valid JSON array string'),
+        .withMessage('Courses must be an array of valid MongoDB ObjectIds'),
 
     // Admission Dates
     body('applicationOpeningDate')
@@ -243,61 +278,72 @@ export const createCollegeValidation: ValidationChain[] = [
     body('scholarships')
         .optional()
         .custom((value) => {
-            if (Array.isArray(value)) return true;
+            // Parse if string
+            let parsed = value;
             if (typeof value === 'string') {
                 try {
-                    const parsed = JSON.parse(value);
-                    return Array.isArray(parsed);
+                    parsed = JSON.parse(value);
                 } catch {
                     return false;
                 }
             }
-            return false;
+            
+            // Check if array
+            if (!Array.isArray(parsed)) return false;
+            
+            // Allow empty array
+            if (parsed.length === 0) return true;
+            
+            // Validate each element is a valid MongoDB ObjectId (24 hex characters)
+            return parsed.every((id: any) => {
+                if (typeof id !== 'string') return false;
+                return /^[a-f\d]{24}$/i.test(id);
+            });
         })
-        .withMessage('Scholarships must be an array or valid JSON array string'),
+        .withMessage('Scholarships must be an array of valid MongoDB ObjectIds'),
 
-    // Facilities & Campus Life - accept both array and JSON string
-    body('facilities')
-        .optional()
-        .custom((value) => {
-            if (Array.isArray(value)) return true;
-            if (typeof value === 'string') {
-                try {
-                    const parsed = JSON.parse(value);
-                    return Array.isArray(parsed);
-                } catch {
-                    return false;
-                }
-            }
-            return false;
-        })
-        .withMessage('Facilities must be an array or valid JSON array string'),
+    // // Facilities & Campus Life - accept both array and JSON string
+    // body('facilities')
+    //     .optional()
+    //     .custom((value) => {
+    //         if (Array.isArray(value)) return true;
+    //         if (typeof value === 'string') {
+    //             try {
+    //                 const parsed = JSON.parse(value);
+    //                 return Array.isArray(parsed);
+    //             } catch {
+    //                 return false;
+    //             }
+    //         }
+    //         return false;
+    //     })
+    //     .withMessage('Facilities must be an array or valid JSON array string'),
 
-    body('clubsandsocieties')
-        .optional()
-        .custom((value) => {
-            if (Array.isArray(value)) return true;
-            if (typeof value === 'string') {
-                try {
-                    const parsed = JSON.parse(value);
-                    return Array.isArray(parsed);
-                } catch {
-                    return false;
-                }
-            }
-            return false;
-        })
-        .withMessage('Clubs and societies must be an array or valid JSON array string'),
+    // body('clubsandsocieties')
+    //     .optional()
+    //     .custom((value) => {
+    //         if (Array.isArray(value)) return true;
+    //         if (typeof value === 'string') {
+    //             try {
+    //                 const parsed = JSON.parse(value);
+    //                 return Array.isArray(parsed);
+    //             } catch {
+    //                 return false;
+    //             }
+    //         }
+    //         return false;
+    //     })
+    //     .withMessage('Clubs and societies must be an array or valid JSON array string'),
 
-    body('campusLifeDescription')
-        .optional()
-        .trim()
-        .isLength({ max: 2000 })
-        .withMessage('Campus life description must not exceed 2000 characters')
-        .escape(),
+    // body('campusLifeDescription')
+    //     .optional()
+    //     .trim()
+    //     .isLength({ max: 2000 })
+    //     .withMessage('Campus life description must not exceed 2000 characters')
+    //     .escape(),
 
-    // Images - handled by multer, will be populated in controller
-    // No validation needed here as multer handles file uploads
+    // // Images - handled by multer, will be populated in controller
+    // // No validation needed here as multer handles file uploads
 
     // FAQs - Accept JSON strings for multipart/form-data
     body('admissionFaqs')

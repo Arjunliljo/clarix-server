@@ -36,15 +36,22 @@ export default function Fee({ formData, onUpdate }: FeeProps) {
     const { data: scholarshipsData, isLoading: isLoadingScholarships } = useScholarships();
     const availableScholarships = scholarshipsData?.data?.scholarships || [];
 
+    const fieldMap: any = {
+        hostelFees: "hostelFee",
+        messCharges: "messFee",
+        libraryFees: "libraryFee",
+        laboratoryFees: "laboratoryFee",
+        sportsFees: "sportsFee",
+    };
+
     const handleFeeChange = (field: string, value: string) => {
-        const fieldMap: any = {
-            hostelFees: "hostelFee",
-            messCharges: "messFee",
-            libraryFees: "libraryFee",
-            laboratoryFees: "laboratoryFee",
-            sportsFees: "sportsFee",
-        };
         onUpdate(fieldMap[field] || field, value);
+    };
+
+    // Helper function to get the correct value from formData
+    const getFeeValue = (fieldId: string) => {
+        const mappedField = fieldMap[fieldId] || fieldId;
+        return formData[mappedField] || "";
     };
 
     const [drawerState, setDrawerState] = useState<{
@@ -71,7 +78,8 @@ export default function Fee({ formData, onUpdate }: FeeProps) {
                 const updated = [...selectedScholarships, scholarship];
                 setSelectedScholarships(updated);
                 setSelectedScholarshipId("");
-                onUpdate('scholarships', updated);
+                // Send only scholarship IDs to parent
+                onUpdate('scholarships', updated.map(s => s._id));
             }
         }
     };
@@ -79,7 +87,8 @@ export default function Fee({ formData, onUpdate }: FeeProps) {
     const handleRemoveScholarship = (scholarshipId: string) => {
         const updated = selectedScholarships.filter(s => s._id !== scholarshipId);
         setSelectedScholarships(updated);
-        onUpdate('scholarships', updated);
+        // Send only scholarship IDs to parent
+        onUpdate('scholarships', updated.map(s => s._id));
     };
 
     return (
@@ -143,7 +152,7 @@ export default function Fee({ formData, onUpdate }: FeeProps) {
                                 id={field.id}
                                 name={field.name}
                                 placeholder={field.placeholder}
-                                value={formData[field.id as keyof typeof formData] || ""}
+                                value={getFeeValue(field.id)}
                                 onChange={(e: any) => handleFeeChange(field.id, e.target.value)}
                             />
                         ))}

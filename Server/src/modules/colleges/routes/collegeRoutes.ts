@@ -15,10 +15,10 @@ const router = Router();
 const collegeUploadMiddleware = collegeFilesUploader.fields([
     { name: 'logo', maxCount: 1 },
     { name: 'brochure', maxCount: 1 },
-    { name: 'campusImages', maxCount: 10 },
-    { name: 'hostelImages', maxCount: 10 },
-    { name: 'labsImages', maxCount: 10 },
-    { name: 'eventsImages', maxCount: 10 }
+    // { name: 'campusImages', maxCount: 10 },
+    // { name: 'hostelImages', maxCount: 10 },
+    // { name: 'labsImages', maxCount: 10 },
+    // { name: 'eventsImages', maxCount: 10 }
 ]);
 
 router.route('/')

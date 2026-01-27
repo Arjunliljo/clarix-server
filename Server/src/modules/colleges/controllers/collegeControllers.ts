@@ -120,17 +120,18 @@ const createCollege = asyncHandler(async (req: Request, res: Response) => {
     // Extract file URLs from uploaded files
     const logo = files?.logo?.[0]?.location;
     const brochure = files?.brochure?.[0]?.location;
-    const campusImages = files?.campusImages?.map(file => file.location) || [];
-    const hostelImages = files?.hostelImages?.map(file => file.location) || [];
-    const labsImages = files?.labsImages?.map(file => file.location) || [];
-    const eventsImages = files?.eventsImages?.map(file => file.location) || [];
+    // const campusImages = files?.campusImages?.map(file => file.location) || [];
+    // const hostelImages = files?.hostelImages?.map(file => file.location) || [];
+    // const labsImages = files?.labsImages?.map(file => file.location) || [];
+    // const eventsImages = files?.eventsImages?.map(file => file.location) || [];
 
     // Parse JSON string fields
+    const placementTrends = parseJSON(collegeData.placementTrends);
     const recruiters = parseJSON(collegeData.recruiters);
     const courses = parseJSON(collegeData.courses);
     const scholarships = parseJSON(collegeData.scholarships);
-    const facilities = parseJSON(collegeData.facilities);
-    const clubsandsocieties = parseJSON(collegeData.clubsandsocieties);
+    // const facilities = parseJSON(collegeData.facilities);
+    // const clubsandsocieties = parseJSON(collegeData.clubsandsocieties);
     const admissionFaqs = parseJSON(collegeData.admissionFaqs);
     const courseFaqs = parseJSON(collegeData.courseFaqs);
     const feesPaymentFaqs = parseJSON(collegeData.feesPaymentFaqs);
@@ -144,17 +145,18 @@ const createCollege = asyncHandler(async (req: Request, res: Response) => {
         // File URLs
         logo,
         brochure,
-        // Gallery images (individual arrays)
-        campusImages,
-        hostelImages,
-        labsImages,
-        eventsImages,
+        // // Gallery images (individual arrays)
+        // campusImages,
+        // hostelImages,
+        // labsImages,
+        // eventsImages,
         // Parsed arrays
+        placementTrends,
         recruiters,
         courses,
         scholarships,
-        facilities,
-        clubsandsocieties,
+        // facilities,
+        // clubsandsocieties,
         // FAQs
         admissionFaqs,
         courseFaqs,

@@ -81,7 +81,8 @@ export default function Placement({ formData, onUpdate }: PlacementProps) {
                 const updated = [...selectedRecruiters, recruiter];
                 setSelectedRecruiters(updated);
                 setSelectedRecruiterId("");
-                onUpdate('recruiters', updated);
+                // Send only recruiter IDs to parent
+                onUpdate('recruiters', updated.map(r => r._id));
             }
         }
     };
@@ -89,7 +90,8 @@ export default function Placement({ formData, onUpdate }: PlacementProps) {
     const handleRemoveRecruiter = (recruiterId: string) => {
         const updated = selectedRecruiters.filter(r => r._id !== recruiterId);
         setSelectedRecruiters(updated);
-        onUpdate('recruiters', updated);
+        // Send only recruiter IDs to parent
+        onUpdate('recruiters', updated.map(r => r._id));
     };
     return (
         <div className="space-y-8 w-full">

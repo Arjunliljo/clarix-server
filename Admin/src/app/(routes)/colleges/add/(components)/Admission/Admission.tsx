@@ -17,9 +17,10 @@ const timelineFields = [
 ];
 
 const admissionModes = [
-    { value: "merit", label: "Merit Based", description: "Admission based on academic performance" },
-    { value: "entrance", label: "Entrance Based", description: "Admission through entrance exams" },
-    { value: "management", label: "Management Quota", description: "Admission based Management" },
+    { value: "Merit List", label: "Merit List", description: "Admission based on academic performance" },
+    { value: "Entrance Exam", label: "Entrance Exam", description: "Admission through entrance exams" },
+    { value: "Management Quota", label: "Management Quota", description: "Admission based Management" },
+    { value: "Other", label: "Other", description: "Other admission methods" },
 ];
 
 interface AdmissionProps {
@@ -28,8 +29,8 @@ interface AdmissionProps {
 }
 
 export default function Admission({ formData, onUpdate }: AdmissionProps) {
-    const handleTimelineChange = (field: string, value: string) => {
-        // Map UI field names to API field names if necessary
+    const handleTimelineChange = (field: string, value: any) => {
+        // Map UI field names to API field names
         const fieldMap: any = {
             applicationOpens: "applicationOpeningDate",
             applicationDeadline: "applicationClosingDate",
@@ -38,7 +39,30 @@ export default function Admission({ formData, onUpdate }: AdmissionProps) {
             counsellingRounds: "counsellingStartsFrom",
             academicSessionStarts: "accademicSectionStartsFrom",
         };
-        onUpdate(fieldMap[field] || field, value);
+        
+        const mappedField = fieldMap[field] || field;
+        
+        // Convert Date object to ISO string for backend
+        if (value instanceof Date) {
+            onUpdate(mappedField, value.toISOString());
+        } else {
+            onUpdate(mappedField, value);
+        }
+    };
+
+    // Helper function to get value from formData using the mapped field name
+    const getValue = (fieldId: string) => {
+        const fieldMap: any = {
+            applicationOpens: "applicationOpeningDate",
+            applicationDeadline: "applicationClosingDate",
+            entranceExam: "entranceExamDate",
+            meritListAnnouncement: "meritListAnnouncementDate",
+            counsellingRounds: "counsellingStartsFrom",
+            academicSessionStarts: "accademicSectionStartsFrom",
+        };
+        
+        const mappedField = fieldMap[fieldId] || fieldId;
+        return formData[mappedField] || "";
     };
 
     return (
@@ -54,7 +78,7 @@ export default function Admission({ formData, onUpdate }: AdmissionProps) {
                                 id={field.id}
                                 name={field.name}
                                 placeholder={field.placeholder}
-                                value={formData[field.id as keyof typeof formData] || ""}
+                                value={getValue(field.id)}
                                 onChange={(e: any) => handleTimelineChange(field.id, e.target.value)}
                             />
                         ))}
@@ -73,8 +97,8 @@ export default function Admission({ formData, onUpdate }: AdmissionProps) {
                             label={mode.label}
                             description={mode.description}
                             name="admissionMode"
-                            checked={formData.admissionMode === mode.label}
-                            onChange={() => onUpdate("admissionMode", mode.label)}
+                            checked={formData.admissionMode === mode.value}
+                            onChange={() => onUpdate("admissionMode", mode.value)}
                         />
                     ))}
                 </div>

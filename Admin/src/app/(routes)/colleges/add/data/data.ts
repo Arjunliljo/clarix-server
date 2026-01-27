@@ -3,12 +3,12 @@ import { BadgeCheck, BookOpen, Briefcase, Building2, FileText, GraduationCap, He
 export const tabs = [
     "Basic Information",
     "Overview",
-    "Courses & Programs",
+    "Courses",
     "Admissions & Exams",
     "Fees & Scholarships",
     "Placements",
-    "Campus Life",
-    "Gallery",
+    // "Campus Life",
+    // "Gallery",
     "FAQs",
 ];
 
@@ -20,7 +20,7 @@ export const sidebarItems = [
     { label: "Admissions & Exams", icon: GraduationCap },
     { label: "Fees & Scholarships", icon: BadgeCheck },
     { label: "Placements", icon: Briefcase },
-    { label: "Campus Life", icon: Building2 },
-    { label: "Gallery", icon: Images },
+    // { label: "Campus Life", icon: Building2 },
+    // { label: "Gallery", icon: Images },
     { label: "FAQs", icon: HelpCircle },
 ];

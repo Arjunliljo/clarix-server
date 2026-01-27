@@ -5,6 +5,12 @@ export interface FAQItem {
     answer: string;
 }
 
+export interface PlacementTrend {
+    year: string;
+    avgSalary: string;
+    placementPercentage: string;
+}
+
 export interface College {
     name?: string;
     state?: string;
@@ -21,7 +27,8 @@ export interface College {
     averageSalary?: number;
     placementPercentage?: number;
     highestSalary?: number;
-    recruiters?: Types.ObjectId[];
+    placementTrends?: PlacementTrend[];
+    recruiters?: string[];
     courses?: Types.ObjectId[];
     applicationOpeningDate?: Date;
     applicationClosingDate?: Date;
@@ -36,14 +43,14 @@ export interface College {
     libraryFee?: string;
     laboratoryFee?: string;
     sportsFee?: string
-    facilities?: string[];
-    clubsandsocieties?: string[];
-    campusLifeDescription?: string;
+    // facilities?: string[];
+    // clubsandsocieties?: string[];
+    // campusLifeDescription?: string;
     scholarships: Types.ObjectId[];
-    campusImages: string[];
-    hostelImages: string[];
-    labsImages: string[];
-    eventsImages: string[];
+    // campusImages: string[];
+    // hostelImages: string[];
+    // labsImages: string[];
+    // eventsImages: string[];
     admissionFaqs?: FAQItem[];
     courseFaqs?: FAQItem[];
     feesPaymentFaqs?: FAQItem[];
@@ -56,6 +63,15 @@ const faqItemSchema = new Schema<FAQItem>(
     {
         question: { type: String, required: true, trim: true },
         answer: { type: String, required: true, trim: true },
+    },
+    { _id: false },
+);
+
+const placementTrendSchema = new Schema<PlacementTrend>(
+    {
+        year: { type: String, required: true, trim: true },
+        avgSalary: { type: String, required: true, trim: true },
+        placementPercentage: { type: String, required: true, trim: true },
     },
     { _id: false },
 );
@@ -87,7 +103,8 @@ const collegeSchema = new Schema<College>(
         averageSalary: { type: Number, required: true, min: 0 },
         placementPercentage: { type: Number, required: true, min: 0, max: 100 },
         highestSalary: { type: Number, required: true, min: 0 },
-        recruiters: { type: [Schema.Types.ObjectId], ref: 'Recruiter', required: true },
+        placementTrends: { type: [placementTrendSchema], default: [] },
+        recruiters: { type: [String], required: true },
 
 
         //courses
@@ -113,16 +130,16 @@ const collegeSchema = new Schema<College>(
         //scholarship
         scholarships: { type: [Schema.Types.ObjectId], ref: 'Scholarship' },
 
-        //campus Life
-        facilities: { type: [String], enum: ['Library', 'Laboratory', 'Sports', 'Other'] },
-        clubsandsocieties: { type: [String] },
-        campusLifeDescription: { type: String },
+        // //campus Life
+        // facilities: { type: [String], enum: ['Library', 'Laboratory', 'Sports', 'Other'] },
+        // clubsandsocieties: { type: [String] },
+        // campusLifeDescription: { type: String },
 
-        // gallery
-        campusImages: { type: [String] },
-        hostelImages: { type: [String] },
-        labsImages: { type: [String] },
-        eventsImages: { type: [String] },
+        // // gallery
+        // campusImages: { type: [String] },
+        // hostelImages: { type: [String] },
+        // labsImages: { type: [String] },
+        // eventsImages: { type: [String] },
 
         // FAQs
         admissionFaqs: { type: [faqItemSchema], default: [] },

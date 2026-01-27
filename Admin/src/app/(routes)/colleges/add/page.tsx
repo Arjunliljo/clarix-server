@@ -11,8 +11,8 @@ import Course from "./(components)/Course/Course";
 import Admission from "./(components)/Admission/Admission";
 import Fee from "./(components)/Fee/Fee";
 import Placement from "./(components)/placement/Placement";
-import CampusLife from "./(components)/CampusLife/CampusLife";
-import Gallery from "./(components)/Gallery/Gallery";
+// import CampusLife from "./(components)/CampusLife/CampusLife";
+// import Gallery from "./(components)/Gallery/Gallery";
 import FAQ from "./(components)/FAQ/Faq";
 import FormActionFooter from "./(components)/common/FormActionFooter";
 import { tabs } from "./data/data";
@@ -40,6 +40,7 @@ export default function AddCollegePage() {
     averageSalary: "",
     placementPercentage: "",
     highestSalary: "",
+    placementTrends: [],
     recruiters: [],
     courses: [],
     applicationOpeningDate: "",
@@ -56,13 +57,13 @@ export default function AddCollegePage() {
     laboratoryFee: "",
     sportsFee: "",
     scholarships: [],
-    facilities: [],
-    clubsandsocieties: [],
-    campusLifeDescription: "",
-    campusImages: [],
-    hostelImages: [],
-    labsImages: [],
-    eventsImages: [],
+    // facilities: [],
+    // clubsandsocieties: [],
+    // campusLifeDescription: "",
+    // campusImages: [],
+    // hostelImages: [],
+    // labsImages: [],
+    // eventsImages: [],
     admissionFaqs: [],
     courseFaqs: [],
     feesPaymentFaqs: [],
@@ -100,26 +101,57 @@ export default function AddCollegePage() {
       formDataToSend.append('averageSalary', formData.averageSalary);
       formDataToSend.append('placementPercentage', formData.placementPercentage);
       formDataToSend.append('highestSalary', formData.highestSalary);
-      formDataToSend.append('applicationOpeningDate', formData.applicationOpeningDate);
-      formDataToSend.append('applicationClosingDate', formData.applicationClosingDate);
-      formDataToSend.append('entranceExam', formData.entranceExam);
-      formDataToSend.append('entranceExamDate', formData.entranceExamDate);
-      formDataToSend.append('meritListAnnouncementDate', formData.meritListAnnouncementDate);
-      formDataToSend.append('counsellingStartsFrom', formData.counsellingStartsFrom);
-      formDataToSend.append('accademicSectionStartsFrom', formData.accademicSectionStartsFrom);
+      
+      // Only append dates if they have values
+      if (formData.applicationOpeningDate) {
+        formDataToSend.append('applicationOpeningDate', formData.applicationOpeningDate);
+      }
+      if (formData.applicationClosingDate) {
+        formDataToSend.append('applicationClosingDate', formData.applicationClosingDate);
+      }
+      if (formData.entranceExam) {
+        formDataToSend.append('entranceExam', formData.entranceExam);
+      }
+      if (formData.entranceExamDate) {
+        formDataToSend.append('entranceExamDate', formData.entranceExamDate);
+      }
+      if (formData.meritListAnnouncementDate) {
+        formDataToSend.append('meritListAnnouncementDate', formData.meritListAnnouncementDate);
+      }
+      if (formData.counsellingStartsFrom) {
+        formDataToSend.append('counsellingStartsFrom', formData.counsellingStartsFrom);
+      }
+      if (formData.accademicSectionStartsFrom) {
+        formDataToSend.append('accademicSectionStartsFrom', formData.accademicSectionStartsFrom);
+      }
+      
       formDataToSend.append('admissionMode', formData.admissionMode);
       formDataToSend.append('hostelFee', formData.hostelFee);
       formDataToSend.append('messFee', formData.messFee);
       formDataToSend.append('libraryFee', formData.libraryFee);
       formDataToSend.append('laboratoryFee', formData.laboratoryFee);
       formDataToSend.append('sportsFee', formData.sportsFee);
-      formDataToSend.append('campusLifeDescription', formData.campusLifeDescription);
+      // formDataToSend.append('campusLifeDescription', formData.campusLifeDescription);
 
-      formDataToSend.append('recruiters', JSON.stringify(formData.recruiters));
-      formDataToSend.append('courses', JSON.stringify(formData.courses));
-      formDataToSend.append('scholarships', JSON.stringify(formData.scholarships));
-      formDataToSend.append('facilities', JSON.stringify(formData.facilities));
-      formDataToSend.append('clubsandsocieties', JSON.stringify(formData.clubsandsocieties));
+      // Ensure we send only IDs for related entities
+      const processArrayField = (field: any[]) => {
+        if (!Array.isArray(field)) return [];
+        return field.map((item: any) => {
+          // If item is an object with _id, extract the ID
+          if (typeof item === 'object' && item !== null && item._id) {
+            return item._id;
+          }
+          // If item is already a string or number, return as is
+          return item;
+        });
+      };
+
+      formDataToSend.append('placementTrends', JSON.stringify(formData.placementTrends));
+      formDataToSend.append('recruiters', JSON.stringify(processArrayField(formData.recruiters)));
+      formDataToSend.append('courses', JSON.stringify(processArrayField(formData.courses)));
+      formDataToSend.append('scholarships', JSON.stringify(processArrayField(formData.scholarships)));
+      // formDataToSend.append('facilities', JSON.stringify(formData.facilities));
+      // formDataToSend.append('clubsandsocieties', JSON.stringify(formData.clubsandsocieties));
       formDataToSend.append('admissionFaqs', JSON.stringify(formData.admissionFaqs));
       formDataToSend.append('courseFaqs', JSON.stringify(formData.courseFaqs));
       formDataToSend.append('feesPaymentFaqs', JSON.stringify(formData.feesPaymentFaqs));
@@ -132,18 +164,18 @@ export default function AddCollegePage() {
         formDataToSend.append('brochure', formData.brochure);
       }
 
-      formData.campusImages.forEach((file: any) => {
-        formDataToSend.append('campusImages', file);
-      });
-      formData.hostelImages.forEach((file: any) => {
-        formDataToSend.append('hostelImages', file);
-      });
-      formData.labsImages.forEach((file: any) => {
-        formDataToSend.append('labsImages', file);
-      });
-      formData.eventsImages.forEach((file: any) => {
-        formDataToSend.append('eventsImages', file);
-      });
+      // formData.campusImages.forEach((file: any) => {
+      //   formDataToSend.append('campusImages', file);
+      // });
+      // formData.hostelImages.forEach((file: any) => {
+      //   formDataToSend.append('hostelImages', file);
+      // });
+      // formData.labsImages.forEach((file: any) => {
+      //   formDataToSend.append('labsImages', file);
+      // });
+      // formData.eventsImages.forEach((file: any) => {
+      //   formDataToSend.append('eventsImages', file);
+      // });
 
       console.log("Form Data to Send:", formDataToSend);
 
@@ -205,12 +237,12 @@ export default function AddCollegePage() {
             {activeTab === "Placements" && (
               <Placement formData={formData} onUpdate={handleInputChange} />
             )}
-            {activeTab === "Campus Life" && (
+            {/* {activeTab === "Campus Life" && (
               <CampusLife formData={formData} onUpdate={handleInputChange} />
             )}
             {activeTab === "Gallery" && (
               <Gallery formData={formData} onUpdate={handleInputChange} />
-            )}
+            )} */}
             {activeTab === "FAQs" && (
               <FAQ formData={formData} onUpdate={handleInputChange} />
             )}

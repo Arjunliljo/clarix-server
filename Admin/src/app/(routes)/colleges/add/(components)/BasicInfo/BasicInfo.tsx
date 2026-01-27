@@ -30,6 +30,13 @@ export default function BasicInfo({ formData, onUpdate }: BasicInfoProps) {
     onUpdate("logo", file);
   }
 
+  function handleRemoveLogo() {
+    onUpdate("logo", null);
+    if (logoInputRef.current) {
+      logoInputRef.current.value = "";
+    }
+  }
+
   const brochureInputRef = useRef<HTMLInputElement | null>(null);
 
   function handleBrochureClick() {
@@ -41,6 +48,13 @@ export default function BasicInfo({ formData, onUpdate }: BasicInfoProps) {
     if (!file) return;
 
     onUpdate("brochure", file);
+  }
+
+  function handleRemoveBrochure() {
+    onUpdate("brochure", null);
+    if (brochureInputRef.current) {
+      brochureInputRef.current.value = "";
+    }
   }
 
   return (
@@ -163,18 +177,48 @@ export default function BasicInfo({ formData, onUpdate }: BasicInfoProps) {
         </div>
 
         <FormField label="Add Logo" name="logo" className="w-1/2">
-          <div
-            onClick={handleLogoClick}
-            className="h-10 rounded-lg border border-dashed border-emerald-300/60 bg-emerald-50/40 px-3 flex items-center justify-between w-full cursor-pointer hover:bg-emerald-50"
-          >
-            <div className="flex items-center gap-2 text-sm text-emerald-700">
-              <ImageIcon className="w-4 h-4" />
-              <span className="font-medium">
-                Drag & drop your Company Logo here
-              </span>
+          {formData.logo ? (
+            <div className="h-10 rounded-lg border border-emerald-300/60 bg-emerald-50/40 px-3 flex items-center justify-between w-full">
+              <div className="flex items-center gap-2">
+                <div className="w-6 h-6 rounded bg-emerald-100 flex items-center justify-center">
+                  <ImageIcon className="w-4 h-4 text-emerald-600" />
+                </div>
+                <div className="flex flex-col">
+                  <span className="text-xs text-gray-700 font-medium truncate max-w-[200px]">
+                    {formData.logo?.name || "Logo uploaded"}
+                  </span>
+                  {formData.logo?.size && (
+                    <span className="text-[10px] text-gray-500">
+                      {(formData.logo.size / 1024 / 1024).toFixed(2)} MB
+                    </span>
+                  )}
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  handleRemoveLogo();
+                }}
+                className="p-1 hover:bg-red-100 rounded transition-colors"
+              >
+                <X className="w-3 h-3 text-red-600" />
+              </button>
             </div>
-            <span className="text-xs text-gray-500">Max size: 3 MB</span>
-          </div>
+          ) : (
+            <div
+              onClick={handleLogoClick}
+              className="h-10 rounded-lg border border-dashed border-emerald-300/60 bg-emerald-50/40 px-3 flex items-center justify-between w-full cursor-pointer hover:bg-emerald-50"
+            >
+              <div className="flex items-center gap-2 text-sm text-emerald-700">
+                <ImageIcon className="w-4 h-4" />
+                <span className="font-medium">
+                  Drag & drop your Company Logo here
+                </span>
+              </div>
+              <span className="text-xs text-gray-500">Max size: 3 MB</span>
+            </div>
+          )}
 
           <input
             ref={logoInputRef}
@@ -208,7 +252,7 @@ export default function BasicInfo({ formData, onUpdate }: BasicInfoProps) {
             type="button"
             onClick={(e) => {
               e.stopPropagation();
-              onUpdate("brochure", null);
+              handleRemoveBrochure();
             }}
             className="p-2 hover:bg-emerald-100 rounded-lg transition-colors"
           >
