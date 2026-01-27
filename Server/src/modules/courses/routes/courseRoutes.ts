@@ -12,13 +12,11 @@ import { courseImagesUploader } from '../../../utils';
 
 const router = Router();
 
-
 const courseUploadMiddleware = courseImagesUploader.fields([
     { name: 'cardImage', maxCount: 1 },
     { name: 'heroImage', maxCount: 1 },
     { name: 'descriptionImage', maxCount: 1 },
 ]);
-
 
 router.get('/', listCoursesValidation, validateFirst, courseController.listCourses);
 

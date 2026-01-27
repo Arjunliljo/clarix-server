@@ -33,7 +33,7 @@ export default function Course({ formData, onUpdate }: CourseProps) {
     console.log(data, "Data in courses>>>>");
     const [isDrawerOpen, setIsDrawerOpen] = useState(false);
 
-    const courses = data?.data || [];
+    const courses = data?.data?.courses || [];
 
     return (
         <div className="space-y-6 w-full pb-6 h-full flex flex-col">
@@ -68,10 +68,10 @@ export default function Course({ formData, onUpdate }: CourseProps) {
             <div className="space-y-3 flex-1 overflow-y-auto pr-1">
                 {isLoading ? (
                     <div className="text-center py-10 text-gray-400">Loading courses...</div>
-                ) : courses.length === 0 ? (
+                ) : courses?.length === 0 ? (
                     <div className="text-center py-10 text-gray-400">No courses found</div>
                 ) : (
-                    courses.map((course: any, index: number) => {
+                 courses && courses?.length > 0 && courses?.map((course: any, index: number) => {
                         const isSelected = (formData.courses || []).includes(course?._id);
                         return (
                             <div key={course?._id} className={`flex items-center justify-between px-5 py-3 bg-white border rounded-xl shadow-sm transition-all group cursor-pointer ${isSelected ? 'border-emerald-500 bg-emerald-50/10' : 'border-black/5 hover:border-black/10'}`}

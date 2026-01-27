@@ -41,15 +41,8 @@ export const createCourseValidation: ValidationChain[] = [
         .withMessage('Intake capacity is required'),
 
     body('eligibility')
-        .isArray()
-        .withMessage('Eligibility must be an array of strings')
         .notEmpty()
         .withMessage('Eligibility criteria is required'),
-
-    body('eligibility.*')
-        .trim()
-        .notEmpty()
-        .withMessage('Eligibility items cannot be empty'),
 
     // Images
     body('cardImage')
@@ -60,29 +53,11 @@ export const createCourseValidation: ValidationChain[] = [
         .optional()
         .trim(),
 
-    // Description Section
-    body('description.title').optional().trim(),
-    body('description.content').optional().trim(),
-    body('description.image').optional().trim(),
-
-    // Why Choose Section
-    body('whyChoose.title').optional().trim(),
-    body('whyChoose.description').optional().trim(),
-    body('whyChoose.reasons').optional().isArray(),
-    body('whyChoose.reasons.*.title').notEmpty().withMessage('Reason title is required'),
-    body('whyChoose.reasons.*.description').notEmpty().withMessage('Reason description is required'),
-
-    // Syllabus Section
-    body('syllabus.title').optional().trim(),
-    body('syllabus.semesters').optional().isArray(),
-    body('syllabus.semesters.*.title').notEmpty().withMessage('Semester title is required'),
-    body('syllabus.semesters.*.topics').notEmpty().withMessage('Semester topics are required'),
-
-    // Career Opportunities Section
-    body('careerOpportunities.title').optional().trim(),
-    body('careerOpportunities.items').optional().isArray(),
-    body('careerOpportunities.items.*.title').notEmpty().withMessage('Opportunity title is required'),
-    body('careerOpportunities.items.*.description').notEmpty().withMessage('Opportunity description is required'),
+    // Nested objects (sent as JSON strings from FormData)
+    body('description').optional(),
+    body('whyChoose').optional(),
+    body('syllabus').optional(),
+    body('careerOpportunities').optional(),
 ];
 
 /**
@@ -117,14 +92,7 @@ export const updateCourseValidation: ValidationChain[] = [
     body('intakeCapacity').optional().trim(),
 
     body('eligibility')
-        .optional()
-        .isArray()
-        .withMessage('Eligibility must be an array'),
-
-    body('eligibility.*')
-        .optional()
-        .trim()
-        .notEmpty(),
+        .optional(),
 
     body('cardImage')
         .optional()
@@ -134,26 +102,11 @@ export const updateCourseValidation: ValidationChain[] = [
         .optional()
         .trim(),
 
-    // Nested objects
-    body('description.title').optional().trim(),
-    body('description.content').optional().trim(),
-    body('description.image').optional().trim(),
-
-    body('whyChoose.title').optional().trim(),
-    body('whyChoose.description').optional().trim(),
-    body('whyChoose.reasons').optional().isArray(),
-    body('whyChoose.reasons.*.title').optional().notEmpty(),
-    body('whyChoose.reasons.*.description').optional().notEmpty(),
-
-    body('syllabus.title').optional().trim(),
-    body('syllabus.semesters').optional().isArray(),
-    body('syllabus.semesters.*.title').optional().notEmpty(),
-    body('syllabus.semesters.*.topics').optional().notEmpty(),
-
-    body('careerOpportunities.title').optional().trim(),
-    body('careerOpportunities.items').optional().isArray(),
-    body('careerOpportunities.items.*.title').optional().notEmpty(),
-    body('careerOpportunities.items.*.description').optional().notEmpty(),
+    // Nested objects (sent as JSON strings from FormData)
+    body('description').optional(),
+    body('whyChoose').optional(),
+    body('syllabus').optional(),
+    body('careerOpportunities').optional(),
 ];
 
 /**
