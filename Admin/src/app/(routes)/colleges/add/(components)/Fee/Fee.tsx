@@ -1,14 +1,22 @@
 import { useState } from "react";
 import AnnualFeeField from "./(components)/AnnualFeeField";
-import FeeTable from "./(components)/FeeTable";
 import { FeeBreakdownDrawer } from "./modals/FeeBreakdownDrawer";
+import { SearchableSelect } from "@/src/components/ui/SearchableSelect";
+import { Plus } from "lucide-react";
+import ScholarshipCard from "./(components)/ScholarshipCard";
 
-const tuitionFeeData = [
-    { course: "B.Tech (CSE)", fee: "₹120,000", duration: "4 years" },
-];
 
-const scholarshipData = [
-    { course: "Merit Scholarship", fee: "Top 10% students", duration: "Up to 50%" },
+const AVAILABLE_SCHOLARSHIPS = [
+    { id: "1", name: "National Merit Scholarship", type: "Merit-Based", amount: "₹50,000/year", criteria: "Top 5% students" },
+    { id: "2", name: "SC/ST Scholarship", type: "Category-Based", amount: "₹40,000/year", criteria: "SC/ST category students" },
+    { id: "3", name: "OBC Scholarship", type: "Category-Based", amount: "₹30,000/year", criteria: "OBC category students" },
+    { id: "4", name: "EWS Scholarship", type: "Income-Based", amount: "₹35,000/year", criteria: "Family income < ₹1 lakh" },
+    { id: "5", name: "Sports Excellence Scholarship", type: "Sports-Based", amount: "₹60,000/year", criteria: "State/National level players" },
+    { id: "6", name: "Girl Child Scholarship", type: "Gender-Based", amount: "₹25,000/year", criteria: "Female students" },
+    { id: "7", name: "Minority Scholarship", type: "Community-Based", amount: "₹30,000/year", criteria: "Minority community students" },
+    { id: "8", name: "Disability Scholarship", type: "Differently-Abled", amount: "₹45,000/year", criteria: "Students with disabilities" },
+    { id: "9", name: "Single Parent Scholarship", type: "Family-Based", amount: "₹35,000/year", criteria: "Single parent family" },
+    { id: "10", name: "Alumni Scholarship", type: "Legacy", amount: "₹40,000/year", criteria: "Children of alumni" },
 ];
 
 const annualFeeFields = [
@@ -30,9 +38,13 @@ interface FeeProps {
     onUpdate: (field: string, value: any) => void;
 }
 
+
+
 export default function Fee({ formData, onUpdate }: FeeProps) {
+    const [selectedScholarshipId, setSelectedScholarshipId] = useState("");
+    const [selectedScholarships, setSelectedScholarships] = useState<typeof AVAILABLE_SCHOLARSHIPS>([]);
+
     const handleFeeChange = (field: string, value: string) => {
-        // Map UI field names to API if needed
         const fieldMap: any = {
             hostelFees: "hostelFee",
             messCharges: "messFee",
@@ -53,29 +65,73 @@ export default function Fee({ formData, onUpdate }: FeeProps) {
         data: [],
     });
 
-    const openDrawer = (title: string, data: { course: string; fee: string; duration: string }[]) => {
-        setDrawerState({ open: true, title, data });
+    const availableScholarshipOptions = AVAILABLE_SCHOLARSHIPS
+        .filter(scholarship => !selectedScholarships.find(s => s.id === scholarship.id))
+        .map(scholarship => ({
+            label: `${scholarship.name} - ${scholarship.amount} (${scholarship.type})`,
+            value: scholarship.id
+        }));
+
+    const handleAddScholarship = () => {
+        if (selectedScholarshipId) {
+            const scholarship = AVAILABLE_SCHOLARSHIPS.find(s => s.id === selectedScholarshipId);
+            if (scholarship) {
+                const updated = [...selectedScholarships, scholarship];
+                setSelectedScholarships(updated);
+                setSelectedScholarshipId("");
+                onUpdate('scholarships', updated);
+            }
+        }
+    };
+
+    const handleRemoveScholarship = (scholarshipId: string) => {
+        const updated = selectedScholarships.filter(s => s.id !== scholarshipId);
+        setSelectedScholarships(updated);
+        onUpdate('scholarships', updated);
     };
 
     return (
         <div className="space-y-6 w-full">
-            {/* Tuition Fee Breakdown */}
-            {/* <FeeTable
-                title="Tuition Fee Breakdown"
-                headers={["Course", "Annual Tuition Fee", "Duration"]}
-                rows={tuitionFeeData}
-                onAddClick={() => openDrawer("Tuition Fee Breakdown", tuitionFeeData)}
-            /> */}
+            <div className="space-y-3">
+                <h3 className="text-sm font-medium text-gray-700">Available Scholarships</h3>
+                
+                <div className="flex gap-2">
+                    <div className="flex-1">
+                        <SearchableSelect
+                            options={availableScholarshipOptions}
+                            value={selectedScholarshipId}
+                            onValueChange={setSelectedScholarshipId}
+                            placeholder="Search and select scholarship..."
+                            searchPlaceholder="Search scholarships..."
+                            className="w-full"
+                        />
+                    </div>
+                    <button
+                        onClick={handleAddScholarship}
+                        disabled={!selectedScholarshipId}
+                        className="px-4 h-10 bg-emerald-600 hover:bg-emerald-700 disabled:bg-gray-300 disabled:cursor-not-allowed text-white rounded-lg flex items-center gap-2 transition-colors"
+                    >
+                        <Plus className="w-4 h-4" />
+                        Add
+                    </button>
+                </div>
 
-            {/* Scholarships & Financial Aid */}
-            {/* <FeeTable
-                title="Scholarships & Financial Aid"
-                headers={["Course", "Annual Tuition Fee", "Duration"]}
-                rows={scholarshipData}
-                onAddClick={() => openDrawer("Scholarships & Financial Aid", scholarshipData)}
-            /> */}
+                {selectedScholarships.length > 0 && (
+                    <div className="space-y-2">
+                        <h4 className="text-xs font-medium text-gray-600 uppercase tracking-wide">Selected Scholarships</h4>
+                        <div className="space-y-2">
+                            {selectedScholarships.map((scholarship) => (
+                                <ScholarshipCard
+                                    key={scholarship.id}
+                                    scholarship={scholarship}
+                                    handleRemoveScholarship={handleRemoveScholarship}
+                                />
+                            ))}
+                        </div>
+                    </div>
+                )}
+            </div>
 
-            {/* Annual Fee Breakdown */}
             <div className="space-y-3">
                 <h3 className="text-sm font-medium text-gray-700">Annual Fee Breakdown</h3>
                 {annualFeeFields.map((row, rowIndex) => (
@@ -90,7 +146,6 @@ export default function Fee({ formData, onUpdate }: FeeProps) {
                                 onChange={(e: any) => handleFeeChange(field.id, e.target.value)}
                             />
                         ))}
-                        {/* Add empty placeholder if only one field in row */}
                         {row.length === 1 && <div className="w-1/2" />}
                     </div>
                 ))}
