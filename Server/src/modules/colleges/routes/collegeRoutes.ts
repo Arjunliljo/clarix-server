@@ -28,6 +28,6 @@ router.route('/')
 router.route('/:id')
     .get(getCollegeByIdValidation, validate, collegeController.getCollegeById)
     .delete(deleteCollegeValidation, validate, collegeController.deleteCollege)
-    .patch(updateCollegeValidation, validate, collegeController.updateCollege);
+    .patch(collegeUploadMiddleware, updateCollegeValidation, validate, collegeController.updateCollege);
 
 export default router;

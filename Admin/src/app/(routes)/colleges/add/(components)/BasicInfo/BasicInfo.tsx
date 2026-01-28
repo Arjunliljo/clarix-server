@@ -184,7 +184,7 @@ export default function BasicInfo({ formData, onUpdate, readOnly = false }: Basi
         <FormField label="Add Logo" name="logo" className="w-1/2">
           {formData.logo ? (
             typeof formData.logo === 'string' ? (
-              // Display logo URL in view mode
+              // Display logo URL with edit/view options
               <div className="h-10 rounded-lg border border-emerald-300/60 bg-emerald-50/40 px-3 flex items-center justify-between w-full">
                 <div className="flex items-center gap-2 flex-1 min-w-0">
                   <div className="w-8 h-8 rounded bg-white flex items-center justify-center flex-shrink-0">
@@ -199,8 +199,43 @@ export default function BasicInfo({ formData, onUpdate, readOnly = false }: Basi
                     />
                   </div>
                   <span className="text-xs text-gray-700 font-medium truncate">
-                    Logo uploaded
+                    {readOnly ? "Logo uploaded" : "Current logo"}
                   </span>
+                </div>
+                <div className="flex items-center gap-1">
+                  {readOnly ? (
+                    <a 
+                      href={formData.logo} 
+                      target="_blank" 
+                      rel="noopener noreferrer" 
+                      className="text-xs text-emerald-600 hover:underline"
+                    >
+                      View Logo
+                    </a>
+                  ) : (
+                    <>
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          handleLogoClick();
+                        }}
+                        className="px-2 py-1 text-xs text-emerald-600 hover:bg-emerald-100 rounded transition-colors"
+                      >
+                        Change
+                      </button>
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          handleRemoveLogo();
+                        }}
+                        className="p-1 hover:bg-red-100 rounded transition-colors"
+                      >
+                        <X className="w-3 h-3 text-red-600" />
+                      </button>
+                    </>
+                  )}
                 </div>
               </div>
             ) : (
@@ -270,7 +305,10 @@ export default function BasicInfo({ formData, onUpdate, readOnly = false }: Basi
             </div>
             <div className="flex-1 min-w-0">
               <p className="text-sm text-gray-700 font-medium">
-                {typeof formData.brochure === 'string' ? "Brochure uploaded" : (formData.brochure?.name || "Brochure uploaded")}
+                {typeof formData.brochure === 'string' 
+                  ? (readOnly ? "Brochure uploaded" : "Current brochure")
+                  : (formData.brochure?.name || "Brochure uploaded")
+                }
               </p>
               <p className="text-xs text-gray-500">
                 {typeof formData.brochure === 'string' ? (
@@ -291,16 +329,30 @@ export default function BasicInfo({ formData, onUpdate, readOnly = false }: Basi
             </div>
           </div>
           {!readOnly && (
-            <button
-              type="button"
-              onClick={(e) => {
-                e.stopPropagation();
-                handleRemoveBrochure();
-              }}
-              className="p-2 hover:bg-emerald-100 rounded-lg transition-colors flex-shrink-0"
-            >
-              <X className="w-4 h-4 text-gray-600" />
-            </button>
+            <div className="flex items-center gap-2">
+              {typeof formData.brochure === 'string' && (
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    handleBrochureClick();
+                  }}
+                  className="px-3 py-1.5 text-xs text-emerald-600 hover:bg-emerald-100 rounded-lg transition-colors"
+                >
+                  Change
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  handleRemoveBrochure();
+                }}
+                className="p-2 hover:bg-emerald-100 rounded-lg transition-colors flex-shrink-0"
+              >
+                <X className="w-4 h-4 text-gray-600" />
+              </button>
+            </div>
           )}
         </div>
       ) : (

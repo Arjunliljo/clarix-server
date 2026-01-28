@@ -5,6 +5,9 @@ export { logger } from './logger';
 export {
     s3Client,
     getFileUrl,
+    extractS3KeyFromUrl,
+    deleteFileFromS3,
+    deleteMultipleFilesFromS3,
     collegeLogoUploader,
     collegeBrochureUploader,
     collegeImagesUploader,

@@ -1,12 +1,8 @@
 import { MapPin, MoreVertical, Eye, Pencil, Ban, FileText, Share2, Trash2 } from "lucide-react";
-import { ActionMenu, ActionMenuItem } from "@/src/components/common/ActionMenu";
-import { StatusBadge } from "@/src/components/common/StatusBadge";
+import { ActionMenu } from "@/src/components/common/ActionMenu";
 import { CollegeStats } from "./CollegeStats";
 import { CollegeListItemProps } from "../(types)/type";
 import { useRouter } from "next/navigation";
-
-
-
 
 
 export function CollegeListItem({
@@ -19,6 +15,10 @@ export function CollegeListItem({
 
   const handleView = () => {
     router.push(`/colleges/view/${college?._id}`);
+  };
+
+  const handleEdit = () => {
+    router.push(`/colleges/edit/${college?._id}`);
   };
 
   return (
@@ -80,10 +80,7 @@ export function CollegeListItem({
             }
             items={[
               { label: "View", icon: Eye, onClick: handleView },
-              { label: "Edit", icon: Pencil, onClick: () => { } },
-              { label: "Suspend", icon: Ban, onClick: () => { } },
-              { label: "Draft", icon: FileText, onClick: () => { } },
-              { label: "Share", icon: Share2, onClick: () => { } },
+              { label: "Edit", icon: Pencil, onClick: handleEdit },
               { label: "Delete", icon: Trash2, danger: true, onClick: () => { } },
             ]}
           />

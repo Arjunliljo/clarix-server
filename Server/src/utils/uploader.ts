@@ -1,4 +1,4 @@
-import { S3Client } from "@aws-sdk/client-s3";
+import { S3Client, DeleteObjectCommand } from "@aws-sdk/client-s3";
 import multer from "multer";
 import multerS3 from "multer-s3";
 import { ApiError } from "./ApiError";
@@ -185,4 +185,70 @@ export const getFileUrl = (key: string): string => {
     const endpoint = process.env.DO_SPACES_ENDPOINT || "https://sgp1.digitaloceanspaces.com";
     const cleanEndpoint = endpoint.replace("https://", "");
     return `https://${bucket}.${cleanEndpoint}/${key}`;
+};
+
+
+export const extractS3KeyFromUrl = (url: string): string | null => {
+    if (!url || typeof url !== 'string') return null;
+    
+    try {
+        const urlObj = new URL(url);
+        const key = urlObj.pathname.substring(1);
+        return key || null;
+    } catch (error) {
+        console.error('Error extracting S3 key from URL:', error);
+        return null;
+    }
+};
+
+
+export const deleteFileFromS3 = async (fileUrl: string): Promise<boolean> => {
+    if (!fileUrl || typeof fileUrl !== 'string') {
+        console.warn('Invalid file URL provided for deletion');
+        return false;
+    }
+
+    try {
+        let key = fileUrl;
+        if (fileUrl.startsWith('http://') || fileUrl.startsWith('https://')) {
+            const extractedKey = extractS3KeyFromUrl(fileUrl);
+            if (!extractedKey) {
+                console.error('Could not extract S3 key from URL:', fileUrl);
+                return false;
+            }
+            key = extractedKey;
+        }
+
+        const bucket = process.env.DO_SPACES_BUCKET || "xalesassets";
+        
+        const deleteCommand = new DeleteObjectCommand({
+            Bucket: bucket,
+            Key: key,
+        });
+
+        await s3Client.send(deleteCommand);
+        console.log(`Successfully deleted file from S3: ${key}`);
+        return true;
+    } catch (error) {
+        console.error('Error deleting file from S3:', error);
+        return false;
+    }
+};
+
+
+export const deleteMultipleFilesFromS3 = async (
+    fileUrls: string[]
+): Promise<{ success: number; failed: number; results: boolean[] }> => {
+    if (!Array.isArray(fileUrls) || fileUrls.length === 0) {
+        return { success: 0, failed: 0, results: [] };
+    }
+
+    const results = await Promise.all(
+        fileUrls.map(url => deleteFileFromS3(url))
+    );
+
+    const success = results.filter(result => result === true).length;
+    const failed = results.filter(result => result === false).length;
+
+    return { success, failed, results };
 };

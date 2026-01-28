@@ -37,7 +37,7 @@ export default function Overview({ formData, onUpdate, readOnly = false }: Overv
                     <div className="w-1/3">
                         <SearchableSelect
                             options={universities?.map((university: any) => ({ label: university.name, value: university._id })) || []}
-                            value={formData.university._id}
+                            value={typeof formData.university === 'string' ? formData.university : formData.university?._id}
                             onValueChange={(value) => onUpdate("university", value)}
                             placeholder="Select University"
                             searchPlaceholder="Search university..."

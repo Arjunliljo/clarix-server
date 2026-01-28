@@ -1,5 +1,5 @@
 import { Request, Response, NextFunction } from 'express';
-import { asyncHandler, ApiResponse, ApiError } from '../../../utils';
+import { asyncHandler, ApiResponse, ApiError, deleteFileFromS3 } from '../../../utils';
 import { College } from '../models/collegeModel';
 import { Course } from '../../courses/models/courseModel';
 
@@ -177,17 +177,89 @@ const createCollege = asyncHandler(async (req: Request, res: Response) => {
 
 const updateCollege = asyncHandler(async (req: Request, res: Response) => {
     const { id } = req.params;
-    const updateData = req.body;
+    const collegeData = req.body;
+    const files = req.files as { [fieldname: string]: Express.MulterS3.File[] };
+
+    // Helper function to safely parse JSON strings
+    const parseJSON = (value: any) => {
+        if (!value) return undefined;
+        if (typeof value === 'string') {
+            try {
+                return JSON.parse(value);
+            } catch {
+                return value;
+            }
+        }
+        return value;
+    };
+
+    // Helper to capitalize first letter (for enum values)
+    const capitalize = (str: string) => {
+        if (!str) return str;
+        return str.charAt(0).toUpperCase() + str.slice(1).toLowerCase();
+    };
+
+    // Extract file URLs from uploaded files (only if new files were uploaded)
+    const logo = files?.logo?.[0]?.location;
+    const brochure = files?.brochure?.[0]?.location;
+
+    // Parse JSON string fields
+    const placementTrends = parseJSON(collegeData?.placementTrends);
+    const recruiters = parseJSON(collegeData?.recruiters);
+    const courses = parseJSON(collegeData?.courses);
+    const scholarships = parseJSON(collegeData?.scholarships);
+    const admissionFaqs = parseJSON(collegeData?.admissionFaqs);
+    const courseFaqs = parseJSON(collegeData?.courseFaqs);
+    const feesPaymentFaqs = parseJSON(collegeData?.feesPaymentFaqs);
+    const scholarshipFaqs = parseJSON(collegeData?.scholarshipFaqs);
+
+    // Prepare update data with processed values
+    const updateData: any = {
+        ...collegeData,
+        // Fix enum values
+        type: collegeData?.type ? capitalize(collegeData?.type) : undefined,
+        // Parsed arrays
+        placementTrends,
+        recruiters,
+        courses,
+        scholarships,
+        // FAQs
+        admissionFaqs,
+        courseFaqs,
+        feesPaymentFaqs,
+        scholarshipFaqs,
+    };
+
+    // Remove logo and brochure from update data initially
+    // (they should only be updated if new files were uploaded)
+    delete updateData.logo;
+    delete updateData.brochure;
+
+    const existingCollege = await College.findById(id);
+    if (!existingCollege) {
+        throw new ApiError(404, 'College not found');
+    }
+
+    if (logo && existingCollege.logo) {
+        await deleteFileFromS3(existingCollege.logo);
+    }
+    if (brochure && existingCollege.brochure) {
+        await deleteFileFromS3(existingCollege.brochure);
+    }
+
+    // Only update file URLs if new files were uploaded
+    if (logo) updateData.logo = logo;
+    if (brochure) updateData.brochure = brochure;
 
     const updatedCollege = await College.findByIdAndUpdate(
         id,
         { $set: updateData },
         { new: true, runValidators: true }
-    );
-
-    if (!updatedCollege) {
-        throw new ApiError(404, 'College not found');
-    }
+    )
+    .populate('university')
+    .populate('recruiters')
+    .populate('courses')
+    .populate('scholarships');
 
     return ApiResponse.success(
         res,
