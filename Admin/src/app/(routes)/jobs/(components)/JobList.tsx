@@ -6,7 +6,7 @@ import { SectionContainer } from "@/src/components/ui/SectionContainer";
 import JobListItem from "./JobListItem";
 import { Filter } from "@/src/components/ui/Filter";
 import { useJobs } from "@/src/servicesHooks/jobHooks/useJobs";
-import { Loader2 } from "lucide-react";
+import Loader from "@/src/components/common/Loader";
 
 const jobTypeOptions = [
     { label: "All Types", value: "all" },
@@ -68,9 +68,9 @@ export default function JobList({ searchQuery, onSearchChange }: JobListProps) {
             </SectionSearchAndFilterHeader>
 
             {isLoading ? (
-                <div className="flex items-center justify-center py-12">
-                    <Loader2 className="w-8 h-8 animate-spin text-emerald-600" />
-                    <span className="ml-3 text-gray-600">Loading jobs...</span>
+                <div className="flex flex-col items-center justify-center py-12 gap-3">
+                    <Loader size="md" />
+                    <span className="text-gray-600">Loading jobs...</span>
                 </div>
             ) : jobs.length === 0 ? (
                 <div className="flex flex-col items-center justify-center py-12 text-center">

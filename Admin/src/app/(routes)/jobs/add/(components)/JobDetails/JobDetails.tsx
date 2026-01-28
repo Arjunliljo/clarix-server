@@ -7,9 +7,10 @@ import { Globe } from "lucide-react";
 interface JobDetailsProps {
     formData: any;
     onUpdate: (field: string, value: any) => void;
+    readOnly?: boolean;
 }
 
-export default function JobDetails({ formData, onUpdate }: JobDetailsProps) {
+export default function JobDetails({ formData, onUpdate, readOnly }: JobDetailsProps) {
     return (
         <div className="space-y-6">
             {/* Job Title and Company */}
@@ -20,6 +21,7 @@ export default function JobDetails({ formData, onUpdate }: JobDetailsProps) {
                             placeholder="e.g. Software Developer Intern"
                             value={formData.jobTitle}
                             onChange={(e) => onUpdate("jobTitle", e.target.value)}
+                            disabled={readOnly}
                         />
                     </FormField>
                 </div>
@@ -29,6 +31,7 @@ export default function JobDetails({ formData, onUpdate }: JobDetailsProps) {
                             placeholder="e.g. Google Inc."
                             value={formData.companyName}
                             onChange={(e) => onUpdate("companyName", e.target.value)}
+                            disabled={readOnly}
                         />
                     </FormField>
                 </div>
@@ -49,6 +52,7 @@ export default function JobDetails({ formData, onUpdate }: JobDetailsProps) {
                                 { label: "Contract", value: "Contract" },
                                 { label: "Freelance", value: "Freelance" },
                             ]}
+                            disabled={readOnly}
                         />
                     </FormField>
                 </div>
@@ -58,6 +62,7 @@ export default function JobDetails({ formData, onUpdate }: JobDetailsProps) {
                             placeholder="City / Remote / Hybrid"
                             value={formData.location}
                             onChange={(e) => onUpdate("location", e.target.value)}
+                            disabled={readOnly}
                         />
                     </FormField>
                 </div>
@@ -72,6 +77,7 @@ export default function JobDetails({ formData, onUpdate }: JobDetailsProps) {
                             type="number"
                             value={formData.salaryMin}
                             onChange={(e) => onUpdate("salaryMin", e.target.value)}
+                            disabled={readOnly}
                         />
                     </div>
                     <span className="text-sm text-gray-500 font-medium">to</span>
@@ -81,6 +87,7 @@ export default function JobDetails({ formData, onUpdate }: JobDetailsProps) {
                             type="number"
                             value={formData.salaryMax}
                             onChange={(e) => onUpdate("salaryMax", e.target.value)}
+                            disabled={readOnly}
                         />
                     </div>
                     <div className="w-32">
@@ -93,6 +100,7 @@ export default function JobDetails({ formData, onUpdate }: JobDetailsProps) {
                                 { label: "Monthly", value: "Monthly" },
                                 { label: "Hourly", value: "Hourly" },
                             ]}
+                            disabled={readOnly}
                         />
                     </div>
                 </div>
@@ -107,6 +115,7 @@ export default function JobDetails({ formData, onUpdate }: JobDetailsProps) {
                         className="pl-9"
                         value={formData.companyWebsite}
                         onChange={(e) => onUpdate("companyWebsite", e.target.value)}
+                        disabled={readOnly}
                     />
                 </div>
             </FormField>
@@ -119,6 +128,7 @@ export default function JobDetails({ formData, onUpdate }: JobDetailsProps) {
                             placeholder="e.g. 10-50, 50-200"
                             value={formData.employeeSize}
                             onChange={(e) => onUpdate("employeeSize", e.target.value)}
+                            disabled={readOnly}
                         />
                     </FormField>
                 </div>
@@ -128,6 +138,7 @@ export default function JobDetails({ formData, onUpdate }: JobDetailsProps) {
                             placeholder="e.g. Analytics, Big Data"
                             value={formData.industry}
                             onChange={(e) => onUpdate("industry", e.target.value)}
+                            disabled={readOnly}
                         />
                     </FormField>
                 </div>
@@ -140,6 +151,8 @@ export default function JobDetails({ formData, onUpdate }: JobDetailsProps) {
                     rows={4}
                     value={formData.shortDescription}
                     onChange={(e) => onUpdate("shortDescription", e.target.value)}
+                    readOnly={readOnly}
+                    disabled={readOnly}
                 />
             </FormField>
         </div>

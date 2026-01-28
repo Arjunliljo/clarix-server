@@ -4,9 +4,10 @@ import { Textarea } from "@/src/components/ui/textarea";
 interface AboutProps {
     formData: any;
     onUpdate: (field: string, value: any) => void;
+    readOnly?: boolean;
 }
 
-export default function About({ formData, onUpdate }: AboutProps) {
+export default function About({ formData, onUpdate, readOnly }: AboutProps) {
     return (
         <div className="space-y-6">
             <FormField label="About Job" name="aboutJob">
@@ -15,6 +16,8 @@ export default function About({ formData, onUpdate }: AboutProps) {
                     rows={6}
                     value={formData.aboutJob}
                     onChange={(e) => onUpdate("aboutJob", e.target.value)}
+                    readOnly={readOnly}
+                    disabled={readOnly}
                 />
             </FormField>
 
@@ -24,6 +27,8 @@ export default function About({ formData, onUpdate }: AboutProps) {
                     rows={6}
                     value={formData.aboutYou}
                     onChange={(e) => onUpdate("aboutYou", e.target.value)}
+                    readOnly={readOnly}
+                    disabled={readOnly}
                 />
             </FormField>
 
@@ -33,6 +38,8 @@ export default function About({ formData, onUpdate }: AboutProps) {
                     rows={6}
                     value={formData.aboutRole}
                     onChange={(e) => onUpdate("aboutRole", e.target.value)}
+                    readOnly={readOnly}
+                    disabled={readOnly}
                 />
             </FormField>
         </div>

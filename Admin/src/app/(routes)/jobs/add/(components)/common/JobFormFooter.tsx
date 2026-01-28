@@ -7,6 +7,7 @@ type JobFormActionFooterProps = {
     isFirstTab?: boolean;
     isLastTab?: boolean;
     isLoading?: boolean;
+    isViewMode?: boolean;
 };
 
 export default function JobFormFooter({
@@ -15,6 +16,7 @@ export default function JobFormFooter({
     isFirstTab = false,
     isLastTab = false,
     isLoading = false,
+    isViewMode = false,
 }: JobFormActionFooterProps) {
     return (
         <div className="flex items-center justify-between bg-white py-4">
@@ -29,13 +31,15 @@ export default function JobFormFooter({
             </button>
 
             <div className="flex items-center gap-4">
-                <button
-                    disabled={isLoading}
-                    className={`flex items-center gap-2 ${isLoading ? "text-gray-300 cursor-not-allowed" : "text-gray-700 hover:text-black"}`}
-                >
-                    <Save className="w-4 h-4" />
-                    <span className="text-sm font-medium">Save Draft</span>
-                </button>
+                {!isViewMode && (
+                    <button
+                        disabled={isLoading}
+                        className={`flex items-center gap-2 ${isLoading ? "text-gray-300 cursor-not-allowed" : "text-gray-700 hover:text-black"}`}
+                    >
+                        <Save className="w-4 h-4" />
+                        <span className="text-sm font-medium">Save Draft</span>
+                    </button>
+                )}
 
                 <Button
                     onClick={onNext}
@@ -46,11 +50,15 @@ export default function JobFormFooter({
                     {isLoading ? (
                         <>
                             <Loader2 className="w-4 h-4 animate-spin" />
-                            <span className="text-sm font-medium">Submitting...</span>
+                            <span className="text-sm font-medium">
+                                {isViewMode ? "Loading..." : "Submitting..."}
+                            </span>
                         </>
                     ) : (
                         <>
-                            <span className="text-sm font-medium">{isLastTab ? "Submit" : "Next"}</span>
+                            <span className="text-sm font-medium">
+                                {isLastTab && !isViewMode ? "Submit" : "Next"}
+                            </span>
                             <ArrowRight className="w-4 h-4" />
                         </>
                     )}

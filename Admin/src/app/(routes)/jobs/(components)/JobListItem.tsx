@@ -1,4 +1,4 @@
-import { MapPin, MoreVertical, Building2, IndianRupee, Pencil, Trash2, Briefcase } from "lucide-react";
+import { MapPin, MoreVertical, Building2, IndianRupee, Pencil, Trash2, Briefcase, Eye } from "lucide-react";
 import { StatusBadge } from "@/src/components/common/StatusBadge";
 import { ActionMenu } from "@/src/components/common/ActionMenu";
 import { Job } from "@/src/servicesHooks/jobHooks/types/jobHooksType";
@@ -33,6 +33,10 @@ export default function JobListItem({ selectedJobs, setSelectedJobs, data, showD
 
     const handleEdit = () => {
         router.push(`/jobs/add?id=${data._id}`);
+    };
+
+    const handleView = () => {
+        router.push(`/jobs/add?id=${data._id}&mode=view`);
     };
 
     const status = data.isActive ? "Active" : "Closed";
@@ -129,6 +133,7 @@ export default function JobListItem({ selectedJobs, setSelectedJobs, data, showD
                             </button>
                         }
                         items={[
+                            { label: "View", icon: Eye, onClick: handleView },
                             { label: "Edit", icon: Pencil, onClick: handleEdit },
                             { label: "Delete", icon: Trash2, danger: true, onClick: handleDelete },
                         ]}

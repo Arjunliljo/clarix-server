@@ -1,7 +1,7 @@
 "use client";
 
 import { SectionHeading } from "@/src/components/ui/SectionHeading";
-import { ChevronLeft, Loader2 } from "lucide-react";
+import { ChevronLeft } from "lucide-react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useState, useEffect } from "react";
 import JobSidebar from "./(components)/common/JobSidebar";
@@ -11,16 +11,26 @@ import JobDetails from "./(components)/JobDetails/JobDetails";
 import About from "./(components)/About/About";
 import QA from "./(components)/Q&A/QA";
 import { useAddJob } from "@/src/servicesHooks/jobHooks/useAddJob";
+import { useJobById } from "@/src/servicesHooks/jobHooks/useJobById";
+import { useUpdateJob } from "@/src/servicesHooks/jobHooks/useUpdateJob";
+import { FAQItem, Job } from "@/src/servicesHooks/jobHooks/types/jobHooksType";
 import { toast } from "sonner";
-import { FAQItem } from "@/src/servicesHooks/jobHooks/types/jobHooksType";
+import Loader from "@/src/components/common/Loader";
+import ErrorPage from "@/src/components/common/ErrorPage";
 
 export default function AddJobPage() {
     const router = useRouter();
     const searchParams = useSearchParams();
     const jobId = searchParams.get("id");
+    const mode = searchParams.get("mode");
+    const isViewMode = mode === "view";
     const [activeTab, setActiveTab] = useState("Job details");
 
-    const { addJob, isPending } = useAddJob();
+    const { addJob, isPending: isAdding } = useAddJob();
+    const { updateJob, isPending: isUpdating } = useUpdateJob();
+
+    const { data: jobData, isLoading: isJobLoading, error: jobError, refetch } = useJobById(jobId || "",);
+    const job: Job | undefined = jobData?.data;
 
     const [formData, setFormData] = useState({
         jobTitle: "",
@@ -60,15 +70,55 @@ export default function AddJobPage() {
         }));
     };
 
+    // hydrate form when editing
+    useEffect(() => {
+        if (job && jobId) {
+            setFormData({
+                jobTitle: job.jobTitle || "",
+                companyName: job.companyName || "",
+                jobType: job.jobType || "",
+                location: job.location || "",
+                salaryMin: job.salary?.min !== undefined ? String(job.salary.min) : "",
+                salaryMax: job.salary?.max !== undefined ? String(job.salary.max) : "",
+                salaryUnit: job.salary?.unit || "LPA",
+                companyWebsite: job.companyWebsite || "",
+                employeeSize: job.employeeSize || "",
+                industry: job.industry || "",
+                shortDescription: job.shortDescription || "",
+                aboutJob: job.aboutJob || "",
+                aboutYou: (job.aboutYou || []).join("\n"),
+                aboutRole: (job.aboutRole || []).join("\n"),
+                faqs: job.faqs && job.faqs.length > 0
+                    ? [
+                        job.faqs[0] || { question: "", answer: "" },
+                        job.faqs[1] || { question: "", answer: "" },
+                        job.faqs[2] || { question: "", answer: "" },
+                    ]
+                    : [
+                        { question: "", answer: "" },
+                        { question: "", answer: "" },
+                        { question: "", answer: "" },
+                    ],
+            });
+        }
+    }, [job, jobId]);
+
     const currentTabIndex = tabs.indexOf(activeTab);
     const isFirstTab = currentTabIndex === 0;
     const isLastTab = currentTabIndex === tabs.length - 1;
 
     const handleNext = () => {
+        // In view mode, Next only navigates between tabs, no submit
+        if (isViewMode) {
+            if (!isLastTab) {
+                setActiveTab(tabs[currentTabIndex + 1]);
+            }
+            return;
+        }
+
         if (!isLastTab) {
             setActiveTab(tabs[currentTabIndex + 1]);
         } else {
-            // Submit form
             const payload = {
                 jobTitle: formData.jobTitle,
                 companyName: formData.companyName,
@@ -89,15 +139,30 @@ export default function AddJobPage() {
                 faqs: formData.faqs.filter(faq => faq.question && faq.answer) as FAQItem[],
             };
 
-            addJob(payload, {
-                onSuccess: () => {
-                    toast.success("Job posted successfully!");
-                    router.push("/jobs");
-                },
-                onError: (error: any) => {
-                    toast.error(error?.response?.data?.message || "Failed to post job.");
-                },
-            });
+            if (jobId) {
+                updateJob(
+                    { id: jobId, payload },
+                    {
+                        onSuccess: () => {
+                            toast.success("Job updated successfully!");
+                            router.push("/jobs");
+                        },
+                        onError: (error: any) => {
+                            toast.error(error?.response?.data?.message || "Failed to update job.");
+                        },
+                    }
+                );
+            } else {
+                addJob(payload, {
+                    onSuccess: () => {
+                        toast.success("Job posted successfully!");
+                        router.push("/jobs");
+                    },
+                    onError: (error: any) => {
+                        toast.error(error?.response?.data?.message || "Failed to post job.");
+                    },
+                });
+            }
         }
     };
 
@@ -106,6 +171,27 @@ export default function AddJobPage() {
             setActiveTab(tabs[currentTabIndex - 1]);
         }
     };
+
+    const isSaving = isAdding || isUpdating;
+
+    if (jobId && isJobLoading) {
+        return (
+            <div className="flex items-center justify-center h-full">
+                <Loader size="md" />
+            </div>
+        );
+    }
+
+    if (jobId && jobError) {
+        return (
+            <div className="flex items-center justify-center h-full">
+                <ErrorPage
+                    message={(jobError as any).message || "Failed to load job details"}
+                    onRetry={() => refetch()}
+                />
+            </div>
+        );
+    }
 
     return (
         <div className="flex flex-col h-full gap-6 ">
@@ -118,8 +204,8 @@ export default function AddJobPage() {
                 </div>
 
                 <SectionHeading
-                    title={jobId ? "Edit Job" : "Add New Job"}
-                    description="Post a new job opportunity for students"
+                    title={jobId ? (isViewMode ? "View Job" : "Edit Job") : "Add New Job"}
+                    description="Post and manage job opportunities for students"
                 />
             </div>
 
@@ -129,13 +215,13 @@ export default function AddJobPage() {
                 <div className="flex-1 flex flex-col min-h-0 overflow-hidden">
                     <div className="flex-1 p-6 overflow-y-auto">
                         {activeTab === "Job details" && (
-                            <JobDetails formData={formData} onUpdate={handleInputChange} />
+                            <JobDetails formData={formData} onUpdate={handleInputChange} readOnly={isViewMode} />
                         )}
                         {activeTab === "About" && (
-                            <About formData={formData} onUpdate={handleInputChange} />
+                            <About formData={formData} onUpdate={handleInputChange} readOnly={isViewMode} />
                         )}
                         {activeTab === "Q&A" && (
-                            <QA formData={formData} onFaqChange={handleFaqChange} />
+                            <QA formData={formData} onFaqChange={handleFaqChange} readOnly={isViewMode} />
                         )}
                     </div>
 
@@ -145,7 +231,8 @@ export default function AddJobPage() {
                             onNext={handleNext}
                             isFirstTab={isFirstTab}
                             isLastTab={isLastTab}
-                            isLoading={isPending}
+                            isLoading={isSaving}
+                            isViewMode={isViewMode}
                         />
                     </div>
                 </div>
