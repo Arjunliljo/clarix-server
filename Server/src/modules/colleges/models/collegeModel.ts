@@ -28,7 +28,7 @@ export interface College {
     placementPercentage?: number;
     highestSalary?: number;
     placementTrends?: PlacementTrend[];
-    recruiters?: string[];
+    recruiters?: Types.ObjectId[];
     courses?: Types.ObjectId[];
     applicationOpeningDate?: Date;
     applicationClosingDate?: Date;
@@ -56,6 +56,7 @@ export interface College {
     feesPaymentFaqs?: FAQItem[];
     scholarshipFaqs?: FAQItem[];
     rating?: number;
+    recruitersCount?: number;
 }
 
 
@@ -104,7 +105,8 @@ const collegeSchema = new Schema<College>(
         placementPercentage: { type: Number, required: true, min: 0, max: 100 },
         highestSalary: { type: Number, required: true, min: 0 },
         placementTrends: { type: [placementTrendSchema], default: [] },
-        recruiters: { type: [String], required: true },
+        recruiters: { type: [Schema.Types.ObjectId], ref: 'Recruiter', required: true },
+        recruitersCount: { type: Number, required: true, min: 0 },
 
 
         //courses

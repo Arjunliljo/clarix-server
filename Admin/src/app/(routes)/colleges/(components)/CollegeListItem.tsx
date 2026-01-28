@@ -3,6 +3,7 @@ import { ActionMenu, ActionMenuItem } from "@/src/components/common/ActionMenu";
 import { StatusBadge } from "@/src/components/common/StatusBadge";
 import { CollegeStats } from "./CollegeStats";
 import { CollegeListItemProps } from "../(types)/type";
+import { useRouter } from "next/navigation";
 
 
 
@@ -14,6 +15,12 @@ export function CollegeListItem({
   onToggleSelection,
   showDivider,
 }: CollegeListItemProps) {
+  const router = useRouter();
+
+  const handleView = () => {
+    router.push(`/colleges/view/${college?._id}`);
+  };
+
   return (
     <div>
       <div className="flex items-center justify-between w-full py-2">
@@ -72,7 +79,7 @@ export function CollegeListItem({
               </button>
             }
             items={[
-              { label: "View", icon: Eye, onClick: () => { } },
+              { label: "View", icon: Eye, onClick: handleView },
               { label: "Edit", icon: Pencil, onClick: () => { } },
               { label: "Suspend", icon: Ban, onClick: () => { } },
               { label: "Draft", icon: FileText, onClick: () => { } },

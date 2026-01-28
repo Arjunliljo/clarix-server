@@ -201,11 +201,11 @@ const getCollegeById = asyncHandler(async (req: Request, res: Response) => {
     const { id } = req.params;
 
     const college = await College.findById(id)
-    // .populate('university')
-    // .populate('recruiters')
-    // .populate('courses')
+    .populate('university')
+    .populate('recruiters')
+    .populate('courses')
     // .populate('entranceExam')
-    // .populate('scholarships');
+    .populate('scholarships');
 
     if (!college) {
         throw new ApiError(404, 'College not found');

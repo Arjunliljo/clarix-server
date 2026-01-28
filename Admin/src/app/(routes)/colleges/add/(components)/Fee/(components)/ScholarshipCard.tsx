@@ -2,7 +2,7 @@ import { X } from "lucide-react";
 import { Scholarship } from "@/src/servicesHooks/scholarshipHooks/types/scholarshipHooksType";
 
 
-const ScholarshipCard = ({ scholarship, handleRemoveScholarship }: { scholarship: Scholarship, handleRemoveScholarship: (scholarshipId: string) => void }) => {
+const ScholarshipCard = ({ scholarship, handleRemoveScholarship, readOnly = false }: { scholarship: Scholarship, handleRemoveScholarship: (scholarshipId: string) => void, readOnly?: boolean }) => {
     return (
         <div
             key={scholarship._id}
@@ -25,12 +25,14 @@ const ScholarshipCard = ({ scholarship, handleRemoveScholarship }: { scholarship
                 <span className="text-sm font-semibold text-emerald-700">
                     ₹{scholarship.totalFundingAmount.toLocaleString()}
                 </span>
-                <button
-                    onClick={() => handleRemoveScholarship(scholarship._id)}
-                    className="p-1 hover:bg-red-100 rounded-full transition-colors"
-                >
-                    <X className="w-4 h-4 text-red-600" />
-                </button>
+                {!readOnly && (
+                    <button
+                        onClick={() => handleRemoveScholarship(scholarship._id)}
+                        className="p-1 hover:bg-red-100 rounded-full transition-colors"
+                    >
+                        <X className="w-4 h-4 text-red-600" />
+                    </button>
+                )}
             </div>
         </div>
     );

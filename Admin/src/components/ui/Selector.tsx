@@ -16,17 +16,19 @@ type SelectProps = {
   placeholder?: string;
   options: Option[];
   className?: string;
+  disabled?: boolean;
 };
 
 export const Select = React.forwardRef<
   HTMLButtonElement,
   SelectProps
->(({ value, onValueChange, placeholder, options, className }, ref) => {
+>(({ value, onValueChange, placeholder, options, className, disabled = false }, ref) => {
   return (
-    <SelectPrimitive.Root value={value} onValueChange={onValueChange}>
+    <SelectPrimitive.Root value={value} onValueChange={onValueChange} disabled={disabled}>
       {/* Trigger (matches Input UI) */}
       <SelectPrimitive.Trigger
         ref={ref}
+        disabled={disabled}
         className={cn(
           "flex h-10 w-full items-center justify-between rounded-lg px-3 py-2 text-sm",
           "border border-black/10 bg-white/70",

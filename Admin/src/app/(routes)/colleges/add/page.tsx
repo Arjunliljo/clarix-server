@@ -40,6 +40,7 @@ export default function AddCollegePage() {
     averageSalary: "",
     placementPercentage: "",
     highestSalary: "",
+    recruitersCount: "",
     placementTrends: [],
     recruiters: [],
     courses: [],
@@ -101,6 +102,7 @@ export default function AddCollegePage() {
       formDataToSend.append('averageSalary', formData.averageSalary);
       formDataToSend.append('placementPercentage', formData.placementPercentage);
       formDataToSend.append('highestSalary', formData.highestSalary);
+      formDataToSend.append('recruitersCount', formData.recruitersCount);
       
       // Only append dates if they have values
       if (formData.applicationOpeningDate) {

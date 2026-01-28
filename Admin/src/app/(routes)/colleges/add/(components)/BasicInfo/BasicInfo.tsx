@@ -14,9 +14,10 @@ import { useRef } from "react";
 interface BasicInfoProps {
   formData: any;
   onUpdate: (field: string, value: any) => void;
+  readOnly?: boolean;
 }
 
-export default function BasicInfo({ formData, onUpdate }: BasicInfoProps) {
+export default function BasicInfo({ formData, onUpdate, readOnly = false }: BasicInfoProps) {
   const logoInputRef = useRef<HTMLInputElement | null>(null);
 
   function handleLogoClick() {
@@ -70,7 +71,7 @@ export default function BasicInfo({ formData, onUpdate }: BasicInfoProps) {
               placeholder="Eg: Indian Institute of Technology, Bombay"
               onChange={(e) => onUpdate("name", e.target.value)}
               required={true}
-              disabled={false}
+              disabled={readOnly}
             />
           </FormField>
         </div>
@@ -82,9 +83,10 @@ export default function BasicInfo({ formData, onUpdate }: BasicInfoProps) {
               onValueChange={(value) => onUpdate("type", value)}
               placeholder="Select College Type"
               options={[
-                { label: "Public", value: "public" },
-                { label: "Private", value: "private" },
+                { label: "Public", value: "Public" },
+                { label: "Private", value: "Private" },
               ]}
+              disabled={readOnly}
             />
           </FormField>
         </div>
@@ -107,6 +109,7 @@ export default function BasicInfo({ formData, onUpdate }: BasicInfoProps) {
                 { label: "Tamil Nadu", value: "tamil-nadu" },
                 { label: "Telangana", value: "telangana" },
               ]}
+              disabled={readOnly}
             />
           </FormField>
         </div>
@@ -123,6 +126,7 @@ export default function BasicInfo({ formData, onUpdate }: BasicInfoProps) {
                 { label: "Tamil Nadu", value: "tamil-nadu" },
                 { label: "Telangana", value: "telangana" },
               ]}
+              disabled={readOnly}
             />
           </FormField>
         </div>
@@ -139,7 +143,7 @@ export default function BasicInfo({ formData, onUpdate }: BasicInfoProps) {
               placeholder="Eg: 2000"
               onChange={(e) => onUpdate("establishedYear", e.target.value)}
               required={true}
-              disabled={false}
+              disabled={readOnly}
             />
           </FormField>
         </div>
@@ -153,7 +157,7 @@ export default function BasicInfo({ formData, onUpdate }: BasicInfoProps) {
               placeholder="Eg: 4.8"
               onChange={(e) => onUpdate("rating", e.target.value)}
               required={true}
-              disabled={false}
+              disabled={readOnly}
             />
           </FormField>
         </div>
@@ -172,51 +176,77 @@ export default function BasicInfo({ formData, onUpdate }: BasicInfoProps) {
                 { label: "AMBA", value: "AMBA" },
                 { label: "Other", value: "Other" },
               ]}
+              disabled={readOnly}
             />
           </FormField>
         </div>
 
         <FormField label="Add Logo" name="logo" className="w-1/2">
           {formData.logo ? (
-            <div className="h-10 rounded-lg border border-emerald-300/60 bg-emerald-50/40 px-3 flex items-center justify-between w-full">
-              <div className="flex items-center gap-2">
-                <div className="w-6 h-6 rounded bg-emerald-100 flex items-center justify-center">
-                  <ImageIcon className="w-4 h-4 text-emerald-600" />
-                </div>
-                <div className="flex flex-col">
-                  <span className="text-xs text-gray-700 font-medium truncate max-w-[200px]">
-                    {formData.logo?.name || "Logo uploaded"}
+            typeof formData.logo === 'string' ? (
+              // Display logo URL in view mode
+              <div className="h-10 rounded-lg border border-emerald-300/60 bg-emerald-50/40 px-3 flex items-center justify-between w-full">
+                <div className="flex items-center gap-2 flex-1 min-w-0">
+                  <div className="w-8 h-8 rounded bg-white flex items-center justify-center flex-shrink-0">
+                    <img 
+                      src={formData.logo} 
+                      alt="College Logo" 
+                      className="w-full h-full object-contain rounded"
+                      onError={(e) => {
+                        e.currentTarget.style.display = 'none';
+                        e.currentTarget.parentElement!.innerHTML = '<svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>';
+                      }}
+                    />
+                  </div>
+                  <span className="text-xs text-gray-700 font-medium truncate">
+                    Logo uploaded
                   </span>
-                  {formData.logo?.size && (
-                    <span className="text-[10px] text-gray-500">
-                      {(formData.logo.size / 1024 / 1024).toFixed(2)} MB
-                    </span>
-                  )}
                 </div>
               </div>
-              <button
-                type="button"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  handleRemoveLogo();
-                }}
-                className="p-1 hover:bg-red-100 rounded transition-colors"
-              >
-                <X className="w-3 h-3 text-red-600" />
-              </button>
-            </div>
+            ) : (
+              // Display file info in add/edit mode
+              <div className="h-10 rounded-lg border border-emerald-300/60 bg-emerald-50/40 px-3 flex items-center justify-between w-full">
+                <div className="flex items-center gap-2">
+                  <div className="w-6 h-6 rounded bg-emerald-100 flex items-center justify-center">
+                    <ImageIcon className="w-4 h-4 text-emerald-600" />
+                  </div>
+                  <div className="flex flex-col">
+                    <span className="text-xs text-gray-700 font-medium truncate max-w-[200px]">
+                      {formData.logo?.name || "Logo uploaded"}
+                    </span>
+                    {formData.logo?.size && (
+                      <span className="text-[10px] text-gray-500">
+                        {(formData.logo.size / 1024 / 1024).toFixed(2)} MB
+                      </span>
+                    )}
+                  </div>
+                </div>
+                {!readOnly && (
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      handleRemoveLogo();
+                    }}
+                    className="p-1 hover:bg-red-100 rounded transition-colors"
+                  >
+                    <X className="w-3 h-3 text-red-600" />
+                  </button>
+                )}
+              </div>
+            )
           ) : (
             <div
-              onClick={handleLogoClick}
-              className="h-10 rounded-lg border border-dashed border-emerald-300/60 bg-emerald-50/40 px-3 flex items-center justify-between w-full cursor-pointer hover:bg-emerald-50"
+              onClick={readOnly ? undefined : handleLogoClick}
+              className={`h-10 rounded-lg border border-dashed border-emerald-300/60 bg-emerald-50/40 px-3 flex items-center justify-between w-full ${!readOnly ? 'cursor-pointer hover:bg-emerald-50' : 'cursor-not-allowed opacity-60'}`}
             >
               <div className="flex items-center gap-2 text-sm text-emerald-700">
                 <ImageIcon className="w-4 h-4" />
                 <span className="font-medium">
-                  Drag & drop your Company Logo here
+                  {readOnly ? "No logo uploaded" : "Drag & drop your Company Logo here"}
                 </span>
               </div>
-              <span className="text-xs text-gray-500">Max size: 3 MB</span>
+              {!readOnly && <span className="text-xs text-gray-500">Max size: 3 MB</span>}
             </div>
           )}
 
@@ -226,6 +256,7 @@ export default function BasicInfo({ formData, onUpdate }: BasicInfoProps) {
             accept="image/*"
             className="hidden"
             onChange={handleLogoChange}
+            disabled={readOnly}
           />
         </FormField>
       </div>
@@ -233,42 +264,55 @@ export default function BasicInfo({ formData, onUpdate }: BasicInfoProps) {
 
       {formData.brochure ? (
         <div className="rounded-lg border border-emerald-300/60 bg-emerald-50/30 py-6 px-4 flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <div className="w-12 h-12 rounded-lg bg-emerald-100 flex items-center justify-center">
+          <div className="flex items-center gap-3 flex-1 min-w-0">
+            <div className="w-12 h-12 rounded-lg bg-emerald-100 flex items-center justify-center flex-shrink-0">
               <FileText className="w-6 h-6 text-emerald-600" />
             </div>
-            <div>
+            <div className="flex-1 min-w-0">
               <p className="text-sm text-gray-700 font-medium">
-                {formData.brochure?.name || "Brochure uploaded"}
+                {typeof formData.brochure === 'string' ? "Brochure uploaded" : (formData.brochure?.name || "Brochure uploaded")}
               </p>
               <p className="text-xs text-gray-500">
-                {formData.brochure?.size
-                  ? `${(formData.brochure.size / 1024 / 1024).toFixed(2)} MB`
-                  : ""}
+                {typeof formData.brochure === 'string' ? (
+                  <a 
+                    href={formData.brochure} 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    className="text-emerald-600 hover:text-emerald-700 underline"
+                  >
+                    View Brochure
+                  </a>
+                ) : (
+                  formData.brochure?.size
+                    ? `${(formData.brochure.size / 1024 / 1024).toFixed(2)} MB`
+                    : ""
+                )}
               </p>
             </div>
           </div>
-          <button
-            type="button"
-            onClick={(e) => {
-              e.stopPropagation();
-              handleRemoveBrochure();
-            }}
-            className="p-2 hover:bg-emerald-100 rounded-lg transition-colors"
-          >
-            <X className="w-4 h-4 text-gray-600" />
-          </button>
+          {!readOnly && (
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                handleRemoveBrochure();
+              }}
+              className="p-2 hover:bg-emerald-100 rounded-lg transition-colors flex-shrink-0"
+            >
+              <X className="w-4 h-4 text-gray-600" />
+            </button>
+          )}
         </div>
       ) : (
         <div
-          onClick={handleBrochureClick}
-          className="rounded-lg border border-dashed border-emerald-300/60 bg-emerald-50/30 py-6 flex flex-col items-center justify-center cursor-pointer hover:bg-emerald-50"
+          onClick={readOnly ? undefined : handleBrochureClick}
+          className={`rounded-lg border border-dashed border-emerald-300/60 bg-emerald-50/30 py-6 flex flex-col items-center justify-center ${!readOnly ? 'cursor-pointer hover:bg-emerald-50' : 'cursor-not-allowed opacity-60'}`}
         >
           <UploadCloud className="w-8 h-8 text-emerald-600 mb-2" />
           <p className="text-sm text-gray-700 font-medium">
-            Drag & drop your brochure here
+            {readOnly ? "No brochure uploaded" : "Drag & drop your brochure here"}
           </p>
-          <p className="text-xs text-gray-500">Max size: 10 MB</p>
+          {!readOnly && <p className="text-xs text-gray-500">Max size: 10 MB</p>}
         </div>
       )}
 
@@ -278,6 +322,7 @@ export default function BasicInfo({ formData, onUpdate }: BasicInfoProps) {
         accept=".pdf,.doc,.docx,image/*"
         className="hidden"
         onChange={handleBrochureChange}
+        disabled={readOnly}
       />
 
   

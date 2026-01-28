@@ -6,20 +6,15 @@ import { Textarea } from "@/src/components/ui/textarea";
 interface OverviewProps {
     formData: any;
     onUpdate: (field: string, value: any) => void;
+    readOnly?: boolean;
 }
 
 import { SearchableSelect } from "@/src/components/ui/SearchableSelect";
 import { useUniversities } from "@/src/servicesHooks/universityHooks/useUniversities";
 
-const universityOptions = [
-    { label: "University of Delhi", value: "65f12ab2349f3a0012abc999" },
-    { label: "Anna University", value: "65f12ab2349f3a0012abd000" },
-    { label: "Mumbai University", value: "65f12ab2349f3a0012abd001" },
-    { label: "Savitribai Phule Pune University", value: "65f12ab2349f3a0012abd002" },
-    { label: "Jawaharlal Nehru University", value: "65f12ab2349f3a0012abd003" },
-];
 
-export default function Overview({ formData, onUpdate }: OverviewProps) {
+
+export default function Overview({ formData, onUpdate, readOnly = false }: OverviewProps) {
     const {data,isLoading} = useUniversities();
     const universities = data?.data?.universities;
     return (
@@ -32,6 +27,7 @@ export default function Overview({ formData, onUpdate }: OverviewProps) {
                     onChange={(e) => onUpdate("description", e.target.value)}
                     placeholder="Eg: At MIT Mumbai..."
                     rows={4}
+                    disabled={readOnly}
                 />
             </FormField>
 
@@ -41,10 +37,11 @@ export default function Overview({ formData, onUpdate }: OverviewProps) {
                     <div className="w-1/3">
                         <SearchableSelect
                             options={universities?.map((university: any) => ({ label: university.name, value: university._id })) || []}
-                            value={formData.university}
+                            value={formData.university._id}
                             onValueChange={(value) => onUpdate("university", value)}
                             placeholder="Select University"
                             searchPlaceholder="Search university..."
+                            disabled={readOnly}
                         />
                     </div>
                     <div className="w-1/3">
@@ -55,6 +52,7 @@ export default function Overview({ formData, onUpdate }: OverviewProps) {
                             value={formData.students}
                             onChange={(e) => onUpdate("students", e.target.value)}
                             placeholder="Students"
+                            disabled={readOnly}
                         />
                     </div>
                     <div className="w-1/3">
@@ -65,6 +63,7 @@ export default function Overview({ formData, onUpdate }: OverviewProps) {
                             value={formData.campusSize}
                             onChange={(e) => onUpdate("campusSize", e.target.value)}
                             placeholder="Campus Size"
+                            disabled={readOnly}
                         />
                     </div>
                 </div>
@@ -81,6 +80,7 @@ export default function Overview({ formData, onUpdate }: OverviewProps) {
                             value={formData.averageSalary}
                             onChange={(e) => onUpdate("averageSalary", e.target.value)}
                             placeholder="Average Placement"
+                            disabled={readOnly}
                         />
                     </div>
                     <div className="w-1/2">
@@ -91,6 +91,7 @@ export default function Overview({ formData, onUpdate }: OverviewProps) {
                             value={formData.placementPercentage}
                             onChange={(e) => onUpdate("placementPercentage", e.target.value)}
                             placeholder="Placement Rate (%)"
+                            disabled={readOnly}
                         />
                     </div>
                 </div>
@@ -103,19 +104,18 @@ export default function Overview({ formData, onUpdate }: OverviewProps) {
                             value={formData.highestSalary}
                             onChange={(e) => onUpdate("highestSalary", e.target.value)}
                             placeholder="Highest Package"
+                            disabled={readOnly}
                         />
                     </div>
                     <div className="w-1/2">
                         <Input
-                            id="recruiters"
-                            name="recruiters"
-                            type="text"
-                            placeholder="Top Recruiters (IDs, comma-separated for now)"
-                            // Note: Recruiters usually involve multi-select or specialized UI
-                            onChange={(e) => {
-                                // Dummy split for now to match console requirement
-                                onUpdate("recruiters", e.target.value.split(',').map(s => s.trim()))
-                            }}
+                            id="recruitersCount"
+                            name="recruitersCount"
+                            type="number"
+                            value={formData.recruitersCount}
+                            placeholder="Top Recruiters Count"
+                            onChange={(e) => onUpdate("recruitersCount", e.target.value)}
+                            disabled={readOnly}
                         />
                     </div>
                 </div>

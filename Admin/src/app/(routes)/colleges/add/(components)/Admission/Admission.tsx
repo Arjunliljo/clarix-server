@@ -26,9 +26,10 @@ const admissionModes = [
 interface AdmissionProps {
     formData: any;
     onUpdate: (field: string, value: any) => void;
+    readOnly?: boolean;
 }
 
-export default function Admission({ formData, onUpdate }: AdmissionProps) {
+export default function Admission({ formData, onUpdate, readOnly = false }: AdmissionProps) {
     const handleTimelineChange = (field: string, value: any) => {
         // Map UI field names to API field names
         const fieldMap: any = {
@@ -80,6 +81,7 @@ export default function Admission({ formData, onUpdate }: AdmissionProps) {
                                 placeholder={field.placeholder}
                                 value={getValue(field.id)}
                                 onChange={(e: any) => handleTimelineChange(field.id, e.target.value)}
+                                disabled={readOnly}
                             />
                         ))}
                     </div>
@@ -99,6 +101,7 @@ export default function Admission({ formData, onUpdate }: AdmissionProps) {
                             name="admissionMode"
                             checked={formData.admissionMode === mode.value}
                             onChange={() => onUpdate("admissionMode", mode.value)}
+                            disabled={readOnly}
                         />
                     ))}
                 </div>

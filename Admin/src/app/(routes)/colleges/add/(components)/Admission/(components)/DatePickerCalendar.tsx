@@ -36,6 +36,7 @@ interface DatePickerCalendarProps {
     value?: Date | string;
     onChange?: (date: Date | null) => void;
     children: React.ReactNode;
+    disabled?: boolean;
 }
 
 const MONTHS = [
@@ -60,6 +61,7 @@ export default function DatePickerCalendar({
     value,
     onChange,
     children,
+    disabled = false,
 }: DatePickerCalendarProps) {
     const initialDate = value
         ? typeof value === "string"
@@ -142,8 +144,8 @@ export default function DatePickerCalendar({
     };
 
     return (
-        <Popover open={open} onOpenChange={setOpen}>
-            <PopoverTrigger asChild>{children}</PopoverTrigger>
+        <Popover open={!disabled && open} onOpenChange={disabled ? undefined : setOpen}>
+            <PopoverTrigger asChild disabled={disabled}>{children}</PopoverTrigger>
             <PopoverContent
                 className="w-[320px] p-0 rounded-[24px] border-[#e6e8e7] shadow-[0px_4px_32px_0px_rgba(0,0,0,0.08)] bg-white"
                 align="start"

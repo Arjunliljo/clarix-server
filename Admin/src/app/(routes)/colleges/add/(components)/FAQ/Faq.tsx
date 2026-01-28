@@ -3,9 +3,10 @@ import FaqSection from "./(components)/FaqSection";
 interface FAQProps {
     formData: any;
     onUpdate: (field: string, value: any) => void;
+    readOnly?: boolean;
 }
 
-export default function FAQ({ formData, onUpdate }: FAQProps) {
+export default function FAQ({ formData, onUpdate, readOnly = false }: FAQProps) {
     const sections = [
         {
             title: "Admission FAQs",
@@ -37,6 +38,7 @@ export default function FAQ({ formData, onUpdate }: FAQProps) {
                     title={section.title}
                     questions={section.questions}
                     onUpdate={(qs: any) => onUpdate(section.field, qs)}
+                    readOnly={readOnly}
                 />
             ))}
         </div>
