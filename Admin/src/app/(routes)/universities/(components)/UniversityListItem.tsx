@@ -7,6 +7,8 @@ interface UniversityListItemProps {
     isSelected: boolean;
     onToggleSelection: (id: string) => void;
     showDivider: boolean;
+    onView?: (id: string) => void;
+    onEdit?: (id: string) => void;
 }
 
 export function UniversityListItem({
@@ -14,7 +16,17 @@ export function UniversityListItem({
     isSelected,
     onToggleSelection,
     showDivider,
+    onView,
+    onEdit,
 }: UniversityListItemProps) {
+    const handleView = () => {
+        onView?.(university._id);
+    };
+
+    const handleEdit = () => {
+        onEdit?.(university._id);
+    };
+
     return (
         <div>
             <div className="flex items-center justify-between w-full py-2">
@@ -78,8 +90,8 @@ export function UniversityListItem({
                             </button>
                         }
                         items={[
-                            { label: "View", icon: Eye, onClick: () => { } },
-                            { label: "Edit", icon: Pencil, onClick: () => { } },
+                            { label: "View", icon: Eye, onClick: handleView },
+                            { label: "Edit", icon: Pencil, onClick: handleEdit },
                             { label: "Delete", icon: Trash2, danger: true, onClick: () => { } },
                         ]}
                     />

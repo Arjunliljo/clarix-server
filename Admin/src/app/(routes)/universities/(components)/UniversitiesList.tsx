@@ -5,6 +5,8 @@ import { SectionContainer } from "@/src/components/ui/SectionContainer";
 import SectionSearchAndFilterHeader from "@/src/components/common/SectionSearchAndFilterHeader";
 import { Filter } from "@/src/components/ui/Filter";
 import { UniversityListItem } from "./UniversityListItem";
+import ViewUniversityDrawer from "../modals/ViewUniversityDrawer";
+import EditUniversityDrawer from "../modals/EditUniversityDrawer";
 import { Loader2 } from "lucide-react";
 import { University } from "@/src/servicesHooks/universityHooks/types/universityHooksType";
 
@@ -26,6 +28,8 @@ const filterOptions = [
 export function UniversitiesList({ universities, isLoading, onRefresh }: UniversitiesListProps) {
     const [selectedUniversities, setSelectedUniversities] = useState<string[]>([]);
     const [currentFilter, setCurrentFilter] = useState("all");
+    const [viewUniversityId, setViewUniversityId] = useState<string | null>(null);
+    const [editUniversityId, setEditUniversityId] = useState<string | null>(null);
 
     const toggleSelection = (id: string) => {
         setSelectedUniversities((prev) =>
@@ -37,6 +41,22 @@ export function UniversitiesList({ universities, isLoading, onRefresh }: Univers
 
     const handleTypeSelection = (value: string) => {
         setCurrentFilter(value);
+    };
+
+    const handleView = (id: string) => {
+        setViewUniversityId(id);
+    };
+
+    const handleEdit = (id: string) => {
+        setEditUniversityId(id);
+    };
+
+    const handleCloseView = () => {
+        setViewUniversityId(null);
+    };
+
+    const handleCloseEdit = () => {
+        setEditUniversityId(null);
     };
 
     // Filter universities based on selected type
@@ -92,17 +112,33 @@ export function UniversitiesList({ universities, isLoading, onRefresh }: Univers
                     </div>
                 ) : (
                     /* Universities List */
-                    <div className="flex flex-col gap-2">
-                        {filteredUniversities.map((university, index) => (
-                            <UniversityListItem
-                                key={university._id}
-                                university={university}
-                                isSelected={selectedUniversities.includes(university._id)}
-                                onToggleSelection={toggleSelection}
-                                showDivider={index < filteredUniversities.length - 1}
-                            />
-                        ))}
-                    </div>
+                    <>
+                        <div className="flex flex-col gap-2">
+                            {filteredUniversities.map((university, index) => (
+                                <UniversityListItem
+                                    key={university._id}
+                                    university={university}
+                                    isSelected={selectedUniversities.includes(university._id)}
+                                    onToggleSelection={toggleSelection}
+                                    showDivider={index < filteredUniversities.length - 1}
+                                    onView={handleView}
+                                    onEdit={handleEdit}
+                                />
+                            ))}
+                        </div>
+
+                        {/* View / Edit Drawers */}
+                        <ViewUniversityDrawer
+                            isOpen={viewUniversityId !== null}
+                            onClose={handleCloseView}
+                            universityId={viewUniversityId}
+                        />
+                        <EditUniversityDrawer
+                            isOpen={editUniversityId !== null}
+                            onClose={handleCloseEdit}
+                            universityId={editUniversityId}
+                        />
+                    </>
                 )}
             </div>
         </SectionContainer>
