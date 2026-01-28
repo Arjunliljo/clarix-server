@@ -6,7 +6,6 @@ import { SectionContainer } from "@/src/components/ui/SectionContainer";
 import SectionSearchAndFilterHeader from "@/src/components/common/SectionSearchAndFilterHeader";
 import { filterOptions } from "../../exams/data/data";
 import { Filter } from "@/src/components/ui/Filter";
-import CollegeCourseToggle from "./CollegeCourseToggle";
 import { useColleges } from "@/src/servicesHooks/collegeHooks/useCollege";
 import Loader from "@/src/components/common/Loader";
 import { setCurrentType } from "@/src/store/slices/collegeSlice";
@@ -35,9 +34,7 @@ export function CollegesList() {
   return (
     <SectionContainer>
       <div className="flex flex-col gap-4">
-        <SectionSearchAndFilterHeader
-          headerMiddleContent={<CollegeCourseToggle />}
-        >
+        <SectionSearchAndFilterHeader>
           <Filter
             defaultValue="All Types"
             options={filterOptions}
