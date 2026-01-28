@@ -5,7 +5,7 @@ import { SectionContainer } from "@/src/components/ui/SectionContainer";
 import SectionSearchAndFilterHeader from "@/src/components/common/SectionSearchAndFilterHeader";
 import { Filter } from "@/src/components/ui/Filter";
 import { StreamListItem } from "./StreamListItem";
-import { Loader2 } from "lucide-react";
+import Loader from "@/src/components/common/Loader";
 import ViewStreamDrawer from "../modals/ViewStreamDrawer";
 import EditStreamDrawer from "../modals/EditStreamDrawer";
 
@@ -92,9 +92,7 @@ export function StreamsList({ streams, isLoading, onRefresh }: StreamsListProps)
 
                 {/* Loading State */}
                 {isLoading ? (
-                    <div className="flex items-center justify-center py-12">
-                        <Loader2 className="w-8 h-8 animate-spin text-emerald-600" />
-                    </div>
+                    <Loader size="md" className="py-12" />
                 ) : filteredStreams.length === 0 ? (
                     /* Empty State */
                     <div className="flex flex-col items-center justify-center py-12 text-center">

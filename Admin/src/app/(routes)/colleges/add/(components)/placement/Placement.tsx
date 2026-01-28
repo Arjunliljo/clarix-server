@@ -1,11 +1,12 @@
 import { Input } from "@/src/components/ui/input";
 import { FormField } from "@/src/components/ui/FormField";
-import {  ChevronRight, Plus, X, Loader2 } from "lucide-react";
+import {  ChevronRight, Plus, X } from "lucide-react";
 import { useState, useEffect } from "react";
 import { SearchableSelect } from "@/src/components/ui/SearchableSelect";
 import { useRecruiters } from "@/src/servicesHooks/recruiterHooks/useRecruiters";
 import { Recruiter } from "@/src/servicesHooks/recruiterHooks/types/recruiterHooksType";
 import AddRecruiterDrawer from "@/src/app/(routes)/recruiters/modals/AddRecruiterDrawer";
+import Loader from "@/src/components/common/Loader";
 
 interface PlacementTrend {
     year: string;
@@ -254,9 +255,9 @@ export default function Placement({ formData, onUpdate, readOnly = false }: Plac
                 </div>
                 
                 {isLoadingRecruiters ? (
-                    <div className="flex items-center justify-center py-8">
-                        <Loader2 className="w-6 h-6 animate-spin text-emerald-600" />
-                        <span className="ml-2 text-sm text-gray-600">Loading recruiters...</span>
+                    <div className="flex flex-col items-center justify-center py-8 gap-2">
+                        <Loader size="md" />
+                        <span className="text-sm text-gray-600">Loading recruiters...</span>
                     </div>
                 ) : (
                     <>

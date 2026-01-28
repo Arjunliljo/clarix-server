@@ -4,7 +4,7 @@ import { UpdateExamPayload } from "./types/examHooksType";
 
 interface UpdateExamParams {
   id: string;
-  data: UpdateExamPayload;
+  data: UpdateExamPayload | FormData;
 }
 
 const updateExamRequest = async ({ id, data }: UpdateExamParams) => {

@@ -7,7 +7,7 @@ import { Filter } from "@/src/components/ui/Filter";
 import { UniversityListItem } from "./UniversityListItem";
 import ViewUniversityDrawer from "../modals/ViewUniversityDrawer";
 import EditUniversityDrawer from "../modals/EditUniversityDrawer";
-import { Loader2 } from "lucide-react";
+import Loader from "@/src/components/common/Loader";
 import { University } from "@/src/servicesHooks/universityHooks/types/universityHooksType";
 
 interface UniversitiesListProps {
@@ -80,9 +80,7 @@ export function UniversitiesList({ universities, isLoading, onRefresh }: Univers
 
                 {/* Loading State */}
                 {isLoading ? (
-                    <div className="flex items-center justify-center py-12">
-                        <Loader2 className="w-8 h-8 animate-spin text-emerald-600" />
-                    </div>
+                    <Loader size="md" className="py-12" />
                 ) : filteredUniversities.length === 0 ? (
                     /* Empty State */
                     <div className="flex flex-col items-center justify-center py-12 text-center">
