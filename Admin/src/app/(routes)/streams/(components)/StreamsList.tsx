@@ -6,6 +6,8 @@ import SectionSearchAndFilterHeader from "@/src/components/common/SectionSearchA
 import { Filter } from "@/src/components/ui/Filter";
 import { StreamListItem } from "./StreamListItem";
 import { Loader2 } from "lucide-react";
+import ViewStreamDrawer from "../modals/ViewStreamDrawer";
+import EditStreamDrawer from "../modals/EditStreamDrawer";
 
 interface Stream {
     _id: string;
@@ -38,6 +40,8 @@ const filterOptions = [
 export function StreamsList({ streams, isLoading, onRefresh }: StreamsListProps) {
     const [selectedStreams, setSelectedStreams] = useState<string[]>([]);
     const [currentFilter, setCurrentFilter] = useState("all");
+    const [viewStreamId, setViewStreamId] = useState<string | null>(null);
+    const [editStreamId, setEditStreamId] = useState<string | null>(null);
 
     const toggleSelection = (id: string) => {
         setSelectedStreams((prev) =>
@@ -49,6 +53,22 @@ export function StreamsList({ streams, isLoading, onRefresh }: StreamsListProps)
 
     const handleFilterSelection = (value: string) => {
         setCurrentFilter(value);
+    };
+
+    const handleView = (id: string) => {
+        setViewStreamId(id);
+    };
+
+    const handleEdit = (id: string) => {
+        setEditStreamId(id);
+    };
+
+    const handleCloseView = () => {
+        setViewStreamId(null);
+    };
+
+    const handleCloseEdit = () => {
+        setEditStreamId(null);
     };
 
     // Filter streams based on selected filter
@@ -104,17 +124,33 @@ export function StreamsList({ streams, isLoading, onRefresh }: StreamsListProps)
                     </div>
                 ) : (
                     /* Streams List */
-                    <div className="flex flex-col gap-2">
-                        {filteredStreams.map((stream, index) => (
-                            <StreamListItem
-                                key={stream._id}
-                                stream={stream}
-                                isSelected={selectedStreams.includes(stream._id)}
-                                onToggleSelection={toggleSelection}
-                                showDivider={index < filteredStreams.length - 1}
-                            />
-                        ))}
-                    </div>
+                    <>
+                        <div className="flex flex-col gap-2">
+                            {filteredStreams.map((stream, index) => (
+                                <StreamListItem
+                                    key={stream._id}
+                                    stream={stream}
+                                    isSelected={selectedStreams.includes(stream._id)}
+                                    onToggleSelection={toggleSelection}
+                                    showDivider={index < filteredStreams.length - 1}
+                                    onView={handleView}
+                                    onEdit={handleEdit}
+                                />
+                            ))}
+                        </div>
+
+                        {/* View / Edit Drawers */}
+                        <ViewStreamDrawer
+                            isOpen={viewStreamId !== null}
+                            onClose={handleCloseView}
+                            streamId={viewStreamId}
+                        />
+                        <EditStreamDrawer
+                            isOpen={editStreamId !== null}
+                            onClose={handleCloseEdit}
+                            streamId={editStreamId}
+                        />
+                    </>
                 )}
             </div>
         </SectionContainer>

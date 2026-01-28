@@ -133,8 +133,6 @@ export function RecruiterListItem({
                             { label: "View", icon: Eye, onClick: handleView },
                             { label: "Edit", icon: Pencil, onClick: handleEdit },
                             { label: "Suspend", icon: Ban, onClick: () => { } },
-                            { label: "Draft", icon: FileText, onClick: () => { } },
-                            { label: "Share", icon: Share2, onClick: () => { } },
                             { label: "Delete", icon: Trash2, danger: true, onClick: () => { } },
                         ]}
                     />
