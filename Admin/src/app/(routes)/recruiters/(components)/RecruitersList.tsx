@@ -7,6 +7,8 @@ import { SearchableSelect } from "@/src/components/ui/SearchableSelect";
 import { RecruiterListItem } from "./RecruiterListItem";
 import { useRecruiters } from "@/src/servicesHooks/recruiterHooks/useRecruiters";
 import { INDUSTRY_OPTIONS } from "../data/data";
+import ViewRecruiterDrawer from "../modals/ViewRecruiterDrawer";
+import EditRecruiterDrawer from "../modals/EditRecruiterDrawer";
 
 // Add "All Industries" option at the beginning
 const filterOptions = [
@@ -20,6 +22,8 @@ export function RecruitersList() {
     const recruiters = data?.data?.recruiters;
     const [selectedRecruiters, setSelectedRecruiters] = useState<string[]>([]);
     const [currentFilter, setCurrentFilter] = useState("all");
+    const [viewRecruiterId, setViewRecruiterId] = useState<string | null>(null);
+    const [editRecruiterId, setEditRecruiterId] = useState<string | null>(null);
 
     const toggleSelection = (id: string) => {
         setSelectedRecruiters((prev) =>
@@ -31,6 +35,22 @@ export function RecruitersList() {
 
     const handleIndustrySelection = (value: string) => {
         setCurrentFilter(value);
+    };
+
+    const handleView = (id: string) => {
+        setViewRecruiterId(id);
+    };
+
+    const handleEdit = (id: string) => {
+        setEditRecruiterId(id);
+    };
+
+    const handleCloseView = () => {
+        setViewRecruiterId(null);
+    };
+
+    const handleCloseEdit = () => {
+        setEditRecruiterId(null);
     };
 
     // Filter recruiters based on selected industry
@@ -61,17 +81,33 @@ export function RecruitersList() {
                         <p className="text-gray-500">Loading recruiters...</p>
                     </div>
                 ) : filteredRecruiters && filteredRecruiters.length > 0 ? (
-                    <div className="flex flex-col gap-2">
-                        {filteredRecruiters.map((recruiter, index) => (
-                            <RecruiterListItem
-                                key={recruiter._id}
-                                recruiter={recruiter}
-                                isSelected={selectedRecruiters.includes(recruiter._id)}
-                                onToggleSelection={toggleSelection}
-                                showDivider={index < filteredRecruiters.length - 1}
-                            />
-                        ))}
-                    </div>
+                    <>
+                        <div className="flex flex-col gap-2">
+                            {filteredRecruiters.map((recruiter, index) => (
+                                <RecruiterListItem
+                                    key={recruiter._id}
+                                    recruiter={recruiter}
+                                    isSelected={selectedRecruiters.includes(recruiter._id)}
+                                    onToggleSelection={toggleSelection}
+                                    showDivider={index < filteredRecruiters.length - 1}
+                                    onView={handleView}
+                                    onEdit={handleEdit}
+                                />
+                            ))}
+                        </div>
+
+                        {/* View & Edit Drawers */}
+                        <ViewRecruiterDrawer
+                            isOpen={viewRecruiterId !== null}
+                            onClose={handleCloseView}
+                            recruiterId={viewRecruiterId}
+                        />
+                        <EditRecruiterDrawer
+                            isOpen={editRecruiterId !== null}
+                            onClose={handleCloseEdit}
+                            recruiterId={editRecruiterId}
+                        />
+                    </>
                 ) : (
                     <div className="flex items-center justify-center py-12">
                         <p className="text-gray-500">

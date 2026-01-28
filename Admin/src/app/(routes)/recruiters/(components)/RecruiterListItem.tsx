@@ -6,6 +6,8 @@ interface RecruiterListItemProps {
     isSelected: boolean;
     onToggleSelection: (id: string) => void;
     showDivider: boolean;
+    onView?: (id: string) => void;
+    onEdit?: (id: string) => void;
 }
 
 export function RecruiterListItem({
@@ -13,7 +15,17 @@ export function RecruiterListItem({
     isSelected,
     onToggleSelection,
     showDivider,
+    onView,
+    onEdit,
 }: RecruiterListItemProps) {
+    const handleView = () => {
+        onView?.(recruiter._id);
+    };
+
+    const handleEdit = () => {
+        onEdit?.(recruiter._id);
+    };
+
     return (
         <div>
             <div className="flex items-center justify-between w-full py-2">
@@ -118,8 +130,8 @@ export function RecruiterListItem({
                             </button>
                         }
                         items={[
-                            { label: "View", icon: Eye, onClick: () => { } },
-                            { label: "Edit", icon: Pencil, onClick: () => { } },
+                            { label: "View", icon: Eye, onClick: handleView },
+                            { label: "Edit", icon: Pencil, onClick: handleEdit },
                             { label: "Suspend", icon: Ban, onClick: () => { } },
                             { label: "Draft", icon: FileText, onClick: () => { } },
                             { label: "Share", icon: Share2, onClick: () => { } },
