@@ -6,6 +6,8 @@ interface CourseListItemProps {
     isSelected: boolean;
     onToggleSelection: (id: string) => void;
     showDivider: boolean;
+    onView?: (id: string) => void;
+    onEdit?: (id: string) => void;
 }
 
 export function CourseListItem({
@@ -13,7 +15,17 @@ export function CourseListItem({
     isSelected,
     onToggleSelection,
     showDivider,
+    onView,
+    onEdit,
 }: CourseListItemProps) {
+    const handleView = () => {
+        onView?.(course._id);
+    };
+
+    const handleEdit = () => {
+        onEdit?.(course._id);
+    };
+
     return (
         <div>
             <div className="flex items-center justify-between w-full py-2">
@@ -37,10 +49,14 @@ export function CourseListItem({
                                 </h3>
                             </div>
                             <div className="flex gap-2 items-center">
-                                <span className="text-xs font-normal leading-4 text-[rgba(54,68,62,0.6)] tracking-[-0.28px] whitespace-nowrap">
-                                    {course.college}
-                                </span>
-                                <div className="w-1 h-1 rounded-full bg-[#868f8b]" />
+                                {course.stream?.title && (
+                                    <>
+                                        <span className="text-xs font-normal leading-4 text-[rgba(54,68,62,0.6)] tracking-[-0.28px] whitespace-nowrap">
+                                            {course.stream.title}
+                                        </span>
+                                        <div className="w-1 h-1 rounded-full bg-[#868f8b]" />
+                                    </>
+                                )}
                                 <span className="text-xs font-normal leading-4 text-[#868f8b] whitespace-nowrap">
                                     {course.type}
                                 </span>
@@ -66,16 +82,16 @@ export function CourseListItem({
                             </span>
                         </div>
 
-                        {/* Students */}
+                        {/* Intake Capacity */}
                         <div className="flex flex-col gap-0.5 items-center min-w-[80px]">
                             <div className="flex gap-1 items-center">
                                 <Users className="w-3.5 h-3.5 text-[#868f8b]" />
                                 <span className="text-xs font-medium leading-4 text-[#868f8b]">
-                                    Students
+                                    Capacity
                                 </span>
                             </div>
                             <span className="text-sm font-semibold leading-5 text-[#364440]">
-                                {course.students}
+                                {course.intakeCapacity || "N/A"}
                             </span>
                         </div>
 
@@ -85,21 +101,8 @@ export function CourseListItem({
                                 Fees
                             </span>
                             <span className="text-sm font-semibold leading-5 text-[#364440]">
-                                {course.fees}
+                                ₹{course.fees ? Number(course.fees).toLocaleString('en-IN') : "N/A"}
                             </span>
-                        </div>
-
-                        {/* Rating */}
-                        <div className="flex flex-col gap-0.5 items-center min-w-[60px]">
-                            <span className="text-xs font-medium leading-4 text-[#868f8b]">
-                                Rating
-                            </span>
-                            <div className="flex gap-1 items-center">
-                                <span className="text-sm font-semibold leading-5 text-[#364440]">
-                                    {course.rating}
-                                </span>
-                                <span className="text-xs text-[#868f8b]">★</span>
-                            </div>
                         </div>
                     </div>
 
@@ -110,11 +113,9 @@ export function CourseListItem({
                             </button>
                         }
                         items={[
-                            { label: "View", icon: Eye, onClick: () => { } },
-                            { label: "Edit", icon: Pencil, onClick: () => { } },
+                            { label: "View", icon: Eye, onClick: handleView },
+                            { label: "Edit", icon: Pencil, onClick: handleEdit },
                             { label: "Suspend", icon: Ban, onClick: () => { } },
-                            { label: "Draft", icon: FileText, onClick: () => { } },
-                            { label: "Share", icon: Share2, onClick: () => { } },
                             { label: "Delete", icon: Trash2, danger: true, onClick: () => { } },
                         ]}
                     />

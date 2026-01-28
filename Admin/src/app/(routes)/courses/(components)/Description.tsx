@@ -14,9 +14,10 @@ import { CourseState } from "./types";
 interface DescriptionProps {
     data: CourseState;
     updateData: (updates: Partial<CourseState>) => void;
+    readOnly?: boolean;
 }
 
-export default function Description({ data, updateData }: DescriptionProps) {
+export default function Description({ data, updateData, readOnly = false }: DescriptionProps) {
     const maxLength = 100;
 
     return (
@@ -43,6 +44,7 @@ export default function Description({ data, updateData }: DescriptionProps) {
                             className="h-[38px] border-[#d3e0dc] rounded-[8px] !border-gray-400 text-[13px]"
                             value={data.descriptionTitle}
                             onChange={(e) => updateData({ descriptionTitle: e.target.value })}
+                            disabled={readOnly}
                         />
                     </div>
 
@@ -62,6 +64,7 @@ export default function Description({ data, updateData }: DescriptionProps) {
                                 value={data.description}
                                 onChange={(e) => updateData({ description: e.target.value })}
                                 maxLength={maxLength}
+                                disabled={readOnly}
                             />
                             <div className="text-right px-2 pb-1 text-[12px] text-[#364440]">
                                 {data.description.length}/{maxLength}
@@ -76,9 +79,9 @@ export default function Description({ data, updateData }: DescriptionProps) {
                         </Label>
                         <UploadZone
                             id="description-image-upload"
-                            onFileSelect={(file) => updateData({ descriptionImage: file })}
+                            onFileSelect={(file) => !readOnly && updateData({ descriptionImage: file })}
                             file={data.descriptionImage}
-                            onClear={() => updateData({ descriptionImage: null })}
+                            onClear={() => !readOnly && updateData({ descriptionImage: null })}
                             title="Upload Description Image"
                             description="Recommended: 800x400px, max 2MB"
                             className="bg-white border-dashed !border-gray-400"

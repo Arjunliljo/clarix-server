@@ -15,9 +15,10 @@ import { CourseState, Semester } from "./types";
 interface SyllabusProps {
     data: CourseState;
     updateData: (updates: Partial<CourseState>) => void;
+    readOnly?: boolean;
 }
 
-export default function Syllabus({ data, updateData }: SyllabusProps) {
+export default function Syllabus({ data, updateData, readOnly = false }: SyllabusProps) {
 
     const handleSemesterChange = (
         index: number,

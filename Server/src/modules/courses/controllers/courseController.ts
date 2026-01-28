@@ -1,5 +1,5 @@
 import { Request, Response } from 'express';
-import { asyncHandler, ApiResponse, ApiError } from '../../../utils';
+import { asyncHandler, ApiResponse, ApiError, deleteFileFromS3 } from '../../../utils';
 import { Course } from '../models/courseModel';
 
 
@@ -51,7 +51,7 @@ const listCourses = asyncHandler(async (req: Request, res: Response) => {
     // Execute query
     const [courses, total] = await Promise.all([
         Course.find(filter)
-            .populate('stream', 'name')
+            .populate('stream', 'title')
             .sort([[sortField, sortOrder]])
             .skip(skip)
             .limit(limitNum)
@@ -131,6 +131,9 @@ const createCourse = asyncHandler(async (req: Request, res: Response) => {
     // Create and save new course
     const newCourse = new Course(processedData);
     await newCourse.save();
+    
+    // Populate stream before returning
+    await newCourse.populate('stream', 'title');
 
     return ApiResponse.created(
         res,
@@ -140,11 +143,8 @@ const createCourse = asyncHandler(async (req: Request, res: Response) => {
 });
 
 const updateCourse = asyncHandler(async (req: Request, res: Response) => {
-    const { id, ...updateData } = req.body;
-
-    if (!id) {
-        throw new ApiError(400, 'Course ID is required');
-    }
+    const { id } = req.params;
+    const updateData = req.body;
 
     const files = req.files as { [fieldname: string]: Express.MulterS3.File[] };
 
@@ -153,6 +153,23 @@ const updateCourse = asyncHandler(async (req: Request, res: Response) => {
     const heroImage = files?.heroImage?.[0]?.location;
     const descriptionImage = files?.descriptionImage?.[0]?.location;
 
+    // Fetch existing course to delete old images if new ones are uploaded
+    const existingCourse = await Course.findById(id);
+    if (!existingCourse) {
+        throw new ApiError(404, 'Course not found');
+    }
+
+    // Delete old files from S3 if new files are being uploaded
+    if (cardImage && existingCourse.cardImage) {
+        await deleteFileFromS3(existingCourse.cardImage);
+    }
+    if (heroImage && existingCourse.heroImage) {
+        await deleteFileFromS3(existingCourse.heroImage);
+    }
+    if (descriptionImage && existingCourse.description?.image) {
+        await deleteFileFromS3(existingCourse.description.image);
+    }
+
     // Parse JSON fields
     const processedUpdateData: any = {};
 
@@ -160,7 +177,17 @@ const updateCourse = asyncHandler(async (req: Request, res: Response) => {
     const jsonFields = ['eligibility', 'whyChoose', 'syllabus', 'careerOpportunities', 'description'];
     jsonFields.forEach(field => {
         if (updateData[field]) {
-            processedUpdateData[field] = parseJSON(updateData[field]);
+            const parsed = parseJSON(updateData[field]);
+            // For description, preserve the existing image if not being updated
+            if (field === 'description' && parsed) {
+                processedUpdateData[field] = {
+                    ...parsed,
+                    // Keep existing image if no new one is uploaded
+                    image: descriptionImage || parsed.image || existingCourse.description?.image
+                };
+            } else {
+                processedUpdateData[field] = parsed;
+            }
         }
     });
 
@@ -175,20 +202,13 @@ const updateCourse = asyncHandler(async (req: Request, res: Response) => {
     // Handle image updates
     if (cardImage) processedUpdateData.cardImage = cardImage;
     if (heroImage) processedUpdateData.heroImage = heroImage;
-    
-    if (descriptionImage) {
-        if (!processedUpdateData.description) {
-            processedUpdateData.description = {};
-        }
-        processedUpdateData.description.image = descriptionImage;
-    }
 
     // Update course
     const updatedCourse = await Course.findByIdAndUpdate(
         id,
         { $set: processedUpdateData },
         { new: true, runValidators: true }
-    ).populate('stream', 'name');
+    ).populate('stream', 'title');
 
     if (!updatedCourse) {
         throw new ApiError(404, 'Course not found');
@@ -206,7 +226,7 @@ const getCourseById = asyncHandler(async (req: Request, res: Response) => {
     const { id } = req.params;
 
     const course = await Course.findById(id)
-        .populate('stream', 'name')
+        .populate('stream', 'title')
         .lean();
 
     if (!course) {

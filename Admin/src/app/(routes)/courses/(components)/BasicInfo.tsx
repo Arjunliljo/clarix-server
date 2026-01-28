@@ -10,18 +10,13 @@ import {
     AccordionTrigger,
 } from "@/src/components/ui/accordion";
 import { CourseState } from "./types";
+import { useStreams } from "@/src/servicesHooks/streamHooks/useStream";
 
 interface BasicInfoProps {
     data: CourseState;
     updateData: (updates: Partial<CourseState>) => void;
+    readOnly?: boolean;
 }
-
-const STREAM_OPTIONS = [
-    { label: "Engineering", value: "engineering" },
-    { label: "Management", value: "management" },
-    { label: "Medical", value: "medical" },
-    { label: "Arts", value: "arts" },
-];
 
 const PROGRAM_TYPE_OPTIONS = [
     { label: "Full Time", value: "Full Time" },
@@ -31,9 +26,19 @@ const PROGRAM_TYPE_OPTIONS = [
     { label: "Other", value: "Other" },
 ];
 
-export default function BasicInfo({ data, updateData }: BasicInfoProps) {
+export default function BasicInfo({ data, updateData, readOnly = false }: BasicInfoProps) {
+    const { data: streamsData, isLoading: isLoadingStreams } = useStreams({ limit: 100 });
+    const streams = streamsData?.data?.streams || [];
+    
+    const streamOptions = streams.map((stream: any) => ({
+        label: stream.title,
+        value: stream._id
+    }));
+
     const handleChange = (field: keyof CourseState, value: string) => {
-        updateData({ [field]: value });
+        if (!readOnly) {
+            updateData({ [field]: value });
+        }
     };
 
     return (
@@ -54,8 +59,9 @@ export default function BasicInfo({ data, updateData }: BasicInfoProps) {
                         <Select
                             value={data.stream}
                             onValueChange={(val) => handleChange("stream", val)}
-                            options={STREAM_OPTIONS}
-                            placeholder="Select Stream"
+                            options={streamOptions}
+                            placeholder={isLoadingStreams ? "Loading streams..." : "Select Stream"}
+                            disabled={readOnly || isLoadingStreams}
                             className="!border-gray-400 rounded-[8px] h-[38px] text-[13px]"
                         />
                     </div>
@@ -67,6 +73,7 @@ export default function BasicInfo({ data, updateData }: BasicInfoProps) {
                             value={data.courseName}
                             onChange={(e) => handleChange("courseName", e.target.value)}
                             placeholder="e.g., B.Tech Computer Science"
+                            disabled={readOnly}
                             className="h-[38px] border-[#d3e0dc] rounded-[8px] !border-gray-400 text-[13px]"
                         />
                     </div>
@@ -81,6 +88,7 @@ export default function BasicInfo({ data, updateData }: BasicInfoProps) {
                             onValueChange={(val) => handleChange("programType", val)}
                             options={PROGRAM_TYPE_OPTIONS}
                             placeholder="Select Type"
+                            disabled={readOnly}
                             className="!border-gray-400 rounded-[8px] h-[38px] text-[13px]"
                         />
                     </div>
@@ -92,6 +100,7 @@ export default function BasicInfo({ data, updateData }: BasicInfoProps) {
                             value={data.duration}
                             onChange={(e) => handleChange("duration", e.target.value)}
                             placeholder="e.g., 4 years"
+                            disabled={readOnly}
                             className="h-[38px] border-[#d3e0dc] rounded-[8px] !border-gray-400 text-[13px]"
                         />
                     </div>
@@ -105,6 +114,7 @@ export default function BasicInfo({ data, updateData }: BasicInfoProps) {
                             value={data.courseFees}
                             onChange={(e) => handleChange("courseFees", e.target.value)}
                             placeholder="e.g., ₹2 LPA"
+                            disabled={readOnly}
                             className="h-[38px] border-[#d3e0dc] rounded-[8px] !border-gray-400 text-[13px]"
                         />
                     </div>
@@ -116,6 +126,7 @@ export default function BasicInfo({ data, updateData }: BasicInfoProps) {
                             value={data.intakeCapacity}
                             onChange={(e) => handleChange("intakeCapacity", e.target.value)}
                             placeholder="e.g., 30 seats"
+                            disabled={readOnly}
                             className="h-[38px] border-[#d3e0dc] rounded-[8px] !border-gray-400 text-[13px]"
                         />
                     </div>
@@ -129,6 +140,7 @@ export default function BasicInfo({ data, updateData }: BasicInfoProps) {
                             value={data.eligibility}
                             onChange={(e) => handleChange("eligibility", e.target.value)}
                             placeholder="e.g., M.Tech/M.Sc. in relevant field (60%)"
+                            disabled={readOnly}
                             className="h-[38px] border-[#d3e0dc] rounded-[8px] !border-gray-400 text-[13px]"
                         />
                     </div>
@@ -140,9 +152,9 @@ export default function BasicInfo({ data, updateData }: BasicInfoProps) {
                         </Label>
                         <UploadZone
                             id="card-image-upload"
-                            onFileSelect={(file) => updateData({ cardImage: file })}
+                            onFileSelect={(file) => !readOnly && updateData({ cardImage: file })}
                             file={data.cardImage}
-                            onClear={() => updateData({ cardImage: null })}
+                            onClear={() => !readOnly && updateData({ cardImage: null })}
                             title="Upload Card Image"
                             description="Recommended: 800x600px, max 2MB"
                             className="bg-white border-dashed !border-gray-400"
@@ -154,9 +166,9 @@ export default function BasicInfo({ data, updateData }: BasicInfoProps) {
                         </Label>
                         <UploadZone
                             id="hero-image-upload"
-                            onFileSelect={(file) => updateData({ heroImage: file })}
+                            onFileSelect={(file) => !readOnly && updateData({ heroImage: file })}
                             file={data.heroImage}
-                            onClear={() => updateData({ heroImage: null })}
+                            onClear={() => !readOnly && updateData({ heroImage: null })}
                             title="Upload Hero Image"
                             description="Recommended: 1920x600px, max 5MB"
                             className="bg-white border-dashed !border-gray-400"

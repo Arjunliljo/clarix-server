@@ -64,7 +64,7 @@ export const createCourseValidation: ValidationChain[] = [
  * Validation rules for updating a course
  */
 export const updateCourseValidation: ValidationChain[] = [
-    body('id')
+    param('id')
         .notEmpty()
         .withMessage('Course ID is required')
         .isMongoId()

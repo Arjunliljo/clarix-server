@@ -22,7 +22,7 @@ router.get('/', listCoursesValidation, validateFirst, courseController.listCours
 
 router.post('/', courseUploadMiddleware, createCourseValidation, validate, courseController.createCourse);
 
-router.patch('/', courseUploadMiddleware, updateCourseValidation, validate, courseController.updateCourse);
+router.patch('/:id', courseUploadMiddleware, updateCourseValidation, validate, courseController.updateCourse);
 
 router.get('/:id', getCourseByIdValidation, validate, courseController.getCourseById);
 

@@ -15,9 +15,10 @@ import { CourseState, Opportunity } from "./types";
 interface OpportunitiesProps {
     data: CourseState;
     updateData: (updates: Partial<CourseState>) => void;
+    readOnly?: boolean;
 }
 
-export default function Opportunities({ data, updateData }: OpportunitiesProps) {
+export default function Opportunities({ data, updateData, readOnly = false }: OpportunitiesProps) {
 
     const handleOpportunityChange = (
         index: number,

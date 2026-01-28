@@ -5,6 +5,12 @@ import { SectionContainer } from "@/src/components/ui/SectionContainer";
 import SectionSearchAndFilterHeader from "@/src/components/common/SectionSearchAndFilterHeader";
 import { Filter } from "@/src/components/ui/Filter";
 import { CourseListItem } from "./CourseListItem";
+import ViewCourseDrawer from "../modals/ViewCourseDrawer";
+import EditCourseDrawer from "../modals/EditCourseDrawer";
+import { useCourses } from "@/src/servicesHooks/courseHooks/useCourse";
+import Loader from "@/src/components/common/Loader";
+import NoData from "@/src/components/common/NoData";
+import ErrorPage from "@/src/components/common/ErrorPage";
 
 // Dummy filter options
 const filterOptions = [
@@ -15,63 +21,14 @@ const filterOptions = [
     { label: "Certificate", value: "certificate" },
 ];
 
-// Dummy courses data
-const dummyCourses = [
-    {
-        _id: "1",
-        name: "Bachelor of Technology in Computer Science",
-        college: "IIT Bombay",
-        duration: "4 Years",
-        type: "Undergraduate",
-        students: 240,
-        fees: "₹2,00,000/year",
-        rating: 4.8,
-    },
-    {
-        _id: "2",
-        name: "Master of Business Administration",
-        college: "IIM Ahmedabad",
-        duration: "2 Years",
-        type: "Postgraduate",
-        students: 380,
-        fees: "₹23,00,000/year",
-        rating: 4.9,
-    },
-    {
-        _id: "3",
-        name: "Bachelor of Medicine and Bachelor of Surgery",
-        college: "AIIMS Delhi",
-        duration: "5.5 Years",
-        type: "Undergraduate",
-        students: 100,
-        fees: "₹1,390/year",
-        rating: 5.0,
-    },
-    {
-        _id: "4",
-        name: "Diploma in Mechanical Engineering",
-        college: "Delhi Polytechnic",
-        duration: "3 Years",
-        type: "Diploma",
-        students: 180,
-        fees: "₹45,000/year",
-        rating: 4.2,
-    },
-    {
-        _id: "5",
-        name: "Master of Computer Applications",
-        college: "NIT Trichy",
-        duration: "3 Years",
-        type: "Postgraduate",
-        students: 120,
-        fees: "₹1,50,000/year",
-        rating: 4.6,
-    },
-];
-
 export function CoursesList() {
+    const { data, isLoading, error, refetch } = useCourses();
+    const courses = data?.data?.courses || [];
+    
     const [selectedCourses, setSelectedCourses] = useState<string[]>([]);
     const [currentFilter, setCurrentFilter] = useState("all");
+    const [viewCourseId, setViewCourseId] = useState<string | null>(null);
+    const [editCourseId, setEditCourseId] = useState<string | null>(null);
 
     const toggleSelection = (id: string) => {
         setSelectedCourses((prev) =>
@@ -85,12 +42,29 @@ export function CoursesList() {
         setCurrentFilter(value);
     };
 
+    const handleView = (id: string) => {
+        setViewCourseId(id);
+    };
+
+    const handleEdit = (id: string) => {
+        console.log("handle edit " , id);
+        setEditCourseId(id);
+    };
+
+    const handleCloseView = () => {
+        setViewCourseId(null);
+    };
+
+    const handleCloseEdit = () => {
+        setEditCourseId(null);
+    };
+
     // Filter courses based on selected type
     const filteredCourses =
         currentFilter === "all"
-            ? dummyCourses
-            : dummyCourses.filter(
-                (course) => course.type.toLowerCase() === currentFilter
+            ? courses
+            : courses.filter(
+                (course: any) => course.type.toLowerCase() === currentFilter
             );
 
     return (
@@ -104,18 +78,52 @@ export function CoursesList() {
                     />
                 </SectionSearchAndFilterHeader>
 
-                <div className="flex flex-col gap-2">
-                    {filteredCourses.map((course, index) => (
-                        <CourseListItem
-                            key={course._id}
-                            course={course}
-                            isSelected={selectedCourses.includes(course._id)}
-                            onToggleSelection={toggleSelection}
-                            showDivider={index < filteredCourses.length - 1}
-                        />
-                    ))}
-                </div>
+                {isLoading && <Loader className="py-20" />}
+
+                {error && (
+                    <ErrorPage
+                        message={error.message || "Failed to fetch courses. Please try again."}
+                        onRetry={() => refetch()}
+                        className="my-8"
+                    />
+                )}
+
+                {!isLoading && !error && courses?.length === 0 && (
+                    <NoData
+                        title="No Courses Found"
+                        description="We couldn't find any courses matching your criteria. Try different filters or add a new course."
+                        className="my-8"
+                    />
+                )}
+
+                {!isLoading && !error && filteredCourses.length > 0 && (
+                    <div className="flex flex-col gap-2">
+                        {filteredCourses.map((course: any, index: number) => (
+                            <CourseListItem
+                                key={course._id}
+                                course={course}
+                                isSelected={selectedCourses.includes(course._id)}
+                                onToggleSelection={toggleSelection}
+                                showDivider={index < filteredCourses.length - 1}
+                                onView={handleView}
+                                onEdit={handleEdit}
+                            />
+                        ))}
+                    </div>
+                )}
             </div>
+
+            {/* View and Edit Drawers */}
+            <ViewCourseDrawer
+                isOpen={viewCourseId !== null}
+                onClose={handleCloseView}
+                courseId={viewCourseId}
+            />
+            <EditCourseDrawer
+                isOpen={editCourseId !== null}
+                onClose={handleCloseEdit}
+                courseId={editCourseId}
+            />
         </SectionContainer>
     );
 }

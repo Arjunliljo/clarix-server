@@ -15,9 +15,10 @@ import { CourseState, Reason } from "./types";
 interface WhyProps {
     data: CourseState;
     updateData: (updates: Partial<CourseState>) => void;
+    readOnly?: boolean;
 }
 
-export default function Why({ data, updateData }: WhyProps) {
+export default function Why({ data, updateData, readOnly = false }: WhyProps) {
     const maxLength = 100;
 
     const handleReasonChange = (
