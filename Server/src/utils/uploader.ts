@@ -180,6 +180,15 @@ export const generalUploader = createUploader(
 );
 
 
+// ==================== CMS UPLOADERS ====================
+
+export const cmsHomePageUploader = createUploader(
+    "cms/homepage",
+    ["image/jpeg", "image/jpg", "image/png", "image/webp", "video/mp4", "video/webm"],
+    10 * 1024 * 1024 // 10MB max
+);
+
+
 export const getFileUrl = (key: string): string => {
     const bucket = process.env.DO_SPACES_BUCKET || "clarix-uploads";
     const endpoint = process.env.DO_SPACES_ENDPOINT || "https://sgp1.digitaloceanspaces.com";
@@ -190,7 +199,7 @@ export const getFileUrl = (key: string): string => {
 
 export const extractS3KeyFromUrl = (url: string): string | null => {
     if (!url || typeof url !== 'string') return null;
-    
+
     try {
         const urlObj = new URL(url);
         const key = urlObj.pathname.substring(1);
@@ -220,7 +229,7 @@ export const deleteFileFromS3 = async (fileUrl: string): Promise<boolean> => {
         }
 
         const bucket = process.env.DO_SPACES_BUCKET || "xalesassets";
-        
+
         const deleteCommand = new DeleteObjectCommand({
             Bucket: bucket,
             Key: key,

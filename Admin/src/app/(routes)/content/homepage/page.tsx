@@ -8,25 +8,157 @@ import ContentBlock from "./(components)/ContentBlock/ContentBlock";
 import CareerHub from "./(components)/CareerHub/CareerHub";
 import FAQ from "./(components)/FAQ/FAQ";
 import { HomePageHeader } from "./(components)/common/HomePageHeader";
-
-
-
+import { HomePageState, INITIAL_HOMEPAGE_STATE } from "./types";
+import { useUpdateCMSHomePage } from "@/src/servicesHooks/contentHooks/homepage/useCMSHomePage";
 
 export default function HomePage() {
     const [activeTab, setActiveTab] = useState("hero");
+    const [data, setData] = useState<HomePageState>(INITIAL_HOMEPAGE_STATE);
+
+    const { updateCMSHomePage, isPending, isError, error } = useUpdateCMSHomePage();
+
+
+    const updateHeroData = (updates: Partial<typeof data.hero>) => {
+        setData((prev) => ({
+            ...prev,
+            hero: { ...prev.hero, ...updates }
+        }));
+    };
+
+    const updateStreamsData = (updates: Partial<typeof data.streams>) => {
+        setData((prev) => ({
+            ...prev,
+            streams: { ...prev.streams, ...updates }
+        }));
+    };
+
+    const updateContentBlocksData = (updates: Partial<typeof data.contentBlocks>) => {
+        setData((prev) => ({
+            ...prev,
+            contentBlocks: { ...prev.contentBlocks, ...updates }
+        }));
+    };
+
+    const updateCareerHubData = (updates: Partial<typeof data.careerHub>) => {
+        setData((prev) => ({
+            ...prev,
+            careerHub: { ...prev.careerHub, ...updates }
+        }));
+    };
+
+    const updateFaqData = (updates: Partial<typeof data.faq>) => {
+        setData((prev) => ({
+            ...prev,
+            faq: { ...prev.faq, ...updates }
+        }));
+    };
+
+    const handlePublish = async () => {
+        try {
+            // Build FormData in the format expected by backend
+            const formData = new FormData();
+
+            // Hero section fields
+            formData.append("hero[enabled]", String(data.hero.headlines.isEnabled));
+            if (data.hero.headlines.primaryHeadline) {
+                formData.append("hero[headline]", data.hero.headlines.primaryHeadline);
+            }
+            if (data.hero.headlines.subHeadline) {
+                formData.append("hero[subHeadline]", data.hero.headlines.subHeadline);
+            }
+            if (data.hero.headlines.paragraph) {
+                formData.append("hero[paragraph]", data.hero.headlines.paragraph);
+            }
+            if (data.hero.cta.primaryText) {
+                formData.append("hero[PrimaryctaText]", data.hero.cta.primaryText);
+            }
+            if (data.hero.cta.primaryLink) {
+                formData.append("hero[PrimaryctaLink]", data.hero.cta.primaryLink);
+            }
+            if (data.hero.cta.secondaryText) {
+                formData.append("hero[SecondaryctaText]", data.hero.cta.secondaryText);
+            }
+            if (data.hero.cta.secondaryLink) {
+                formData.append("hero[SecondaryctaLink]", data.hero.cta.secondaryLink);
+            }
+
+            // Handle background media file
+            if (data.hero.backgroundMedia.backgroundFile) {
+                if (data.hero.backgroundMedia.backgroundFile instanceof File) {
+                    // Append the file with the exact field name expected by multer
+                    formData.append("hero[backgroundMedia][backgroundFile]", data.hero.backgroundMedia.backgroundFile);
+                } else if (typeof data.hero.backgroundMedia.backgroundFile === 'string') {
+                    // If it's already a URL string, append it to images array
+                    formData.append("hero[images][]", data.hero.backgroundMedia.backgroundFile);
+                }
+            }
+
+            // Streams section (append full state, including empty strings so backend can clear/update)
+            formData.append("streams[enabled]", String(data.streams.enabled));
+            formData.append("streams[title]", data.streams.title ?? "");
+            formData.append("streams[paragraph]", data.streams.paragraph ?? "");
+            (data.streams.items || []).forEach((item: any, index: number) => {
+                formData.append(`streams[items][${index}][name]`, item?.name ?? "");
+                formData.append(`streams[items][${index}][icon]`, item?.icon ?? "");
+            });
+
+            // Content blocks section
+            formData.append("contentBlocks[enabled]", String(data.contentBlocks.enabled));
+            (data.contentBlocks.blocks || []).forEach((block: any, index: number) => {
+                formData.append(`contentBlocks[blocks][${index}][title]`, block?.title ?? "");
+                formData.append(`contentBlocks[blocks][${index}][description]`, block?.description ?? "");
+                formData.append(`contentBlocks[blocks][${index}][image]`, block?.image ?? "");
+            });
+
+            // Career hub section
+            formData.append("careerHub[enabled]", String(data.careerHub.enabled));
+            formData.append("careerHub[title]", data.careerHub.title ?? "");
+            formData.append("careerHub[paragraph]", data.careerHub.paragraph ?? "");
+            (data.careerHub.images || []).forEach((image: string) => {
+                formData.append("careerHub[images][]", image ?? "");
+            });
+            (data.careerHub.logo || []).forEach((logo: string) => {
+                formData.append("careerHub[logo][]", logo ?? "");
+            });
+
+            // FAQ section (append full state, including empty strings so backend can clear/update)
+            formData.append("faq[enabled]", String(data.faq.enabled));
+            formData.append("faq[title]", data.faq.title ?? "");
+            formData.append("faq[paragraph]", data.faq.paragraph ?? "");
+            (data.faq.items || []).forEach((item: any, index: number) => {
+                formData.append(`faq[items][${index}][question]`, item?.question ?? "");
+                formData.append(`faq[items][${index}][answer]`, item?.answer ?? "");
+            });
+
+            console.log("Publishing homepage content as FormData");
+
+            updateCMSHomePage(formData, {
+                onSuccess: (responseData: any) => {
+                    console.log("Homepage updated successfully:", responseData);
+                },
+                onError: (error: any) => {
+                    console.error("Error updating homepage:", error);
+                },
+            });
+        } catch (error) {
+            console.error("Error publishing homepage:", error);
+            alert("Failed to publish homepage content. Please try again.");
+        }
+    };
+
     return (
         <div>
-            <HomePageHeader />
+            <HomePageHeader onPublish={handlePublish} />
             <div className="flex flex-col gap-6 max-w-[55rem] mx-auto pb-5">
                 <HeroSectionHeaders
                     activeTab={activeTab}
                     setActiveTab={setActiveTab}
                 />
-                {activeTab === "hero" && <Hero />}
-                {activeTab === "streams" && <Streams />}
-                {activeTab === "blocks" && <ContentBlock />}
-                {activeTab === "career" && <CareerHub />}
-                {activeTab === "faq" && <FAQ />}
+                {activeTab === "hero" && <Hero data={data} updateHeroData={updateHeroData} />}
+                {activeTab === "streams" && <Streams data={data} updateStreamsData={updateStreamsData} />}
+                {activeTab === "blocks" && <ContentBlock data={data} updateContentBlocksData={updateContentBlocksData} />}
+                {activeTab === "career" && <CareerHub data={data} updateCareerHubData={updateCareerHubData} />}
+                {activeTab === "faq" && <FAQ data={data} updateFaqData={updateFaqData} />}
             </div>
         </div>
     );

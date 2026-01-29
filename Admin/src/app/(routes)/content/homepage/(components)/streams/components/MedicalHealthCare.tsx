@@ -1,22 +1,85 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { Type, Link2 } from "lucide-react";
 import { FormField } from "@/src/components/ui/FormField";
 import { Input } from "@/src/components/ui/input";
 import { ContentSection, CounterField } from "@/src/components/ui/ContentSection";
+import { HomePageState } from "../../../types";
 
-export default function MedicalHealthCare() {
-    const [isEnabled, setIsEnabled] = useState(true);
-    const [subHeadline, setSubHeadline] = useState("Help people, explore science, and make a real impact.");
+interface StreamItemProps {
+    item?: HomePageState["streams"]["items"][number];
+    updateItem: (updates: Partial<HomePageState["streams"]["items"][number]>) => void;
+}
 
-    // Top Courses
-    const [topCoursesText, setTopCoursesText] = useState("MBBS, BDS, BAMS, BHMS");
-    const [topCoursesLink, setTopCoursesLink] = useState("/colleges");
+type StreamCardMeta = {
+    enabled: boolean;
+    subHeadline: string;
+    topCoursesText: string;
+    topCoursesLink: string;
+    popularCareersText: string;
+    popularCareersLink: string;
+};
 
-    // Popular Careers
-    const [popularCareersText, setPopularCareersText] = useState("Doctor, Surgeon, Nurse, Pharmacist");
-    const [popularCareersLink, setPopularCareersLink] = useState("/Compare");
+const DEFAULT_META: StreamCardMeta = {
+    enabled: true,
+    subHeadline: "Help people, explore science, and make a real impact.",
+    topCoursesText: "MBBS, BDS, BAMS, BHMS",
+    topCoursesLink: "/colleges",
+    popularCareersText: "Doctor, Surgeon, Nurse, Pharmacist",
+    popularCareersLink: "/Compare",
+};
+
+function safeParseMeta(iconValue?: string): StreamCardMeta {
+    if (!iconValue) return DEFAULT_META;
+    try {
+        const parsed = JSON.parse(iconValue);
+        return { ...DEFAULT_META, ...(parsed || {}) };
+    } catch {
+        return DEFAULT_META;
+    }
+}
+
+export default function MedicalHealthCare({ item, updateItem }: StreamItemProps) {
+    const initial = useMemo(() => safeParseMeta(item?.icon), [item?.icon]);
+
+    const [isEnabled, setIsEnabled] = useState<boolean>(initial.enabled);
+    const [subHeadline, setSubHeadline] = useState<string>(initial.subHeadline);
+    const [topCoursesText, setTopCoursesText] = useState<string>(initial.topCoursesText);
+    const [topCoursesLink, setTopCoursesLink] = useState<string>(initial.topCoursesLink);
+    const [popularCareersText, setPopularCareersText] = useState<string>(initial.popularCareersText);
+    const [popularCareersLink, setPopularCareersLink] = useState<string>(initial.popularCareersLink);
+
+    useEffect(() => {
+        const meta: StreamCardMeta = {
+            enabled: isEnabled,
+            subHeadline,
+            topCoursesText,
+            topCoursesLink,
+            popularCareersText,
+            popularCareersLink,
+        };
+        updateItem({
+            name: item?.name || "Medical & Healthcare",
+            icon: JSON.stringify(meta),
+        });
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, []);
+
+    const persist = (next: Partial<StreamCardMeta>) => {
+        const meta: StreamCardMeta = {
+            enabled: next.enabled ?? isEnabled,
+            subHeadline: next.subHeadline ?? subHeadline,
+            topCoursesText: next.topCoursesText ?? topCoursesText,
+            topCoursesLink: next.topCoursesLink ?? topCoursesLink,
+            popularCareersText: next.popularCareersText ?? popularCareersText,
+            popularCareersLink: next.popularCareersLink ?? popularCareersLink,
+        };
+        updateItem({
+            name: item?.name || "Medical & Healthcare",
+            icon: JSON.stringify(meta),
+        });
+    };
 
     return (
         <ContentSection
@@ -25,12 +88,18 @@ export default function MedicalHealthCare() {
             description="Streams 2"
             icon={<Type className="w-4 h-4 text-[#10B981]" />}
             isEnabled={isEnabled}
-            onToggle={setIsEnabled}
+            onToggle={(enabled) => {
+                setIsEnabled(enabled);
+                persist({ enabled });
+            }}
         >
             <CounterField
                 label="Sub headline"
                 value={subHeadline}
-                onChange={setSubHeadline}
+                onChange={(value) => {
+                    setSubHeadline(value);
+                    persist({ subHeadline: value });
+                }}
                 maxLength={80}
                 placeholder="Enter sub headline"
             />
@@ -54,7 +123,11 @@ export default function MedicalHealthCare() {
                         <Input
                             id="topCoursesText"
                             value={topCoursesText}
-                            onChange={(e) => setTopCoursesText(e.target.value)}
+                            onChange={(e) => {
+                                const value = e.target.value;
+                                setTopCoursesText(value);
+                                persist({ topCoursesText: value });
+                            }}
                             placeholder="Enter button text"
                             className="h-10 border-[#DEE7E4] focus-visible:ring-[#10B981]"
                         />
@@ -64,7 +137,11 @@ export default function MedicalHealthCare() {
                         <Input
                             id="topCoursesLink"
                             value={topCoursesLink}
-                            onChange={(e) => setTopCoursesLink(e.target.value)}
+                            onChange={(e) => {
+                                const value = e.target.value;
+                                setTopCoursesLink(value);
+                                persist({ topCoursesLink: value });
+                            }}
                             placeholder="/path"
                             className="h-10 border-[#DEE7E4] focus-visible:ring-[#10B981]"
                         />
@@ -74,7 +151,11 @@ export default function MedicalHealthCare() {
                         <Input
                             id="popularCareersText"
                             value={popularCareersText}
-                            onChange={(e) => setPopularCareersText(e.target.value)}
+                            onChange={(e) => {
+                                const value = e.target.value;
+                                setPopularCareersText(value);
+                                persist({ popularCareersText: value });
+                            }}
                             placeholder="Enter button text"
                             className="h-10 border-[#DEE7E4] focus-visible:ring-[#10B981]"
                         />
@@ -84,7 +165,11 @@ export default function MedicalHealthCare() {
                         <Input
                             id="popularCareersLink"
                             value={popularCareersLink}
-                            onChange={(e) => setPopularCareersLink(e.target.value)}
+                            onChange={(e) => {
+                                const value = e.target.value;
+                                setPopularCareersLink(value);
+                                persist({ popularCareersLink: value });
+                            }}
                             placeholder="/path"
                             className="h-10 border-[#DEE7E4] focus-visible:ring-[#10B981]"
                         />

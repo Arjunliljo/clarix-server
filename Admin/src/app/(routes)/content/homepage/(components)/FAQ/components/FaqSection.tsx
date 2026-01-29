@@ -1,15 +1,15 @@
 "use client";
 
-import React, { useState } from "react";
 import { MessageSquareText } from "lucide-react";
 import { ContentSection, CounterField } from "@/src/components/ui/ContentSection";
+import { HomePageState } from "../../../types";
 
-export default function FaqSection() {
-    const [isEnabled, setIsEnabled] = useState(true);
-    const [primaryHeadline, setPrimaryHeadline] = useState("Frequently Asked Questions");
-    const [paragraph, setParagraph] = useState(
-        "Find quick answers to the most common questions about admissions, courses, fees, placements, and campus facilities."
-    );
+interface FaqSectionProps {
+    data: HomePageState['faq'];
+    updateData: (updates: Partial<HomePageState['faq']>) => void;
+}
+
+export default function FaqSection({ data, updateData }: FaqSectionProps) {
 
     return (
         <ContentSection
@@ -17,21 +17,21 @@ export default function FaqSection() {
             title="FAQs"
             description="Main text that appears prominently in the seventh Section"
             icon={<MessageSquareText className="w-4 h-4 text-[#10B981]" />}
-            isEnabled={isEnabled}
-            onToggle={setIsEnabled}
+            isEnabled={data.enabled}
+            onToggle={(enabled) => updateData({ enabled })}
         >
             <CounterField
                 label="Primary Headline"
-                value={primaryHeadline}
-                onChange={setPrimaryHeadline}
+                value={data.title || ""}
+                onChange={(value) => updateData({ title: value })}
                 maxLength={40}
                 placeholder="Enter primary headline"
             />
 
             <CounterField
                 label="Paragraph"
-                value={paragraph}
-                onChange={setParagraph}
+                value={data.paragraph || ""}
+                onChange={(value) => updateData({ paragraph: value })}
                 maxLength={200}
                 placeholder="Enter paragraph text"
                 isTextArea

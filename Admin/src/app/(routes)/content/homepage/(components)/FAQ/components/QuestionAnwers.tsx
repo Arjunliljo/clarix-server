@@ -1,22 +1,67 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { HelpCircle } from "lucide-react";
 import { ContentSection, CounterField } from "@/src/components/ui/ContentSection";
+import { HomePageState } from "../../../types";
 
-export default function QuestionAnwers() {
-    const [faqs, setFaqs] = useState([
-        {
-            id: 1,
-            isEnabled: true,
-            question: "How can I apply for admission to this college?",
-            answer: "The B.Tech program is 4 years long, divided into 8 semesters.The B.Tech program is 4 years long, divided into 8 semesters.The B.Tech program is 4 years long, divided into 8 semesters."
-        },
+type LocalFaq = {
+    id: number;
+    isEnabled: boolean;
+    question: string;
+    answer: string;
+};
 
-    ]);
+interface QuestionAnwersProps {
+    items: HomePageState["faq"]["items"];
+    updateItems: (items: HomePageState["faq"]["items"]) => void;
+}
+
+const DEFAULT_LOCAL: LocalFaq[] = [
+    {
+        id: 1,
+        isEnabled: true,
+        question: "How can I apply for admission to this college?",
+        answer:
+            "The B.Tech program is 4 years long, divided into 8 semesters.The B.Tech program is 4 years long, divided into 8 semesters.The B.Tech program is 4 years long, divided into 8 semesters.",
+    },
+];
+
+export default function QuestionAnwers({ items, updateItems }: QuestionAnwersProps) {
+    const initialFromParent = useMemo<LocalFaq[]>(() => {
+        if (items && items.length > 0) {
+            return items.map((it, idx) => ({
+                id: idx + 1,
+                isEnabled: true,
+                question: it.question || "",
+                answer: it.answer || "",
+            }));
+        }
+        return DEFAULT_LOCAL;
+    }, [items]);
+
+    const [faqs, setFaqs] = useState<LocalFaq[]>(initialFromParent);
+
+    // If parent loads items (or starts empty), sync once.
+    useEffect(() => {
+        setFaqs(initialFromParent);
+        // Ensure parent has items so they get sent even if user doesn't touch fields
+        const enabledItems = initialFromParent
+            .filter((f) => f.isEnabled)
+            .map((f) => ({ question: f.question, answer: f.answer }));
+        updateItems(enabledItems);
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [initialFromParent]);
 
     const updateFaq = (id: number, field: string, value: any) => {
-        setFaqs(faqs.map(faq => faq.id === id ? { ...faq, [field]: value } : faq));
+        const next = faqs.map((faq) => (faq.id === id ? { ...faq, [field]: value } : faq));
+        setFaqs(next);
+
+        // Persist to parent in backend-compatible shape
+        const enabledItems = next
+            .filter((f) => f.isEnabled)
+            .map((f) => ({ question: f.question, answer: f.answer }));
+        updateItems(enabledItems);
     };
 
     return (
