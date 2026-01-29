@@ -18,17 +18,14 @@ const KEY_HIGHLIGHTS: KeyHighlight[] = [
   { label: "Campus Size", value: "85 Acres" },
 ];
 
-export default function OverviewSection() {
+export default function OverviewSection({ college }: any) {
   return (
     <ContentWrapper>
       <GridWrapper colsDesktop={2} className="gap-10 items-start ">
         <div className="justify-self-start flex flex-col gap-2 md:gap-6 h-full justify-center">
           <SectionHeading title="Overview" />
           <SectionDescription className="max-w-[26rem]">
-            At MIT Mumbai, we blend academic rigor with real-world experience.
-            Our mission is to nurture innovation, leadership, and a spirit of
-            inquiry among students through industry-relevant education and
-            value-driven learning.
+            {college?.description}
           </SectionDescription>
 
           <div className="flex flex-col gap-[10px] md:gap-[22px]">
@@ -55,7 +52,7 @@ export default function OverviewSection() {
         </div>
 
         <div className="justify-self-end">
-          <PlacementStatisticsCard />
+          <PlacementStatisticsCard college={college} />
         </div>
       </GridWrapper>
     </ContentWrapper>

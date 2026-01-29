@@ -6,7 +6,7 @@ import GridWrapper from "@/components/Ui/GridWrapper";
 import { Button } from "@/components/common/Button";
 import { ChevronDownIcon } from "@/components/common/Icons";
 
-export default function RecruiterSection() {
+export default function RecruiterSection({ college }: any) {
   return (
     <div className="py-[2rem] ">
       <ContentWrapper className="flex flex-col items-center justify-center">

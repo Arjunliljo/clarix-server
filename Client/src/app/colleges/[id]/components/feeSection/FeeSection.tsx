@@ -10,7 +10,7 @@ import {
   SCHOLARSHIP_ITEMS,
 } from "@/app/utilities/DummyData";
 
-export default function FeeSection() {
+export default function FeeSection({ college }: any) {
   return (
     <div className="bg-[var(--background)] md:py-[2rem] py-2 mt-2 md:mt-10">
       <ContentWrapper>

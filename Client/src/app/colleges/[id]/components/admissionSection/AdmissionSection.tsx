@@ -8,7 +8,7 @@ import { Button } from "@/components/common/Button";
 import { ArrowRightIcon } from "@/components/common/Icons";
 import InfoTable from "../common/InfoTable";
 
-export default function AdmissionSection() {
+export default function AdmissionSection({ college }: any) {
   return (
     <div>
       <div>

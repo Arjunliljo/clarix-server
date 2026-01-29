@@ -1,3 +1,5 @@
+"use client"
+
 import HeroSection from "./components/heroSection/HeroSection";
 import NavigationTabs from "./components/NavigationTabs";
 import OverviewSection from "./components/overViewSection/OverviewSection";
@@ -10,18 +12,26 @@ import CampusLifeSection from "./components/campuslifeSection/CampusLifeSection"
 import GallerySection from "./components/Gallery/GallerySection";
 import FAQ from "@/app/components/common/FAQ";
 import Review from "@/app/components/common/Review/Review";
+import { useParams } from "next/navigation";
+import { useCollegeById } from "@/hooks/college/useCollegeById";
 
 export default function CollegeDetailsPage() {
+  const { id } = useParams();
+  console.log(id, "id in the params")
+
+
+  const { college, isLoading, isError, error } = useCollegeById(id as string);
+  console.log(college, "college in college details page")
   return (
     <div className="bg-[#FDFDFD] w-full">
-      <HeroSection />
-      <NavigationTabs />
-      <OverviewSection />
-      <CourseSection />
-      <AdmissionSection />
-      <FeeSection />
-      <PlacementSection />
-      <RecruiterSection />
+      <HeroSection college={college} />
+      <NavigationTabs college={college} />
+      <OverviewSection college={college} />
+      <CourseSection college={college} />
+      <AdmissionSection college={college} />
+      <FeeSection college={college} />
+      <PlacementSection college={college} />
+      <RecruiterSection college={college} />
       <CampusLifeSection />
       <GallerySection />
       <Review />

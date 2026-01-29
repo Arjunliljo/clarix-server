@@ -8,7 +8,7 @@ import PlacementRightBottomCard from "./components/PlacementRightBottomCard";
 import GridWrapper from "@/components/Ui/GridWrapper";
 import { ALUMNI_SUCCESS_STORIES_STATS, INTERNSHIP_OPPORTUNITIES_STATS, PLACEMENT_TRENDS_STATS } from "@/app/utilities/DummyData";
 
-export default function PlacementSection() {
+export default function PlacementSection({ college }: any) {
   return (
     <ContentWrapper>
       <div className="flex flex-col gap-4">

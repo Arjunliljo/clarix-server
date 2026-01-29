@@ -17,7 +17,7 @@ const NAV_TABS: NavigationTab[] = [
   { label: "FAQ", variant: "outline" },
 ];
 
-export default function NavigationTabs() {
+export default function NavigationTabs({ college }: any) {
   return (
     <div className="hidden lg:block w-full mt-[8rem] p-4 rounded-lg bg-white shadow-[0_1px_4px_0_rgba(0,0,0,0.05)]">
       <div className="flex items-center justify-center gap-3">

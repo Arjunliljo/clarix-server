@@ -1,4 +1,4 @@
-export default function PlacementStatisticsCard() {
+export default function PlacementStatisticsCard({ college }: any) {
   return (
     <div
       className="relative w-full rounded-[20px] border-[10px] overflow-hidden"
@@ -19,7 +19,7 @@ export default function PlacementStatisticsCard() {
               Average Placement
             </p>
             <p className="text-[24px] leading-7 tracking-[-0.48px] font-medium">
-              ₹8.5 LPA
+              {college?.averageSalary || "₹8.5 LPA"}
             </p>
           </div>
 
@@ -28,10 +28,10 @@ export default function PlacementStatisticsCard() {
               Placement Rate
             </p>
             <p className="text-[24px] leading-7 tracking-[-0.48px] font-medium">
-              92%
+              {college?.placementPercentage + "%" || "92%"}
             </p>
             <p className="text-[12px] leading-5 tracking-[-0.24px] text-[rgba(255,255,255,0.6)]">
-              Class of 2024
+              Class of {new Date(college?.createdAt).getFullYear() - 1}
             </p>
           </div>
 
@@ -41,7 +41,7 @@ export default function PlacementStatisticsCard() {
             </p>
             <div className="flex flex-col gap-2">
               <p className="text-[24px] leading-7 tracking-[-0.48px] font-medium">
-                ₹45 LPA
+                {college?.highestSalary}
               </p>
               <p className="text-[12px] leading-5 tracking-[-0.24px] text-[rgba(255,255,255,0.6)]">
                 Microsoft
@@ -55,7 +55,7 @@ export default function PlacementStatisticsCard() {
             </p>
             <div className="flex flex-col gap-2">
               <p className="text-[24px] leading-7 tracking-[-0.48px] font-medium">
-                120+
+                {college?.recruitersCount} +
               </p>
               <p className="text-[12px] leading-5 tracking-[-0.24px] text-[rgba(255,255,255,0.6)]">
                 companies visited
@@ -71,18 +71,13 @@ export default function PlacementStatisticsCard() {
             Popular Courses
           </p>
           <div className="flex flex-wrap gap-2">
-            {[
-              "Computer Engineering",
-              "AI & ML",
-              "Mechanical",
-              "Electronics",
-            ].map((course) => (
+            {college?.courses?.map((course: any) => (
               <span
                 key={course}
                 className="px-3 py-2 rounded-[60px] text-[14px] leading-5 border border-[rgba(255,255,255,0.46)] text-[var(--white-color)]"
                 style={{ backgroundColor: "rgba(255,255,255,0.09)" }}
               >
-                {course}
+                {course?.name}
               </span>
             ))}
           </div>

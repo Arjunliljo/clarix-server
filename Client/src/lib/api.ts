@@ -13,8 +13,8 @@ api.interceptors.request.use(
     const token =
       typeof window !== "undefined"
         ? localStorage.getItem("ClientToken") ||
-          localStorage.getItem("UserToken") ||
-          localStorage.getItem("token")
+        localStorage.getItem("UserToken") ||
+        localStorage.getItem("token")
         : null;
 
     if (token) {

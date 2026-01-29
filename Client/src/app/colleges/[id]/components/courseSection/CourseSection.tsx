@@ -28,7 +28,7 @@ const STREAM_OPTIONS: StreamOption[] = [
   { label: "Design", variant: "outline" },
 ];
 
-export default function CourseSection() {
+export default function CourseSection({ college }: any) {
   return (
     <div className="bg-[var(--background)] py-2 md:py-[2rem]">
       <ContentWrapper>

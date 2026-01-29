@@ -29,7 +29,7 @@ const HERO_BADGES: HeroBadge[] = [
   { label: "2025 Admissions" },
 ];
 
-export default function HeroSection() {
+export default function HeroSection({ college }: any) {
   return (
     <div
       style={{ backgroundImage: "url('/college-details-bg.png')" }}
@@ -48,11 +48,11 @@ export default function HeroSection() {
             <div className="flex flex-col sm:flex-row sm:items-start gap-3 sm:gap-4 sm:justify-between">
               <div>
                 <h1 className="text-black text-[18px] leading-[22px] sm:text-[22px] sm:leading-[26px] lg:text-[24px] lg:leading-[28px] font-bold">
-                  MIT College of Engineering
+                  {college?.name || "College Name"}
                 </h1>
                 <span className="mt-1 inline-flex items-center gap-1 text-[13px] sm:text-[14px] text-[#4B4B4B]">
-                  <LocationIcon width={16} height={16} fill="gray" /> Mumbai,
-                  Maharashtra
+                  <LocationIcon width={16} height={16} fill="gray" /> {college?.city},
+                  {college?.state}
                 </span>
               </div>
               <div className="flex flex-row sm:flex-col md:flex-row items-center sm:items-end gap-2 sm:gap-2 md:gap-3">
@@ -87,11 +87,10 @@ export default function HeroSection() {
                   key={action.label}
                   variant={action.variant}
                   size="md"
-                  className={`flex w-full sm:w-auto ${
-                    action.variant === "primary"
-                      ? "items-center gap-[24px]"
-                      : "justify-center"
-                  }`}
+                  className={`flex w-full sm:w-auto ${action.variant === "primary"
+                    ? "items-center gap-[24px]"
+                    : "justify-center"
+                    }`}
                 >
                   {action.label}
                   {action.withArrow && (
@@ -99,8 +98,21 @@ export default function HeroSection() {
                   )}
                 </Button>
               ))}
-              <div className="sm:ml-2">
-                <span className="flex items-center gap-2 text-[var(--primary-color)] text-sm sm:text-base">
+              <div
+                className="sm:ml-2 cursor-pointer"
+                onClick={() => {
+                  if (college?.brochure) {
+                    const link = document.createElement("a");
+                    link.href = college.brochure;
+                    link.setAttribute("download", `${college.name}_Brochure.pdf`);
+                    link.setAttribute("target", "_blank");
+                    document.body.appendChild(link);
+                    link.click();
+                    document.body.removeChild(link);
+                  }
+                }}
+              >
+                <span className="flex items-center gap-2 text-[var(--primary-color)] text-sm sm:text-base hover:underline">
                   Download Brochure{" "}
                   <ArrowRightIcon width={16} height={16} fill="currentColor" />
                 </span>
