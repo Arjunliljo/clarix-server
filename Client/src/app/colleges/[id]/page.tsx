@@ -10,7 +10,6 @@ import CampusLifeSection from "./components/campuslifeSection/CampusLifeSection"
 import GallerySection from "./components/Gallery/GallerySection";
 import FAQ from "@/app/components/common/FAQ";
 import Review from "@/app/components/common/Review/Review";
-import { faqsSectionedData } from "@/app/utilities/DummyData";
 
 export default function CollegeDetailsPage() {
   return (
@@ -26,11 +25,7 @@ export default function CollegeDetailsPage() {
       <CampusLifeSection />
       <GallerySection />
       <Review />
-      <FAQ
-        title="FAQ MIT Mumbai"
-        description="Find quick answers to the most common questions about admissions, courses, fees, placements, and campus facilities."
-        data={faqsSectionedData}
-      />
+      <FAQ />
     </div>
   );
 }

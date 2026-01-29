@@ -12,6 +12,7 @@ import {
 } from "@/components/common/Icons";
 import ContentWrapper from "@/components/Ui/ContentWrapper";
 import { useRouter } from "next/navigation";
+import { useColleges } from "@/hooks/college/useColleges";
 const collegeCards = [
   {
     id: 1,
@@ -44,6 +45,7 @@ const collegeCards = [
 ];
 
 export default function ExploreColleges() {
+  const { colleges, isLoading, error } = useColleges({ limit: 4 });
   const router = useRouter();
   return (
     <section className="w-full bg-white py-4 sm:py-16">
@@ -99,13 +101,10 @@ export default function ExploreColleges() {
 
           {/* Cards */}
           <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-4">
-            {collegeCards.map((college) => (
+            {colleges?.map((college) => (
               <CollegeCard
-                key={college.id}
-                name={college.name}
-                location={college.location}
-                // bannerImageUrl={college.image}
-                // logoImageUrl={college.logo}
+                college={college}
+                key={college._id}
               />
             ))}
           </div>

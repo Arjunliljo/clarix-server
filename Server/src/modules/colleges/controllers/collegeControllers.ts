@@ -3,6 +3,32 @@ import { asyncHandler, ApiResponse, ApiError, deleteFileFromS3 } from '../../../
 import { College } from '../models/collegeModel';
 import { Course } from '../../courses/models/courseModel';
 
+const calculateFeesRange = (courses: any[]) => {
+    if (!courses || !Array.isArray(courses) || courses.length === 0) return 'N/A';
+
+    const fees = courses
+        .map((c: any) => {
+            const feeStr = c.fees?.toString().replace(/[^0-9.]/g, '');
+            return feeStr ? parseFloat(feeStr) : NaN;
+        })
+        .filter((f: any) => !isNaN(f));
+
+    if (fees.length === 0) return 'N/A';
+
+    const minFee = Math.min(...fees);
+    const maxFee = Math.max(...fees);
+
+    const formatNumber = (num: number) => {
+        if (num >= 100000) return `${(num / 100000).toFixed(1).replace(/\.0$/, '')}L`;
+        if (num >= 1000) return `${(num / 1000).toFixed(1).replace(/\.0$/, '')}K`;
+        return num.toString();
+    };
+
+    return minFee === maxFee
+        ? `₹${formatNumber(minFee)}`
+        : `₹${formatNumber(minFee)} - ${formatNumber(maxFee)}`;
+};
+
 const listColleges = asyncHandler(async (req: Request, res: Response) => {
     const {
         page = 1,
@@ -18,7 +44,39 @@ const listColleges = asyncHandler(async (req: Request, res: Response) => {
     const limitNum = Number(limit);
     const skip = (pageNum - 1) * limitNum;
 
-    const pipeline: any[] = [];
+    const pipeline: any[] = [{
+        $lookup: {
+            from: 'universities',
+            localField: 'university',
+            foreignField: '_id',
+            as: 'university',
+        },
+    }, {
+        $lookup: {
+            from: 'recruiters',
+            localField: 'recruiters',
+            foreignField: '_id',
+            as: 'recruiters',
+        },
+    }, {
+        $lookup: {
+            from: 'courses',
+            localField: 'courses',
+            foreignField: '_id',
+            as: 'courses',
+        },
+    }, {
+        $lookup: {
+            from: 'scholarships',
+            localField: 'scholarships',
+            foreignField: '_id',
+            as: 'scholarships',
+        },
+    }, {
+        $addFields: {
+            university: { $arrayElemAt: ['$university', 0] }
+        }
+    }];
 
 
     const matchCriteria: any[] = [];
@@ -65,7 +123,10 @@ const listColleges = asyncHandler(async (req: Request, res: Response) => {
     const [result] = await College.aggregate(pipeline);
     const totalCourse = await Course.countDocuments();
 
-    const colleges = result.data;
+    const colleges = result.data.map((college: any) => ({
+        ...college,
+        annualFeesRange: calculateFeesRange(college.courses)
+    }));
     const total = result.metadata[0]?.total || 0;
 
     return ApiResponse.success(
@@ -256,15 +317,22 @@ const updateCollege = asyncHandler(async (req: Request, res: Response) => {
         { $set: updateData },
         { new: true, runValidators: true }
     )
-    .populate('university')
-    .populate('recruiters')
-    .populate('courses')
-    .populate('scholarships');
+        .populate('university')
+        .populate('recruiters')
+        .populate('courses')
+        .populate('scholarships');
+
+    if (!updatedCollege) {
+        throw new ApiError(404, 'College not found');
+    }
+
+    const collegeObj = updatedCollege.toObject();
+    (collegeObj as any).annualFeesRange = calculateFeesRange(collegeObj?.courses as any);
 
     return ApiResponse.success(
         res,
         200,
-        updatedCollege,
+        collegeObj,
         'College updated successfully'
     );
 });
@@ -273,20 +341,23 @@ const getCollegeById = asyncHandler(async (req: Request, res: Response) => {
     const { id } = req.params;
 
     const college = await College.findById(id)
-    .populate('university')
-    .populate('recruiters')
-    .populate('courses')
-    // .populate('entranceExam')
-    .populate('scholarships');
+        .populate('university')
+        .populate('recruiters')
+        .populate('courses')
+        // .populate('entranceExam')
+        .populate('scholarships');
 
     if (!college) {
         throw new ApiError(404, 'College not found');
     }
 
+    const collegeObj = college.toObject();
+    (collegeObj as any).annualFeesRange = calculateFeesRange(collegeObj?.courses as any);
+
     return ApiResponse.success(
         res,
         200,
-        college,
+        collegeObj,
         'College details fetched successfully'
     );
 });

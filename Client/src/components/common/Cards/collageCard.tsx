@@ -13,57 +13,24 @@ import {
 } from "@/components/common/Icons";
 import { useRouter } from "next/navigation";
 
-type Facility = "Hostel" | "Wifi" | "Sports" | "Labs" | "Library";
+const Facility = ["Hostel", "Wifi", "Sports", "Labs", "Library"]
 
-export interface CollegeCardProps {
-  name?: string;
-  location?: string;
-  bannerImageUrl?: string;
-  logoImageUrl?: string;
-  annualFeesRange?: string;
-  rating?: number;
-  ratingCount?: number;
-  popularCourses?: string[];
-  avgPackage?: string;
-  highestPackage?: string;
-  facilities?: Facility[];
-}
-
-const defaultFacilities: Facility[] = [
-  "Hostel",
-  "Wifi",
-  "Sports",
-  "Labs",
-  "Library",
-];
-
-const defaultPopularCourses = ["M.Sc", "PhD", "M.Tech", "MBA"];
 
 export default function CollegeCard({
-  name = "MIT College of Engineering",
-  location = "Mumbai, Maharashtra",
-  bannerImageUrl = "/Testcollergeimage.png",
-  logoImageUrl = "/collegelogo.png",
-  annualFeesRange = "₹3L - 4L",
-  rating = 4.9,
-  ratingCount = 12345,
-  popularCourses = defaultPopularCourses,
-  avgPackage = "₹20 LPA",
-  highestPackage = "₹2.5 Cr",
-  facilities = defaultFacilities,
-}: CollegeCardProps) {
+  college
+}: any) {
   const router = useRouter();
 
-  const viewDetails = () => {
-    router.push(`/colleges/2`);
+  const viewDetails = (id: string) => {
+    router.push(`/colleges/${id}`);
   };
   return (
     <div className="bg-white rounded-[20px] shadow-[1px_6px_41px_rgba(0,0,0,0.04)] p-4 w-full md:max-w-[340px] font-poppins">
       {/* Banner */}
       <div className="relative h-[160px] w-full rounded-[10px] overflow-hidden mb-4">
         <img
-          src={bannerImageUrl}
-          alt={name}
+          src={college?.bannerImageUrl || "/college-details-bg.png"}
+          alt={college?.name}
           className="w-full h-full object-cover"
         />
         {/* Dark gradient overlay */}
@@ -73,18 +40,18 @@ export default function CollegeCard({
         <div className="absolute left-[10px] bottom-[10px] flex items-center gap-[6px]">
           <div className="w-[24px] h-[24px] rounded-md overflow-hidden shadow-[0_1px_4px_rgba(0,0,0,0.15)] bg-[#af4b4b] flex items-center justify-center">
             <img
-              src={logoImageUrl}
-              alt={`${name} logo`}
+              src={college?.logo}
+              alt={`${college?.name} logo`}
               className="w-full h-full object-cover"
             />
           </div>
           <div className="flex flex-col">
             <p className="font-helvetica text-[16px] leading-[20px] font-medium tracking-[-0.32px] text-white">
-              {name}
+              {college?.name}
             </p>
             <p className="flex items-center gap-1 font-helvetica text-[12px] leading-[15px] tracking-[-0.24px] text-[rgba(255,255,255,0.7)]">
               <LocationIcon width={12} height={12} />
-              <span>{location}</span>
+              <span>{college?.state} , {college?.city}</span>
             </p>
           </div>
         </div>
@@ -106,7 +73,7 @@ export default function CollegeCard({
             Annual Fees
           </p>
           <p className="font-helvetica text-[20px] leading-[28px] tracking-[-0.4px] text-[#162447]">
-            {annualFeesRange}
+            {college?.annualFeesRange}
           </p>
         </div>
 
@@ -116,11 +83,11 @@ export default function CollegeCard({
               <StarIcon width={16} height={16} />
             </span>
             <p className="font-helvetica text-[12px] leading-[14px] font-medium tracking-[-0.24px] text-[#162447]">
-              {rating.toFixed(1)}
+              {college?.rating?.toFixed(1)}
             </p>
           </div>
           <p className="font-helvetica text-[12px] leading-[14px] tracking-[-0.24px] text-[#767e92] opacity-60 whitespace-nowrap">
-            ({ratingCount.toLocaleString()})
+            ({college?.ratingCount?.toLocaleString()})
           </p>
         </div>
       </div>
@@ -130,13 +97,14 @@ export default function CollegeCard({
         <p className="font-helvetica text-[12px] leading-[15px] tracking-[-0.24px] text-[#767e92] mb-2">
           Key Courses
         </p>
-        <div className="flex flex-wrap gap-[6px]">
-          {popularCourses.map((course) => (
+        <div className="flex flex-nowrap gap-[6px] overflow-hidden">
+          {college?.courses?.slice(0, 2)?.map((course: any) => (
             <span
-              key={course}
-              className="inline-flex items-center justify-center rounded-full bg-[#f6f7ff] px-[10px] py-[6px] font-helvetica text-[12px] leading-[15px] tracking-[-0.24px] text-[#162447]"
+              key={course._id}
+              className="flex-shrink-0 inline-flex items-center justify-start rounded-full bg-[#f6f7ff] px-[10px] py-[6px] font-helvetica text-[12px] leading-[15px] tracking-[-0.24px] text-[#162447] max-w-[150px] truncate text-left"
+              title={course?.name}
             >
-              {course}
+              <span className="truncate">{course?.name}</span>
             </span>
           ))}
         </div>
@@ -153,7 +121,7 @@ export default function CollegeCard({
               Avg Package
             </p>
             <p className="font-helvetica text-[16px] leading-[20px] tracking-[-0.32px] text-[#162447]">
-              {avgPackage}
+              {college?.avgPackage}
             </p>
           </div>
           <div className="flex flex-col gap-[4px]">
@@ -161,7 +129,7 @@ export default function CollegeCard({
               Highest Package
             </p>
             <p className="font-helvetica text-[16px] leading-[20px] tracking-[-0.32px] text-[#162447]">
-              {highestPackage}
+              {college?.highestPackage}
             </p>
           </div>
         </div>
@@ -173,7 +141,7 @@ export default function CollegeCard({
           Facilities
         </p>
         <div className="flex flex-wrap items-center gap-[12px] text-center">
-          {facilities.map((facility) => (
+          {Facility?.map((facility) => (
             <div
               key={facility}
               className="flex flex-col items-center gap-[4px]"
@@ -212,7 +180,7 @@ export default function CollegeCard({
           variant="primary"
           size="sm"
           className="flex-1 rounded-[30px] px-4 py-[8px] text-xs shadow-[0px_10px_30px_rgba(81,51,146,0.35)] whitespace-nowrap h-[32px]"
-          onClick={viewDetails}
+          onClick={() => viewDetails(college?._id)}
         >
           View Details
         </Button>
