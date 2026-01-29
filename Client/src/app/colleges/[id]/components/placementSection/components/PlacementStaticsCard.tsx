@@ -71,9 +71,9 @@ export default function PlacementStatisticsCard({ college }: any) {
             Popular Courses
           </p>
           <div className="flex flex-wrap gap-2">
-            {college?.courses?.map((course: any) => (
+            {college?.courses?.map((course: any, index: number) => (
               <span
-                key={course}
+                key={course?._id || index}
                 className="px-3 py-2 rounded-[60px] text-[14px] leading-5 border border-[rgba(255,255,255,0.46)] text-[var(--white-color)]"
                 style={{ backgroundColor: "rgba(255,255,255,0.09)" }}
               >

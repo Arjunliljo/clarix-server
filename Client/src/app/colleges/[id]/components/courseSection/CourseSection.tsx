@@ -86,9 +86,9 @@ export default function CourseSection({ college }: any) {
         <ContentWrapper>
           <div className="-mx-4 md:hidden ">
             <div className="flex gap-3 overflow-x-auto px-4 pb-2">
-              {Array.from({ length: 6 }).map((_, index) => (
-                <div key={index} className="min-w-[260px] max-w-[280px]">
-                  <CourseCard />
+              {college?.courses?.map((course: any) => (
+                <div key={course?._id} className="min-w-[260px] max-w-[280px]">
+                  <CourseCard key={course?._id} course={course} />
                 </div>
               ))}
             </div>
@@ -96,8 +96,8 @@ export default function CourseSection({ college }: any) {
 
           <div className="hidden md:block">
             <GridWrapper colsDesktop={4} className="gap-[14px]">
-              {Array.from({ length: 6 }).map((_, index) => (
-                <CourseCard key={index} />
+              {college?.courses?.map((course: any) => (
+                <CourseCard key={course?._id} course={course} />
               ))}
             </GridWrapper>
           </div>

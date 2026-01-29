@@ -7,32 +7,28 @@ import {
   VerifyIcon,
 } from "@/components/common/Icons";
 
-type CourseCardProps = {
-  title?: string;
-  duration?: string;
-  fees?: string;
-  seats?: string;
-  eligibilityShort?: string;
-  eligibilityDetail?: string;
-  imageSrc?: string;
-};
+
+
+// title = "B.Tech in Computer Science and Engineering",
+//   duration = "4 years",
+//   fees = "₹1.5 LPA",
+//   seats = "100",
+//   eligibilityShort = "10+2 with 60%",
+//   eligibilityDetail = "10+2 with Physics, Chemistry, Maths (60%)",
+//   imageSrc = "/DummycourseImage.png",
 
 export default function CourseCard({
-  title = "B.Tech in Computer Science and Engineering",
-  duration = "4 years",
-  fees = "₹1.5 LPA",
-  seats = "100",
-  eligibilityShort = "10+2 with 60%",
-  eligibilityDetail = "10+2 with Physics, Chemistry, Maths (60%)",
-  imageSrc = "/DummycourseImage.png",
-}: CourseCardProps) {
+  course
+}: any) {
+
+  console.log(course, "course")
   return (
     <div className="bg-white rounded-[20px] overflow-hidden shadow-[0_1px_4px_rgba(0,0,0,0.05)] max-w-[21rem]">
       <div className="w-full flex justify-center pt-4">
         <div className="relative h-[192px] w-[310px]">
           <Image
-            src={imageSrc}
-            alt={title}
+            src={course?.cardImage || "/DummycourseImage.png"}
+            alt={course?.name}
             fill
             className="object-cover rounded-[10px]"
           />
@@ -41,21 +37,23 @@ export default function CourseCard({
 
       <div className="p-[22px]">
         <h3 className="font-helvetica text-[20px] leading-[21px] tracking-[-0.4px] text-[#141219] max-w-[208px]">
-          {title}
+          {course?.name}
         </h3>
 
         <div className="mt-5 flex flex-wrap gap-4 text-[13px] text-[var(--text-sub)]">
-          <InfoPill label={duration} Icon={ClockIcon} />
-          <InfoPill label={fees} Icon={GraphUpIcon} />
-          <InfoPill label={seats} Icon={GraduationCapIcon} />
-          <InfoPill label={eligibilityShort} Icon={VerifyIcon} />
+          <InfoPill label={course?.duration} Icon={ClockIcon} />
+          <InfoPill label={course?.fees} Icon={GraphUpIcon} />
+          <InfoPill label={course?.seats || 50} Icon={GraduationCapIcon} />
+          <InfoPill label={course?.type} Icon={VerifyIcon} />
         </div>
 
         <div className="mt-5 h-px w-full bg-[#e2e4e8]" />
 
         <div className="mt-3 flex flex-col gap-2 text-[16px] leading-5">
           <p className="text-[var(--text-sub)]">Eligibility:</p>
-          <p className="text-[var(--text-headline)]">{eligibilityDetail}</p>
+          {course?.eligibility?.map((item: any) => (
+            <p className="text-[var(--text-headline)]">{item}</p>
+          ))}
         </div>
 
         <div className="mt-4">
