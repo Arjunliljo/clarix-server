@@ -17,11 +17,9 @@ import { useCollegeById } from "@/hooks/college/useCollegeById";
 
 export default function CollegeDetailsPage() {
   const { id } = useParams();
-  console.log(id, "id in the params")
 
 
   const { college, isLoading, isError, error } = useCollegeById(id as string);
-  console.log(college, "college in college details page")
   return (
     <div className="bg-[#FDFDFD] w-full">
       <HeroSection college={college} />

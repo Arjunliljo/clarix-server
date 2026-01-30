@@ -212,6 +212,7 @@ const createCollege = asyncHandler(async (req: Request, res: Response) => {
         // labsImages,
         // eventsImages,
         // Parsed arrays
+        accreditation: parseJSON(collegeData.accreditation),
         placementTrends,
         recruiters,
         courses,
@@ -280,6 +281,7 @@ const updateCollege = asyncHandler(async (req: Request, res: Response) => {
         // Fix enum values
         type: collegeData?.type ? capitalize(collegeData?.type) : undefined,
         // Parsed arrays
+        accreditation: parseJSON(collegeData?.accreditation),
         placementTrends,
         recruiters,
         courses,
@@ -319,7 +321,12 @@ const updateCollege = asyncHandler(async (req: Request, res: Response) => {
     )
         .populate('university')
         .populate('recruiters')
-        .populate('courses')
+        .populate({
+            path: 'courses',
+            populate: {
+                path: 'stream'
+            }
+        })
         .populate('scholarships');
 
     if (!updatedCollege) {
@@ -343,7 +350,12 @@ const getCollegeById = asyncHandler(async (req: Request, res: Response) => {
     const college = await College.findById(id)
         .populate('university')
         .populate('recruiters')
-        .populate('courses')
+        .populate({
+            path: 'courses',
+            populate: {
+                path: 'stream'
+            }
+        })
         // .populate('entranceExam')
         .populate('scholarships');
 

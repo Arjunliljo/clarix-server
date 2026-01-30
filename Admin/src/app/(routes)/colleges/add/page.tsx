@@ -30,7 +30,7 @@ export default function AddCollegePage() {
     type: "",
     establishedYear: "",
     rating: "",
-    accreditation: "",
+    accreditation: [],
     logo: null,
     brochure: null,
     description: "",
@@ -94,7 +94,7 @@ export default function AddCollegePage() {
       formDataToSend.append('type', formData.type);
       formDataToSend.append('establishedYear', formData.establishedYear);
       formDataToSend.append('rating', formData.rating);
-      formDataToSend.append('accreditation', formData.accreditation);
+      formDataToSend.append('accreditation', JSON.stringify(formData.accreditation));
       formDataToSend.append('description', formData.description);
       formDataToSend.append('university', formData.university);
       formDataToSend.append('students', formData.students);
@@ -103,7 +103,7 @@ export default function AddCollegePage() {
       formDataToSend.append('placementPercentage', formData.placementPercentage);
       formDataToSend.append('highestSalary', formData.highestSalary);
       formDataToSend.append('recruitersCount', formData.recruitersCount);
-      
+
       // Only append dates if they have values
       if (formData.applicationOpeningDate) {
         formDataToSend.append('applicationOpeningDate', formData.applicationOpeningDate);
@@ -126,7 +126,7 @@ export default function AddCollegePage() {
       if (formData.accademicSectionStartsFrom) {
         formDataToSend.append('accademicSectionStartsFrom', formData.accademicSectionStartsFrom);
       }
-      
+
       formDataToSend.append('admissionMode', formData.admissionMode);
       formDataToSend.append('hostelFee', formData.hostelFee);
       formDataToSend.append('messFee', formData.messFee);

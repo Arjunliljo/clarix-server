@@ -17,7 +17,7 @@ export interface College {
     city?: string;
     type?: 'Public' | 'Private' | 'Government' | 'Deemed';
     establishedYear?: number;
-    accreditation?: 'AACSB' | 'EQUIS' | 'AMBA' | 'NIRF' | 'Other';
+    accreditation?: ('AACSB' | 'EQUIS' | 'AMBA' | 'NIRF' | 'Other')[];
     logo?: string;
     brochure?: string;
     description?: string;
@@ -87,7 +87,7 @@ const collegeSchema = new Schema<College>(
         rating: { type: Number, default: 0, min: 0, max: 5 },
         establishedYear: { type: Number, required: true, min: 0 },
         accreditation: {
-            type: String,
+            type: [String],
             required: true,
             enum: ['AACSB', 'EQUIS', 'AMBA', 'NIRF', 'Other'],
         },

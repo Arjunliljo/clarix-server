@@ -1,6 +1,7 @@
 import { FormField } from "@/src/components/ui/FormField";
 import { Input } from "@/src/components/ui/input";
 import { Select } from "@/src/components/ui/Selector";
+import { MultiSelector } from "@/src/components/ui/MultiSelector";
 import {
   ImageIcon,
   UploadCloud,
@@ -165,9 +166,9 @@ export default function BasicInfo({ formData, onUpdate, readOnly = false }: Basi
       <div className="flex w-full gap-4">
         <div className="w-1/2">
           <FormField label="Accreditations & Rankings" name="accreditations">
-            <Select
-              value={formData.accreditation}
-              onValueChange={(value) => onUpdate("accreditation", value)}
+            <MultiSelector
+              value={formData.accreditation || []}
+              onChange={(value) => onUpdate("accreditation", value)}
               placeholder="Select Accreditation"
               options={[
                 { label: "NIRF", value: "NIRF" },
@@ -188,9 +189,9 @@ export default function BasicInfo({ formData, onUpdate, readOnly = false }: Basi
               <div className="h-10 rounded-lg border border-emerald-300/60 bg-emerald-50/40 px-3 flex items-center justify-between w-full">
                 <div className="flex items-center gap-2 flex-1 min-w-0">
                   <div className="w-8 h-8 rounded bg-white flex items-center justify-center flex-shrink-0">
-                    <img 
-                      src={formData.logo} 
-                      alt="College Logo" 
+                    <img
+                      src={formData.logo}
+                      alt="College Logo"
                       className="w-full h-full object-contain rounded"
                       onError={(e) => {
                         e.currentTarget.style.display = 'none';
@@ -204,10 +205,10 @@ export default function BasicInfo({ formData, onUpdate, readOnly = false }: Basi
                 </div>
                 <div className="flex items-center gap-1">
                   {readOnly ? (
-                    <a 
-                      href={formData.logo} 
-                      target="_blank" 
-                      rel="noopener noreferrer" 
+                    <a
+                      href={formData.logo}
+                      target="_blank"
+                      rel="noopener noreferrer"
                       className="text-xs text-emerald-600 hover:underline"
                     >
                       View Logo
@@ -305,16 +306,16 @@ export default function BasicInfo({ formData, onUpdate, readOnly = false }: Basi
             </div>
             <div className="flex-1 min-w-0">
               <p className="text-sm text-gray-700 font-medium">
-                {typeof formData.brochure === 'string' 
+                {typeof formData.brochure === 'string'
                   ? (readOnly ? "Brochure uploaded" : "Current brochure")
                   : (formData.brochure?.name || "Brochure uploaded")
                 }
               </p>
               <p className="text-xs text-gray-500">
                 {typeof formData.brochure === 'string' ? (
-                  <a 
-                    href={formData.brochure} 
-                    target="_blank" 
+                  <a
+                    href={formData.brochure}
+                    target="_blank"
                     rel="noopener noreferrer"
                     className="text-emerald-600 hover:text-emerald-700 underline"
                   >
@@ -377,7 +378,7 @@ export default function BasicInfo({ formData, onUpdate, readOnly = false }: Basi
         disabled={readOnly}
       />
 
-  
+
     </div>
   );
 }

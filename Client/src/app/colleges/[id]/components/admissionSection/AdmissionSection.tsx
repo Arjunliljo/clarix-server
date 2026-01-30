@@ -9,6 +9,7 @@ import { ArrowRightIcon } from "@/components/common/Icons";
 import InfoTable from "../common/InfoTable";
 
 export default function AdmissionSection({ college }: any) {
+  console.log(college, "college in admission section")
   return (
     <div>
       <div>
@@ -23,7 +24,7 @@ export default function AdmissionSection({ college }: any) {
             </div>
 
             <div className="justify-self-center md:justify-self-end">
-              <AdmissionsDeadlineCard />
+              <AdmissionsDeadlineCard deadLine={college?.applicationClosingDate} />
             </div>
           </GridWrapper>
         </ContentWrapper>

@@ -30,6 +30,7 @@ const HERO_BADGES: HeroBadge[] = [
 ];
 
 export default function HeroSection({ college }: any) {
+  console.log(college, "college in hero section")
   return (
     <div
       style={{ backgroundImage: "url('/college-details-bg.png')" }}
@@ -69,14 +70,14 @@ export default function HeroSection({ college }: any) {
             </div>
 
             <div className="flex flex-wrap items-center gap-2">
-              {HERO_BADGES.map((badge) => (
+              {college?.accreditation?.map((badge: any) => (
                 <Button
-                  key={badge.label}
+                  key={badge}
                   variant="outline"
                   size="sm"
                   className="px-3 py-2 text-[11px] sm:text-xs md:text-sm"
                 >
-                  {badge.label}
+                  {badge}
                 </Button>
               ))}
             </div>
