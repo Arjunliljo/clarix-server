@@ -12,12 +12,12 @@ import FormateDate from "@/lib/helperFunctions/FormateDate";
 export default function AdmissionSection({ college }: any) {
 
   let admissionTable = [
-    { label: "Application Opens", date: FormateDate(college?.applicationOpeningDate) },
-    { label: "Application Deadline", date: FormateDate(college?.applicationClosingDate) },
-    { label: "Entranc Exam Date", date: FormateDate(college?.entranceExamDate) },
-    { label: "Merit List Announcement", date: FormateDate(college?.meritListAnnouncementDate) },
-    { label: "Counselling Rounds", date: FormateDate(college?.counsellingStartsFrom) },
-    { label: "Academic Session Starts", date: FormateDate(college?.accademicSectionStartsFrom) },
+    { label: "Application Opens", value: FormateDate(college?.applicationOpeningDate) },
+    { label: "Application Deadline", value: FormateDate(college?.applicationClosingDate) },
+    { label: "Entranc Exam Date", value: FormateDate(college?.entranceExamDate) },
+    { label: "Merit List Announcement", value: FormateDate(college?.meritListAnnouncementDate) },
+    { label: "Counselling Rounds", value: FormateDate(college?.counsellingStartsFrom) },
+    { label: "Academic Session Starts", value: FormateDate(college?.accademicSectionStartsFrom) },
   ]
 
 

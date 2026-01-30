@@ -1,8 +1,8 @@
 import { useState, useEffect } from "react";
 import AnnualFeeField from "./(components)/AnnualFeeField";
 import { FeeBreakdownDrawer } from "./modals/FeeBreakdownDrawer";
-import { SearchableSelect } from "@/src/components/ui/SearchableSelect";
-import { Plus, Loader2 } from "lucide-react";
+import { MultiSelector } from "@/src/components/ui/MultiSelector";
+import { Loader2 } from "lucide-react";
 import ScholarshipCard from "./(components)/ScholarshipCard";
 import { useScholarships } from "@/src/servicesHooks/scholarshipHooks/useScholarships";
 import { Scholarship } from "@/src/servicesHooks/scholarshipHooks/types/scholarshipHooksType";
@@ -30,7 +30,6 @@ interface FeeProps {
 
 
 export default function Fee({ formData, onUpdate, readOnly = false }: FeeProps) {
-    const [selectedScholarshipId, setSelectedScholarshipId] = useState("");
     const [selectedScholarships, setSelectedScholarships] = useState<Scholarship[]>([]);
 
     // Fetch scholarships from API
@@ -41,10 +40,10 @@ export default function Fee({ formData, onUpdate, readOnly = false }: FeeProps) 
     useEffect(() => {
         if (formData.scholarships && Array.isArray(formData.scholarships)) {
             // Check if scholarships are objects (from API) or IDs (from selection)
-            const scholarshipsAsObjects = formData.scholarships.every((item: any) => 
+            const scholarshipsAsObjects = formData.scholarships.every((item: any) =>
                 typeof item === 'object' && item !== null && item._id
             );
-            
+
             if (scholarshipsAsObjects) {
                 // Already objects, use them directly
                 setSelectedScholarships(formData.scholarships);
@@ -87,23 +86,15 @@ export default function Fee({ formData, onUpdate, readOnly = false }: FeeProps) 
     });
 
     const availableScholarshipOptions = availableScholarships
-        .filter(scholarship => !selectedScholarships.find(s => s._id === scholarship._id))
         .map(scholarship => ({
             label: `${scholarship.scholarshipName} - ₹${scholarship.totalFundingAmount.toLocaleString()} (${scholarship.scholarshipType})`,
             value: scholarship._id
         }));
 
-    const handleAddScholarship = () => {
-        if (selectedScholarshipId) {
-            const scholarship = availableScholarships.find(s => s._id === selectedScholarshipId);
-            if (scholarship) {
-                const updated = [...selectedScholarships, scholarship];
-                setSelectedScholarships(updated);
-                setSelectedScholarshipId("");
-                // Send only scholarship IDs to parent
-                onUpdate('scholarships', updated.map(s => s._id));
-            }
-        }
+    const handleMultiSelectChange = (newIds: string[]) => {
+        const newSelected = availableScholarships.filter((s: Scholarship) => newIds.includes(s._id));
+        setSelectedScholarships(newSelected);
+        onUpdate('scholarships', newIds);
     };
 
     const handleRemoveScholarship = (scholarshipId: string) => {
@@ -124,7 +115,7 @@ export default function Fee({ formData, onUpdate, readOnly = false }: FeeProps) 
                         </span>
                     )}
                 </div>
-                
+
                 {isLoadingScholarships ? (
                     <div className="flex items-center justify-center py-8">
                         <Loader2 className="w-6 h-6 animate-spin text-emerald-600" />
@@ -133,25 +124,14 @@ export default function Fee({ formData, onUpdate, readOnly = false }: FeeProps) 
                 ) : (
                     <>
                         {!readOnly && (
-                            <div className="flex gap-2">
-                                <div className="flex-1">
-                                    <SearchableSelect
-                                        options={availableScholarshipOptions}
-                                        value={selectedScholarshipId}
-                                        onValueChange={setSelectedScholarshipId}
-                                        placeholder="Search and select scholarship..."
-                                        searchPlaceholder="Search scholarships..."
-                                        className="w-full"
-                                    />
-                                </div>
-                                <button
-                                    onClick={handleAddScholarship}
-                                    disabled={!selectedScholarshipId}
-                                    className="px-4 h-10 bg-emerald-600 hover:bg-emerald-700 disabled:bg-gray-300 disabled:cursor-not-allowed text-white rounded-lg flex items-center gap-2 transition-colors"
-                                >
-                                    <Plus className="w-4 h-4" />
-                                    Add
-                                </button>
+                            <div className="w-full">
+                                <MultiSelector
+                                    options={availableScholarshipOptions}
+                                    value={selectedScholarships.map(s => s._id)}
+                                    onChange={handleMultiSelectChange}
+                                    placeholder="Search and select scholarships..."
+                                    className="w-full"
+                                />
                             </div>
                         )}
 

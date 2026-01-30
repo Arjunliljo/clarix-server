@@ -45,7 +45,7 @@ export default function CourseCard({
         <div className="mt-5 flex flex-wrap gap-4 text-[13px] text-[var(--text-sub)]">
           <InfoPill label={course?.duration} Icon={ClockIcon} />
           <InfoPill label={course?.fees} Icon={GraphUpIcon} />
-          <InfoPill label={course?.seats || 50} Icon={GraduationCapIcon} />
+          <InfoPill label={course?.intakeCapacity || 50} Icon={GraduationCapIcon} />
           <InfoPill label={course?.type} Icon={VerifyIcon} />
         </div>
 

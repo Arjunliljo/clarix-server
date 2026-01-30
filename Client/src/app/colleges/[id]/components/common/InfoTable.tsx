@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 
 type InfoTableItem = {
   label: string;
-  date: string;
+  value: string;
   duration?: string;
   icon?: ReactNode;
 };
@@ -20,12 +20,12 @@ type InfoTableProps = {
 };
 
 const DEFAULT_TIMELINE_ITEMS: InfoTableItem[] = [
-  { label: "Application Opens", date: "January 15, 2025" },
-  { label: "Application Deadline", date: "February 20, 2025" },
-  { label: "Entrance Exam (MHT-CET)", date: "March 5, 2025" },
-  { label: "Merit List Announcement", date: "April 10, 2025" },
-  { label: "Counselling Rounds", date: "May 25, 2025" },
-  { label: "Academic Session Starts", date: "June 30, 2025" },
+  { label: "Application Opens", value: "January 15, 2025" },
+  { label: "Application Deadline", value: "February 20, 2025" },
+  { label: "Entrance Exam (MHT-CET)", value: "March 5, 2025" },
+  { label: "Merit List Announcement", value: "April 10, 2025" },
+  { label: "Counselling Rounds", value: "May 25, 2025" },
+  { label: "Academic Session Starts", value: "June 30, 2025" },
 ];
 
 export default function InfoTable({
@@ -70,7 +70,7 @@ export default function InfoTable({
                       <span className="font-medium text-[var(--text-headline)]">
                         {columnHeaders[1]}:{" "}
                       </span>
-                      <span>{item.date}</span>
+                      <span>{item.value}</span>
                     </p>
                     {item.duration && (
                       <p className="font-helvetica mt-1">
@@ -89,7 +89,7 @@ export default function InfoTable({
                     <p className="font-helvetica font-normal">{item.label}</p>
                   </div>
                   <div className="text-left break-words">
-                    <p className="font-helvetica font-medium">{item.date}</p>
+                    <p className="font-helvetica font-medium">{item.value}</p>
                   </div>
                   <div className="text-left break-words">
                     <p className="font-helvetica font-medium">
@@ -108,7 +108,7 @@ export default function InfoTable({
                   )}
                   <p className="font-helvetica font-normal">{item.label}</p>
                 </div>
-                <p className="font-helvetica font-medium">{item.date}</p>
+                <p className="font-helvetica font-medium">{item.value}</p>
               </div>
             )}
 

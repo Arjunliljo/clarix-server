@@ -26,7 +26,7 @@ const calculateFeesRange = (courses: any[]) => {
 
     return minFee === maxFee
         ? `₹${formatNumber(minFee)}`
-        : `₹${formatNumber(minFee)} - ${formatNumber(maxFee)}`;
+        : `₹${formatNumber(minFee)} - ₹${formatNumber(maxFee)}`;
 };
 
 const listColleges = asyncHandler(async (req: Request, res: Response) => {
@@ -159,7 +159,7 @@ const createCollege = asyncHandler(async (req: Request, res: Response) => {
     const collegeData = req.body;
     const files = req.files as { [fieldname: string]: Express.MulterS3.File[] };
 
-    // Helper function to safely parse JSON strings
+
     const parseJSON = (value: any) => {
         if (!value) return undefined;
         if (typeof value === 'string') {
@@ -172,13 +172,12 @@ const createCollege = asyncHandler(async (req: Request, res: Response) => {
         return value;
     };
 
-    // Helper to capitalize first letter (for enum values)
     const capitalize = (str: string) => {
         if (!str) return str;
         return str.charAt(0).toUpperCase() + str.slice(1).toLowerCase();
     };
 
-    // Extract file URLs from uploaded files
+
     const logo = files?.logo?.[0]?.location;
     const brochure = files?.brochure?.[0]?.location;
     // const campusImages = files?.campusImages?.map(file => file.location) || [];
@@ -197,6 +196,30 @@ const createCollege = asyncHandler(async (req: Request, res: Response) => {
     const courseFaqs = parseJSON(collegeData.courseFaqs);
     const feesPaymentFaqs = parseJSON(collegeData.feesPaymentFaqs);
     const scholarshipFaqs = parseJSON(collegeData.scholarshipFaqs);
+
+
+    // Helper to calculate total annual fee
+    const calculateTotalAnnualFee = (data: any) => {
+        const fees = [
+            data.hostelFee,
+            data.messFee,
+            data.libraryFee,
+            data.laboratoryFee,
+            data.sportsFee
+        ];
+
+        const total = fees.reduce((acc, fee) => {
+            if (!fee) return acc;
+            const cleanFee = parseFloat(fee.toString().replace(/[^0-9.]/g, ''));
+            return acc + (isNaN(cleanFee) ? 0 : cleanFee);
+        }, 0);        // Format to Indian currency system (e.g. 1,00,000)
+        return {
+            total: total > 0 ? `₹${total.toLocaleString('en-IN')}` : '0',
+            avg: total > 0 ? `₹${(total / 5).toLocaleString('en-IN')}` : '0'
+        };
+    };
+
+    const annualFeeData = calculateTotalAnnualFee(collegeData);
 
     // Prepare college data with processed values
     const processedData = {
@@ -225,6 +248,8 @@ const createCollege = asyncHandler(async (req: Request, res: Response) => {
         courseFaqs,
         feesPaymentFaqs,
         scholarshipFaqs,
+        annualFee: annualFeeData.total,
+        avgAnnualFee: annualFeeData.avg,
     };
 
     const newCollege = new College(processedData);
@@ -243,7 +268,7 @@ const updateCollege = asyncHandler(async (req: Request, res: Response) => {
     const collegeData = req.body;
     const files = req.files as { [fieldname: string]: Express.MulterS3.File[] };
 
-    // Helper function to safely parse JSON strings
+
     const parseJSON = (value: any) => {
         if (!value) return undefined;
         if (typeof value === 'string') {
@@ -256,17 +281,15 @@ const updateCollege = asyncHandler(async (req: Request, res: Response) => {
         return value;
     };
 
-    // Helper to capitalize first letter (for enum values)
+
     const capitalize = (str: string) => {
         if (!str) return str;
         return str.charAt(0).toUpperCase() + str.slice(1).toLowerCase();
     };
 
-    // Extract file URLs from uploaded files (only if new files were uploaded)
     const logo = files?.logo?.[0]?.location;
     const brochure = files?.brochure?.[0]?.location;
 
-    // Parse JSON string fields
     const placementTrends = parseJSON(collegeData?.placementTrends);
     const recruiters = parseJSON(collegeData?.recruiters);
     const courses = parseJSON(collegeData?.courses);
@@ -276,12 +299,9 @@ const updateCollege = asyncHandler(async (req: Request, res: Response) => {
     const feesPaymentFaqs = parseJSON(collegeData?.feesPaymentFaqs);
     const scholarshipFaqs = parseJSON(collegeData?.scholarshipFaqs);
 
-    // Prepare update data with processed values
     const updateData: any = {
         ...collegeData,
-        // Fix enum values
         type: collegeData?.type ? capitalize(collegeData?.type) : undefined,
-        // Parsed arrays
         accreditation: parseJSON(collegeData?.accreditation),
         admissionMode: parseJSON(collegeData?.admissionMode),
         placementTrends,
@@ -295,8 +315,6 @@ const updateCollege = asyncHandler(async (req: Request, res: Response) => {
         scholarshipFaqs,
     };
 
-    // Remove logo and brochure from update data initially
-    // (they should only be updated if new files were uploaded)
     delete updateData.logo;
     delete updateData.brochure;
 
@@ -312,9 +330,33 @@ const updateCollege = asyncHandler(async (req: Request, res: Response) => {
         await deleteFileFromS3(existingCollege.brochure);
     }
 
-    // Only update file URLs if new files were uploaded
     if (logo) updateData.logo = logo;
     if (brochure) updateData.brochure = brochure;
+
+    if (
+        collegeData.hostelFee !== undefined ||
+        collegeData.messFee !== undefined ||
+        collegeData.libraryFee !== undefined ||
+        collegeData.laboratoryFee !== undefined ||
+        collegeData.sportsFee !== undefined
+    ) {
+        const fees = [
+            collegeData.hostelFee !== undefined ? collegeData.hostelFee : existingCollege.hostelFee,
+            collegeData.messFee !== undefined ? collegeData.messFee : existingCollege.messFee,
+            collegeData.libraryFee !== undefined ? collegeData.libraryFee : existingCollege.libraryFee,
+            collegeData.laboratoryFee !== undefined ? collegeData.laboratoryFee : existingCollege.laboratoryFee,
+            collegeData.sportsFee !== undefined ? collegeData.sportsFee : existingCollege.sportsFee
+        ];
+
+        const total = fees.reduce((acc, fee) => {
+            if (!fee) return acc;
+            const cleanFee = parseFloat(fee.toString().replace(/[^0-9.]/g, ''));
+            return acc + (isNaN(cleanFee) ? 0 : cleanFee);
+        }, 0);
+
+        updateData.annualFee = total > 0 ? `₹${total.toLocaleString('en-IN')}` : '0';
+        updateData.avgAnnualFee = total > 0 ? `₹${(total / 5).toLocaleString('en-IN')}` : '0';
+    }
 
     const updatedCollege = await College.findByIdAndUpdate(
         id,

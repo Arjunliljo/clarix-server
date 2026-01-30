@@ -42,6 +42,8 @@ export interface College {
         label: string;
         description: string;
     }[];
+    annualFee?: string;
+    avgAnnualFee?: string;
     hostelFee?: string;
     messFee?: string;
     libraryFee?: string;
@@ -141,6 +143,8 @@ const collegeSchema = new Schema<College>(
         libraryFee: { type: String },
         laboratoryFee: { type: String },
         sportsFee: { type: String },
+        annualFee: { type: String },
+        avgAnnualFee: { type: String },
 
         //scholarship
         scholarships: { type: [Schema.Types.ObjectId], ref: 'Scholarship' },
