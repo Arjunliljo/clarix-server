@@ -37,7 +37,11 @@ export interface College {
     meritListAnnouncementDate?: Date;
     counsellingStartsFrom?: Date;
     accademicSectionStartsFrom?: Date;
-    admissionMode?: ('Merit List' | 'Entrance Exam' | 'Management Quota' | 'Other')[];
+    admissionMode?: {
+        mode: 'Merit List' | 'Entrance Exam' | 'Management Quota' | 'Other';
+        label: string;
+        description: string;
+    }[];
     hostelFee?: string;
     messFee?: string;
     libraryFee?: string;
@@ -75,6 +79,15 @@ const placementTrendSchema = new Schema<PlacementTrend>(
         placementPercentage: { type: String, required: true, trim: true },
     },
     { _id: false },
+);
+
+const admissionModeSchema = new Schema(
+    {
+        mode: { type: String, required: true, enum: ['Merit List', 'Entrance Exam', 'Management Quota', 'Other'] },
+        label: { type: String, required: true },
+        description: { type: String, required: true },
+    },
+    { _id: false }
 );
 
 const collegeSchema = new Schema<College>(
@@ -120,7 +133,7 @@ const collegeSchema = new Schema<College>(
         meritListAnnouncementDate: { type: Date },
         counsellingStartsFrom: { type: Date },
         accademicSectionStartsFrom: { type: Date },
-        admissionMode: { type: [String], enum: ['Merit List', 'Entrance Exam', 'Management Quota', 'Other'] },
+        admissionMode: { type: [admissionModeSchema], default: [] },
 
         //annual fee breakdown
         hostelFee: { type: String },

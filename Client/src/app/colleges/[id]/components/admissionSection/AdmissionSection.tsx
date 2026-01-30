@@ -51,9 +51,18 @@ export default function AdmissionSection({ college }: any) {
             </div>
 
             <div className="flex flex-col gap-2 justify-end items-end  h-full">
-              <AdmissionRouteCard />
-              <AdmissionRouteCard />
-              <AdmissionRouteCard />
+              {college?.admissionMode && college.admissionMode.length > 0 ? (
+                college.admissionMode.map((mode: any, index: number) => (
+                  <AdmissionRouteCard
+                    key={index}
+                    label={mode.label}
+                    title={mode.mode}
+                    description={mode.description}
+                  />
+                ))
+              ) : (
+                <div className="text-gray-500 text-sm">No admission routes available</div>
+              )}
               <div className="w-full">
                 <GridWrapper colsDesktop={2} colsMobile={2} colsTablet={2} className="gap-2">
                   <Button

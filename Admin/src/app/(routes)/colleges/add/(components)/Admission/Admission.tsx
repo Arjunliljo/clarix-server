@@ -94,20 +94,44 @@ export default function Admission({ formData, onUpdate, readOnly = false }: Admi
                 <div className="space-y-2">
                     {admissionModes.map((mode) => {
                         const currentModes = Array.isArray(formData.admissionMode) ? formData.admissionMode : [];
-                        const isChecked = currentModes.includes(mode.value);
+                        // Check if mode exists in the array based on 'mode' property
+                        const selectedMode = currentModes.find((m: any) => m.mode === mode.value);
+                        const isChecked = !!selectedMode;
 
                         return (
                             <AdmissionModeOption
                                 key={mode.value}
                                 value={mode.value}
-                                label={mode.label}
+                                modeLabel={mode.label}
                                 description={mode.description}
                                 name="admissionMode"
+                                labelValue={selectedMode?.label || ''}
+                                descriptionValue={selectedMode?.description || ''}
                                 checked={isChecked}
                                 onChange={() => {
-                                    const newModes = isChecked
-                                        ? currentModes.filter((m: string) => m !== mode.value)
-                                        : [...currentModes, mode.value];
+                                    if (isChecked) {
+                                        // Remove mode
+                                        const newModes = currentModes.filter((m: any) => m.mode !== mode.value);
+                                        onUpdate("admissionMode", newModes);
+                                    } else {
+                                        // Add mode with defaults
+                                        const newMode = {
+                                            mode: mode.value,
+                                            label: 'Primary Route',
+                                            description: ''
+                                        };
+                                        onUpdate("admissionMode", [...currentModes, newMode]);
+                                    }
+                                }}
+                                onUpdateDetails={(newLabel, newDesc) => {
+                                    if (!isChecked) return;
+
+                                    const newModes = currentModes.map((m: any) => {
+                                        if (m.mode === mode.value) {
+                                            return { ...m, label: newLabel, description: newDesc };
+                                        }
+                                        return m;
+                                    });
                                     onUpdate("admissionMode", newModes);
                                 }}
                                 disabled={readOnly}
