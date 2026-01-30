@@ -58,6 +58,8 @@ export const createCourseValidation: ValidationChain[] = [
     body('whyChoose').optional(),
     body('syllabus').optional(),
     body('careerOpportunities').optional(),
+    body('about').optional(),
+
 ];
 
 /**
@@ -107,6 +109,8 @@ export const updateCourseValidation: ValidationChain[] = [
     body('whyChoose').optional(),
     body('syllabus').optional(),
     body('careerOpportunities').optional(),
+    body('about').optional(),
+
 ];
 
 /**

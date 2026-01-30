@@ -11,6 +11,7 @@ import Description from "../(components)/Description";
 import Why from "../(components)/Why";
 import Syllabus from "../(components)/Syllabus";
 import Opportunities from "../(components)/Opportunities";
+import About from "../(components)/About";
 import BasicInfo from "../(components)/BasicInfo";
 import { useCourseById } from "@/src/servicesHooks/courseHooks/useCourseById";
 import Loader from "@/src/components/common/Loader";
@@ -51,6 +52,9 @@ export default function ViewCourseDrawer({ isOpen, onClose, courseId }: ViewCour
                 syllabusSemesters: courseData.syllabus?.semesters || [{ title: "", topics: "" }],
                 opportunitiesTitle: courseData.careerOpportunities?.title || "",
                 opportunitiesItems: courseData.careerOpportunities?.items || [{ title: "", description: "" }],
+                aboutTitle: courseData.about?.title || "",
+                aboutDescription: courseData.about?.description || "",
+                aboutPoints: courseData.about?.points || [{ title: "", description: "" }],
             });
         }
     }, [courseData]);
@@ -94,10 +98,11 @@ export default function ViewCourseDrawer({ isOpen, onClose, courseId }: ViewCour
                     <div className="flex-1 overflow-y-auto p-3 [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-thumb]:bg-gray-200 [&::-webkit-scrollbar-thumb]:rounded-full hover:[&::-webkit-scrollbar-thumb]:bg-gray-300">
                         <Accordion
                             type="multiple"
-                            defaultValue={["basic-info", "basic", "why", "syllabus", "opportunities"]}
+                            defaultValue={["basic-info", "about", "basic", "why", "syllabus", "opportunities"]}
                             className="space-y-4"
                         >
                             <BasicInfo data={viewData} updateData={updateData} readOnly={true} />
+                            <About data={viewData} updateData={updateData} readOnly={true} />
                             <Description data={viewData} updateData={updateData} readOnly={true} />
                             <Why data={viewData} updateData={updateData} readOnly={true} />
                             <Syllabus data={viewData} updateData={updateData} readOnly={true} />

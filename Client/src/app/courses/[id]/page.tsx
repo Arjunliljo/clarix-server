@@ -30,8 +30,8 @@ export default function CourseDetailPage() {
     <div className="bg-[#FDFDFD] w-full min-h-screen">
       <HeroSection course={course} />
       <TabsSection />
-      <DescriptionSection />
-      <WhyChooseSection />
+      <DescriptionSection course={course} />
+      <WhyChooseSection course={course} />
       <WhatWillYouLearn />
       <CurriculumSection />
       <CareerPathsSection />

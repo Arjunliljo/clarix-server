@@ -42,6 +42,11 @@ export interface CourseState {
     // Opportunities
     opportunitiesTitle: string;
     opportunitiesItems: Opportunity[];
+
+    // About
+    aboutTitle: string;
+    aboutDescription: string;
+    aboutPoints: Reason[];
 }
 
 export const INITIAL_COURSE_STATE: CourseState = {
@@ -64,4 +69,7 @@ export const INITIAL_COURSE_STATE: CourseState = {
     syllabusSemesters: [{ title: "", topics: "" }],
     opportunitiesTitle: "",
     opportunitiesItems: [{ title: "", description: "" }],
+    aboutTitle: "",
+    aboutDescription: "",
+    aboutPoints: [{ title: "", description: "" }],
 };

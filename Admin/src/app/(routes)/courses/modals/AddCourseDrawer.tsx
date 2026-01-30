@@ -13,6 +13,7 @@ import Description from "../(components)/Description";
 import Why from "../(components)/Why";
 import Syllabus from "../(components)/Syllabus";
 import Opportunities from "../(components)/Opportunities";
+import About from "../(components)/About";
 import BasicInfo from "../(components)/BasicInfo";
 import { CourseState, INITIAL_COURSE_STATE } from "../(components)/types";
 import { useAddCourse } from "@/src/servicesHooks/courseHooks/useAddCourse";
@@ -100,6 +101,14 @@ export default function AddCourseDrawer({ isOpen, onClose }: AddCourseDrawerProp
         };
         formData.append("careerOpportunities", JSON.stringify(careerOpportunitiesObj));
 
+        // About - Send as JSON string
+        const aboutObj = {
+            title: data.aboutTitle,
+            description: data.aboutDescription,
+            points: data.aboutPoints.filter(p => p.title || p.description), // Filter out empty points
+        };
+        formData.append("about", JSON.stringify(aboutObj));
+
         addCourse(formData, {
             onSuccess: () => {
                 console.log("Course added successfully!");
@@ -130,10 +139,11 @@ export default function AddCourseDrawer({ isOpen, onClose }: AddCourseDrawerProp
                 <div className="flex-1 overflow-y-auto p-3 [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-thumb]:bg-gray-200 [&::-webkit-scrollbar-thumb]:rounded-full hover:[&::-webkit-scrollbar-thumb]:bg-gray-300">
                     <Accordion
                         type="multiple"
-                        defaultValue={["basic-info", "basic", "why", "syllabus", "opportunities"]}
+                        defaultValue={["basic-info", "about", "basic", "why", "syllabus", "opportunities"]}
                         className="space-y-4"
                     >
                         <BasicInfo data={data} updateData={updateData} />
+                        <About data={data} updateData={updateData} />
                         <Description data={data} updateData={updateData} />
                         <Why data={data} updateData={updateData} />
                         <Syllabus data={data} updateData={updateData} />

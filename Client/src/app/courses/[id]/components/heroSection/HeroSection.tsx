@@ -88,7 +88,7 @@ export default function HeroSection({ course }: HeroSectionProps) {
             {/* Title Section - Mobile only shows title */}
             <div className="flex-1 md:hidden">
               <h1 className="text-[#162447] text-[16px] leading-[20px] font-semibold tracking-[-0.3px]">
-                {course?.title || "B.Tech in Computer Science & Engineering"}
+                {course?.name}
               </h1>
               {/* Location - Mobile */}
               <div className="flex items-center gap-1 mt-2">
@@ -105,7 +105,7 @@ export default function HeroSection({ course }: HeroSectionProps) {
             {/* Title and Description - Desktop only */}
             <div className="hidden md:flex flex-col gap-[12px]">
               <h1 className="text-[#162447] text-[20px] leading-[24px] font-medium tracking-[-0.4px]">
-                {course?.title || "B.Tech in Computer Science & Engineering"}
+                {course?.name}
               </h1>
               <p className="hidden md:block text-[#767e92] text-[14px] leading-[18px] max-w-[450px]">
                 {courseDescription}

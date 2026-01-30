@@ -13,6 +13,7 @@ import Description from "../(components)/Description";
 import Why from "../(components)/Why";
 import Syllabus from "../(components)/Syllabus";
 import Opportunities from "../(components)/Opportunities";
+import About from "../(components)/About";
 import BasicInfo from "../(components)/BasicInfo";
 import { CourseState, INITIAL_COURSE_STATE } from "../(components)/types";
 import { useCourseById } from "@/src/servicesHooks/courseHooks/useCourseById";
@@ -54,6 +55,9 @@ export default function EditCourseDrawer({ isOpen, onClose, courseId }: EditCour
                 syllabusSemesters: courseData.syllabus?.semesters || [{ title: "", topics: "" }],
                 opportunitiesTitle: courseData.careerOpportunities?.title || "",
                 opportunitiesItems: courseData.careerOpportunities?.items || [{ title: "", description: "" }],
+                aboutTitle: courseData.about?.title || "",
+                aboutDescription: courseData.about?.description || "",
+                aboutPoints: courseData.about?.points || [{ title: "", description: "" }],
             });
         }
     }, [courseData]);
@@ -126,6 +130,14 @@ export default function EditCourseDrawer({ isOpen, onClose, courseId }: EditCour
         };
         formData.append("careerOpportunities", JSON.stringify(careerOpportunitiesObj));
 
+        // About - Send as JSON string
+        const aboutObj = {
+            title: data.aboutTitle,
+            description: data.aboutDescription,
+            points: data.aboutPoints.filter(p => p.title || p.description), // Filter out empty points
+        };
+        formData.append("about", JSON.stringify(aboutObj));
+
         updateCourse({ id: courseId, formData }, {
             onSuccess: () => {
                 console.log("Course updated successfully!");
@@ -173,10 +185,11 @@ export default function EditCourseDrawer({ isOpen, onClose, courseId }: EditCour
                         <div className="flex-1 overflow-y-auto p-3 [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-thumb]:bg-gray-200 [&::-webkit-scrollbar-thumb]:rounded-full hover:[&::-webkit-scrollbar-thumb]:bg-gray-300">
                             <Accordion
                                 type="multiple"
-                                defaultValue={["basic-info", "basic", "why", "syllabus", "opportunities"]}
+                                defaultValue={["basic-info", "about", "basic", "why", "syllabus", "opportunities"]}
                                 className="space-y-4"
                             >
                                 <BasicInfo data={data} updateData={updateData} readOnly={false} />
+                                <About data={data} updateData={updateData} readOnly={false} />
                                 <Description data={data} updateData={updateData} readOnly={false} />
                                 <Why data={data} updateData={updateData} readOnly={false} />
                                 <Syllabus data={data} updateData={updateData} readOnly={false} />

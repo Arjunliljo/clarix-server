@@ -17,13 +17,13 @@ const parseJSON = (value: any) => {
 
 
 const listCourses = asyncHandler(async (req: Request, res: Response) => {
-    const { 
-        page = 1, 
-        limit = 10, 
-        search, 
-        type, 
-        sortBy = 'createdAt', 
-        order = 'desc' 
+    const {
+        page = 1,
+        limit = 10,
+        search,
+        type,
+        sortBy = 'createdAt',
+        order = 'desc'
     } = req.query;
 
     const pageNum = Number(page);
@@ -91,6 +91,7 @@ const createCourse = asyncHandler(async (req: Request, res: Response) => {
     const whyChoose = parseJSON(courseData.whyChoose) || {};
     const syllabus = parseJSON(courseData.syllabus) || {};
     const careerOpportunities = parseJSON(courseData.careerOpportunities) || {};
+    const about = parseJSON(courseData.about) || {};
 
     // Sanitize description image field
     if (descriptionObj.image === '[object Object]') {
@@ -126,12 +127,17 @@ const createCourse = asyncHandler(async (req: Request, res: Response) => {
             title: careerOpportunities.title || '',
             items: careerOpportunities.items || [],
         },
+        about: {
+            title: about.title || '',
+            description: about.description || '',
+            points: about.points || [],
+        },
     };
 
     // Create and save new course
     const newCourse = new Course(processedData);
     await newCourse.save();
-    
+
     // Populate stream before returning
     await newCourse.populate('stream', 'title');
 
@@ -174,7 +180,7 @@ const updateCourse = asyncHandler(async (req: Request, res: Response) => {
     const processedUpdateData: any = {};
 
     // Parse and assign fields that may be JSON strings
-    const jsonFields = ['eligibility', 'whyChoose', 'syllabus', 'careerOpportunities', 'description'];
+    const jsonFields = ['eligibility', 'whyChoose', 'syllabus', 'careerOpportunities', 'description', 'about'];
     jsonFields.forEach(field => {
         if (updateData[field]) {
             const parsed = parseJSON(updateData[field]);

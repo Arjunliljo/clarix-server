@@ -41,6 +41,14 @@ export interface Course {
             description: string;
         }[];
     };
+    about: {
+        title: string;
+        description: string;
+        points: {
+            title: string;
+            description: string;
+        }[];
+    };
 }
 
 const courseSchema = new Schema<Course>(
@@ -90,6 +98,15 @@ const courseSchema = new Schema<Course>(
         careerOpportunities: {
             title: { type: String, default: '' },
             items: [{
+                title: { type: String, required: true },
+                description: { type: String, required: true },
+            }],
+        },
+        // About Section
+        about: {
+            title: { type: String, default: '' },
+            description: { type: String, default: '' },
+            points: [{
                 title: { type: String, required: true },
                 description: { type: String, required: true },
             }],

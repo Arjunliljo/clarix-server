@@ -39,23 +39,23 @@ const features = [
   },
 ];
 
-export default function WhyChooseSection() {
+export default function WhyChooseSection({ course }: any) {
   return (
     <section className="w-full bg-[#f6f7ff] py-8  md:py-16">
       <ContentWrapper className="flex flex-col gap-10">
         {/* Header */}
         <div className="flex flex-col gap-6 items-center text-center">
           <h2 className="font-helvetica font-medium leading-[48px] text-[#162447] text-[32px] md:text-[40px] lg:text-[48px] tracking-[-0.96px]">
-            Why Choose This Course?
+            {course?.whyChoose?.title}
           </h2>
           <p className="font-poppins text-[16px] leading-[20px] text-[#767e92]">
-            Every module is crafted to match industry requirements
+            {course?.whyChoose?.description}
           </p>
         </div>
 
         {/* Features Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-[22px]">
-          {features.map((feature) => (
+          {course?.whyChoose?.reasons?.map((feature: any) => (
             <div
               key={feature.id}
               className="bg-white rounded-[26px] p-[34px] h-auto md:h-[300px] flex flex-col gap-6 shadow-[0px_6px_42.4px_0px_rgba(0,0,0,0.03)] md:overflow-hidden"
