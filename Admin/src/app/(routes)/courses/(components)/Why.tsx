@@ -19,7 +19,7 @@ interface WhyProps {
 }
 
 export default function Why({ data, updateData, readOnly = false }: WhyProps) {
-    const maxLength = 100;
+    const maxLength = 1000;
 
     const handleReasonChange = (
         index: number,

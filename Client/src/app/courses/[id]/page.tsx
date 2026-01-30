@@ -16,14 +16,15 @@ import CareerPathsSection from "./components/careerPathsSection/CareerPathsSecti
 import CollegesOfferingSection from "./components/collegesOfferingSection/CollegesOfferingSection";
 import StudentReviews from "@/app/components/common/StudentReviews";
 import FAQ from "@/app/components/common/FAQ";
+import { useCourseById } from "@/hooks/course/useCourseById";
 
 export default function CourseDetailPage() {
   const params = useParams();
-  const courseId = params?.id ? parseInt(params.id as string) : 1;
+  const courseId = params?.id;
 
-  // Find course by ID or use first course as default
-  const course =
-    coursesDummyData.find((c) => c.id === courseId) || coursesDummyData[0];
+  const { course, isLoading, isError, error } = useCourseById(courseId as string);
+  console.log(course, "course Details in course page")
+
 
   return (
     <div className="bg-[#FDFDFD] w-full min-h-screen">

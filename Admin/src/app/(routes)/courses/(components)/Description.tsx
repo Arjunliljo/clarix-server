@@ -18,7 +18,7 @@ interface DescriptionProps {
 }
 
 export default function Description({ data, updateData, readOnly = false }: DescriptionProps) {
-    const maxLength = 100;
+    const maxLength = 1000;
 
     return (
         <AccordionItem
