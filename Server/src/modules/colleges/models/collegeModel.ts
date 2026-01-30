@@ -37,7 +37,7 @@ export interface College {
     meritListAnnouncementDate?: Date;
     counsellingStartsFrom?: Date;
     accademicSectionStartsFrom?: Date;
-    admissionMode?: 'Merit List' | 'Entrance Exam' | 'Management Quota' | 'Other';
+    admissionMode?: ('Merit List' | 'Entrance Exam' | 'Management Quota' | 'Other')[];
     hostelFee?: string;
     messFee?: string;
     libraryFee?: string;
@@ -120,7 +120,7 @@ const collegeSchema = new Schema<College>(
         meritListAnnouncementDate: { type: Date },
         counsellingStartsFrom: { type: Date },
         accademicSectionStartsFrom: { type: Date },
-        admissionMode: { type: String, enum: ['Merit List', 'Entrance Exam', 'Management Quota', 'Other'] },
+        admissionMode: { type: [String], enum: ['Merit List', 'Entrance Exam', 'Management Quota', 'Other'] },
 
         //annual fee breakdown
         hostelFee: { type: String },

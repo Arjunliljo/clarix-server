@@ -57,7 +57,7 @@ export default function EditCollegePage() {
     meritListAnnouncementDate: "",
     counsellingStartsFrom: "",
     accademicSectionStartsFrom: "",
-    admissionMode: "",
+    admissionMode: [],
     hostelFee: "",
     messFee: "",
     libraryFee: "",
@@ -101,7 +101,7 @@ export default function EditCollegePage() {
         meritListAnnouncementDate: collegeData.meritListAnnouncementDate || "",
         counsellingStartsFrom: collegeData.counsellingStartsFrom || "",
         accademicSectionStartsFrom: collegeData.accademicSectionStartsFrom || "",
-        admissionMode: collegeData.admissionMode || "",
+        admissionMode: collegeData.admissionMode || [],
         hostelFee: collegeData.hostelFee || "",
         messFee: collegeData.messFee || "",
         libraryFee: collegeData.libraryFee || "",
@@ -172,7 +172,7 @@ export default function EditCollegePage() {
         formDataToSend.append('accademicSectionStartsFrom', formData.accademicSectionStartsFrom);
       }
 
-      formDataToSend.append('admissionMode', formData.admissionMode);
+      formDataToSend.append('admissionMode', JSON.stringify(formData.admissionMode));
       formDataToSend.append('hostelFee', formData.hostelFee);
       formDataToSend.append('messFee', formData.messFee);
       formDataToSend.append('libraryFee', formData.libraryFee);

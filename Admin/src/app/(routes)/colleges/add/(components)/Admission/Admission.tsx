@@ -40,9 +40,9 @@ export default function Admission({ formData, onUpdate, readOnly = false }: Admi
             counsellingRounds: "counsellingStartsFrom",
             academicSessionStarts: "accademicSectionStartsFrom",
         };
-        
+
         const mappedField = fieldMap[field] || field;
-        
+
         // Convert Date object to ISO string for backend
         if (value instanceof Date) {
             onUpdate(mappedField, value.toISOString());
@@ -61,7 +61,7 @@ export default function Admission({ formData, onUpdate, readOnly = false }: Admi
             counsellingRounds: "counsellingStartsFrom",
             academicSessionStarts: "accademicSectionStartsFrom",
         };
-        
+
         const mappedField = fieldMap[fieldId] || fieldId;
         return formData[mappedField] || "";
     };
@@ -92,18 +92,28 @@ export default function Admission({ formData, onUpdate, readOnly = false }: Admi
             <div className="space-y-3">
                 <h3 className="text-sm font-medium text-gray-700">Admission Mode</h3>
                 <div className="space-y-2">
-                    {admissionModes.map((mode) => (
-                        <AdmissionModeOption
-                            key={mode.value}
-                            value={mode.value}
-                            label={mode.label}
-                            description={mode.description}
-                            name="admissionMode"
-                            checked={formData.admissionMode === mode.value}
-                            onChange={() => onUpdate("admissionMode", mode.value)}
-                            disabled={readOnly}
-                        />
-                    ))}
+                    {admissionModes.map((mode) => {
+                        const currentModes = Array.isArray(formData.admissionMode) ? formData.admissionMode : [];
+                        const isChecked = currentModes.includes(mode.value);
+
+                        return (
+                            <AdmissionModeOption
+                                key={mode.value}
+                                value={mode.value}
+                                label={mode.label}
+                                description={mode.description}
+                                name="admissionMode"
+                                checked={isChecked}
+                                onChange={() => {
+                                    const newModes = isChecked
+                                        ? currentModes.filter((m: string) => m !== mode.value)
+                                        : [...currentModes, mode.value];
+                                    onUpdate("admissionMode", newModes);
+                                }}
+                                disabled={readOnly}
+                            />
+                        );
+                    })}
                 </div>
             </div>
         </div>

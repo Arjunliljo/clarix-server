@@ -213,6 +213,7 @@ const createCollege = asyncHandler(async (req: Request, res: Response) => {
         // eventsImages,
         // Parsed arrays
         accreditation: parseJSON(collegeData.accreditation),
+        admissionMode: parseJSON(collegeData.admissionMode),
         placementTrends,
         recruiters,
         courses,
@@ -282,6 +283,7 @@ const updateCollege = asyncHandler(async (req: Request, res: Response) => {
         type: collegeData?.type ? capitalize(collegeData?.type) : undefined,
         // Parsed arrays
         accreditation: parseJSON(collegeData?.accreditation),
+        admissionMode: parseJSON(collegeData?.admissionMode),
         placementTrends,
         recruiters,
         courses,

@@ -7,9 +7,22 @@ import AdmissionRouteCard from "./components/AdmissionRouteCard";
 import { Button } from "@/components/common/Button";
 import { ArrowRightIcon } from "@/components/common/Icons";
 import InfoTable from "../common/InfoTable";
+import FormateDate from "@/lib/helperFunctions/FormateDate";
 
 export default function AdmissionSection({ college }: any) {
-  console.log(college, "college in admission section")
+
+  let admissionTable = [
+    { label: "Application Opens", date: FormateDate(college?.applicationOpeningDate) },
+    { label: "Application Deadline", date: FormateDate(college?.applicationClosingDate) },
+    { label: "Entranc Exam Date", date: FormateDate(college?.entranceExamDate) },
+    { label: "Merit List Announcement", date: FormateDate(college?.meritListAnnouncementDate) },
+    { label: "Counselling Rounds", date: FormateDate(college?.counsellingStartsFrom) },
+    { label: "Academic Session Starts", date: FormateDate(college?.accademicSectionStartsFrom) },
+  ]
+
+
+
+
   return (
     <div>
       <div>
@@ -34,7 +47,7 @@ export default function AdmissionSection({ college }: any) {
         <ContentWrapper>
           <div className="grid grid-cols-1 gap-3 md:gap-10 md:grid-cols-[minmax(0,1fr)_minmax(0,550px)] items-stretch">
             <div className=" h-full">
-              <InfoTable title="Admission Timeline" />
+              <InfoTable title="Admission Timeline" items={admissionTable} />
             </div>
 
             <div className="flex flex-col gap-2 justify-end items-end  h-full">
