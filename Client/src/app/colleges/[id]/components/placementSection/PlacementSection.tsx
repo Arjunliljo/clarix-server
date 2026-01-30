@@ -22,24 +22,24 @@ export default function PlacementSection({ college }: any) {
 
       <GridWrapper colsDesktop={2} className="gap-2">
         <div className="mt-8">
-          <PlacementTrendsCard stats={PLACEMENT_TRENDS_STATS} />
+          <PlacementTrendsCard stats={college?.placementTrends} />
         </div>
 
         <div className="mt-8 flex flex-col gap-4">
           <div className="flex gap-2">
             <PlacementStatCard
               label="Average Package"
-              value="₹8.5 LPA"
+              value={college?.averageSalary}
               className="flex-1"
             />
             <PlacementStatCard
-              label="Average Package"
-              value="₹8.5 LPA"
+              label="Highest Package"
+              value={college?.highestSalary}
               className="flex-1"
             />
             <PlacementStatCard
-              label="Average Package"
-              value="₹8.5 LPA"
+              label="Placement Rate"
+              value={college?.placementPercentage}
               className="flex-1"
             />
           </div>
