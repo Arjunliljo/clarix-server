@@ -1,5 +1,7 @@
 import Image from "next/image";
 import { Button } from "@/components/common/Button";
+import { useRouter } from "next/navigation";
+
 import {
   ClockIcon,
   GraphUpIcon,
@@ -8,20 +10,11 @@ import {
 } from "@/components/common/Icons";
 
 
-
-// title = "B.Tech in Computer Science and Engineering",
-//   duration = "4 years",
-//   fees = "₹1.5 LPA",
-//   seats = "100",
-//   eligibilityShort = "10+2 with 60%",
-//   eligibilityDetail = "10+2 with Physics, Chemistry, Maths (60%)",
-//   imageSrc = "/DummycourseImage.png",
-
 export default function CourseCard({
   course
 }: any) {
 
-  console.log(course, "course")
+  const router = useRouter();
   return (
     <div className="bg-white rounded-[20px] overflow-hidden shadow-[0_1px_4px_rgba(0,0,0,0.05)] max-w-[21rem] h-full flex flex-col">
       <div className="w-full flex justify-center pt-4 shrink-0">
@@ -71,6 +64,7 @@ export default function CourseCard({
             variant="primary"
             size="md"
             className="rounded-[30px] px-4 py-[5px] flex items-center gap-3 w-fit"
+            onClick={() => router.push(`/courses/${course?._id}`)}
           >
             Course Details <span className="text-lg">→</span>
           </Button>

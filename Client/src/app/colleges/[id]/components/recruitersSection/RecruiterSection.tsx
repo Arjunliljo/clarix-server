@@ -18,13 +18,19 @@ export default function RecruiterSection({ college }: any) {
         </div>
         <div className="md:px-[6rem] px-4">
           <GridWrapper colsDesktop={4}>
-            {Array.from({ length: 12 }).map((_, index) => (
-              <RecruitersCard
-                key={index}
-                companyName="Netstager"
-                jobRoles="Software Engineer, Analyst"
-              />
-            ))}
+            {college?.recruiters?.length > 0 ? (
+              college.recruiters.map((recruiter: any, index: number) => (
+                <RecruitersCard
+                  key={index}
+                  companyName={recruiter.companyName}
+                  jobRoles={recruiter.jobTitle}
+                  hiringInfo={recruiter.hiringDuration}
+                  logoUrl={recruiter.logo}
+                />
+              ))
+            ) : (
+              <div className="col-span-full text-center text-gray-500">No recruiters information available</div>
+            )}
           </GridWrapper>
         </div>
         <Button

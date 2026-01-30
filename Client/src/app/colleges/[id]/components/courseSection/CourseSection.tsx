@@ -9,7 +9,6 @@ import ContentWrapper from "@/components/Ui/ContentWrapper";
 import GridWrapper from "@/components/Ui/GridWrapper";
 
 export default function CourseSection({ college }: any) {
-  // Logic to determine degree level from course name or level field
   const getLevel = (course: any) => {
     if (course?.level) return course.level;
     const name = course?.name || "";
@@ -19,7 +18,7 @@ export default function CourseSection({ college }: any) {
     return "Other";
   };
 
-  // Derive available levels and streams from college data
+
   const { levels, streams } = useMemo(() => {
     if (!college?.courses) return { levels: [], streams: [] };
 
@@ -41,7 +40,7 @@ export default function CourseSection({ college }: any) {
   const [selectedLevel, setSelectedLevel] = useState<string>("");
   const [selectedStream, setSelectedStream] = useState<string>("");
 
-  // Set initial selection once data is available
+
   useEffect(() => {
     if (levels.length > 0 && !selectedLevel) {
       setSelectedLevel(levels.includes("UG") ? "UG" : levels[0]);

@@ -20,6 +20,13 @@ export default function CollegeDetailsPage() {
 
 
   const { college, isLoading, isError, error } = useCollegeById(id as string);
+  const consolidatedFaqs = [
+    ...(college?.admissionFaqs || []),
+    ...(college?.courseFaqs || []),
+    ...(college?.feesPaymentFaqs || []),
+    ...(college?.scholarshipFaqs || [])
+  ];
+
   return (
     <div className="bg-[#FDFDFD] w-full">
       <HeroSection college={college} />
@@ -33,7 +40,7 @@ export default function CollegeDetailsPage() {
       <CampusLifeSection />
       <GallerySection />
       <Review />
-      <FAQ />
+      <FAQ questions={consolidatedFaqs.length > 0 ? consolidatedFaqs : undefined} />
     </div>
   );
 }
