@@ -1,12 +1,7 @@
 "use client";
 
 import { useParams } from "next/navigation";
-
 import HeroSection from "./components/heroSection/HeroSection";
-import {
-  coursesDummyData,
-  courseDetailFaqsData,
-} from "@/app/utilities/DummyData";
 import TabsSection from "./components/tabsSection/TabsSection";
 import DescriptionSection from "./components/descriptionSection/DescriptionSection";
 import WhyChooseSection from "./components/whyChooseSection/WhyChooseSection";
@@ -14,7 +9,6 @@ import WhatWillYouLearn from "./components/whatWillYouLearn/WhatWillYouLearn";
 import CurriculumSection from "./components/curriculumSection/CurriculumSection";
 import CareerPathsSection from "./components/careerPathsSection/CareerPathsSection";
 import CollegesOfferingSection from "./components/collegesOfferingSection/CollegesOfferingSection";
-import StudentReviews from "@/app/components/common/StudentReviews";
 import FAQ from "@/app/components/common/FAQ";
 import { useCourseById } from "@/hooks/course/useCourseById";
 
@@ -30,14 +24,38 @@ export default function CourseDetailPage() {
     <div className="bg-[#FDFDFD] w-full min-h-screen">
       <HeroSection course={course} />
       <TabsSection />
-      <DescriptionSection course={course} />
-      <WhyChooseSection course={course} />
-      <WhatWillYouLearn course={course} />
-      <CurriculumSection course={course} />
-      <CareerPathsSection course={course} />
-      <CollegesOfferingSection course={course} />
-      {/* <StudentReviews /> */}
-      <FAQ questions={course?.faqs?.items} />
+
+      <div id="description">
+        <DescriptionSection course={course} />
+      </div>
+
+      <div id="highlights">
+        <WhyChooseSection course={course} />
+      </div>
+
+      <div id="takeaways">
+        <WhatWillYouLearn course={course} />
+      </div>
+
+      <div id="syllabus">
+        <CurriculumSection course={course} />
+      </div>
+
+      <div id="career">
+        <CareerPathsSection course={course} />
+      </div>
+
+      <div id="colleges">
+        <CollegesOfferingSection course={course} />
+      </div>
+
+      {/* <div id="reviews">
+        <StudentReviews />
+      </div> */}
+
+      <div id="faq">
+        <FAQ questions={course?.faqs?.items} />
+      </div>
     </div>
   );
 }
