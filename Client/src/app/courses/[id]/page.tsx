@@ -32,7 +32,7 @@ export default function CourseDetailPage() {
       <TabsSection />
       <DescriptionSection course={course} />
       <WhyChooseSection course={course} />
-      <WhatWillYouLearn />
+      <WhatWillYouLearn course={course} />
       <CurriculumSection />
       <CareerPathsSection />
       <CollegesOfferingSection />
