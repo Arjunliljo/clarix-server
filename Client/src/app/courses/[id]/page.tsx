@@ -33,7 +33,7 @@ export default function CourseDetailPage() {
       <DescriptionSection course={course} />
       <WhyChooseSection course={course} />
       <WhatWillYouLearn course={course} />
-      <CurriculumSection />
+      <CurriculumSection course={course} />
       <CareerPathsSection />
       <CollegesOfferingSection />
       <StudentReviews />

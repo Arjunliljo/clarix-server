@@ -49,7 +49,7 @@ export default function ViewCourseDrawer({ isOpen, onClose, courseId }: ViewCour
                 whyDescription: courseData.whyChoose?.description || "",
                 whyReasons: courseData.whyChoose?.reasons || [{ title: "", description: "" }],
                 syllabusTitle: courseData.syllabus?.title || "",
-                syllabusSemesters: courseData.syllabus?.semesters || [{ title: "", topics: "" }],
+                syllabusSemesters: courseData.syllabus?.semesters || [{ title: "", topics: [] }],
                 opportunitiesTitle: courseData.careerOpportunities?.title || "",
                 opportunitiesItems: courseData.careerOpportunities?.items || [{ title: "", description: "" }],
                 aboutTitle: courseData.about?.title || "",

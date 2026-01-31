@@ -5,7 +5,7 @@ export interface Reason {
 
 export interface Semester {
     title: string;
-    topics: string;
+    topics: string[];
 }
 
 export interface Opportunity {
@@ -66,7 +66,7 @@ export const INITIAL_COURSE_STATE: CourseState = {
     whyDescription: "",
     whyReasons: [{ title: "", description: "" }],
     syllabusTitle: "",
-    syllabusSemesters: [{ title: "", topics: "" }],
+    syllabusSemesters: [{ title: "", topics: [] }],
     opportunitiesTitle: "",
     opportunitiesItems: [{ title: "", description: "" }],
     aboutTitle: "",

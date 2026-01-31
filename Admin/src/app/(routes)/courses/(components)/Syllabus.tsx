@@ -23,15 +23,16 @@ export default function Syllabus({ data, updateData, readOnly = false }: Syllabu
     const handleSemesterChange = (
         index: number,
         field: keyof Semester,
-        value: string
+        value: string | string[]
     ) => {
         const newSemesters = [...data.syllabusSemesters];
+        // @ts-ignore
         newSemesters[index] = { ...newSemesters[index], [field]: value };
         updateData({ syllabusSemesters: newSemesters });
     };
 
     const addSemester = () => {
-        updateData({ syllabusSemesters: [...data.syllabusSemesters, { title: "", topics: "" }] });
+        updateData({ syllabusSemesters: [...data.syllabusSemesters, { title: "", topics: [] }] });
     };
 
     const removeSemester = (index: number) => {
@@ -63,6 +64,7 @@ export default function Syllabus({ data, updateData, readOnly = false }: Syllabu
                             id="syllabus-title"
                             placeholder="Title"
                             className="h-[38px] border-[#d3e0dc] rounded-[8px] !border-gray-400 text-[13px]"
+                            readOnly={readOnly}
                             value={data.syllabusTitle}
                             onChange={(e) => updateData({ syllabusTitle: e.target.value })}
                         />
@@ -84,6 +86,7 @@ export default function Syllabus({ data, updateData, readOnly = false }: Syllabu
                                             Semester Title
                                         </Label>
                                         <Input
+                                            readOnly={readOnly}
                                             value={semester.title}
                                             onChange={(e) =>
                                                 handleSemesterChange(index, "title", e.target.value)
@@ -97,15 +100,16 @@ export default function Syllabus({ data, updateData, readOnly = false }: Syllabu
                                             Topics
                                         </Label>
                                         <Textarea
-                                            value={semester.topics}
+                                            readOnly={readOnly}
+                                            value={Array.isArray(semester.topics) ? semester.topics.join("\n") : semester.topics}
                                             onChange={(e) =>
-                                                handleSemesterChange(index, "topics", e.target.value)
+                                                handleSemesterChange(index, "topics", e.target.value.split("\n"))
                                             }
-                                            placeholder="List topics..."
+                                            placeholder="List topics (one per line)..."
                                             className="min-h-[80px] border-[#d3e0dc] rounded-[8px] !border-gray-400 resize-none text-[13px]"
                                         />
                                     </div>
-                                    {data.syllabusSemesters.length > 1 && (
+                                    {!readOnly && data.syllabusSemesters.length > 1 && (
                                         <Button
                                             variant="ghost"
                                             size="icon"
@@ -119,17 +123,18 @@ export default function Syllabus({ data, updateData, readOnly = false }: Syllabu
                             ))}
                         </div>
 
-                        {/* Add Semester Button */}
-                        <div className="mt-1">
-                            <Button
-                                variant="outline"
-                                onClick={addSemester}
-                                className="w-full text-[13px]"
-                            >
-                                <Plus className="w-4 h-4" />
-                                Add semester
-                            </Button>
-                        </div>
+                        {!readOnly && (
+                            <div className="mt-1">
+                                <Button
+                                    variant="outline"
+                                    onClick={addSemester}
+                                    className="w-full text-[13px]"
+                                >
+                                    <Plus className="w-4 h-4" />
+                                    Add semester
+                                </Button>
+                            </div>
+                        )}
                     </div>
                 </div>
             </AccordionContent>

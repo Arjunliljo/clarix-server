@@ -52,7 +52,7 @@ export default function EditCourseDrawer({ isOpen, onClose, courseId }: EditCour
                 whyDescription: courseData.whyChoose?.description || "",
                 whyReasons: courseData.whyChoose?.reasons || [{ title: "", description: "" }],
                 syllabusTitle: courseData.syllabus?.title || "",
-                syllabusSemesters: courseData.syllabus?.semesters || [{ title: "", topics: "" }],
+                syllabusSemesters: courseData.syllabus?.semesters || [{ title: "", topics: [] }],
                 opportunitiesTitle: courseData.careerOpportunities?.title || "",
                 opportunitiesItems: courseData.careerOpportunities?.items || [{ title: "", description: "" }],
                 aboutTitle: courseData.about?.title || "",
@@ -119,7 +119,12 @@ export default function EditCourseDrawer({ isOpen, onClose, courseId }: EditCour
         // Syllabus - Send as JSON string
         const syllabusObj = {
             title: data.syllabusTitle,
-            semesters: data.syllabusSemesters.filter(s => s.title || s.topics), // Filter out empty semesters
+            semesters: data.syllabusSemesters
+                .map(s => ({
+                    ...s,
+                    topics: Array.isArray(s.topics) ? s.topics.map(t => t.trim()).filter(Boolean) : []
+                }))
+                .filter(s => s.title || s.topics.length > 0), // Filter out empty semesters
         };
         formData.append("syllabus", JSON.stringify(syllabusObj));
 

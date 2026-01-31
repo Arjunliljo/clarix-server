@@ -31,7 +31,7 @@ export interface Course {
         title: string;
         semesters: {
             title: string;
-            topics: string;
+            topics: string[];
         }[];
     };
     careerOpportunities: {
@@ -90,7 +90,7 @@ const courseSchema = new Schema<Course>(
             title: { type: String, default: '' },
             semesters: [{
                 title: { type: String, required: true },
-                topics: { type: String, required: true },
+                topics: { type: [String], required: true },
             }],
         },
 

@@ -90,7 +90,12 @@ export default function AddCourseDrawer({ isOpen, onClose }: AddCourseDrawerProp
         // Syllabus - Send as JSON string
         const syllabusObj = {
             title: data.syllabusTitle,
-            semesters: data.syllabusSemesters.filter(s => s.title || s.topics), // Filter out empty semesters
+            semesters: data.syllabusSemesters
+                .map(s => ({
+                    ...s,
+                    topics: Array.isArray(s.topics) ? s.topics.map(t => t.trim()).filter(Boolean) : []
+                }))
+                .filter(s => s.title || s.topics.length > 0), // Filter out empty semesters
         };
         formData.append("syllabus", JSON.stringify(syllabusObj));
 
