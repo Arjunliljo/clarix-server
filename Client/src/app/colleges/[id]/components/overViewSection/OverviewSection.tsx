@@ -19,6 +19,25 @@ const KEY_HIGHLIGHTS: KeyHighlight[] = [
 ];
 
 export default function OverviewSection({ college }: any) {
+  console.log("college in overviewsection", college)
+
+  const highlights = [
+    {
+      label: "Founded", value: college?.establishedYear
+    },
+    {
+      label: "Affiliated University", value: college?.university?.name
+    },
+    {
+      label: "Students", value: college?.students
+    },
+    {
+      label: "Type", value: college?.type
+    },
+    {
+      label: "Campus Size", value: college?.campusSize
+    }
+  ]
   return (
     <ContentWrapper>
       <GridWrapper colsDesktop={2} className="gap-10 items-start ">
@@ -34,7 +53,7 @@ export default function OverviewSection({ college }: any) {
             </h3>
 
             <div className="flex flex-wrap gap-[14px] text-[10px] md:text-[16px] leading-5">
-              {KEY_HIGHLIGHTS.map((item) => (
+              {highlights.map((item) => (
                 <div
                   key={item.label}
                   className="relative flex flex-col gap-[2px] items-start px-1 md:px-3 after:content-[''] after:absolute after:top-1/2 after:-translate-y-1/2 after:-right-[9px] after:h-[24px] after:w-px after:bg-[#E4E4E4] last:after:hidden"
