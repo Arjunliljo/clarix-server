@@ -4,11 +4,6 @@ import { useState } from "react";
 import { Button } from "@/components/common/Button";
 import {
   ArrowRightIcon,
-  ClockIcon,
-  GraduationCapIcon,
-  StarIcon,
-  MedalIcon,
-  DownloadIcon
 } from "@/components/common/Icons";
 import Image from "next/image";
 import ApplyNowModal from "@/components/common/ApplyNowModal";
@@ -38,7 +33,7 @@ export default function HeroSection({ course }: HeroSectionProps) {
       }}
       className="w-full h-[20rem] md:h-[35rem] bg-cover bg-center relative flex items-center justify-center overflow-visible"
     >
-      <div className="bg-white bg-clip-padding border-[8px] border-white/30 absolute bottom-[-280px] md:bottom-[-120px] rounded-[20px] shadow-[1px_6px_40.6px_0px_rgba(0,0,0,0.04)] w-[90%] max-w-5xl p-4 md:p-5 min-h-[240px] z-10">
+      <div className="bg-white bg-clip-padding border-[8px] border-white/30 absolute bottom-[-280px] md:bottom-[-120px] rounded-[20px] shadow-[1px_6px_40.6px_0px_rgba(0,0,0,0.04)] w-[90%] max-w-5xl p-4 md:p-5 min-h-[200px] z-10">
         {/* Top Right Actions - Hidden on mobile, shown on desktop */}
         <div className="hidden md:flex absolute right-4 top-4 gap-[8px] items-center z-10">
           <button className="bg-white border-[0.5px] border-[rgba(118,126,146,0.21)] px-[10px] py-[8px] rounded-[50px] flex items-center justify-center gap-[3px] hover:bg-gray-50 transition-colors">
@@ -55,18 +50,7 @@ export default function HeroSection({ course }: HeroSectionProps) {
           </button>
         </div>
 
-        {/* Rating Section - Hidden on mobile, shown on desktop */}
-        <div className="hidden md:flex absolute right-4 top-[60px] gap-[5px] items-center z-10">
-          <div className="bg-[#fff4ae] px-[5px] py-[2px] rounded-[24px] flex items-center gap-[2px]">
-            <StarIcon width={10} height={10} />
-            <span className="text-[#162447] text-[14px] leading-[18px] whitespace-nowrap">
-              4.9
-            </span>
-          </div>
-          <span className="text-[#162447] text-[14px] leading-[18px] whitespace-nowrap opacity-60">
-            (12345 reviews)
-          </span>
-        </div>
+
 
         {/* Main Content Container */}
         <div className="flex flex-col md:flex-row md:items-start gap-3 relative md:pr-[160px]">
@@ -108,99 +92,20 @@ export default function HeroSection({ course }: HeroSectionProps) {
                 {course?.name}
               </h1>
               <p className="hidden md:block text-[#767e92] text-[14px] leading-[18px] max-w-[450px]">
-                {courseDescription}
+                {course?.shortDescription || courseDescription}
               </p>
             </div>
 
             {/* Description - Mobile */}
             <p className="md:hidden text-[#767e92] text-[13px] leading-[18px]">
-              {courseDescription}
+              {course?.shortDescription || courseDescription}
             </p>
 
-            {/* Badges - Mobile Layout */}
-            <div className="flex flex-col gap-[8px] md:hidden">
-              {/* First Row: AICTE Approved + 2025 Admissions */}
-              <div className="flex flex-wrap gap-[8px] items-center">
-                <div className="bg-[#f6f7ff] px-[8px] py-[5px] rounded-[50px] flex items-center gap-[2px]">
-                  <MedalIcon width={14} height={14} fill="#767E92" />
-                  <span className="text-[#162447] text-[11px] leading-[14px] whitespace-nowrap">
-                    AICTE Approved
-                  </span>
-                </div>
-                <div className="bg-gradient-to-r from-[#07B24E] to-[#07B24E] px-[10px] py-[5px] rounded-[50px]">
-                  <span className="text-white text-[11px] leading-[14px] whitespace-nowrap">
-                    2025 Admissions
-                  </span>
-                </div>
-              </div>
-              {/* Second Row: Duration badges */}
-              <div className="flex flex-wrap gap-[8px] items-center">
-                <div className="bg-[#f6f7ff] px-[8px] py-[5px] rounded-[50px] flex items-center gap-[2px]">
-                  <ClockIcon width={14} height={14} fill="#767E92" />
-                  <span className="text-[#162447] text-[11px] leading-[14px] whitespace-nowrap">
-                    4 Years
-                  </span>
-                </div>
-                <div className="bg-[#f6f7ff] px-[8px] py-[5px] rounded-[50px] flex items-center gap-[4px]">
-                  <GraduationCapIcon width={14} height={14} fill="#767E92" />
-                  <span className="text-[#162447] text-[11px] leading-[14px] whitespace-nowrap">
-                    UG
-                  </span>
-                </div>
-                <div className="bg-[#f6f7ff] px-[8px] py-[5px] rounded-[50px] flex items-center gap-[2px]">
-                  <MedalIcon width={14} height={14} fill="#767E92" />
-                  <span className="text-[#162447] text-[11px] leading-[14px] whitespace-nowrap">
-                    Full-Time
-                  </span>
-                </div>
-              </div>
-            </div>
 
-            {/* Badges - Desktop Layout */}
-            <div className="hidden md:flex flex-wrap gap-[8px] items-center">
-              <div className="bg-[#f6f7ff] px-[8px] py-[5px] rounded-[50px] flex items-center gap-[2px]">
-                <ClockIcon width={16} height={16} fill="#767E92" />
-                <span className="text-[#162447] text-[12px] leading-[16px] whitespace-nowrap">
-                  4 Years
-                </span>
-              </div>
-              <div className="bg-[#f6f7ff] px-[8px] py-[5px] rounded-[50px] flex items-center gap-[4px]">
-                <GraduationCapIcon width={16} height={16} fill="#767E92" />
-                <span className="text-[#162447] text-[12px] leading-[16px] whitespace-nowrap">
-                  UG
-                </span>
-              </div>
-              <div className="bg-[#f6f7ff] px-[8px] py-[5px] rounded-[50px] flex items-center gap-[2px]">
-                <MedalIcon width={16} height={16} fill="#767E92" />
-                <span className="text-[#162447] text-[12px] leading-[16px] whitespace-nowrap">
-                  Full-Time
-                </span>
-              </div>
-              <div className="bg-[#f6f7ff] px-[8px] py-[5px] rounded-[50px] flex items-center gap-[2px]">
-                <MedalIcon width={16} height={16} fill="#767E92" />
-                <span className="text-[#162447] text-[12px] leading-[16px] whitespace-nowrap">
-                  AICTE Approved
-                </span>
-              </div>
-              <div className="bg-gradient-to-r from-[#07B24E] to-[#07B24E] px-[10px] py-[5px] rounded-[50px]">
-                <span className="text-white text-[12px] leading-[16px] whitespace-nowrap">
-                  2025 Admissions
-                </span>
-              </div>
-            </div>
 
-            {/* Rating Section - Mobile only */}
-            <div className="flex md:hidden gap-[5px] items-center">
-              <div className="bg-[#fff4ae] px-[6px] py-[2px] rounded-[24px] flex items-center gap-[2px]">
-                <StarIcon width={12} height={12} />
-                <span className="text-[#162447] text-[13px] leading-[16px] whitespace-nowrap font-medium">
-                  4.9
-                </span>
-              </div>
-              <span className="text-[#162447] text-[13px] leading-[16px] whitespace-nowrap opacity-60">
-                (12345 reviews)
-              </span>
-            </div>
+
+
+
 
             {/* Wishlist & Share - Mobile only */}
             <div className="flex md:hidden gap-[8px] items-center">
@@ -218,13 +123,7 @@ export default function HeroSection({ course }: HeroSectionProps) {
               </button>
             </div>
 
-            {/* Download Brochure - Mobile only */}
-            <button className="flex md:hidden items-center gap-[6px] hover:opacity-80 transition-opacity cursor-pointer">
-              <span className="text-[#513392] text-[14px] leading-[18px] whitespace-nowrap font-medium">
-                Download Brochure
-              </span>
-              <DownloadIcon width={18} height={18} />
-            </button>
+
 
             {/* Bottom Action Buttons - Mobile */}
             <div className="flex md:hidden gap-[10px] items-center mt-1">
@@ -265,12 +164,6 @@ export default function HeroSection({ course }: HeroSectionProps) {
                 <span>View Colleges</span>
                 <ArrowRightIcon width={18} height={18} fill="#162447" />
               </Button>
-              <button className="px-[8px] py-[8px] flex items-center gap-[8px] hover:opacity-80 transition-opacity cursor-pointer">
-                <span className="text-[#513392] text-[14px] leading-[18px] whitespace-nowrap">
-                  Download Brochure
-                </span>
-                <DownloadIcon width={20} height={20} />
-              </button>
             </div>
           </div>
         </div>

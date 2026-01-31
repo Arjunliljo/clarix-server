@@ -39,6 +39,7 @@ export default function EditCourseDrawer({ isOpen, onClose, courseId }: EditCour
             setData({
                 stream: courseData.stream?._id || courseData.stream || "",
                 courseName: courseData.name || "",
+                shortDescription: courseData.shortDescription || "",
                 programType: courseData.type || "",
                 duration: courseData.duration || "",
                 courseFees: courseData.fees || "",
@@ -78,6 +79,7 @@ export default function EditCourseDrawer({ isOpen, onClose, courseId }: EditCour
         // Basic Info
         formData.append("stream", data.stream);
         formData.append("name", data.courseName);
+        formData.append("shortDescription", data.shortDescription);
         formData.append("type", data.programType);
         formData.append("duration", data.duration);
         formData.append("fees", data.courseFees);

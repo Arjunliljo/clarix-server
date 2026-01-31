@@ -22,6 +22,7 @@ export interface CourseState {
     // Basic Info
     stream: string;
     courseName: string;
+    shortDescription: string;
     programType: string;
     duration: string;
     courseFees: string;
@@ -60,6 +61,7 @@ export interface CourseState {
 export const INITIAL_COURSE_STATE: CourseState = {
     stream: "",
     courseName: "",
+    shortDescription: "",
     programType: "",
     duration: "",
     courseFees: "",

@@ -36,8 +36,8 @@ export default function CourseDetailPage() {
       <CurriculumSection course={course} />
       <CareerPathsSection course={course} />
       <CollegesOfferingSection course={course} />
-      <StudentReviews />
-      <FAQ questions={courseDetailFaqsData} />
+      {/* <StudentReviews /> */}
+      <FAQ questions={course?.faqs?.items} />
     </div>
   );
 }

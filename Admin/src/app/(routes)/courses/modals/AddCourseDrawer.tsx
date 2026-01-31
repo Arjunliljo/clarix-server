@@ -49,6 +49,7 @@ export default function AddCourseDrawer({ isOpen, onClose }: AddCourseDrawerProp
         // Basic Info
         formData.append("stream", data.stream);
         formData.append("name", data.courseName);
+        formData.append("shortDescription", data.shortDescription);
         formData.append("type", data.programType);
         formData.append("duration", data.duration);
         formData.append("fees", data.courseFees);

@@ -29,7 +29,7 @@ const PROGRAM_TYPE_OPTIONS = [
 export default function BasicInfo({ data, updateData, readOnly = false }: BasicInfoProps) {
     const { data: streamsData, isLoading: isLoadingStreams } = useStreams({ limit: 100 });
     const streams = streamsData?.data?.streams || [];
-    
+
     const streamOptions = streams.map((stream: any) => ({
         label: stream.title,
         value: stream._id
@@ -73,6 +73,20 @@ export default function BasicInfo({ data, updateData, readOnly = false }: BasicI
                             value={data.courseName}
                             onChange={(e) => handleChange("courseName", e.target.value)}
                             placeholder="e.g., B.Tech Computer Science"
+                            disabled={readOnly}
+                            className="h-[38px] border-[#d3e0dc] rounded-[8px] !border-gray-400 text-[13px]"
+                        />
+                    </div>
+
+                    {/* Short Description */}
+                    <div className="flex flex-col gap-2 col-span-2">
+                        <Label className="text-[12px] font-medium text-[#364440]">
+                            Short Description
+                        </Label>
+                        <Input
+                            value={data.shortDescription}
+                            onChange={(e) => handleChange("shortDescription", e.target.value)}
+                            placeholder="A short industry-aligned program designed to build strong technical foundations..."
                             disabled={readOnly}
                             className="h-[38px] border-[#d3e0dc] rounded-[8px] !border-gray-400 text-[13px]"
                         />

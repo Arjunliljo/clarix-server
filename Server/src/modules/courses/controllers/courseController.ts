@@ -129,6 +129,7 @@ const createCourse = asyncHandler(async (req: Request, res: Response) => {
     // Build course data object with proper structure
     const processedData = {
         name: courseData.name,
+        shortDescription: courseData.shortDescription,
         stream: courseData.stream,
         type: courseData.type,
         duration: courseData.duration,
@@ -231,7 +232,7 @@ const updateCourse = asyncHandler(async (req: Request, res: Response) => {
     });
 
     // Copy over non-JSON fields
-    const directFields = ['name', 'stream', 'type', 'duration', 'fees', 'intakeCapacity'];
+    const directFields = ['name', 'shortDescription', 'stream', 'type', 'duration', 'fees', 'intakeCapacity'];
     directFields.forEach(field => {
         if (updateData[field] !== undefined) {
             processedUpdateData[field] = updateData[field];

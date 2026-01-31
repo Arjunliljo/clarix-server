@@ -36,6 +36,7 @@ export default function ViewCourseDrawer({ isOpen, onClose, courseId }: ViewCour
             setViewData({
                 stream: courseData.stream?._id || courseData.stream || "",
                 courseName: courseData.name || "",
+                shortDescription: courseData.shortDescription || "",
                 programType: courseData.type || "",
                 duration: courseData.duration || "",
                 courseFees: courseData.fees || "",
