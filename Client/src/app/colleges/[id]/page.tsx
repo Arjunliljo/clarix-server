@@ -31,16 +31,43 @@ export default function CollegeDetailsPage() {
     <div className="bg-[#FDFDFD] w-full">
       <HeroSection college={college} />
       <NavigationTabs college={college} />
-      <OverviewSection college={college} />
-      <CourseSection college={college} />
-      <AdmissionSection college={college} />
-      <FeeSection college={college} />
-      <PlacementSection college={college} />
-      <RecruiterSection college={college} />
-      <CampusLifeSection />
-      <GallerySection />
-      <Review />
-      <FAQ questions={consolidatedFaqs.length > 0 ? consolidatedFaqs : undefined} />
+
+      <div id="overview">
+        <OverviewSection college={college} />
+      </div>
+
+      <div id="courses">
+        <CourseSection college={college} />
+      </div>
+
+      <div id="admission">
+        <AdmissionSection college={college} />
+      </div>
+
+      <div id="fees">
+        <FeeSection college={college} />
+      </div>
+
+      <div id="placements">
+        <PlacementSection college={college} />
+        <RecruiterSection college={college} />
+      </div>
+
+      <div id="campus-life">
+        <CampusLifeSection />
+      </div>
+
+      <div id="gallery">
+        <GallerySection />
+      </div>
+
+      <div id="reviews">
+        <Review />
+      </div>
+
+      <div id="faq">
+        <FAQ questions={consolidatedFaqs.length > 0 ? consolidatedFaqs : undefined} />
+      </div>
     </div>
   );
 }
