@@ -13,6 +13,11 @@ export interface Opportunity {
     description: string;
 }
 
+export interface FAQ {
+    question: string;
+    answer: string;
+}
+
 export interface CourseState {
     // Basic Info
     stream: string;
@@ -47,6 +52,9 @@ export interface CourseState {
     aboutTitle: string;
     aboutDescription: string;
     aboutPoints: Reason[];
+    faqTitle: string;
+    faqDescription: string;
+    faqItems: FAQ[];
 }
 
 export const INITIAL_COURSE_STATE: CourseState = {
@@ -72,4 +80,7 @@ export const INITIAL_COURSE_STATE: CourseState = {
     aboutTitle: "",
     aboutDescription: "",
     aboutPoints: [{ title: "", description: "" }],
+    faqTitle: "",
+    faqDescription: "",
+    faqItems: [{ question: "", answer: "" }],
 };

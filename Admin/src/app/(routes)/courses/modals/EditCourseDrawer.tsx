@@ -14,6 +14,7 @@ import Why from "../(components)/Why";
 import Syllabus from "../(components)/Syllabus";
 import Opportunities from "../(components)/Opportunities";
 import About from "../(components)/About";
+import Faqs from "../(components)/Faqs";
 import BasicInfo from "../(components)/BasicInfo";
 import { CourseState, INITIAL_COURSE_STATE } from "../(components)/types";
 import { useCourseById } from "@/src/servicesHooks/courseHooks/useCourseById";
@@ -58,6 +59,9 @@ export default function EditCourseDrawer({ isOpen, onClose, courseId }: EditCour
                 aboutTitle: courseData.about?.title || "",
                 aboutDescription: courseData.about?.description || "",
                 aboutPoints: courseData.about?.points || [{ title: "", description: "" }],
+                faqTitle: courseData.faqs?.title || "",
+                faqDescription: courseData.faqs?.description || "",
+                faqItems: courseData.faqs?.items || [{ question: "", answer: "" }],
             });
         }
     }, [courseData]);
@@ -143,6 +147,14 @@ export default function EditCourseDrawer({ isOpen, onClose, courseId }: EditCour
         };
         formData.append("about", JSON.stringify(aboutObj));
 
+        // FAQs - Send as JSON string
+        const faqObj = {
+            title: data.faqTitle,
+            description: data.faqDescription,
+            items: data.faqItems.filter(f => f.question || f.answer), // Filter out empty FAQs
+        };
+        formData.append("faqs", JSON.stringify(faqObj));
+
         updateCourse({ id: courseId, formData }, {
             onSuccess: () => {
                 console.log("Course updated successfully!");
@@ -199,6 +211,7 @@ export default function EditCourseDrawer({ isOpen, onClose, courseId }: EditCour
                                 <Why data={data} updateData={updateData} readOnly={false} />
                                 <Syllabus data={data} updateData={updateData} readOnly={false} />
                                 <Opportunities data={data} updateData={updateData} readOnly={false} />
+                                <Faqs data={data} updateData={updateData} readOnly={false} />
                             </Accordion>
                         </div>
 

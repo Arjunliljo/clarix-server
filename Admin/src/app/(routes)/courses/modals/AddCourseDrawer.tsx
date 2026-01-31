@@ -14,6 +14,7 @@ import Why from "../(components)/Why";
 import Syllabus from "../(components)/Syllabus";
 import Opportunities from "../(components)/Opportunities";
 import About from "../(components)/About";
+import Faqs from "../(components)/Faqs";
 import BasicInfo from "../(components)/BasicInfo";
 import { CourseState, INITIAL_COURSE_STATE } from "../(components)/types";
 import { useAddCourse } from "@/src/servicesHooks/courseHooks/useAddCourse";
@@ -114,6 +115,14 @@ export default function AddCourseDrawer({ isOpen, onClose }: AddCourseDrawerProp
         };
         formData.append("about", JSON.stringify(aboutObj));
 
+        // FAQs - Send as JSON string
+        const faqObj = {
+            title: data.faqTitle,
+            description: data.faqDescription,
+            items: data.faqItems.filter(f => f.question || f.answer), // Filter out empty FAQs
+        };
+        formData.append("faqs", JSON.stringify(faqObj));
+
         addCourse(formData, {
             onSuccess: () => {
                 console.log("Course added successfully!");
@@ -153,6 +162,7 @@ export default function AddCourseDrawer({ isOpen, onClose }: AddCourseDrawerProp
                         <Why data={data} updateData={updateData} />
                         <Syllabus data={data} updateData={updateData} />
                         <Opportunities data={data} updateData={updateData} />
+                        <Faqs data={data} updateData={updateData} />
                     </Accordion>
                 </div>
 

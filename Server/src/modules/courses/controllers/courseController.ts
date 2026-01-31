@@ -119,6 +119,7 @@ const createCourse = asyncHandler(async (req: Request, res: Response) => {
     const syllabus = parseJSON(courseData.syllabus) || {};
     const careerOpportunities = parseJSON(courseData.careerOpportunities) || {};
     const about = parseJSON(courseData.about) || {};
+    const faqs = parseJSON(courseData.faqs) || {};
 
     // Sanitize description image field
     if (descriptionObj.image === '[object Object]') {
@@ -158,6 +159,11 @@ const createCourse = asyncHandler(async (req: Request, res: Response) => {
             title: about.title || '',
             description: about.description || '',
             points: about.points || [],
+        },
+        faqs: {
+            title: faqs.title || '',
+            description: faqs.description || '',
+            items: faqs.items || [],
         },
     };
 
@@ -207,7 +213,7 @@ const updateCourse = asyncHandler(async (req: Request, res: Response) => {
     const processedUpdateData: any = {};
 
     // Parse and assign fields that may be JSON strings
-    const jsonFields = ['eligibility', 'whyChoose', 'syllabus', 'careerOpportunities', 'description', 'about'];
+    const jsonFields = ['eligibility', 'whyChoose', 'syllabus', 'careerOpportunities', 'description', 'about', 'faqs'];
     jsonFields.forEach(field => {
         if (updateData[field]) {
             const parsed = parseJSON(updateData[field]);

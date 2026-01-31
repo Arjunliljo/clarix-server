@@ -12,6 +12,7 @@ import Why from "../(components)/Why";
 import Syllabus from "../(components)/Syllabus";
 import Opportunities from "../(components)/Opportunities";
 import About from "../(components)/About";
+import Faqs from "../(components)/Faqs";
 import BasicInfo from "../(components)/BasicInfo";
 import { useCourseById } from "@/src/servicesHooks/courseHooks/useCourseById";
 import Loader from "@/src/components/common/Loader";
@@ -55,6 +56,9 @@ export default function ViewCourseDrawer({ isOpen, onClose, courseId }: ViewCour
                 aboutTitle: courseData.about?.title || "",
                 aboutDescription: courseData.about?.description || "",
                 aboutPoints: courseData.about?.points || [{ title: "", description: "" }],
+                faqTitle: courseData.faqs?.title || "",
+                faqDescription: courseData.faqs?.description || "",
+                faqItems: courseData.faqs?.items || [{ question: "", answer: "" }],
             });
         }
     }, [courseData]);
@@ -107,6 +111,7 @@ export default function ViewCourseDrawer({ isOpen, onClose, courseId }: ViewCour
                             <Why data={viewData} updateData={updateData} readOnly={true} />
                             <Syllabus data={viewData} updateData={updateData} readOnly={true} />
                             <Opportunities data={viewData} updateData={updateData} readOnly={true} />
+                            <Faqs data={viewData} updateData={updateData} readOnly={true} />
                         </Accordion>
                     </div>
                 )}
