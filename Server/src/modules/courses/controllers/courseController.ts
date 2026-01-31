@@ -1,7 +1,34 @@
 import { Request, Response } from 'express';
 import { asyncHandler, ApiResponse, ApiError, deleteFileFromS3 } from '../../../utils';
 import { Course } from '../models/courseModel';
+import { College } from '../../colleges/models/collegeModel';
 
+
+const calculateFeesRange = (courses: any[]) => {
+    if (!courses || !Array.isArray(courses) || courses.length === 0) return 'N/A';
+
+    const fees = courses
+        .map((c: any) => {
+            const feeStr = c.fees?.toString().replace(/[^0-9.]/g, '');
+            return feeStr ? parseFloat(feeStr) : NaN;
+        })
+        .filter((f: any) => !isNaN(f));
+
+    if (fees.length === 0) return 'N/A';
+
+    const minFee = Math.min(...fees);
+    const maxFee = Math.max(...fees);
+
+    const formatNumber = (num: number) => {
+        if (num >= 100000) return `${(num / 100000).toFixed(1).replace(/\.0$/, '')}L`;
+        if (num >= 1000) return `${(num / 1000).toFixed(1).replace(/\.0$/, '')}K`;
+        return num.toString();
+    };
+
+    return minFee === maxFee
+        ? `₹${formatNumber(minFee)}`
+        : `₹${formatNumber(minFee)} - ₹${formatNumber(maxFee)}`;
+};
 
 const parseJSON = (value: any) => {
     if (!value) return undefined;
@@ -239,10 +266,31 @@ const getCourseById = asyncHandler(async (req: Request, res: Response) => {
         throw new ApiError(404, 'Course not found');
     }
 
+    // Find colleges that offer this course
+    const collegesData = await College.find({ courses: id } as any).populate('university')
+        .populate('recruiters')
+        .populate({
+            path: 'courses',
+            populate: {
+                path: 'stream'
+            }
+        })
+        .populate('scholarships').
+        limit(4)
+        .lean();
+
+    const colleges = collegesData.map((college: any) => ({
+        ...college,
+        annualFeesRange: calculateFeesRange(college.courses)
+    }));
+
     return ApiResponse.success(
         res,
         200,
-        course,
+        {
+            ...course,
+            colleges: colleges || []
+        },
         'Course fetched successfully'
     );
 });

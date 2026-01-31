@@ -2,9 +2,7 @@ import React from "react";
 import SectionHeading from "@/components/common/Section/SectionHeading";
 import SectionDescription from "@/components/common/Section/SectionDescription";
 import ContentWrapper from "@/components/Ui/ContentWrapper";
-import CollegeCard, {
-  CollegeCardProps,
-} from "@/components/common/Cards/collageCard";
+import CollegeCard from "@/components/common/Cards/collageCard";
 import {
   BadgeIcon,
   FundingIcon,
@@ -88,7 +86,7 @@ const collegeCards: CollegeCardData[] = [
   },
 ];
 
-export default function CollegesOfferingSection() {
+export default function CollegesOfferingSection({ course }: any) {
   return (
     <section className="w-full bg-[#FDFDFD] py-16">
       <ContentWrapper className="px-4 sm:px-10">
@@ -129,20 +127,8 @@ export default function CollegesOfferingSection() {
 
           {/* Cards */}
           <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-4">
-            {collegeCards.map((college) => (
-              <CollegeCard
-                key={college.id}
-                name={college.name}
-                location={college.location}
-                bannerImageUrl={college.image}
-                logoImageUrl={college.logo}
-                annualFeesRange={college.annualFeesRange}
-                rating={college.rating}
-                ratingCount={college.ratingCount}
-                popularCourses={college.popularCourses}
-                avgPackage={college.avgPackage}
-                highestPackage={college.highestPackage}
-                facilities={college.facilities}
+            {course?.colleges?.map((college: any) => (
+              <CollegeCard college={college}
               />
             ))}
           </div>

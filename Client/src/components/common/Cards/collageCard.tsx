@@ -19,6 +19,7 @@ const Facility = ["Hostel", "Wifi", "Sports", "Labs", "Library"]
 export default function CollegeCard({
   college
 }: any) {
+  console.log(college, "college in colege card")
   const router = useRouter();
 
   const viewDetails = (id: string) => {
@@ -78,6 +79,7 @@ export default function CollegeCard({
         </div>
 
         <div className="flex items-center gap-2">
+          
           <div className="bg-[#fff4ae] rounded-full px-[8px] py-[4px] flex items-center gap-[4px]">
             <span className="inline-flex size-[16px] items-center justify-center">
               <StarIcon width={16} height={16} />
@@ -121,7 +123,7 @@ export default function CollegeCard({
               Avg Package
             </p>
             <p className="font-helvetica text-[16px] leading-[20px] tracking-[-0.32px] text-[#162447]">
-              {college?.avgPackage}
+              {college?.averageSalary}
             </p>
           </div>
           <div className="flex flex-col gap-[4px]">
@@ -129,7 +131,7 @@ export default function CollegeCard({
               Highest Package
             </p>
             <p className="font-helvetica text-[16px] leading-[20px] tracking-[-0.32px] text-[#162447]">
-              {college?.highestPackage}
+              {college?.highestSalary}
             </p>
           </div>
         </div>

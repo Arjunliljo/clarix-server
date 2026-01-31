@@ -34,8 +34,8 @@ export default function CourseDetailPage() {
       <WhyChooseSection course={course} />
       <WhatWillYouLearn course={course} />
       <CurriculumSection course={course} />
-      <CareerPathsSection />
-      <CollegesOfferingSection />
+      <CareerPathsSection course={course} />
+      <CollegesOfferingSection course={course} />
       <StudentReviews />
       <FAQ questions={courseDetailFaqsData} />
     </div>
