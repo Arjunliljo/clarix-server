@@ -152,6 +152,24 @@ export const createCollegeValidation: ValidationChain[] = [
         .withMessage('PPO conversion rate percentage must be between 0 and 100')
         .toFloat(),
 
+    body('alumniInFortune500')
+        .optional()
+        .isFloat({ min: 0, max: 100 })
+        .withMessage('Alumni in Fortune 500 percentage must be between 0 and 100')
+        .toFloat(),
+
+    body('alumniEntrepreneurs')
+        .optional()
+        .isFloat({ min: 0, max: 100 })
+        .withMessage('Alumni entrepreneurs percentage must be between 0 and 100')
+        .toFloat(),
+
+    body('alumniHigherStudiesAbroad')
+        .optional()
+        .isFloat({ min: 0, max: 100 })
+        .withMessage('Alumni higher studies abroad percentage must be between 0 and 100')
+        .toFloat(),
+
     // Recruiters - accept both array and JSON string (for multipart/form-data)
     body('recruiters')
         .optional()

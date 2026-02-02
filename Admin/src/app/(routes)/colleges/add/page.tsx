@@ -44,6 +44,9 @@ export default function AddCollegePage() {
     studentsWithInternships: "",
     avgStipend: "",
     ppoConversionRate: "",
+    alumniInFortune500: "",
+    alumniEntrepreneurs: "",
+    alumniHigherStudiesAbroad: "",
     placementTrends: [],
     recruiters: [],
     courses: [],
@@ -109,6 +112,9 @@ export default function AddCollegePage() {
       formDataToSend.append('studentsWithInternships', formData.studentsWithInternships);
       formDataToSend.append('avgStipend', formData.avgStipend);
       formDataToSend.append('ppoConversionRate', formData.ppoConversionRate);
+      formDataToSend.append('alumniInFortune500', formData.alumniInFortune500);
+      formDataToSend.append('alumniEntrepreneurs', formData.alumniEntrepreneurs);
+      formDataToSend.append('alumniHigherStudiesAbroad', formData.alumniHigherStudiesAbroad);
 
       // Only append dates if they have values
       if (formData.applicationOpeningDate) {

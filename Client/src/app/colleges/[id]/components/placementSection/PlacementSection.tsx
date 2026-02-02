@@ -18,6 +18,14 @@ export default function PlacementSection({ college }: any) {
       { label: "PPO Conversion Rate (%)", value: `${college?.ppoConversionRate || 0}%` },
     ];
   }, [college]);
+
+  const alumniStats = useMemo(() => {
+    return [
+      { label: "In Fortune 500 (%)", value: `${college?.alumniInFortune500 || 0}%` },
+      { label: "Entrepreneurs (%)", value: `${college?.alumniEntrepreneurs || 0}%` },
+      { label: "Higher Studies Abroad (%)", value: `${college?.alumniHigherStudiesAbroad || 0}%` },
+    ];
+  }, [college]);
   return (
     <ContentWrapper>
       <div className="flex flex-col gap-4">
@@ -59,8 +67,8 @@ export default function PlacementSection({ college }: any) {
               stats={internshipStats as InternshipStat[]}
             />
             <PlacementRightBottomCard
-              title="Alumni Success Stories"
-              stats={ALUMNI_SUCCESS_STORIES_STATS as InternshipStat[]}
+              title="Alumni Outcomes"
+              stats={alumniStats as InternshipStat[]}
             />
           </div>
         </div>

@@ -66,6 +66,9 @@ export interface College {
     studentsWithInternships?: number;
     avgStipend?: number;
     ppoConversionRate?: number;
+    alumniInFortune500?: number;
+    alumniEntrepreneurs?: number;
+    alumniHigherStudiesAbroad?: number;
 }
 
 
@@ -128,6 +131,9 @@ const collegeSchema = new Schema<College>(
         studentsWithInternships: { type: Number, default: 0, min: 0, max: 100 },
         avgStipend: { type: Number, default: 0, min: 0 },
         ppoConversionRate: { type: Number, default: 0, min: 0, max: 100 },
+        alumniInFortune500: { type: Number, default: 0, min: 0, max: 100 },
+        alumniEntrepreneurs: { type: Number, default: 0, min: 0, max: 100 },
+        alumniHigherStudiesAbroad: { type: Number, default: 0, min: 0, max: 100 },
 
 
         //courses

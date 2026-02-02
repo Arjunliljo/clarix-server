@@ -50,6 +50,9 @@ export default function EditCollegePage() {
     studentsWithInternships: "",
     avgStipend: "",
     ppoConversionRate: "",
+    alumniInFortune500: "",
+    alumniEntrepreneurs: "",
+    alumniHigherStudiesAbroad: "",
     placementTrends: [],
     recruiters: [],
     courses: [],
@@ -97,6 +100,9 @@ export default function EditCollegePage() {
         studentsWithInternships: collegeData.studentsWithInternships || "",
         avgStipend: collegeData.avgStipend || "",
         ppoConversionRate: collegeData.ppoConversionRate || "",
+        alumniInFortune500: collegeData.alumniInFortune500 || "",
+        alumniEntrepreneurs: collegeData.alumniEntrepreneurs || "",
+        alumniHigherStudiesAbroad: collegeData.alumniHigherStudiesAbroad || "",
         placementTrends: collegeData.placementTrends || [],
         recruiters: collegeData.recruiters || [],
         courses: collegeData.courses || [],
@@ -157,6 +163,9 @@ export default function EditCollegePage() {
       formDataToSend.append('studentsWithInternships', formData.studentsWithInternships);
       formDataToSend.append('avgStipend', formData.avgStipend);
       formDataToSend.append('ppoConversionRate', formData.ppoConversionRate);
+      formDataToSend.append('alumniInFortune500', formData.alumniInFortune500);
+      formDataToSend.append('alumniEntrepreneurs', formData.alumniEntrepreneurs);
+      formDataToSend.append('alumniHigherStudiesAbroad', formData.alumniHigherStudiesAbroad);
 
       // Only append dates if they have values
       if (formData.applicationOpeningDate) {

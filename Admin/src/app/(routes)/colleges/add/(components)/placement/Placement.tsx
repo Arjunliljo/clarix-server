@@ -26,6 +26,12 @@ const internshipStats = [
     { id: "ppoConversionRate", name: "ppoConversionRate", label: "PPO Conversion Rate (%)", placeholder: "e.g. 65" },
 ];
 
+const alumniOutcomesStats = [
+    { id: "alumniInFortune500", name: "alumniInFortune500", label: "In Fortune 500 (%)", placeholder: "e.g. 85" },
+    { id: "alumniEntrepreneurs", name: "alumniEntrepreneurs", label: "Entrepreneurs (%)", placeholder: "e.g. 15" },
+    { id: "alumniHigherStudiesAbroad", name: "alumniHigherStudiesAbroad", label: "Higher Studies Abroad (%)", placeholder: "e.g. 65" },
+];
+
 interface PlacementProps {
     formData: any;
     onUpdate: (field: string, value: any) => void;
@@ -84,6 +90,9 @@ export default function Placement({ formData, onUpdate, readOnly = false }: Plac
             studentsWithInternships: "studentsWithInternships",
             avgStipend: "avgStipend",
             ppoConversionRate: "ppoConversionRate",
+            alumniInFortune500: "alumniInFortune500",
+            alumniEntrepreneurs: "alumniEntrepreneurs",
+            alumniHigherStudiesAbroad: "alumniHigherStudiesAbroad",
         };
         onUpdate(fieldMap[fieldId] || fieldId, value);
     };
@@ -260,6 +269,34 @@ export default function Placement({ formData, onUpdate, readOnly = false }: Plac
                 </div>
                 <div className="grid grid-cols-3 gap-4">
                     {internshipStats.map((stat) => (
+                        <FormField
+                            key={stat.id}
+                            label={stat.label}
+                            name={stat.id}
+                            className="w-full"
+                        >
+                            <Input
+                                id={stat.id}
+                                name={stat.name}
+                                type="number"
+                                placeholder={stat.placeholder}
+                                value={formData[stat.id]}
+                                onChange={(e) => handleStatChange(stat.id, e.target.value)}
+                                disabled={readOnly}
+                            />
+                        </FormField>
+                    ))}
+                </div>
+            </div>
+
+            {/* Alumni Outcomes */}
+            <div className="space-y-4 p-5 bg-blue-50/50 border border-blue-200 rounded-xl">
+                <div className="flex items-center gap-2">
+                    <h3 className="text-sm font-bold text-gray-800 uppercase tracking-tight">Alumni Outcomes</h3>
+                    <span className="text-xs text-gray-500 font-medium">(Success metrics)</span>
+                </div>
+                <div className="grid grid-cols-3 gap-4">
+                    {alumniOutcomesStats.map((stat) => (
                         <FormField
                             key={stat.id}
                             label={stat.label}
