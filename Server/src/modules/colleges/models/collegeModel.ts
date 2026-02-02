@@ -63,10 +63,10 @@ export interface College {
     // clubsandsocieties?: string[];
     // campusLifeDescription?: string;
     scholarships: Types.ObjectId[];
-    // campusImages: string[];
-    // hostelImages: string[];
-    // labsImages: string[];
-    // eventsImages: string[];
+    campusImages?: string[];
+    hostelImages?: string[];
+    labsImages?: string[];
+    eventsImages?: string[];
     admissionFaqs?: FAQItem[];
     courseFaqs?: FAQItem[];
     feesPaymentFaqs?: FAQItem[];
@@ -190,11 +190,11 @@ const collegeSchema = new Schema<College>(
         // clubsandsocieties: { type: [String] },
         // campusLifeDescription: { type: String },
 
-        // // gallery
-        // campusImages: { type: [String] },
-        // hostelImages: { type: [String] },
-        // labsImages: { type: [String] },
-        // eventsImages: { type: [String] },
+        // gallery
+        campusImages: { type: [String], default: [] },
+        hostelImages: { type: [String], default: [] },
+        labsImages: { type: [String], default: [] },
+        eventsImages: { type: [String], default: [] },
 
         // FAQs
         admissionFaqs: { type: [faqItemSchema], default: [] },

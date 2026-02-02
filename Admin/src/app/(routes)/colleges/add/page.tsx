@@ -18,6 +18,7 @@ import FormActionFooter from "./(components)/common/FormActionFooter";
 import { tabs } from "./data/data";
 import { useAddCollege } from "@/src/servicesHooks/collegeHooks/useAddCollege";
 import CampusLife from "./(components)/CampusLife/CampusLife";
+import Gallery from "./(components)/Gallery/Gallery";
 
 
 export default function AddCollegePage() {
@@ -66,13 +67,10 @@ export default function AddCollegePage() {
     sportsFee: "",
     scholarships: [],
     campusLife: [],
-    // facilities: [],
-    // clubsandsocieties: [],
-    // campusLifeDescription: "",
-    // campusImages: [],
-    // hostelImages: [],
-    // labsImages: [],
-    // eventsImages: [],
+    campusImages: [],
+    hostelImages: [],
+    labsImages: [],
+    eventsImages: [],
     admissionFaqs: [],
     courseFaqs: [],
     feesPaymentFaqs: [],
@@ -190,15 +188,24 @@ export default function AddCollegePage() {
       if (formData.brochure) {
         formDataToSend.append('brochure', formData.brochure);
       }
-      // formData.hostelImages.forEach((file: any) => {
-      //   formDataToSend.append('hostelImages', file);
-      // });
-      // formData.labsImages.forEach((file: any) => {
-      //   formDataToSend.append('labsImages', file);
-      // });
-      // formData.eventsImages.forEach((file: any) => {
-      //   formDataToSend.append('eventsImages', file);
-      // });
+
+      // Handle Gallery Images (mix of URLs and Files)
+      const galleryFields = ['campusImages', 'hostelImages', 'labsImages', 'eventsImages'];
+      galleryFields.forEach(field => {
+        const images = (formData as any)[field] || [];
+        const existingUrls: string[] = [];
+
+        images.forEach((img: any) => {
+          if (img instanceof File) {
+            formDataToSend.append(field, img);
+          } else if (typeof img === 'string') {
+            existingUrls.push(img);
+          }
+        });
+
+        // Send the existing URLs as a JSON string so server can preserve them
+        formDataToSend.append(field, JSON.stringify(existingUrls));
+      });
 
       console.log("Form Data to Send:", formDataToSend);
 
@@ -263,9 +270,9 @@ export default function AddCollegePage() {
             {activeTab === "Campus Life" && (
               <CampusLife formData={formData} onUpdate={handleInputChange} />
             )}
-            {/* {activeTab === "Gallery" && (
+            {activeTab === "Gallery" && (
               <Gallery formData={formData} onUpdate={handleInputChange} />
-            )} */}
+            )}
             {activeTab === "FAQs" && (
               <FAQ formData={formData} onUpdate={handleInputChange} />
             )}

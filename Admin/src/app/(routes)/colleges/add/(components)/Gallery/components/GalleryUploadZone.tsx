@@ -4,6 +4,7 @@ type GalleryUploadZoneProps = {
     id: string;
     title: string;
     description: string;
+    onUpload: (files: FileList | null) => void;
     multiple?: boolean;
     variant?: "emerald" | "gray";
 };
@@ -12,6 +13,7 @@ export default function GalleryUploadZone({
     id,
     title,
     description,
+    onUpload,
     multiple = false,
     variant = "gray",
 }: GalleryUploadZoneProps) {
@@ -25,7 +27,13 @@ export default function GalleryUploadZone({
                 : "border-black/10 bg-gray-50/30 hover:bg-gray-50/50"
                 }`}
         >
-            <input type="file" id={id} className="hidden" multiple={multiple} />
+            <input
+                type="file"
+                id={id}
+                className="hidden"
+                multiple={multiple}
+                onChange={(e) => onUpload(e.target.files)}
+            />
             <div
                 className={`w-14 h-14 rounded-2xl flex items-center justify-center group-hover:scale-110 transition-transform ${isEmerald ? "bg-emerald-100/50" : "bg-gray-100"
                     }`}

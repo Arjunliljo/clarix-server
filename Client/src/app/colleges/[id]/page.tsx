@@ -58,7 +58,7 @@ export default function CollegeDetailsPage() {
       </div>
 
       <div id="gallery">
-        <GallerySection />
+        <GallerySection college={college} />
       </div>
 
       <div id="reviews">

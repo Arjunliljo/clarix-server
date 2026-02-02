@@ -8,7 +8,7 @@ export const tabs = [
     "Fees & Scholarships",
     "Placements",
     "Campus Life",
-    // "Gallery",
+    "Gallery",
     "FAQs",
 ];
 
@@ -21,6 +21,6 @@ export const sidebarItems = [
     { label: "Fees & Scholarships", icon: BadgeCheck },
     { label: "Placements", icon: Briefcase },
     { label: "Campus Life", icon: Building2 },
-    // { label: "Gallery", icon: Images },
+    { label: "Gallery", icon: Images },
     { label: "FAQs", icon: HelpCircle },
 ];

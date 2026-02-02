@@ -19,6 +19,7 @@ import { useUpdateCollege } from "@/src/servicesHooks/collegeHooks/useUpdateColl
 import Loader from "@/src/components/common/Loader";
 import ErrorPage from "@/src/components/common/ErrorPage";
 import CampusLife from "../../add/(components)/CampusLife/CampusLife";
+import Gallery from "../../add/(components)/Gallery/Gallery";
 
 export default function EditCollegePage() {
   const router = useRouter();
@@ -72,6 +73,10 @@ export default function EditCollegePage() {
     sportsFee: "",
     scholarships: [],
     campusLife: [],
+    campusImages: [],
+    hostelImages: [],
+    labsImages: [],
+    eventsImages: [],
     admissionFaqs: [],
     courseFaqs: [],
     feesPaymentFaqs: [],
@@ -123,6 +128,10 @@ export default function EditCollegePage() {
         sportsFee: collegeData.sportsFee || "",
         scholarships: collegeData.scholarships || [],
         campusLife: collegeData.campusLife || [],
+        campusImages: collegeData.campusImages || [],
+        hostelImages: collegeData.hostelImages || [],
+        labsImages: collegeData.labsImages || [],
+        eventsImages: collegeData.eventsImages || [],
         admissionFaqs: collegeData.admissionFaqs || [],
         courseFaqs: collegeData.courseFaqs || [],
         feesPaymentFaqs: collegeData.feesPaymentFaqs || [],
@@ -243,6 +252,24 @@ export default function EditCollegePage() {
         formDataToSend.append('brochure', formData.brochure);
       }
 
+      // Handle Gallery Images (mix of URLs and Files)
+      const galleryFields = ['campusImages', 'hostelImages', 'labsImages', 'eventsImages'];
+      galleryFields.forEach(field => {
+        const images = (formData as any)[field] || [];
+        const existingUrls: string[] = [];
+
+        images.forEach((img: any) => {
+          if (img instanceof File) {
+            formDataToSend.append(field, img);
+          } else if (typeof img === 'string') {
+            existingUrls.push(img);
+          }
+        });
+
+        // Send the existing URLs as a JSON string so server can preserve them
+        formDataToSend.append(field, JSON.stringify(existingUrls));
+      });
+
       console.log("Form Data to Send:", formDataToSend);
 
       updateCollege({ id: collegeId, formData: formDataToSend }, {
@@ -325,6 +352,9 @@ export default function EditCollegePage() {
             )}
             {activeTab === "Campus Life" && (
               <CampusLife formData={formData} onUpdate={handleInputChange} />
+            )}
+            {activeTab === "Gallery" && (
+              <Gallery formData={formData} onUpdate={handleInputChange} />
             )}
             {activeTab === "FAQs" && (
               <FAQ formData={formData} onUpdate={handleInputChange} readOnly={false} />

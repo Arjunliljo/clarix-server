@@ -461,6 +461,22 @@ export const createCollegeValidation: ValidationChain[] = [
             return false;
         })
         .withMessage('Campus Life must be an array or valid JSON array string'),
+
+    body(['campusImages', 'hostelImages', 'labsImages', 'eventsImages'])
+        .optional()
+        .custom((value) => {
+            if (Array.isArray(value)) return true;
+            if (typeof value === 'string') {
+                try {
+                    const parsed = JSON.parse(value);
+                    return Array.isArray(parsed);
+                } catch {
+                    return false;
+                }
+            }
+            return false;
+        })
+        .withMessage('Gallery images must be an array or valid JSON array string'),
 ];
 
 
@@ -538,6 +554,22 @@ export const updateCollegeValidation: ValidationChain[] = [
             return false;
         })
         .withMessage('Campus Life must be an array or valid JSON array string'),
+
+    body(['campusImages', 'hostelImages', 'labsImages', 'eventsImages'])
+        .optional()
+        .custom((value) => {
+            if (Array.isArray(value)) return true;
+            if (typeof value === 'string') {
+                try {
+                    const parsed = JSON.parse(value);
+                    return Array.isArray(parsed);
+                } catch {
+                    return false;
+                }
+            }
+            return false;
+        })
+        .withMessage('Gallery images must be an array or valid JSON array string'),
 ];
 
 

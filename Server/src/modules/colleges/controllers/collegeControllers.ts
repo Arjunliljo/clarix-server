@@ -194,10 +194,10 @@ const createCollege = asyncHandler(async (req: Request, res: Response) => {
 
     const logo = files?.logo?.[0]?.location;
     const brochure = files?.brochure?.[0]?.location;
-    // const campusImages = files?.campusImages?.map(file => file.location) || [];
-    // const hostelImages = files?.hostelImages?.map(file => file.location) || [];
-    // const labsImages = files?.labsImages?.map(file => file.location) || [];
-    // const eventsImages = files?.eventsImages?.map(file => file.location) || [];
+    const campusImages = files?.campusImages?.map(file => file.location) || [];
+    const hostelImages = files?.hostelImages?.map(file => file.location) || [];
+    const labsImages = files?.labsImages?.map(file => file.location) || [];
+    const eventsImages = files?.eventsImages?.map(file => file.location) || [];
 
     // Parse JSON string fields
     const placementTrends = parseJSON(collegeData.placementTrends);
@@ -248,11 +248,11 @@ const createCollege = asyncHandler(async (req: Request, res: Response) => {
         // File URLs
         logo,
         brochure,
-        // // Gallery images (individual arrays)
-        // campusImages,
-        // hostelImages,
-        // labsImages,
-        // eventsImages,
+        // Gallery images
+        campusImages,
+        hostelImages,
+        labsImages,
+        eventsImages,
         // Parsed arrays
         accreditation: parseJSON(collegeData.accreditation),
         admissionMode: parseJSON(collegeData.admissionMode),
@@ -318,11 +318,7 @@ const updateCollege = asyncHandler(async (req: Request, res: Response) => {
     const courseFaqs = parseJSON(collegeData?.courseFaqs);
     const feesPaymentFaqs = parseJSON(collegeData?.feesPaymentFaqs);
     const scholarshipFaqs = parseJSON(collegeData?.scholarshipFaqs);
-    let campusLife = parseJSON(collegeData?.campusLife);
-
-    if (campusLife && files?.campusLifeImages) {
-        campusLife = processCampusLifeImages(campusLife, files.campusLifeImages);
-    }
+    const campusLife = processCampusLifeImages(parseJSON(collegeData?.campusLife), files?.campusLifeImages || []);
 
     const updateData: any = {
         ...collegeData,
@@ -333,6 +329,23 @@ const updateCollege = asyncHandler(async (req: Request, res: Response) => {
         recruiters,
         courses,
         scholarships,
+        // Gallery images (Handle multi-upload update)
+        campusImages: [
+            ...(parseJSON(collegeData?.campusImages) || []),
+            ...(files?.campusImages?.map(f => f.location) || [])
+        ],
+        hostelImages: [
+            ...(parseJSON(collegeData?.hostelImages) || []),
+            ...(files?.hostelImages?.map(f => f.location) || [])
+        ],
+        labsImages: [
+            ...(parseJSON(collegeData?.labsImages) || []),
+            ...(files?.labsImages?.map(f => f.location) || [])
+        ],
+        eventsImages: [
+            ...(parseJSON(collegeData?.eventsImages) || []),
+            ...(files?.eventsImages?.map(f => f.location) || [])
+        ],
         // FAQs
         admissionFaqs,
         courseFaqs,
