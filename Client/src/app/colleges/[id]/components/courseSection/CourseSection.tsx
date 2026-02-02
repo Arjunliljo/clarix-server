@@ -9,60 +9,42 @@ import ContentWrapper from "@/components/Ui/ContentWrapper";
 import GridWrapper from "@/components/Ui/GridWrapper";
 
 export default function CourseSection({ college }: any) {
-  const getLevel = (course: any) => {
-    if (course?.level) return course.level;
-    const name = course?.name || "";
-    if (name.startsWith("B.") || name.startsWith("Bachelor")) return "UG";
-    if (name.startsWith("M.") || name.startsWith("Master") || name.includes("MBA")) return "PG";
-    if (name.includes("Diploma") || name.startsWith("Diploma")) return "Diploma";
-    return "Other";
-  };
 
 
-  const { levels, streams } = useMemo(() => {
-    if (!college?.courses) return { levels: [], streams: [] };
 
-    const lvls = new Set<string>();
+  const streams = useMemo(() => {
+    if (!college?.courses) return [];
+
     const strms = new Set<string>();
 
     college.courses.forEach((course: any) => {
-      lvls.add(getLevel(course));
       const streamTitle = typeof course?.stream === "string" ? course.stream : course?.stream?.title;
       if (streamTitle) strms.add(streamTitle);
     });
 
-    return {
-      levels: Array.from(lvls).sort(),
-      streams: Array.from(strms).sort(),
-    };
+    return Array.from(strms).sort();
   }, [college?.courses]);
 
-  const [selectedLevel, setSelectedLevel] = useState<string>("");
+
   const [selectedStream, setSelectedStream] = useState<string>("");
 
 
   useEffect(() => {
-    if (levels.length > 0 && !selectedLevel) {
-      setSelectedLevel(levels.includes("UG") ? "UG" : levels[0]);
-    }
     if (streams.length > 0 && !selectedStream) {
       setSelectedStream(streams[0]);
     }
-  }, [levels, streams, selectedLevel, selectedStream]);
+  }, [streams, selectedStream]);
 
   const filteredCourses = useMemo(() => {
     if (!college?.courses) return [];
 
     return college.courses.filter((course: any) => {
-      const courseLevel = getLevel(course);
-      const levelMatch = selectedLevel ? courseLevel === selectedLevel : true;
-
       const courseStream = typeof course?.stream === "string" ? course.stream : course?.stream?.title;
       const streamMatch = selectedStream ? courseStream === selectedStream : true;
 
-      return levelMatch && streamMatch;
+      return streamMatch;
     });
-  }, [college?.courses, selectedLevel, selectedStream]);
+  }, [college?.courses, selectedStream]);
 
   if (!college?.courses || college.courses.length === 0) return null;
 
@@ -77,31 +59,12 @@ export default function CourseSection({ college }: any) {
           </SectionDescription>
 
           <div className="flex flex-col gap-4 md:gap-[4rem] md:flex-row md:items-start md:justify-start">
-            {levels.length > 0 && (
-              <div className="flex flex-col gap-2 md:gap-4">
-                <h3 className="text-[18px] md:text-[24px] leading-[22px] md:leading-[28px] tracking-[-0.48px] font-medium text-[var(--text-headline)] font-helvetica">
-                  Degree Level
-                </h3>
-                <div className="flex flex-wrap gap-[14px] items-center">
-                  {levels.map((level) => (
-                    <Button
-                      key={level}
-                      variant={selectedLevel === level ? "primary" : "outline"}
-                      size="md"
-                      className="rounded-[50px] text-[12px] md:text-[16px]"
-                      onClick={() => setSelectedLevel(level)}
-                    >
-                      {level}
-                    </Button>
-                  ))}
-                </div>
-              </div>
-            )}
+
 
             {streams.length > 0 && (
               <div className="flex flex-col gap-2 md:gap-4 ">
                 <h3 className="text-[18px] md:text-[24px] leading-[22px] md:leading-[28px] tracking-[-0.48px] font-medium text-[var(--text-headline)] font-helvetica">
-                  Stream
+                  Streams
                 </h3>
                 <div className="flex flex-wrap gap-[14px] items-center">
                   {streams.map((stream) => (
