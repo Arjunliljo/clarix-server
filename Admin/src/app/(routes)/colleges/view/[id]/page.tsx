@@ -21,7 +21,7 @@ export default function ViewCollegePage() {
   const router = useRouter();
   const params = useParams();
   const collegeId = params.id as string;
-  
+
   const { data, isLoading, error, refetch } = useCollegeById(collegeId);
   const collegeData = data?.data;
 
@@ -44,6 +44,12 @@ export default function ViewCollegePage() {
     placementPercentage: "",
     highestSalary: "",
     recruitersCount: "",
+    studentsWithInternships: "",
+    avgStipend: "",
+    ppoConversionRate: "",
+    alumniInFortune500: "",
+    alumniEntrepreneurs: "",
+    alumniHigherStudiesAbroad: "",
     placementTrends: [],
     recruiters: [],
     courses: [],
@@ -88,6 +94,12 @@ export default function ViewCollegePage() {
         placementPercentage: collegeData.placementPercentage || "",
         highestSalary: collegeData.highestSalary || "",
         recruitersCount: collegeData.recruitersCount || "",
+        studentsWithInternships: collegeData.studentsWithInternships || "",
+        avgStipend: collegeData.avgStipend || "",
+        ppoConversionRate: collegeData.ppoConversionRate || "",
+        alumniInFortune500: collegeData.alumniInFortune500 || "",
+        alumniEntrepreneurs: collegeData.alumniEntrepreneurs || "",
+        alumniHigherStudiesAbroad: collegeData.alumniHigherStudiesAbroad || "",
         placementTrends: collegeData.placementTrends || [],
         recruiters: collegeData.recruiters || [],
         courses: collegeData.courses || [],
