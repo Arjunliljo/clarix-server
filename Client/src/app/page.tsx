@@ -8,11 +8,13 @@ import Blog from "@/app/components/home/Blog";
 import FAQ from "@/app/components/common/FAQ";
 
 import StayUpdated from "@/app/components/home/StayUpdated";
+import Destinations from "./components/home/Destinations";
 
 export default function Home() {
   return (
     <main className="w-full">
       <Hero />
+      <Destinations />
       <CareerStreams />
       <Stats />
       <ExploreColleges />
