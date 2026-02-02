@@ -41,6 +41,9 @@ export default function AddCollegePage() {
     placementPercentage: "",
     highestSalary: "",
     recruitersCount: "",
+    studentsWithInternships: "",
+    avgStipend: "",
+    ppoConversionRate: "",
     placementTrends: [],
     recruiters: [],
     courses: [],
@@ -103,6 +106,9 @@ export default function AddCollegePage() {
       formDataToSend.append('placementPercentage', formData.placementPercentage);
       formDataToSend.append('highestSalary', formData.highestSalary);
       formDataToSend.append('recruitersCount', formData.recruitersCount);
+      formDataToSend.append('studentsWithInternships', formData.studentsWithInternships);
+      formDataToSend.append('avgStipend', formData.avgStipend);
+      formDataToSend.append('ppoConversionRate', formData.ppoConversionRate);
 
       // Only append dates if they have values
       if (formData.applicationOpeningDate) {

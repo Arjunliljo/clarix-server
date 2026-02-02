@@ -47,6 +47,9 @@ export default function EditCollegePage() {
     placementPercentage: "",
     highestSalary: "",
     recruitersCount: "",
+    studentsWithInternships: "",
+    avgStipend: "",
+    ppoConversionRate: "",
     placementTrends: [],
     recruiters: [],
     courses: [],
@@ -91,6 +94,9 @@ export default function EditCollegePage() {
         placementPercentage: collegeData.placementPercentage || "",
         highestSalary: collegeData.highestSalary || "",
         recruitersCount: collegeData.recruitersCount || "",
+        studentsWithInternships: collegeData.studentsWithInternships || "",
+        avgStipend: collegeData.avgStipend || "",
+        ppoConversionRate: collegeData.ppoConversionRate || "",
         placementTrends: collegeData.placementTrends || [],
         recruiters: collegeData.recruiters || [],
         courses: collegeData.courses || [],
@@ -148,6 +154,9 @@ export default function EditCollegePage() {
       formDataToSend.append('placementPercentage', formData.placementPercentage);
       formDataToSend.append('highestSalary', formData.highestSalary);
       formDataToSend.append('recruitersCount', formData.recruitersCount);
+      formDataToSend.append('studentsWithInternships', formData.studentsWithInternships);
+      formDataToSend.append('avgStipend', formData.avgStipend);
+      formDataToSend.append('ppoConversionRate', formData.ppoConversionRate);
 
       // Only append dates if they have values
       if (formData.applicationOpeningDate) {

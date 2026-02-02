@@ -8,7 +8,16 @@ import PlacementRightBottomCard from "./components/PlacementRightBottomCard";
 import GridWrapper from "@/components/Ui/GridWrapper";
 import { ALUMNI_SUCCESS_STORIES_STATS, INTERNSHIP_OPPORTUNITIES_STATS, PLACEMENT_TRENDS_STATS } from "@/app/utilities/DummyData";
 
+import { useMemo } from "react";
+
 export default function PlacementSection({ college }: any) {
+  const internshipStats = useMemo(() => {
+    return [
+      { label: "Students with Internships (%)", value: `${college?.studentsWithInternships || 0}%` },
+      { label: "Avg Stipend (₹)", value: `₹${college?.avgStipend || 0}` },
+      { label: "PPO Conversion Rate (%)", value: `${college?.ppoConversionRate || 0}%` },
+    ];
+  }, [college]);
   return (
     <ContentWrapper>
       <div className="flex flex-col gap-4">
@@ -46,8 +55,8 @@ export default function PlacementSection({ college }: any) {
 
           <div className="mt-2 flex flex-col gap-4 flex-1 justify-end">
             <PlacementRightBottomCard
-              title="Internship Opportunities"
-              stats={INTERNSHIP_OPPORTUNITIES_STATS as InternshipStat[]}
+              title="Internship Statistics"
+              stats={internshipStats as InternshipStat[]}
             />
             <PlacementRightBottomCard
               title="Alumni Success Stories"

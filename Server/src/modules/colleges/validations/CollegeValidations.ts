@@ -6,7 +6,7 @@ import { body, param, query, ValidationChain } from 'express-validator';
  */
 export const createCollegeValidation: ValidationChain[] = [
     // Basic Information
-    body('name')    
+    body('name')
         .trim()
         .notEmpty()
         .withMessage('College name is required')
@@ -134,6 +134,24 @@ export const createCollegeValidation: ValidationChain[] = [
         .withMessage('Highest salary must be a positive number')
         .toFloat(),
 
+    body('studentsWithInternships')
+        .optional()
+        .isFloat({ min: 0, max: 100 })
+        .withMessage('Students with internships percentage must be between 0 and 100')
+        .toFloat(),
+
+    body('avgStipend')
+        .optional()
+        .isFloat({ min: 0 })
+        .withMessage('Average stipend must be a positive number')
+        .toFloat(),
+
+    body('ppoConversionRate')
+        .optional()
+        .isFloat({ min: 0, max: 100 })
+        .withMessage('PPO conversion rate percentage must be between 0 and 100')
+        .toFloat(),
+
     // Recruiters - accept both array and JSON string (for multipart/form-data)
     body('recruiters')
         .optional()
@@ -147,13 +165,13 @@ export const createCollegeValidation: ValidationChain[] = [
                     return false;
                 }
             }
-            
+
             // Check if array
             if (!Array.isArray(parsed)) return false;
-            
+
             // Allow empty array
             if (parsed.length === 0) return true;
-            
+
             // Validate each element is a string or number
             return parsed.every((item: any) => {
                 return typeof item === 'string' || typeof item === 'number';
@@ -174,13 +192,13 @@ export const createCollegeValidation: ValidationChain[] = [
                     return false;
                 }
             }
-            
+
             // Check if array
             if (!Array.isArray(parsed)) return false;
-            
+
             // Allow empty array
             if (parsed.length === 0) return true;
-            
+
             // Validate each element is a valid MongoDB ObjectId (24 hex characters)
             return parsed.every((id: any) => {
                 if (typeof id !== 'string') return false;
@@ -287,13 +305,13 @@ export const createCollegeValidation: ValidationChain[] = [
                     return false;
                 }
             }
-            
+
             // Check if array
             if (!Array.isArray(parsed)) return false;
-            
+
             // Allow empty array
             if (parsed.length === 0) return true;
-            
+
             // Validate each element is a valid MongoDB ObjectId (24 hex characters)
             return parsed.every((id: any) => {
                 if (typeof id !== 'string') return false;

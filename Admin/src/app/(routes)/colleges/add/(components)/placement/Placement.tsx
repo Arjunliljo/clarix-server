@@ -1,6 +1,6 @@
 import { Input } from "@/src/components/ui/input";
 import { FormField } from "@/src/components/ui/FormField";
-import {  ChevronRight, Plus, X } from "lucide-react";
+import { ChevronRight, Plus, X } from "lucide-react";
 import { useState, useEffect } from "react";
 import { SearchableSelect } from "@/src/components/ui/SearchableSelect";
 import { useRecruiters } from "@/src/servicesHooks/recruiterHooks/useRecruiters";
@@ -20,6 +20,12 @@ const packageStats = [
     { id: "placementPercent", name: "placementPercent", label: "Placement %", placeholder: "e.g.45%" },
 ];
 
+const internshipStats = [
+    { id: "studentsWithInternships", name: "studentsWithInternships", label: "Students with Internships (%)", placeholder: "e.g. 85" },
+    { id: "avgStipend", name: "avgStipend", label: "Avg Stipend (₹)", placeholder: "e.g. 25000" },
+    { id: "ppoConversionRate", name: "ppoConversionRate", label: "PPO Conversion Rate (%)", placeholder: "e.g. 65" },
+];
+
 interface PlacementProps {
     formData: any;
     onUpdate: (field: string, value: any) => void;
@@ -31,7 +37,7 @@ export default function Placement({ formData, onUpdate, readOnly = false }: Plac
     const [isAddModalOpen, setIsAddModalOpen] = useState(false);
     const [selectedRecruiterId, setSelectedRecruiterId] = useState("");
     const [selectedRecruiters, setSelectedRecruiters] = useState<Recruiter[]>([]);
-    
+
     // Fetch recruiters from API
     const { data: recruitersData, isLoading: isLoadingRecruiters } = useRecruiters({ limit: 100 });
     const availableRecruiters = recruitersData?.data?.recruiters || [];
@@ -49,7 +55,7 @@ export default function Placement({ formData, onUpdate, readOnly = false }: Plac
         if (formData.recruiters && Array.isArray(formData.recruiters)) {
             // Check if recruiters are IDs (strings) or objects
             const isIds = formData.recruiters.every((item: any) => typeof item === 'string');
-            
+
             if (!isIds && formData.recruiters.length > 0) {
                 // Already objects, use them directly
                 setSelectedRecruiters(formData.recruiters);
@@ -75,6 +81,9 @@ export default function Placement({ formData, onUpdate, readOnly = false }: Plac
             avgPackage: "averageSalary",
             highestPackage: "highestSalary",
             placementPercent: "placementPercentage",
+            studentsWithInternships: "studentsWithInternships",
+            avgStipend: "avgStipend",
+            ppoConversionRate: "ppoConversionRate",
         };
         onUpdate(fieldMap[fieldId] || fieldId, value);
     };
@@ -129,7 +138,7 @@ export default function Placement({ formData, onUpdate, readOnly = false }: Plac
                     <h3 className="text-sm font-bold text-gray-800 uppercase tracking-tight">Year Placement Trends</h3>
                     <span className="text-xs text-gray-500 font-medium">(Historical yearly data)</span>
                 </div>
-                
+
                 {/* Input Fields */}
                 {!readOnly && (
                     <div className="space-y-3">
@@ -243,6 +252,34 @@ export default function Placement({ formData, onUpdate, readOnly = false }: Plac
                 </div>
             </div>
 
+            {/* Internship Statistics */}
+            <div className="space-y-4 p-5 bg-purple-50/50 border border-purple-200 rounded-xl">
+                <div className="flex items-center gap-2">
+                    <h3 className="text-sm font-bold text-gray-800 uppercase tracking-tight">Internship Statistics</h3>
+                    <span className="text-xs text-gray-500 font-medium">(Internship & PPO stats)</span>
+                </div>
+                <div className="grid grid-cols-3 gap-4">
+                    {internshipStats.map((stat) => (
+                        <FormField
+                            key={stat.id}
+                            label={stat.label}
+                            name={stat.id}
+                            className="w-full"
+                        >
+                            <Input
+                                id={stat.id}
+                                name={stat.name}
+                                type="number"
+                                placeholder={stat.placeholder}
+                                value={formData[stat.id]}
+                                onChange={(e) => handleStatChange(stat.id, e.target.value)}
+                                disabled={readOnly}
+                            />
+                        </FormField>
+                    ))}
+                </div>
+            </div>
+
             {/* Select Recruiters */}
             <div className="space-y-4">
                 <div className="flex items-center justify-between">
@@ -253,7 +290,7 @@ export default function Placement({ formData, onUpdate, readOnly = false }: Plac
                         </span>
                     )}
                 </div>
-                
+
                 {isLoadingRecruiters ? (
                     <div className="flex flex-col items-center justify-center py-8 gap-2">
                         <Loader size="md" />
@@ -278,11 +315,11 @@ export default function Placement({ formData, onUpdate, readOnly = false }: Plac
                                     type="button"
                                     onClick={handleAddRecruiter}
                                     disabled={!selectedRecruiterId}
-                                className="px-4 h-10 bg-emerald-600 hover:bg-emerald-700 disabled:bg-gray-300 disabled:cursor-not-allowed text-white rounded-lg flex items-center gap-2 transition-colors"
-                            >
-                                <Plus className="w-4 h-4" />
-                                Add
-                            </button>
+                                    className="px-4 h-10 bg-emerald-600 hover:bg-emerald-700 disabled:bg-gray-300 disabled:cursor-not-allowed text-white rounded-lg flex items-center gap-2 transition-colors"
+                                >
+                                    <Plus className="w-4 h-4" />
+                                    Add
+                                </button>
                             </div>
                         )}
 
@@ -297,7 +334,7 @@ export default function Placement({ formData, onUpdate, readOnly = false }: Plac
                                         .join('')
                                         .toUpperCase()
                                         .slice(0, 4);
-                                    
+
                                     return (
                                         <div
                                             key={recruiter._id}
@@ -356,7 +393,7 @@ export default function Placement({ formData, onUpdate, readOnly = false }: Plac
                 )}
             </div>
 
-        
+
             <AddRecruiterDrawer
                 isOpen={isAddModalOpen}
                 onClose={() => setIsAddModalOpen(false)}

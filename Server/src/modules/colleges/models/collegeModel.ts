@@ -63,6 +63,9 @@ export interface College {
     scholarshipFaqs?: FAQItem[];
     rating?: number;
     recruitersCount?: number;
+    studentsWithInternships?: number;
+    avgStipend?: number;
+    ppoConversionRate?: number;
 }
 
 
@@ -122,6 +125,9 @@ const collegeSchema = new Schema<College>(
         placementTrends: { type: [placementTrendSchema], default: [] },
         recruiters: { type: [Schema.Types.ObjectId], ref: 'Recruiter', required: true },
         recruitersCount: { type: Number, required: true, min: 0 },
+        studentsWithInternships: { type: Number, default: 0, min: 0, max: 100 },
+        avgStipend: { type: Number, default: 0, min: 0 },
+        ppoConversionRate: { type: Number, default: 0, min: 0, max: 100 },
 
 
         //courses
