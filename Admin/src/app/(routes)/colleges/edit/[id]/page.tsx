@@ -217,10 +217,14 @@ export default function EditCollegePage() {
       formDataToSend.append('recruiters', JSON.stringify(processArrayField(formData.recruiters)));
       formDataToSend.append('courses', JSON.stringify(processArrayField(formData.courses)));
       formDataToSend.append('scholarships', JSON.stringify(processArrayField(formData.scholarships)));
-      const campusLifeWithPlaceholders = formData.campusLife.map((item: any, index: number) => {
+      // Manage Campus Life Images and placeholders with sequential indexing
+      let campusLifeFileIndex = 0;
+      const campusLifeWithPlaceholders = formData.campusLife.map((item: any) => {
         if (item.imageFile) {
           formDataToSend.append('campusLifeImages', item.imageFile);
-          return { ...item, image: `FILE_${index}`, imageFile: undefined };
+          const placeholder = `FILE_${campusLifeFileIndex}`;
+          campusLifeFileIndex++;
+          return { ...item, image: placeholder, imageFile: undefined };
         }
         return item;
       });
