@@ -362,12 +362,48 @@ const updateCollege = asyncHandler(async (req: Request, res: Response) => {
         throw new ApiError(404, 'College not found');
     }
 
+    // --- S3 CLEANUP LOGIC ---
+
+    // 1. Handle Logo and Brochure
     if (logo && existingCollege.logo) {
         await deleteFileFromS3(existingCollege.logo);
     }
     if (brochure && existingCollege.brochure) {
         await deleteFileFromS3(existingCollege.brochure);
     }
+
+    // 2. Handle Gallery Categories Cleanup
+    const galleryCategories: ('campusImages' | 'hostelImages' | 'labsImages' | 'eventsImages')[] = [
+        'campusImages', 'hostelImages', 'labsImages', 'eventsImages'
+    ];
+
+    for (const category of galleryCategories) {
+        const incomingUrls = parseJSON(collegeData?.[category]) || [];
+        const currentUrls = existingCollege[category] || [];
+
+        // Identify URLs present in DB but NOT in the incoming "to-keep" list
+        const urlsToDelete = currentUrls.filter(url => !incomingUrls.includes(url));
+
+        for (const url of urlsToDelete) {
+            await deleteFileFromS3(url);
+        }
+    }
+
+    // 3. Handle Campus Life Cleanup
+    const incomingCampusLife = parseJSON(collegeData?.campusLife) || [];
+    const currentCampusLife = existingCollege.campusLife || [];
+
+    // Identify images that were in the DB but are no longer in any campusLife item
+    const incomingCampusLifeUrls = campusLife.map((item: any) => item.image).filter(Boolean);
+    const currentCampusLifeUrls = currentCampusLife.map((item: any) => item.image).filter(Boolean);
+
+    const campusLifeUrlsToDelete = currentCampusLifeUrls.filter(url => !incomingCampusLifeUrls.includes(url));
+
+    for (const url of campusLifeUrlsToDelete) {
+        await deleteFileFromS3(url);
+    }
+
+    // --- APPLY UPDATES ---
 
     if (logo) updateData.logo = logo;
     if (brochure) updateData.brochure = brochure;
