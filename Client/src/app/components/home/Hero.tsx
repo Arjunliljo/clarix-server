@@ -23,6 +23,7 @@ import AboutPopover from "@/components/common/AboutPopover";
 import NotificationsDrawer from "@/components/common/NotificationsDrawer";
 import { useAppSelector } from "@/global/redux/hooks";
 import ProfilePopover from "@/components/common/ProfilePopover";
+import { Edit, Edit2 } from "lucide-react";
 
 export default function Hero() {
   const router = useRouter();
@@ -33,8 +34,8 @@ export default function Hero() {
 
   const backgroundImages = [
     "https://marketlube-website-assets.s3.ap-south-1.amazonaws.com/clarix/hero/clarixhero.png",
-    "https://images.unsplash.com/photo-1541339907198-e08756ebafe3?q=80&w=2100&auto=format&fit=crop",
-    "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?q=80&w=2100&auto=format&fit=crop",
+    "https://images.unsplash.com/photo-1498243691581-b145c3f54a5a?q=80&w=2100&auto=format&fit=crop",
+    "https://marketlube-website-assets.s3.ap-south-1.amazonaws.com/clarix/hero/clarixhero.png",
     "https://images.unsplash.com/photo-1498243691581-b145c3f54a5a?q=80&w=2100&auto=format&fit=crop",
   ];
 
@@ -55,12 +56,12 @@ export default function Hero() {
   };
 
   const tabs = [
-    { name: "Colleges", icon: GraduationCapIcon },
-    { name: "Admissions", icon: OpenBookIcon },
-    { name: "Exams", icon: DocIcon },
-    { name: "Scholarships", icon: TrophyIcon },
-    { name: "Compare", icon: BranchIcon },
-    { name: "Reviews", icon: ReviewsIcon },
+    { name: "Colleges", icon: GraduationCapIcon, onclick: () => { } },
+    { name: "Admissions", icon: OpenBookIcon, onclick: () => { } },
+    { name: "Exams", icon: DocIcon, onclick: () => { } },
+    { name: "Scholarships", icon: TrophyIcon, onclick: () => { } },
+    { name: "Compare", icon: BranchIcon, onclick: () => { } },
+    { name: "Reviews", icon: Edit2, onclick: () => router.push("/review") },
   ];
 
   return (
@@ -229,7 +230,10 @@ export default function Hero() {
                 return (
                   <button
                     key={tab.name}
-                    onClick={() => setActiveTab(tab.name)}
+                    onClick={() => {
+                      setActiveTab(tab.name)
+                      tab.onclick()
+                    }}
                     className={`flex items-center gap-2 px-6 py-2.5 rounded-[50px] transition-all whitespace-nowrap cursor-pointer ${isActive
                       ? "bg-white text-[#162447] shadow-[0px_1px_4px_rgba(0,0,0,0.05)]"
                       : "text-[#162447] hover:bg-white/50"

@@ -5,6 +5,7 @@ import Image from "next/image";
 import ContentWrapper from "@/components/Ui/ContentWrapper";
 import { ChevronLeftIcon, ChevronRightIcon } from "@/components/common/Icons";
 import { Button } from "@/components/common/Button";
+import SectionHeading from "@/components/common/Section/SectionHeading";
 
 const destinations = [
     {
@@ -105,9 +106,10 @@ export default function Destinations() {
             <ContentWrapper>
                 {/* Header Section */}
                 <div className="flex items-end justify-between mb-12 sm:mb-16">
-                    <h2 className="text-[#162447] font-helvetica font-medium text-[32px] sm:text-[40px] md:text-[48px] leading-tight tracking-[-0.96px] max-w-[473px]">
-                        Popular Study Destinations in India
-                    </h2>
+                    <SectionHeading
+                        title="Popular Study Destinations in India"
+                    />
+
 
                     <div className="hidden sm:flex gap-6 items-center">
                         <Button

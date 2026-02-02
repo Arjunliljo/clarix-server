@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect, useRef } from "react";
+import React from "react";
 import { Button } from "@/components/common/Button";
 import StreamCard from "@/components/common/Cards/streamCard";
 import SectionHeading from "@/components/common/Section/SectionHeading";
@@ -8,8 +8,6 @@ import SectionDescription from "@/components/common/Section/SectionDescription";
 import ContentWrapper from "@/components/Ui/ContentWrapper";
 import {
   ArrowRightIcon,
-  ChevronLeftIcon,
-  ChevronRightIcon,
   LaptopIcon,
   CodeIcon,
   StethoscopeIcon,
@@ -20,11 +18,12 @@ import {
   CropIcon,
 } from "@/components/common/Icons";
 import { useRouter } from "next/navigation";
+
 const careerStreams = [
   {
     id: 1,
     title: "Engineering & Technology",
-    description: "Build solutions, innovate, and shape the future of tech.",
+    description: "3500 Colleges",
     icon: (
       <div className="relative w-[32px] h-[32px]">
         <LaptopIcon
@@ -39,13 +38,11 @@ const careerStreams = [
         />
       </div>
     ),
-    topCourses: "B.Tech, CSE, AI & DS",
-    popularCareers: "Software Engineer, Data Analyst",
   },
   {
     id: 2,
     title: "Medical & Healthcare",
-    description: "Help people, explore science, and make a real impact.",
+    description: "2400 Colleges",
     icon: (
       <div className="relative w-[32px] h-[32px]">
         <StethoscopeIcon
@@ -60,13 +57,11 @@ const careerStreams = [
         />
       </div>
     ),
-    topCourses: "MBBS, BDS, Nursing",
-    popularCareers: "Doctor, Physiotherapist",
   },
   {
     id: 3,
     title: "Management & Business",
-    description: "Lead teams, manage brands, build companies.",
+    description: "2100 Colleges",
     icon: (
       <div className="relative w-[32px] h-[32px]">
         <BusinessSuitCaseIcon
@@ -81,13 +76,11 @@ const careerStreams = [
         />
       </div>
     ),
-    topCourses: "BBA, MBA",
-    popularCareers: "Marketing Manager, Business Analyst",
   },
   {
     id: 4,
     title: "Arts, Design & Humanities",
-    description: "Create, express, and inspire.",
+    description: "1900 Colleges",
     icon: (
       <div className="relative w-[32px] h-[32px]">
         <PaintIcon
@@ -102,69 +95,26 @@ const careerStreams = [
         />
       </div>
     ),
-    topCourses: "BA, BFA, Fashion Design",
-    popularCareers: "Designer, Content Strategist",
   },
 ];
 
 export default function CareerStreams() {
-  const [currentIndex, setCurrentIndex] = useState(0);
-  const [cardsPerView, setCardsPerView] = useState(3);
-  const [stepSizePx, setStepSizePx] = useState(0);
   const router = useRouter();
-  const containerRef = useRef<HTMLDivElement | null>(null);
-  const firstCardRef = useRef<HTMLDivElement | null>(null);
-
-  useEffect(() => {
-    const GAP_PX = 24;
-
-    const measureLayout = () => {
-      if (!containerRef.current || !firstCardRef.current) return;
-
-      const containerWidth = containerRef.current.offsetWidth;
-      const cardWidth = firstCardRef.current.offsetWidth;
-
-      const perView = Math.max(
-        1,
-        Math.floor(containerWidth / (cardWidth + GAP_PX))
-      );
-
-      setCardsPerView(perView);
-      setStepSizePx(cardWidth + GAP_PX);
-      setCurrentIndex(0);
-    };
-
-    measureLayout();
-
-    if (typeof window !== "undefined") {
-      window.addEventListener("resize", measureLayout);
-      return () => window.removeEventListener("resize", measureLayout);
-    }
-  }, []);
-
-  const maxIndex = Math.max(0, careerStreams.length - cardsPerView);
-
-  const handlePrev = () => {
-    setCurrentIndex((prev) => Math.max(0, prev - 1));
-  };
-
-  const handleNext = () => {
-    setCurrentIndex((prev) => Math.min(maxIndex, prev + 1));
-  };
 
   const handleExploreAllStreams = () => {
     router.push("/exams");
   };
+
   return (
-    <section className="w-full bg-[#F6F7FF] py-4 sm:py-16  px-4 sm:px-0">
-      <div className=" mx-auto ">
+    <section className="w-full bg-[#F6F7FF] py-4 sm:py-16 px-4 sm:px-0">
+      <div className="mx-auto">
         {/* Hero Section */}
         <ContentWrapper className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-4 sm:gap-50 mb-12 px-0 sm:px-10">
           {/* Left: Heading */}
           <div className="flex-1 lg:w-[519px]">
             <SectionHeading
               title="Find what you love. Build a career around it."
-              className=" "
+              className=""
             />
           </div>
 
@@ -187,54 +137,20 @@ export default function CareerStreams() {
           </div>
         </ContentWrapper>
 
-        {/* Carousel Container */}
-        <div
-          ref={containerRef}
-          className="relative overflow-hidden pt-16 pl-0 sm:pl-[14.5%] pr-0"
-        >
-          {/* Navigation Arrows */}
-          <div className="absolute right-0 top-0 flex gap-[25px] items-center z-10 mx-auto px-0 sm:px-12">
-            {/* Left Arrow Button */}
-            <Button
-              variant="secondaryRound"
-              onClick={handlePrev}
-              disabled={currentIndex === 0}
-              className="flex items-center justify-center relative shrink-0 rounded-full w-10 h-10 border-[#dac9ff] border border-solid shadow-[0px_3px_4px_0px_rgba(144,144,144,0.15)] !p-0"
-            >
-              <ChevronLeftIcon width={24} height={24} fill="#162447" />
-            </Button>
-
-            {/* Right Arrow Button */}
-            <Button
-              variant="primaryRound"
-              onClick={handleNext}
-              disabled={currentIndex >= maxIndex}
-              className="flex items-center justify-center w-10 h-10 rounded-full shadow-[0px_3px_4px_0px_rgba(144,144,144,0.15)] shrink-0 !p-0"
-            >
-              <ChevronRightIcon width={24} height={24} fill="#ffffff" />
-            </Button>
-          </div>
-
-          <div
-            className="flex transition-transform duration-300 ease-in-out gap-6"
-            style={{
-              transform: `translateX(-${currentIndex * stepSizePx}px)`,
-            }}
-          >
-            {careerStreams.map((stream, index) => (
+        {/* Grid Container */}
+        <ContentWrapper className="px-0 sm:px-10">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 pt-16">
+            {careerStreams.map((stream) => (
               <StreamCard
                 key={stream.id}
-                ref={index === 0 ? firstCardRef : undefined}
                 title={stream.title}
                 description={stream.description}
                 icon={stream.icon}
-                topCourses={stream.topCourses}
-                popularCareers={stream.popularCareers}
-                className="w-full sm:w-[80%] md:w-[42%] lg:w-[28%]"
+                className="w-full"
               />
             ))}
           </div>
-        </div>
+        </ContentWrapper>
       </div>
     </section>
   );
