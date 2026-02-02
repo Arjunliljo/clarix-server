@@ -11,6 +11,16 @@ export interface PlacementTrend {
     placementPercentage: string;
 }
 
+export interface CampusLifeItem {
+    title: string;
+    description: string;
+    verified: boolean;
+    tags: string[];
+    image: string;
+    source: string;
+    isActive: boolean;
+}
+
 export interface College {
     name?: string;
     state?: string;
@@ -69,8 +79,22 @@ export interface College {
     alumniInFortune500?: number;
     alumniEntrepreneurs?: number;
     alumniHigherStudiesAbroad?: number;
+    campusLife?: CampusLifeItem[];
 }
 
+
+const campusLifeItemSchema = new Schema<CampusLifeItem>(
+    {
+        title: { type: String, required: true },
+        description: { type: String, required: true },
+        verified: { type: Boolean, default: false },
+        tags: { type: [String], default: [] },
+        image: { type: String },
+        source: { type: String },
+        isActive: { type: Boolean, default: true },
+    },
+    { _id: true },
+);
 
 const faqItemSchema = new Schema<FAQItem>(
     {
@@ -177,6 +201,7 @@ const collegeSchema = new Schema<College>(
         courseFaqs: { type: [faqItemSchema], default: [] },
         feesPaymentFaqs: { type: [faqItemSchema], default: [] },
         scholarshipFaqs: { type: [faqItemSchema], default: [] },
+        campusLife: { type: [campusLifeItemSchema], default: [] },
     },
     {
         timestamps: true,

@@ -1,130 +1,109 @@
-import { FormField } from "@/src/components/ui/FormField";
-import { Input } from "@/src/components/ui/input";
-import { Select } from "@/src/components/ui/Selector";
-import { Textarea } from "@/src/components/ui/textarea";
-import { ChevronRight, FileText } from "lucide-react";
+"use client"
+
+import { Plus} from "lucide-react";
 import { useState } from "react";
-import { ViewCampusLifeDrawer } from "./modals/ViewCampusLifeDrawer";
+import { Button } from "@/src/components/ui/button";
+import { AddCampusLifeDrawer } from "./modals/AddCampusLifeDrawer";
+import CampusLifeItem from "./components/CampusLifeItem";
+import CampusLifeItemType from "./types/type";
 
-const facilityOptions = [
-    { label: "Library", value: "library" },
-    { label: "Laboratory", value: "laboratory" },
-    { label: "Hostel", value: "hostel" },
-    { label: "Sports", value: "sports" },
-    { label: "Auditorium", value: "auditorium" },
-];
 
-const clubOptions = [
-    { label: "Technical Clubs", value: "technical" },
-    { label: "Cultural Clubs", value: "cultural" },
-    { label: "Social Service", value: "social" },
-    { label: "Sports Clubs", value: "sports_club" },
-];
 
 interface CampusLifeProps {
     formData: any;
     onUpdate: (field: string, value: any) => void;
+    readOnly?: boolean;
 }
 
-export default function CampusLife({ formData, onUpdate }: CampusLifeProps) {
-    const [isDrawerOpen, setIsDrawerOpen] = useState(false);
+export default function CampusLife({ formData, onUpdate, readOnly = false }: CampusLifeProps) {
+    const [isAddDrawerOpen, setIsAddDrawerOpen] = useState(false);
+    const [editingItem, setEditingItem] = useState<CampusLifeItemType | null>(null);
+    const [editingIndex, setEditingIndex] = useState<number | null>(null);
 
-    const handleSelectUpdate = (field: string, value: string) => {
-        // Since facilities/clubs are arrays in model but selects here, 
-        // we'll handle them as single values or push to array depending on UI intent.
-        // Assuming single select for now to match UI.
-        onUpdate(field, [value]);
+    const campusLifeItems: CampusLifeItemType[] = formData.campusLife || [];
+
+    const handleAddItem = (item: CampusLifeItemType) => {
+        if (editingIndex !== null) {
+            const newList = [...campusLifeItems];
+            newList[editingIndex] = item;
+            onUpdate("campusLife", newList);
+        } else {
+            onUpdate("campusLife", [...campusLifeItems, item]);
+        }
+        setIsAddDrawerOpen(false);
+        setEditingItem(null);
+        setEditingIndex(null);
+    };
+
+    const handleEditItem = (index: number) => {
+        setEditingItem(campusLifeItems[index]);
+        setEditingIndex(index);
+        setIsAddDrawerOpen(true);
+    };
+
+    const handleDeleteItem = (index: number) => {
+        const newList = campusLifeItems.filter((_, i) => i !== index);
+        onUpdate("campusLife", newList);
+    };
+
+    const handleToggleActive = (index: number) => {
+        const newList = [...campusLifeItems];
+        newList[index] = { ...newList[index], isActive: !newList[index].isActive };
+        onUpdate("campusLife", newList);
     };
 
     return (
         <div className="space-y-6 w-full pb-6">
-            <div className="grid grid-cols-2 gap-4">
-                <FormField label="Facilities" name="facilities">
-                    <Select
-                        value={formData.facilities?.[0] || ""}
-                        onValueChange={(val) => handleSelectUpdate("facilities", val)}
-                        placeholder="Select Facilities"
-                        options={facilityOptions}
-                    />
-                </FormField>
-                <FormField label="Clubs & Societies" name="clubs">
-                    <Select
-                        value={formData.clubsandsocieties?.[0] || ""}
-                        onValueChange={(val) => handleSelectUpdate("clubsandsocieties", val)}
-                        placeholder="Select Clubs & Societies"
-                        options={clubOptions}
-                    />
-                </FormField>
-            </div>
-
-            <div className="space-y-3">
-                <h3 className="text-sm font-medium text-gray-700">Campus Life</h3>
-                <div className="grid grid-cols-2 gap-3">
-                    <Input
-                        placeholder="eg:Technical Clubs"
-                    />
-                    <Input
-                        placeholder="eg:Technical Clubs"
-                    />
-                    <Input
-                        placeholder="eg:Technical Clubs"
-                    />
-                    <Input
-                        placeholder="eg:Technical Clubs"
-                    />
+            <div className="flex items-center justify-between">
+                <div>
+                    <h3 className="text-lg font-semibold text-gray-800">Campus Life</h3>
+                    <p className="text-sm text-gray-500 text-pretty">Add and manage campus facilities, clubs, and student life details.</p>
                 </div>
+                {!readOnly && (
+                    <Button
+                        type="button"
+                        onClick={() => {
+                            setEditingItem(null);
+                            setEditingIndex(null);
+                            setIsAddDrawerOpen(true);
+                        }}
+                        className="bg-emerald-500 hover:bg-emerald-600 text-white flex items-center gap-2 px-4 py-2 rounded-lg transition-all"
+                    >
+                        <Plus className="w-4 h-4" />
+                        Add New
+                    </Button>
+                )}
             </div>
 
-            <FormField label="Description" name="description">
-                <Textarea
-                    id="description"
-                    value={formData.campusLifeDescription}
-                    onChange={(e) => onUpdate("campusLifeDescription", e.target.value)}
-                    placeholder="Write a short Description"
-                    className="min-h-[120px]"
-                />
-            </FormField>
-
-            <div className="space-y-2">
-                <input
-                    type="file"
-                    id="brochure-upload"
-                    className="hidden"
-                    onChange={(e) => {
-                        const file = e.target.files?.[0];
-                        if (file) {
-                            onUpdate("brochure", file);
-                        }
-                    }}
-                />
-                <div
-                    onClick={() => document.getElementById("brochure-upload")?.click()}
-                    className="border border-dashed border-gray-300 rounded-xl p-8 bg-white/50 flex flex-col items-center justify-center gap-2 cursor-pointer hover:bg-gray-50 transition-colors"
-                >
-                    <div className="w-12 h-12 bg-emerald-50 rounded-xl flex items-center justify-center">
-                        <FileText className="w-6 h-6 text-emerald-500" />
+            <div className="space-y-4">
+                {campusLifeItems.length === 0 ? (
+                    <div className="border-2 border-dashed border-gray-200 rounded-2xl p-12 text-center bg-gray-50/50">
+                        <div className="bg-white w-16 h-16 rounded-2xl shadow-sm flex items-center justify-center mx-auto mb-4 border border-gray-100">
+                            <Plus className="w-8 h-8 text-gray-400" />
+                        </div>
+                        <h4 className="text-gray-900 font-medium mb-1">No items added yet</h4>
+                        <p className="text-gray-500 text-sm mb-6">Start by adding hostel life, sports facilities, or technical clubs.</p>
                     </div>
-                    <div className="text-center">
-                        <p className="text-sm font-medium text-gray-700">
-                            {formData.brochure?.name ? formData.brochure.name : "Drag & drop your brochure here"}
-                        </p>
-                        <p className="text-xs text-gray-400">Max size: 10 MB</p>
-                    </div>
-                </div>
+                ) : (
+                    campusLifeItems.map((item, index) => (
+                        <CampusLifeItem
+                            key={index}
+                            item={item}
+                            index={index}
+                            readOnly={readOnly}
+                            handleEditItem={handleEditItem}
+                            handleDeleteItem={handleDeleteItem}
+                            handleToggleActive={handleToggleActive}
+                        />
+                    ))
+                )}
             </div>
 
-            <button
-                type="button"
-                onClick={() => setIsDrawerOpen(true)}
-                className="flex items-center justify-center gap-2 w-full py-4 text-gray-600 hover:text-gray-900 transition-colors group cursor-pointer"
-            >
-                <span className="text-sm font-semibold">View Added Campus Life</span>
-                <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-            </button>
-
-            <ViewCampusLifeDrawer
-                open={isDrawerOpen}
-                onOpenChange={setIsDrawerOpen}
+            <AddCampusLifeDrawer
+                open={isAddDrawerOpen}
+                onOpenChange={setIsAddDrawerOpen}
+                onAdd={handleAddItem}
+                editItem={editingItem}
             />
         </div>
     );

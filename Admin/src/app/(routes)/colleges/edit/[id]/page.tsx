@@ -18,6 +18,7 @@ import { useCollegeById } from "@/src/servicesHooks/collegeHooks/useCollegeById"
 import { useUpdateCollege } from "@/src/servicesHooks/collegeHooks/useUpdateCollege";
 import Loader from "@/src/components/common/Loader";
 import ErrorPage from "@/src/components/common/ErrorPage";
+import CampusLife from "../../add/(components)/CampusLife/CampusLife";
 
 export default function EditCollegePage() {
   const router = useRouter();
@@ -70,6 +71,7 @@ export default function EditCollegePage() {
     laboratoryFee: "",
     sportsFee: "",
     scholarships: [],
+    campusLife: [],
     admissionFaqs: [],
     courseFaqs: [],
     feesPaymentFaqs: [],
@@ -120,6 +122,7 @@ export default function EditCollegePage() {
         laboratoryFee: collegeData.laboratoryFee || "",
         sportsFee: collegeData.sportsFee || "",
         scholarships: collegeData.scholarships || [],
+        campusLife: collegeData.campusLife || [],
         admissionFaqs: collegeData.admissionFaqs || [],
         courseFaqs: collegeData.courseFaqs || [],
         feesPaymentFaqs: collegeData.feesPaymentFaqs || [],
@@ -214,6 +217,15 @@ export default function EditCollegePage() {
       formDataToSend.append('recruiters', JSON.stringify(processArrayField(formData.recruiters)));
       formDataToSend.append('courses', JSON.stringify(processArrayField(formData.courses)));
       formDataToSend.append('scholarships', JSON.stringify(processArrayField(formData.scholarships)));
+      const campusLifeWithPlaceholders = formData.campusLife.map((item: any, index: number) => {
+        if (item.imageFile) {
+          formDataToSend.append('campusLifeImages', item.imageFile);
+          return { ...item, image: `FILE_${index}`, imageFile: undefined };
+        }
+        return item;
+      });
+
+      formDataToSend.append('campusLife', JSON.stringify(campusLifeWithPlaceholders));
       formDataToSend.append('admissionFaqs', JSON.stringify(formData.admissionFaqs));
       formDataToSend.append('courseFaqs', JSON.stringify(formData.courseFaqs));
       formDataToSend.append('feesPaymentFaqs', JSON.stringify(formData.feesPaymentFaqs));
@@ -306,6 +318,9 @@ export default function EditCollegePage() {
             )}
             {activeTab === "Placements" && (
               <Placement formData={formData} onUpdate={handleInputChange} readOnly={false} />
+            )}
+            {activeTab === "Campus Life" && (
+              <CampusLife formData={formData} onUpdate={handleInputChange} />
             )}
             {activeTab === "FAQs" && (
               <FAQ formData={formData} onUpdate={handleInputChange} readOnly={false} />

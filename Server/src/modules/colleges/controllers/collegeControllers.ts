@@ -29,6 +29,20 @@ const calculateFeesRange = (courses: any[]) => {
         : `₹${formatNumber(minFee)} - ₹${formatNumber(maxFee)}`;
 };
 
+const processCampusLifeImages = (campusLife: any[], files: Express.MulterS3.File[]) => {
+    if (!campusLife || !Array.isArray(campusLife) || !files || files.length === 0) return campusLife;
+
+    return campusLife.map((item: any) => {
+        if (typeof item.image === 'string' && item.image.startsWith('FILE_')) {
+            const index = parseInt(item.image.split('_')[1]);
+            if (!isNaN(index) && files[index]) {
+                return { ...item, image: files[index].location };
+            }
+        }
+        return item;
+    });
+};
+
 const listColleges = asyncHandler(async (req: Request, res: Response) => {
     const {
         page = 1,
@@ -196,6 +210,11 @@ const createCollege = asyncHandler(async (req: Request, res: Response) => {
     const courseFaqs = parseJSON(collegeData.courseFaqs);
     const feesPaymentFaqs = parseJSON(collegeData.feesPaymentFaqs);
     const scholarshipFaqs = parseJSON(collegeData.scholarshipFaqs);
+    let campusLife = parseJSON(collegeData.campusLife);
+
+    if (campusLife && files?.campusLifeImages) {
+        campusLife = processCampusLifeImages(campusLife, files.campusLifeImages);
+    }
 
 
     // Helper to calculate total annual fee
@@ -248,6 +267,7 @@ const createCollege = asyncHandler(async (req: Request, res: Response) => {
         courseFaqs,
         feesPaymentFaqs,
         scholarshipFaqs,
+        campusLife,
         annualFee: annualFeeData.total,
         avgAnnualFee: annualFeeData.avg,
     };
@@ -298,6 +318,11 @@ const updateCollege = asyncHandler(async (req: Request, res: Response) => {
     const courseFaqs = parseJSON(collegeData?.courseFaqs);
     const feesPaymentFaqs = parseJSON(collegeData?.feesPaymentFaqs);
     const scholarshipFaqs = parseJSON(collegeData?.scholarshipFaqs);
+    let campusLife = parseJSON(collegeData?.campusLife);
+
+    if (campusLife && files?.campusLifeImages) {
+        campusLife = processCampusLifeImages(campusLife, files.campusLifeImages);
+    }
 
     const updateData: any = {
         ...collegeData,
@@ -313,6 +338,7 @@ const updateCollege = asyncHandler(async (req: Request, res: Response) => {
         courseFaqs,
         feesPaymentFaqs,
         scholarshipFaqs,
+        campusLife,
     };
 
     delete updateData.logo;

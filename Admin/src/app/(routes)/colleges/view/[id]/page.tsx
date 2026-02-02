@@ -11,6 +11,7 @@ import Course from "../../add/(components)/Course/Course";
 import Admission from "../../add/(components)/Admission/Admission";
 import Fee from "../../add/(components)/Fee/Fee";
 import Placement from "../../add/(components)/placement/Placement";
+import CampusLife from "../../add/(components)/CampusLife/CampusLife";
 import FAQ from "../../add/(components)/FAQ/Faq";
 import { tabs } from "../../add/data/data";
 import { useCollegeById } from "@/src/servicesHooks/collegeHooks/useCollegeById";
@@ -67,6 +68,7 @@ export default function ViewCollegePage() {
     laboratoryFee: "",
     sportsFee: "",
     scholarships: [],
+    campusLife: [],
     admissionFaqs: [],
     courseFaqs: [],
     feesPaymentFaqs: [],
@@ -117,6 +119,7 @@ export default function ViewCollegePage() {
         laboratoryFee: collegeData.laboratoryFee || "",
         sportsFee: collegeData.sportsFee || "",
         scholarships: collegeData.scholarships || [],
+        campusLife: collegeData.campusLife || [],
         admissionFaqs: collegeData.admissionFaqs || [],
         courseFaqs: collegeData.courseFaqs || [],
         feesPaymentFaqs: collegeData.feesPaymentFaqs || [],
@@ -188,6 +191,9 @@ export default function ViewCollegePage() {
             )}
             {activeTab === "Placements" && (
               <Placement formData={formData} onUpdate={handleInputChange} readOnly={true} />
+            )}
+            {activeTab === "Campus Life" && (
+              <CampusLife formData={formData} onUpdate={handleInputChange} readOnly={true} />
             )}
             {activeTab === "FAQs" && (
               <FAQ formData={formData} onUpdate={handleInputChange} readOnly={true} />

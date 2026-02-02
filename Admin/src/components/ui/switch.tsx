@@ -3,15 +3,19 @@
 interface SwitchProps {
     checked: boolean;
     onCheckedChange: (checked: boolean) => void;
+    className?: string;
+    disabled?: boolean;
 }
 
-export function Switch({ checked, onCheckedChange }: SwitchProps) {
+export function Switch({ checked, onCheckedChange, className = "", disabled = false }: SwitchProps) {
     return (
         <button
             type="button"
             role="switch"
+            disabled={disabled}
             aria-checked={checked}
-            onClick={() => onCheckedChange(!checked)}
+            onClick={() => !disabled && onCheckedChange(!checked)}
+            className={className}
             style={{
                 width: "42px",
                 height: "22px",
@@ -22,7 +26,8 @@ export function Switch({ checked, onCheckedChange }: SwitchProps) {
                 display: "inline-flex",
                 alignItems: "center",
                 padding: "2px",
-                cursor: "pointer",
+                cursor: disabled ? "not-allowed" : "pointer",
+                opacity: disabled ? 0.6 : 1,
             }}
         >
             <span

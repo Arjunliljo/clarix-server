@@ -445,6 +445,22 @@ export const createCollegeValidation: ValidationChain[] = [
             return false;
         })
         .withMessage('Scholarship FAQs must be an array or valid JSON array string'),
+
+    body('campusLife')
+        .optional()
+        .custom((value) => {
+            if (Array.isArray(value)) return true;
+            if (typeof value === 'string') {
+                try {
+                    const parsed = JSON.parse(value);
+                    return Array.isArray(parsed);
+                } catch {
+                    return false;
+                }
+            }
+            return false;
+        })
+        .withMessage('Campus Life must be an array or valid JSON array string'),
 ];
 
 
@@ -506,6 +522,22 @@ export const updateCollegeValidation: ValidationChain[] = [
         .isFloat({ min: 0, max: 5 })
         .withMessage('Rating must be between 0 and 5')
         .toFloat(),
+
+    body('campusLife')
+        .optional()
+        .custom((value) => {
+            if (Array.isArray(value)) return true;
+            if (typeof value === 'string') {
+                try {
+                    const parsed = JSON.parse(value);
+                    return Array.isArray(parsed);
+                } catch {
+                    return false;
+                }
+            }
+            return false;
+        })
+        .withMessage('Campus Life must be an array or valid JSON array string'),
 ];
 
 

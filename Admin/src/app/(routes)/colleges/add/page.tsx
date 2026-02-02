@@ -17,6 +17,7 @@ import FAQ from "./(components)/FAQ/Faq";
 import FormActionFooter from "./(components)/common/FormActionFooter";
 import { tabs } from "./data/data";
 import { useAddCollege } from "@/src/servicesHooks/collegeHooks/useAddCollege";
+import CampusLife from "./(components)/CampusLife/CampusLife";
 
 
 export default function AddCollegePage() {
@@ -64,6 +65,7 @@ export default function AddCollegePage() {
     laboratoryFee: "",
     sportsFee: "",
     scholarships: [],
+    campusLife: [],
     // facilities: [],
     // clubsandsocieties: [],
     // campusLifeDescription: "",
@@ -164,8 +166,16 @@ export default function AddCollegePage() {
       formDataToSend.append('recruiters', JSON.stringify(processArrayField(formData.recruiters)));
       formDataToSend.append('courses', JSON.stringify(processArrayField(formData.courses)));
       formDataToSend.append('scholarships', JSON.stringify(processArrayField(formData.scholarships)));
-      // formDataToSend.append('facilities', JSON.stringify(formData.facilities));
-      // formDataToSend.append('clubsandsocieties', JSON.stringify(formData.clubsandsocieties));
+      // Manage Campus Life Images and placeholders
+      const campusLifeWithPlaceholders = formData.campusLife.map((item: any, index: number) => {
+        if (item.imageFile) {
+          formDataToSend.append('campusLifeImages', item.imageFile);
+          return { ...item, image: `FILE_${index}`, imageFile: undefined };
+        }
+        return item;
+      });
+
+      formDataToSend.append('campusLife', JSON.stringify(campusLifeWithPlaceholders));
       formDataToSend.append('admissionFaqs', JSON.stringify(formData.admissionFaqs));
       formDataToSend.append('courseFaqs', JSON.stringify(formData.courseFaqs));
       formDataToSend.append('feesPaymentFaqs', JSON.stringify(formData.feesPaymentFaqs));
@@ -177,10 +187,6 @@ export default function AddCollegePage() {
       if (formData.brochure) {
         formDataToSend.append('brochure', formData.brochure);
       }
-
-      // formData.campusImages.forEach((file: any) => {
-      //   formDataToSend.append('campusImages', file);
-      // });
       // formData.hostelImages.forEach((file: any) => {
       //   formDataToSend.append('hostelImages', file);
       // });
@@ -251,10 +257,10 @@ export default function AddCollegePage() {
             {activeTab === "Placements" && (
               <Placement formData={formData} onUpdate={handleInputChange} />
             )}
-            {/* {activeTab === "Campus Life" && (
+            {activeTab === "Campus Life" && (
               <CampusLife formData={formData} onUpdate={handleInputChange} />
             )}
-            {activeTab === "Gallery" && (
+            {/* {activeTab === "Gallery" && (
               <Gallery formData={formData} onUpdate={handleInputChange} />
             )} */}
             {activeTab === "FAQs" && (

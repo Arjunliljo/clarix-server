@@ -7,7 +7,7 @@ export const tabs = [
     "Admissions & Exams",
     "Fees & Scholarships",
     "Placements",
-    // "Campus Life",
+    "Campus Life",
     // "Gallery",
     "FAQs",
 ];
@@ -20,7 +20,7 @@ export const sidebarItems = [
     { label: "Admissions & Exams", icon: GraduationCap },
     { label: "Fees & Scholarships", icon: BadgeCheck },
     { label: "Placements", icon: Briefcase },
-    // { label: "Campus Life", icon: Building2 },
+    { label: "Campus Life", icon: Building2 },
     // { label: "Gallery", icon: Images },
     { label: "FAQs", icon: HelpCircle },
 ];

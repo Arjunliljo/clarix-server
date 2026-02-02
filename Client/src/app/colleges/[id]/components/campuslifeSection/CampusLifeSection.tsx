@@ -7,7 +7,11 @@ import { CAMPUS_LIFE_DATA } from "@/app/utilities/DummyData";
 
 
 
-export default function CampusLifeSection() {
+export default function CampusLifeSection({ college }: any) {
+  const campusLifeItems = college?.campusLife || [];
+
+  if (campusLifeItems.length === 0) return null;
+
   return (
     <div className="bg-[var(--background)] py-[2rem] ">
       <ContentWrapper>
@@ -18,13 +22,14 @@ export default function CampusLifeSection() {
           </SectionDescription>
         </div>
         <GridWrapper colsDesktop={3}>
-          {CAMPUS_LIFE_DATA.map((item, index) => (
+          {campusLifeItems.map((item: any, index: number) => (
             <CampusLifeCard
               key={index}
               title={item.title}
-              count={item.count}
-              pills={item.pills}
+              count={index + 1}
+              pills={item.tags}
               description={item.description}
+              imageUrl={item.image}
             />
           ))}
         </GridWrapper>
