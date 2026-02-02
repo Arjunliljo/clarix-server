@@ -8,6 +8,14 @@ const nextConfig: NextConfig = {
         protocol: "https",
         hostname: "xalesassets.sgp1.digitaloceanspaces.com",
       },
+      {
+        protocol: "https",
+        hostname: "marketlube-website-assets.s3.ap-south-1.amazonaws.com",
+      },
+      {
+        protocol: "https",
+        hostname: "images.unsplash.com",
+      },
     ],
   },
 };

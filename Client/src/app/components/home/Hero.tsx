@@ -1,414 +1,285 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
 import {
+  ChevronDownIcon,
+  SearchIcon,
+  BellIcon,
+  ChevronRightIcon,
+  UserIcon,
   GraduationCapIcon,
   OpenBookIcon,
   DocIcon,
   TrophyIcon,
-  SuitCaseIcon,
-  SearchIcon,
-  MicIcon,
-  TrendUpIcon,
-  VerifyIcon,
-  StarIcon,
-  ChevronRightIcon,
   BranchIcon,
-  type GraduationCapIconProps,
-  type OpenBookIconProps,
-  type DocIconProps,
-  type TrophyIconProps,
-  type SuitCaseIconProps,
+  ReviewsIcon,
 } from "@/components/common/Icons";
 import ContentWrapper from "@/components/Ui/ContentWrapper";
-import { useRouter } from "next/navigation";
-
-type TabIcon =
-  | React.ComponentType<
-      | GraduationCapIconProps
-      | OpenBookIconProps
-      | DocIconProps
-      | TrophyIconProps
-      | SuitCaseIconProps
-    >
-  | string;
-
-type Tab = {
-  id: string;
-  label: string;
-  icon: TabIcon;
-};
-
-const tabs: Tab[] = [
-  {
-    id: "colleges",
-    label: "Colleges",
-    icon: GraduationCapIcon,
-  },
-  {
-    id: "courses",
-    label: "Courses",
-    icon: OpenBookIcon,
-  },
-  { id: "exams", label: "Exams", icon: DocIcon },
-  { id: "scholarships", label: "Scholarships", icon: TrophyIcon },
-  { id: "jobs", label: "Jobs", icon: SuitCaseIcon },
-];
-
-// Placeholders for each tab
-const tabPlaceholders: Record<string, string> = {
-  colleges: "eg: Engineering Colleges in Delhi",
-  courses: "eg: BCA programs with placements",
-  exams: "eg: JEE Main 2025 dates",
-  scholarships: "eg: Merit Scholarships for BTech",
-  jobs: "eg: Campus Placements in IT",
-};
-
-// Trending tags for each tab
-const tabTrendingTags: Record<string, string[]> = {
-  colleges: ["MIT Mumbai", "BITS Pilani", "NIT Trichy"],
-  courses: ["B.Tech CS", "MBA", "BCA"],
-  exams: ["JEE Main", "NEET", "CAT"],
-  scholarships: ["Merit Based", "Need Based", "Sports"],
-  jobs: ["Merit Based", "Need Based", "Sports"],
-};
+import ExplorePopover from "@/components/common/ExplorePopover";
+import AboutPopover from "@/components/common/AboutPopover";
+import NotificationsDrawer from "@/components/common/NotificationsDrawer";
+import { useAppSelector } from "@/global/redux/hooks";
+import ProfilePopover from "@/components/common/ProfilePopover";
 
 export default function Hero() {
   const router = useRouter();
-  const [activeTab, setActiveTab] = useState("colleges");
   const [searchQuery, setSearchQuery] = useState("");
+  const [isNotificationsOpen, setIsNotificationsOpen] = useState(false);
+  const [activeTab, setActiveTab] = useState("Colleges");
+  const isLoggedIn = useAppSelector((state: any) => state.auth.isLoggedIn);
 
-  // Get current placeholder and trending tags based on active tab
-  const currentPlaceholder =
-    tabPlaceholders[activeTab] || tabPlaceholders.colleges;
-  const currentTrendingTags =
-    tabTrendingTags[activeTab] || tabTrendingTags.colleges;
+  const backgroundImages = [
+    "https://marketlube-website-assets.s3.ap-south-1.amazonaws.com/clarix/hero/clarixhero.png",
+    "https://images.unsplash.com/photo-1541339907198-e08756ebafe3?q=80&w=2100&auto=format&fit=crop",
+    "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?q=80&w=2100&auto=format&fit=crop",
+    "https://images.unsplash.com/photo-1498243691581-b145c3f54a5a?q=80&w=2100&auto=format&fit=crop",
+  ];
 
-  // Handle search
-  const handleSearch = () => {
+  const [currentBg, setCurrentBg] = useState(0);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setCurrentBg((prev) => (prev + 1) % backgroundImages.length);
+    }, 5000);
+    return () => clearInterval(timer);
+  }, [backgroundImages.length]);
+
+  const handleSearch = (e?: React.FormEvent) => {
+    e?.preventDefault();
     if (searchQuery.trim()) {
-      // TODO: Implement actual search functionality
-      console.log(`Searching for "${searchQuery}" in ${activeTab}`);
-      // You can add navigation or API call here
+      router.push(`/search?q=${encodeURIComponent(searchQuery)}`);
     }
   };
 
-  // Handle trending tag click
-  const handleTrendingTagClick = (tag: string) => {
-    setSearchQuery(tag);
-    // Optionally trigger search immediately
-    // handleSearch();
-  };
-
-  // Handle Enter key press in search input
-  const handleKeyPress = (e: React.KeyboardEvent<HTMLInputElement>) => {
-    if (e.key === "Enter") {
-      handleSearch();
-    }
-  };
-
-  // Handle mic icon click (for voice search)
-  const handleMicClick = () => {
-    // TODO: Implement voice search functionality
-    console.log("Voice search clicked");
-    // You can add voice recognition API here
-  };
-
-  const handleStartExploring = () => {
-    console.log("Start Exploring clicked");
-    router.push("/colleges");
-  };
+  const tabs = [
+    { name: "Colleges", icon: GraduationCapIcon },
+    { name: "Admissions", icon: OpenBookIcon },
+    { name: "Exams", icon: DocIcon },
+    { name: "Scholarships", icon: TrophyIcon },
+    { name: "Compare", icon: BranchIcon },
+    { name: "Reviews", icon: ReviewsIcon },
+  ];
 
   return (
-    <section className="relative flex flex-col overflow-hidden  sm:rounded-none h-[125vh] sm:h-[110vh] md:h-[110vh] lg:h-[750px] xl:h-[750px] 2xl:h-[750px]">
-      {/* Background Image with Overlay */}
+    <section className="relative w-full h-[640px] overflow-hidden flex flex-col">
+      {/* Background Carousel with Overlay */}
       <div className="absolute inset-0 z-0">
-        {/* Mobile background with combined gradient and image */}
-        <div
-          className="absolute inset-0 bg-cover bg-no-repeat bg-[35%_35%] sm:hidden"
-          style={{
-            backgroundImage: [
-              "linear-gradient(180deg, rgba(36, 10, 92, 0.50) 60.58%, rgba(81, 51, 146, 0.00) 100%)",
-              "url('https://marketlube-website-assets.s3.ap-south-1.amazonaws.com/clarix/hero/clarixhero.png')",
-            ].join(", "),
-          }}
-        ></div>
-        {/* Desktop background */}
-        <div
-          className="hidden sm:block absolute inset-0 bg-cover bg-no-repeat bg-[center_35%]"
-          style={{
-            backgroundImage:
-              "url('https://marketlube-website-assets.s3.ap-south-1.amazonaws.com/clarix/hero/clarixhero.png')",
-          }}
-        >
+        {backgroundImages.map((src, idx) => (
           <div
-            className="absolute inset-0"
-            style={{
-              background:
-                "linear-gradient(180deg, rgba(36, 10, 92, 0.1) 0.48%, rgba(81, 51, 146, 0.00) 100%)",
-            }}
-          ></div>
-        </div>
+            key={src}
+            className={`absolute inset-0 transition-opacity duration-1000 ease-in-out ${idx === currentBg ? "opacity-100" : "opacity-0"
+              }`}
+          >
+            <Image
+              src={src}
+              alt={`University Campus ${idx + 1}`}
+              fill
+              priority={idx === 0}
+              className="object-cover transition-transform duration-[10000ms] ease-linear scale-110"
+              style={{
+                transform: idx === currentBg ? "scale(1)" : "scale(1.1)",
+              }}
+            />
+          </div>
+        ))}
+        <div
+          className="absolute inset-0 z-10"
+          style={{
+            background: "linear-gradient(180deg, rgba(16, 12, 42, 0.40) 0%, rgba(16, 12, 42, 0.20) 100%)"
+          }}
+        />
       </div>
-      {/* Content */}
-      <ContentWrapper className="relative z-10 w-full  py-12 px-4 sm:px-4 md:px-0 flex-1 flex flex-col xl:flex-row items-end justify-end xl:justify-between gap-6">
-        <div className="flex flex-col gap-[14px] items-start w-full xl:w-auto order-1">
-          <div className="rounded-[30px] border border-white/50 bg-white/20 backdrop-blur-[42px] px-[12px] py-[2px] inline-flex items-center justify-center">
-            <p className="font-poppins text-[12px] leading-[20px] text-white whitespace-nowrap">
+
+      <ContentWrapper className="relative z-20 w-full h-full flex flex-col px-4 sm:px-6 md:px-0 !mt-0">
+        {/* Navigation Bar */}
+        <header className="w-full flex items-center justify-between py-6 gap-4">
+          {/* Logo & Explore */}
+          <div className="flex items-center gap-8 xl:gap-12 shrink-0">
+            <Link href="/" className="flex items-center">
+              <Image
+                src="/clarixlogo.svg"
+                alt="Clarix Education"
+                width={130}
+                height={50}
+                className="h-auto"
+              />
+            </Link>
+
+            <ExplorePopover>
+              <button className="hidden sm:flex items-center gap-2 px-3 py-2 text-white/90 hover:text-white transition-colors cursor-pointer group/explore">
+                <span className="font-helvetica text-[16px] font-medium tracking-[-0.32px]">Explore</span>
+                <ChevronDownIcon
+                  width={18}
+                  height={18}
+                  fill="white"
+                  className="transition-transform group-data-[state=open]:rotate-180"
+                />
+              </button>
+            </ExplorePopover>
+          </div>
+
+          {/* Search Bar - Desktop */}
+          <form
+            onSubmit={handleSearch}
+            className="hidden lg:flex flex-1 max-w-[650px] items-center gap-3 backdrop-blur-[5px] bg-white/12 border border-white/80 rounded-[100px] px-5 h-11 transition-all focus-within:bg-white/20 focus-within:border-white shadow-[0_4px_24px_rgba(0,0,0,0.15)]"
+          >
+            <SearchIcon
+              width={18}
+              height={18}
+              fill="white"
+              aria-hidden="true"
+            />
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Search colleges, courses, exams, or scholarships.."
+              className="flex-1 bg-transparent text-white placeholder:text-white/80 text-[14px] font-helvetica focus:outline-none"
+            />
+          </form>
+
+          {/* Right Action Items */}
+          <div className="flex items-center gap-3 sm:gap-6 shrink-0">
+            <nav className="hidden xl:flex items-center gap-6">
+              <Link
+                href="/blog"
+                className="text-white/90 hover:text-white text-[16px] font-medium font-helvetica tracking-[-0.02em] transition-colors"
+              >
+                Blog
+              </Link>
+
+              <AboutPopover>
+                <button className="flex items-center gap-2 text-white/90 hover:text-white text-[16px] font-medium font-helvetica tracking-[-0.02em] transition-colors cursor-pointer group/about">
+                  <span>About</span>
+                  <ChevronDownIcon
+                    width={18}
+                    height={18}
+                    fill="white"
+                    className="transition-transform group-data-[state=open]:rotate-180"
+                  />
+                </button>
+              </AboutPopover>
+            </nav>
+
+            <div className="flex items-center gap-2 sm:gap-4">
+              {/* Notifications */}
+              <button
+                type="button"
+                onClick={() => setIsNotificationsOpen(true)}
+                className="relative p-2 text-white/90 hover:text-white transition-colors cursor-pointer"
+                aria-label="Notifications"
+              >
+                <BellIcon width={24} height={24} fill="white" />
+                <span className="absolute top-2 right-2 w-2 h-2 bg-[#E11D48] rounded-full border border-white/20" />
+              </button>
+
+              {/* Login / Profile */}
+              {!isLoggedIn ? (
+                <Link
+                  href="/login"
+                  className="hidden sm:inline-block text-white/90 hover:text-white text-[16px] font-medium font-helvetica transition-colors"
+                >
+                  Login
+                </Link>
+              ) : (
+                <ProfilePopover>
+                  <button className="flex items-center gap-2 bg-white/20 hover:bg-white/30 border border-white/50 rounded-full px-4 py-2 transition-colors cursor-pointer">
+                    <UserIcon width={20} height={20} fill="white" />
+                    <ChevronDownIcon width={16} height={16} fill="white" />
+                  </button>
+                </ProfilePopover>
+              )}
+
+              {/* CTA Button */}
+              <Link
+                href="/signup"
+                className="group flex items-center gap-3 bg-white hover:bg-gray-50 text-[#513392] rounded-[40px] px-2 py-2 pl-4 transition-all shadow-[0_4px_12px_rgba(0,0,0,0.1)]"
+              >
+                <span className="text-[14px] sm:text-[16px] font-bold font-helvetica leading-none">Start Free</span>
+                <div className="bg-[#513392] p-1.5 rounded-full text-white transition-transform group-hover:translate-x-0.5">
+                  <ChevronRightIcon width={20} height={20} fill="white" />
+                </div>
+              </Link>
+            </div>
+          </div>
+        </header>
+
+        {/* Hero Main Content */}
+        <div className="flex-1 flex flex-col items-center justify-end pb-16 animate-in fade-in slide-in-from-bottom-4 duration-700 ease-out fill-mode-forwards">
+          {/* Verified Badge */}
+          <div className="mb-6 rounded-[30px] border border-white/50 bg-white/20 backdrop-blur-[42px] px-5 py-1.5 shadow-[0_4px_4px_rgba(0,0,0,0.05)] hover:bg-white/30 transition-colors cursor-default">
+            <p className="font-poppins text-[12px] leading-[20px] text-white whitespace-nowrap font-medium">
               Verified by 100K+ Students
             </p>
           </div>
-          <h2 className="text-white font-helvetica text-[40px] xl:text-[48px] font-medium leading-[48px] tracking-[-0.96px]">
-            Your Dreams
-            <br />
-            Deserve the Right <br className="block sm:hidden" /> Direction
-          </h2>
 
-          {/* Right section - appears here on screens < 1200px */}
-          <div className="flex flex-col gap-[14px] items-start max-w-[500px] w-full xl:hidden order-2">
-            <div className="flex flex-col gap-[14px] items-start relative ">
-              <h3
-                className="font-helvetica text-[18px] font-medium leading-[28px] text-white tracking-[-0.48px]"
-                style={{ textShadow: "0px 4px 11.8px rgba(0,0,0,0.25)" }}
-              >
-                Where Verified Data Meets Real Student Voices
-              </h3>
-              <p
-                className="font-poppins text-white text-[12px] font-normal leading-[16px]"
-                style={{ textShadow: "0 4px 11.8px rgba(0,0,0,0.25)" }}
-              >
-                Make confident education decisions with verified data, authentic
-                peer reviews, scholarships, and job outcomes all in one platform
-                built for Indian students.
-              </p>
-            </div>
-            <div className="flex gap-4 items-center">
-              {/* Start Exploring Button */}
-              <button
-                onClick={handleStartExploring}
-                className="relative backdrop-blur-[7.58px] bg-[#513392] border border-[#6a41c1] rounded-[20px] px-4 py-1.5 flex items-center gap-4 shadow-[1px_-6px_22px_-12px_rgba(255,255,255,0.15),-1.858px_-1.732px_5px_-8px_rgba(255,255,255,0.15)] hover:opacity-90 transition-opacity"
-              >
-                <p className="font-poppins text-[14px] leading-[18px] text-white whitespace-nowrap">
-                  Start Exploring
-                </p>
-                <div className="bg-white border border-white rounded-full p-0.5">
-                  <ChevronRightIcon width={18} height={18} fill="#513392" />
-                </div>
-                {/* Inner shadow overlay */}
-                <div className="absolute -inset-px pointer-events-none rounded-[20px] shadow-[inset_2.146px_2px_9.24px_0px_rgba(255,255,255,0.13),inset_1.217px_1.134px_4.62px_0px_rgba(255,255,255,0.13)]" />
-              </button>
+          {/* Headline */}
+          <h1 className="text-white font-helvetica text-[36px] md:text-[48px] font-medium leading-tight tracking-[-1.2px] text-center mb-10 transition-all">
+            Discover Colleges That <br /> Match Your Goals
+          </h1>
 
-              {/* Compare Colleges Button */}
-              <button className="bg-white rounded-[32px] px-3 py-2 flex items-center gap-1.5 hover:opacity-90 transition-opacity">
-                <BranchIcon width={16} height={16} fill="#513392" />
-                <p className="font-poppins text-[14px] leading-[18px] text-[#513392] whitespace-nowrap">
-                  Compare Colleges
-                </p>
-              </button>
-            </div>
-          </div>
-
-          <div className="mt-6 bg-white border-[6px] border-[rgba(255,255,255,0.24)] rounded-[12px] p-4 w-full max-w-full sm:max-w-[800px] xl:max-w-[1000px] 2xl:max-w-[1200px] order-3">
-            {/* Tabs */}
-            <div className="flex gap-[2px] items-center justify-center mb-4">
+          {/* Floating Tabs Bar */}
+          <div className="bg-white border-[10px] border-white/24 rounded-[20px] mb-8 flex items-center justify-center w-full max-w-[1000px] shadow-[0_4px_12px_rgba(0,0,0,0.05)]">
+            <div className="bg-[#F6F7FF] rounded-[40px] p-1 flex items-center gap-1 overflow-x-auto no-scrollbar max-w-full">
               {tabs.map((tab) => {
-                const isActive = activeTab === tab.id;
-                const iconColor = isActive ? "#ffffff" : "#767E92";
-
+                const isActive = activeTab === tab.name;
                 return (
                   <button
-                    key={tab.id}
-                    onClick={() => setActiveTab(tab.id)}
-                    className={`flex gap-[2.4px]  sm:gap-[4px] items-center justify-center px-2 py-2 sm:px-6 sm:py-2 h-[28px] sm:h-[32px] rounded-[20px] sm:rounded-[30px] transition-all shrink-0 ${
-                      isActive
-                        ? "border-[0.5px] bg-[#513392] text-white"
-                        : "border-[0.5px] border-[#e2e4e8] text-[#767e92] cursor-pointer"
-                    }`}
+                    key={tab.name}
+                    onClick={() => setActiveTab(tab.name)}
+                    className={`flex items-center gap-2 px-6 py-2.5 rounded-[50px] transition-all whitespace-nowrap cursor-pointer ${isActive
+                      ? "bg-white text-[#162447] shadow-[0px_1px_4px_rgba(0,0,0,0.05)]"
+                      : "text-[#162447] hover:bg-white/50"
+                      }`}
                   >
-                    <span className="text-[7px] sm:text-[14px]">
-                      {typeof tab.icon === "string" ? (
-                        tab.icon
-                      ) : (
-                        <>
-                          <span className="sm:hidden">
-                            {React.createElement(tab.icon, {
-                              width: 7.226,
-                              height: 7.226,
-                              fill: iconColor,
-                            })}
-                          </span>
-                          <span className="hidden sm:inline">
-                            {React.createElement(tab.icon, {
-                              width: 16,
-                              height: 16,
-                              fill: iconColor,
-                            })}
-                          </span>
-                        </>
-                      )}
-                    </span>
-                    <p className="font-poppins text-[10px] sm:text-[12px] leading-[8px] sm:leading-[16px] whitespace-nowrap">
-                      {tab.label}
-                    </p>
+                    <tab.icon
+                      width={18}
+                      height={18}
+                      fill="#162447"
+                      className="shrink-0"
+                    />
+                    <span className="font-poppins text-[16px] font-regular">{tab.name}</span>
                   </button>
                 );
               })}
             </div>
-
-            {/* Search Bar */}
-            <div className="flex flex-col sm:flex-row gap-[10px] sm:gap-2 items-stretch sm:items-end mb-4">
-              <div className="relative flex-1 bg-[#f6f7ff] h-[31px] sm:h-[44px] rounded-[8.68px] sm:rounded-[12px] shadow-[0px_0px_0.401px_0px_rgba(0,0,0,0.1)] sm:shadow-[0px_0px_1px_0px_rgba(0,0,0,0.1)] flex items-center px-[7.6px] sm:px-3">
-                <span className="sm:hidden">
-                  <SearchIcon
-                    width={9.635}
-                    height={9.635}
-                    fill="#767e92"
-                    aria-hidden="true"
-                  />
-                </span>
-                <span className="hidden sm:inline">
-                  <SearchIcon
-                    width={18}
-                    height={18}
-                    fill="#767e92"
-                    className="mr-2"
-                    aria-hidden="true"
-                  />
-                </span>
-                <input
-                  type="text"
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  onKeyPress={handleKeyPress}
-                  placeholder={currentPlaceholder}
-                  className="flex-1 bg-transparent text-[8.68px] sm:text-[12px] text-[#767e92] placeholder:text-[#767e92] focus:outline-none font-poppins ml-[4.818px] sm:ml-2 leading-[8.029px] sm:leading-normal"
-                />
-                <button
-                  onClick={handleMicClick}
-                  className="bg-white p-[7.595px] sm:p-1.5 rounded-[6.51px] sm:rounded-[10px] ml-1.5 hover:bg-[#f0f0f0] transition-colors cursor-pointer flex items-center justify-center"
-                  aria-label="Voice search"
-                >
-                  <span className="sm:hidden">
-                    <MicIcon width={9.635} height={9.635} fill="#767e92" />
-                  </span>
-                  <span className="hidden sm:inline">
-                    <MicIcon width={16} height={16} fill="#767e92" />
-                  </span>
-                </button>
-              </div>
-              <button
-                onClick={handleSearch}
-                className="border-[0.803px] sm:border-2 border-[#dbcdfb] flex items-center justify-center px-[21.278px] sm:px-6 py-[12.89px] sm:py-2.5 rounded-[8.68px] sm:rounded-[12px] shadow-[0.803px_1.204px_4.818px_0px_rgba(164,128,241,0.42)] sm:shadow-[2px_3px_12px_0px_rgba(164,128,241,0.42)] font-poppins text-[6.423px] sm:text-[12px] leading-[8.029px] sm:leading-[16px] text-white whitespace-nowrap w-full sm:w-auto hover:opacity-90 transition-opacity cursor-pointer"
-                style={{
-                  backgroundImage:
-                    "linear-gradient(174.903deg, rgb(126, 86, 211) 21.483%, rgb(81, 51, 146) 83.787%)",
-                }}
-              >
-                Search
-              </button>
-            </div>
-
-            {/* Trending Tags */}
-            <div className="flex flex-row gap-[2.4px] sm:gap-1.5 items-center mb-4 flex-wrap">
-              <span className="sm:hidden">
-                <TrendUpIcon width={8.029} height={8.029} fill="#767e92" />
-              </span>
-              <span className="hidden sm:inline">
-                <TrendUpIcon width={16} height={16} fill="#767e92" />
-              </span>
-              <p className="font-poppins text-[8.68px] sm:text-[12px] leading-[8.029px] sm:leading-[16px] text-[#767e92] whitespace-nowrap mr-[2.4px] sm:mr-1.5">
-                Trending Now:
-              </p>
-              <div className="flex gap-[0.803px] sm:gap-1 items-center flex-wrap">
-                {currentTrendingTags.map((tag, index) => (
-                  <button
-                    key={index}
-                    onClick={() => handleTrendingTagClick(tag)}
-                    className="bg-[#f6f7ff] flex items-center justify-center px-[7.595px] sm:px-2.5 py-[4.34px] sm:py-1.5 rounded-[17.361px] sm:rounded-[30px] font-poppins text-[8.68px] sm:text-[12px] leading-[8.029px] sm:leading-[16px] text-[#767e92] text-left whitespace-nowrap hover:bg-[#e8e9f5] transition-colors cursor-pointer"
-                  >
-                    {tag}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            {/* Decorative Divider */}
-            <div className="mt-2 mb-2 h-px bg-linear-to-r from-transparent via-[#e2e4e8] to-transparent"></div>
-
-            {/* Verification Badges */}
-            <div className="flex flex-row gap-[19.531px] sm:gap-4 items-center flex-wrap">
-              <div className="flex gap-[2.17px] sm:gap-1.5 items-center">
-                <span className="sm:hidden">
-                  <VerifyIcon width={8.029} height={8.029} fill="#00A1D7" />
-                </span>
-                <span className="hidden sm:inline">
-                  <VerifyIcon width={16} height={16} fill="#00A1D7" />
-                </span>
-                <p className="font-poppins text-[8.68px] sm:text-[12px] leading-[8.029px] sm:leading-[16px] text-[#767e92] whitespace-nowrap">
-                  UGC & AICTE Verified Data
-                </p>
-              </div>
-              <div className="flex gap-[2.17px] sm:gap-1.5 items-center">
-                <span className="sm:hidden">
-                  <StarIcon width={8.029} height={8.029} fill="#767e92" />
-                </span>
-                <span className="hidden sm:inline">
-                  <StarIcon width={16} height={16} fill="#767e92" />
-                </span>
-                <p className="font-poppins text-[8.68px] sm:text-[12px] leading-[8.029px] sm:leading-[16px] text-[#767e92] whitespace-nowrap">
-                  4.8 Avg Student Rating
-                </p>
-              </div>
-            </div>
           </div>
+
+          {/* Start Exploring Button */}
+          <button
+            onClick={() => router.push("/colleges")}
+            className="group flex items-center gap-4 bg-[#513392] hover:bg-[#412876] text-white rounded-[40px] px-6 py-3 transition-all shadow-[0_8px_24px_rgba(81,51,146,0.3)] hover:shadow-[0_12px_32px_rgba(81,51,146,0.4)] hover:-translate-y-0.5 active:translate-y-0 cursor-pointer"
+          >
+            <span className="text-[16px] font-semibold font-poppins">Start Exploring</span>
+            <div className="bg-white p-1 rounded-full flex items-center justify-center transition-transform group-hover:translate-x-1">
+              <ChevronRightIcon width={20} height={20} fill="#513392" />
+            </div>
+          </button>
         </div>
-        {/* Right section - appears on the right side on screens >= 1200px */}
-        <div className="hidden xl:flex flex-col gap-[14px] items-start max-w-[500px] order-2">
-          <div className="flex flex-col gap-[14px] items-start relative ">
-            <h3
-              className="font-helvetica text-[24px] font-medium leading-[28px] text-white tracking-[-0.48px]"
-              style={{ textShadow: "0px 4px 11.8px rgba(0,0,0,0.25)" }}
-            >
-              Where Verified Data Meets Real Student Voices
-            </h3>
-            <p
-              className="font-poppins text-[16px] font-normal leading-[20px] text-[rgba(255,255,255,0.94)]"
-              style={{ textShadow: "0px 4px 11.8px rgba(0,0,0,0.25)" }}
-            >
-              Make confident education decisions with verified data, authentic
-              peer reviews, scholarships, and job outcomes all in one platform
-              built for Indian students.
-            </p>
-          </div>
-          <div className="flex gap-4 items-center">
-            {/* Start Exploring Button */}
-            <button
-              onClick={handleStartExploring}
-              className="relative backdrop-blur-[7.58px] bg-[#513392] border border-[#6a41c1] rounded-[20px] px-4 py-1.5 flex items-center gap-4 shadow-[1px_-6px_22px_-12px_rgba(255,255,255,0.15),-1.858px_-1.732px_5px_-8px_rgba(255,255,255,0.15)] hover:opacity-90 transition-opacity cursor-pointer"
-            >
-              <p className="font-poppins text-[14px] leading-[18px] text-white whitespace-nowrap">
-                Start Exploring
-              </p>
-              <div className="bg-white border border-white rounded-full p-0.5">
-                <ChevronRightIcon width={18} height={18} fill="#513392" />
-              </div>
-              {/* Inner shadow overlay */}
-              <div className="absolute -inset-px pointer-events-none rounded-[20px] shadow-[inset_2.146px_2px_9.24px_0px_rgba(255,255,255,0.13),inset_1.217px_1.134px_4.62px_0px_rgba(255,255,255,0.13)]" />
-            </button>
 
-            {/* Compare Colleges Button */}
+        {/* Carousel Indicators (Dots/Dashes) */}
+        <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex gap-3 z-30">
+          {backgroundImages.map((_, idx) => (
             <button
-              className="bg-white rounded-[32px] px-3 py-2 flex items-center gap-1.5 hover:opacity-90 transition-opacity cursor-pointer"
-              onClick={() => router.push("/colleges/compare")}
-            >
-              <BranchIcon width={16} height={16} fill="#513392" />
-              <p className="font-poppins text-[14px] leading-[18px] text-[#513392] whitespace-nowrap">
-                Compare Colleges
-              </p>
-            </button>
-          </div>
+              key={idx}
+              onClick={() => setCurrentBg(idx)}
+              className={`h-1 transition-all duration-300 rounded-full cursor-pointer ${idx === currentBg
+                ? "w-10 bg-white shadow-[0_0_10px_rgba(255,255,255,0.5)]"
+                : "w-6 bg-white/40 hover:bg-white/60"
+                }`}
+              aria-label={`Go to slide ${idx + 1}`}
+            />
+          ))}
         </div>
       </ContentWrapper>
+
+      <NotificationsDrawer
+        open={isNotificationsOpen}
+        onClose={() => setIsNotificationsOpen(false)}
+      />
     </section>
   );
 }

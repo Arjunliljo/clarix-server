@@ -10,14 +10,16 @@ export default function ConditionalLayout({
   children: React.ReactNode;
 }) {
   const pathname = usePathname();
+  const isHomePage = pathname === "/";
   const isLoginPage =
     pathname === "/login" ||
     pathname === "/login/otp" ||
     pathname === "/sign-in";
+  const shouldHideNav = isLoginPage || isHomePage;
 
   return (
     <>
-      {!isLoginPage && <Nav />}
+      {!shouldHideNav && <Nav />}
       <main className={isLoginPage ? "w-full h-screen" : "flex-1 w-full"}>
         {children}
       </main>
