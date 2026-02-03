@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { HeroSectionHeaders } from "./(components)/Hero/components/HeroSectionTabs";
 import Hero from "./(components)/Hero/Hero";
 import Streams from "./(components)/streams/Streams";
@@ -10,12 +10,79 @@ import FAQ from "./(components)/FAQ/FAQ";
 import { HomePageHeader } from "./(components)/common/HomePageHeader";
 import { HomePageState, INITIAL_HOMEPAGE_STATE } from "./types";
 import { useUpdateCMSHomePage } from "@/src/servicesHooks/contentHooks/homepage/useCMSHomePage";
+import { useCMSHomePage } from "@/src/servicesHooks/contentHooks/homepage/useHomepage";
 
 export default function HomePage() {
     const [activeTab, setActiveTab] = useState("hero");
     const [data, setData] = useState<HomePageState>(INITIAL_HOMEPAGE_STATE);
 
+    const { data: cmsResponse } = useCMSHomePage();
     const { updateCMSHomePage, isPending, isError, error } = useUpdateCMSHomePage();
+
+    // When CMS data loads from the API, map it into our local HomePageState shape
+    useEffect(() => {
+        if (!cmsResponse?.data) return;
+
+        const api = cmsResponse.data as any;
+
+        const mapped: HomePageState = {
+            hero: {
+                headlines: {
+                    isEnabled: api.hero?.enabled ?? true,
+                    primaryHeadline: api.hero?.headline ?? "",
+                    subHeadline: api.hero?.subHeadline ?? "",
+                    paragraph: api.hero?.paragraph ?? "",
+                },
+                cta: {
+                    isEnabled: api.hero?.enabled ?? true,
+                    primaryText: api.hero?.PrimaryctaText ?? "",
+                    primaryLink: api.hero?.PrimaryctaLink ?? "",
+                    secondaryText: api.hero?.SecondaryctaText ?? "",
+                    secondaryLink: api.hero?.SecondaryctaLink ?? "",
+                },
+                backgroundMedia: {
+                    isEnabled: true,
+                    backgroundType: "image",
+                    backgroundFile: (api.hero?.images && api.hero.images[0]) || null,
+                },
+            },
+            streams: {
+                enabled: api.streams?.enabled ?? true,
+                title: api.streams?.title ?? "",
+                paragraph: api.streams?.paragraph ?? "",
+                items: (api.streams?.items ?? []).map((item: any) => ({
+                    name: item?.name ?? "",
+                    icon: item?.icon ?? "",
+                })),
+            },
+            contentBlocks: {
+                enabled: api.contentBlocks?.enabled ?? true,
+                blocks: (api.contentBlocks?.blocks ?? []).map((block: any) => ({
+                    title: block?.title ?? "",
+                    description: block?.description ?? "",
+                    image: block?.image ?? "",
+                })),
+            },
+            careerHub: {
+                enabled: api.careerHub?.enabled ?? true,
+                title: api.careerHub?.title ?? "",
+                paragraph: api.careerHub?.paragraph ?? "",
+                images: api.careerHub?.images ?? [],
+                logo: api.careerHub?.logo ?? [],
+            },
+            faq: {
+                enabled: api.faq?.enabled ?? true,
+                title: api.faq?.title ?? "",
+                paragraph: api.faq?.paragraph ?? "",
+                items: (api.faq?.items ?? []).map((item: any) => ({
+                    question: item?.question ?? "",
+                    answer: item?.answer ?? "",
+                })),
+            },
+        };
+
+        setData(mapped);
+    }, [cmsResponse]);
 
 
     const updateHeroData = (updates: Partial<typeof data.hero>) => {

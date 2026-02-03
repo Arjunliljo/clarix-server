@@ -42,7 +42,8 @@ export default function QuestionAnwers({ items, updateItems }: QuestionAnwersPro
 
     const [faqs, setFaqs] = useState<LocalFaq[]>(initialFromParent);
 
-    // If parent loads items (or starts empty), sync once.
+    // If parent loads items or the number of FAQs changes (e.g. when clicking "Add"),
+    // sync once. Avoid running on every keystroke to keep typing smooth.
     useEffect(() => {
         setFaqs(initialFromParent);
         // Ensure parent has items so they get sent even if user doesn't touch fields
@@ -51,7 +52,7 @@ export default function QuestionAnwers({ items, updateItems }: QuestionAnwersPro
             .map((f) => ({ question: f.question, answer: f.answer }));
         updateItems(enabledItems);
         // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [initialFromParent]);
+    }, [items?.length]);
 
     const updateFaq = (id: number, field: string, value: any) => {
         const next = faqs.map((faq) => (faq.id === id ? { ...faq, [field]: value } : faq));
