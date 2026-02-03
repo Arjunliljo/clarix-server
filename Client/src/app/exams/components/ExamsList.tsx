@@ -4,7 +4,7 @@ import ExamCardDetailed from "@/components/common/Cards/ExamCardDetailed";
 import Pagination from "@/components/Ui/Pagination";
 
 interface Exam {
-  id: number;
+  id: string | number;
   title: string;
   subtitle: string;
   status: "open" | "closing-soon";
@@ -21,12 +21,12 @@ interface ExamsListProps {
   currentPage: number;
   totalPages: number;
   onPageChange: (page: number) => void;
-  onViewDetails?: (examId: number) => void;
-  onApplicationProcess?: (examId: number) => void;
-  onExamPattern?: (examId: number) => void;
-  onPreparationTips?: (examId: number) => void;
-  onResults?: (examId: number) => void;
-  onApplyNow?: (examId: number) => void;
+  onViewDetails?: (examId: string | number) => void;
+  onApplicationProcess?: (examId: string | number) => void;
+  onExamPattern?: (examId: string | number) => void;
+  onPreparationTips?: (examId: string | number) => void;
+  onResults?: (examId: string | number) => void;
+  onApplyNow?: (examId: string | number) => void;
 }
 
 export default function ExamsList({

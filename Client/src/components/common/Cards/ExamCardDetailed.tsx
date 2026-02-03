@@ -13,7 +13,7 @@ import { Heart } from "lucide-react";
 
 
 export interface ExamCardDetailedProps {
-  id?: number;
+  id?: string | number;
   title?: string;
   subtitle?: string;
   status?: "open" | "closing-soon";
