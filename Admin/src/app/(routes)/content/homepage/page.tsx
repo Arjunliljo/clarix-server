@@ -7,6 +7,7 @@ import Streams from "./(components)/streams/Streams";
 import ContentBlock from "./(components)/ContentBlock/ContentBlock";
 import CareerHub from "./(components)/CareerHub/CareerHub";
 import FAQ from "./(components)/FAQ/FAQ";
+import Location from "./(components)/Location/Location";
 import { HomePageHeader } from "./(components)/common/HomePageHeader";
 import { HomePageState, INITIAL_HOMEPAGE_STATE } from "./types";
 import { useUpdateCMSHomePage } from "@/src/servicesHooks/contentHooks/homepage/useCMSHomePage";
@@ -55,6 +56,17 @@ export default function HomePage() {
                     icon: item?.icon ?? "",
                 })),
             },
+            location: {
+                enabled: api.location?.enabled ?? true,
+                title: api.location?.title ?? "",
+                items: (api.location?.items ?? []).map((item: any) => ({
+                    id: item?._id || item?.id || "",
+                    name: item?.name ?? "",
+                    slug: item?.slug ?? "",
+                    image: item?.image ?? "",
+                    isActive: item?.isActive ?? true,
+                })),
+            },
             contentBlocks: {
                 enabled: api.contentBlocks?.enabled ?? true,
                 blocks: (api.contentBlocks?.blocks ?? []).map((block: any) => ({
@@ -96,6 +108,13 @@ export default function HomePage() {
         setData((prev) => ({
             ...prev,
             streams: { ...prev.streams, ...updates }
+        }));
+    };
+
+    const updateLocationData = (updates: Partial<typeof data.location>) => {
+        setData((prev) => ({
+            ...prev,
+            location: { ...prev.location, ...updates }
         }));
     };
 
@@ -169,6 +188,17 @@ export default function HomePage() {
                 formData.append(`streams[items][${index}][icon]`, item?.icon ?? "");
             });
 
+            // Location section
+            formData.append("location[enabled]", String(data.location.enabled));
+            formData.append("location[title]", data.location.title ?? "");
+            (data.location.items || []).forEach((item: any, index: number) => {
+                formData.append(`location[items][${index}][id]`, item?.id ?? "");
+                formData.append(`location[items][${index}][name]`, item?.name ?? "");
+                formData.append(`location[items][${index}][slug]`, item?.slug ?? "");
+                formData.append(`location[items][${index}][image]`, item?.image ?? "");
+                formData.append(`location[items][${index}][isActive]`, String(item?.isActive ?? true));
+            });
+
             // Content blocks section
             formData.append("contentBlocks[enabled]", String(data.contentBlocks.enabled));
             (data.contentBlocks.blocks || []).forEach((block: any, index: number) => {
@@ -222,6 +252,7 @@ export default function HomePage() {
                     setActiveTab={setActiveTab}
                 />
                 {activeTab === "hero" && <Hero data={data} updateHeroData={updateHeroData} />}
+                {activeTab === "location" && <Location data={data} updateLocationData={updateLocationData} />}
                 {activeTab === "streams" && <Streams data={data} updateStreamsData={updateStreamsData} />}
                 {activeTab === "blocks" && <ContentBlock data={data} updateContentBlocksData={updateContentBlocksData} />}
                 {activeTab === "career" && <CareerHub data={data} updateCareerHubData={updateCareerHubData} />}

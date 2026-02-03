@@ -31,6 +31,18 @@ export interface HomePageState {
             icon?: string;
         }>;
     };
+    // Location Section
+    location: {
+        enabled: boolean;
+        title?: string;
+        items: Array<{
+            id: string;
+            name: string;
+            slug: string;
+            image?: string;
+            isActive: boolean;
+        }>;
+    };
     // Content Blocks Section
     contentBlocks: {
         enabled: boolean;
@@ -80,6 +92,11 @@ export const INITIAL_HOMEPAGE_STATE: HomePageState = {
             backgroundType: "image",
             backgroundFile: null,
         },
+    },
+    location: {
+        enabled: true,
+        title: "",
+        items: [],
     },
     streams: {
         enabled: true,

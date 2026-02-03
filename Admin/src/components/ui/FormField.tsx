@@ -3,7 +3,7 @@
 import { Label } from "@/src/components/ui/label";
 
 type FormFieldProps = {
-  label: string;
+  label: string | React.ReactNode;
   name: string;
   children: React.ReactNode;
   className?: string;
