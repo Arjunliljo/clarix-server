@@ -18,6 +18,7 @@ export interface ExamCardProps {
   examDate?: string;
   eligibility?: string;
   collegesInfo?: string;
+  logo?: string;
 }
 
 export default function ExamCard({
@@ -31,22 +32,26 @@ export default function ExamCard({
   examDate,
   eligibility,
   collegesInfo,
+  logo,
 }: ExamCardProps) {
   return (
     <div className="w-full max-w-[340px] rounded-[24px] bg-white px-5 py-4 ">
       {/* Top badges */}
       <div className="mb-4 flex items-center justify-between gap-3">
         <Badge>{tagLabel}</Badge>
-        <Badge variant="danger">{statusLabel}</Badge>
+        <Badge variant={statusLabel === 'Closing Soon' ? 'danger' : 'primary'}>{statusLabel}</Badge>
       </div>
 
       {/* Main content row */}
       <div className="flex items-start gap-3">
-        <div className="flex h-[56px] w-[56px] items-center justify-center rounded-[16px] bg-[#e5e7f2]">
+        <div className="flex h-[56px] w-[56px] items-center justify-center rounded-[16px] bg-[#e5e7f2] overflow-hidden">
           <img
-            src="/minority.png"
-            alt="minority"
-            className="w-full h-full object-cover rounded-[16px]"
+            src={logo || "/minority.png"}
+            alt={title || "exam logo"}
+            className="w-full h-full object-cover"
+            onError={(e) => {
+              (e.target as HTMLImageElement).src = "/minority.png";
+            }}
           />
         </div>
         <div className="flex flex-col gap-[2px]">
