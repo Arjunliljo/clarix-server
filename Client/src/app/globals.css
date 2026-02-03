@@ -471,6 +471,23 @@ body {
   background: transparent !important;
 }
 
+/* Simple expand / fade-in animation for Student Stories cards */
+@keyframes review-expand-keyframes {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.review-expand {
+  animation: review-expand-keyframes 260ms ease-out both;
+}
+
+
 .explore-popover-wrapper .ant-popover-arrow {
   background: transparent !important;
   display: none !important;

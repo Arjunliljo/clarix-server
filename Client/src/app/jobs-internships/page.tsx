@@ -1,91 +1,77 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import ContentWrapper from "@/components/Ui/ContentWrapper";
 import JobsList from "./components/JobsList";
 import BlogsSection from "./components/BlogsSection";
 import FAQ from "@/app/components/common/FAQ";
 import { jobsInternshipsFaqsData } from "@/app/utilities/DummyData";
+import { useJobs } from "@/hooks/job/useJobs";
+
+function timeAgo(isoDate?: string) {
+  if (!isoDate) return "Recently";
+  const now = Date.now();
+  const then = new Date(isoDate).getTime();
+  if (Number.isNaN(then)) return "Recently";
+
+  const diffMs = Math.max(0, now - then);
+  const diffMins = Math.floor(diffMs / (60 * 1000));
+  if (diffMins < 60) return `${diffMins || 1} min ago`;
+  const diffHours = Math.floor(diffMins / 60);
+  if (diffHours < 24) return `${diffHours} hours ago`;
+  const diffDays = Math.floor(diffHours / 24);
+  return `${diffDays} days ago`;
+}
+
+function formatSalary(salary?: { min: number; max: number; unit: string }) {
+  if (!salary) return "";
+  const min = salary.min ?? 0;
+  const max = salary.max ?? 0;
+  const unit = salary.unit ?? "";
+  if (!min && !max) return unit ? `(${unit})` : "";
+  return `₹${min} - ₹${max}${unit ? ` (${unit})` : ""}`;
+}
 
 export default function JobsInternshipsPage() {
   const router = useRouter();
 
-  // Sample job data - replace with actual data from API/database
-  const allJobs = [
-    {
-      id: 1,
-      title: "Brand Designer",
-      company: "Hex",
-      employmentType: "Full-time",
-      salaryRange: "₹110,000 - ₹140,000",
-      location: "Kochi, Kerala, India",
-      postedTime: "9 hours ago",
-    },
-    {
-      id: 2,
-      title: "Software Engineer",
-      company: "Google",
-      employmentType: "Full-time",
-      salaryRange: "₹120,000 - ₹160,000",
-      location: "San Francisco, California, USA",
-      postedTime: "5 hours ago",
-    },
-    {
-      id: 3,
-      title: "Data Scientist",
-      company: "Facebook",
-      employmentType: "Full-time",
-      salaryRange: "₹130,000 - ₹150,000",
-      location: "Seattle, Washington, USA",
-      postedTime: "3 hours ago",
-    },
-    {
-      id: 4,
-      title: "Product Manager",
-      company: "Amazon",
-      employmentType: "Full-time",
-      salaryRange: "₹115,000 - ₹145,000",
-      location: "Austin, Texas, USA",
-      postedTime: "1 hour ago",
-    },
-    {
-      id: 5,
-      title: "UX Designer",
-      company: "Adobe",
-      employmentType: "Full-time",
-      salaryRange: "₹100,000 - ₹130,000",
-      location: "New York, New York, USA",
-      postedTime: "2 hours ago",
-    },
-    {
-      id: 6,
-      title: "Systems Analyst",
-      company: "IBM",
-      employmentType: "Full-time",
-      salaryRange: "₹90,000 - ₹120,000",
-      location: "Bangalore, India",
-      postedTime: "6 hours ago",
-    },
-    {
-      id: 7,
-      title: "Full Stack Developer",
-      company: "Microsoft",
-      employmentType: "Full-time",
-      salaryRange: "₹110,000 - ₹150,000",
-      location: "Redmond, Washington, USA",
-      postedTime: "4 hours ago",
-    },
-    {
-      id: 8,
-      title: "Network Engineer",
-      company: "Cisco",
-      employmentType: "Full-time",
-      salaryRange: "₹95,000 - ₹125,000",
-      location: "Toronto, Canada",
-      postedTime: "8 hours ago",
-    },
-  ];
+  const [page, setPage] = useState(1);
+  const limit = 8;
+  const { jobs, pagination, isLoading, isError, isFetching } = useJobs({
+    page,
+    limit,
+    status: "active",
+    sortBy: "createdAt",
+    order: "desc",
+  });
+
+  const mappedPageJobs = useMemo(
+    () =>
+      jobs.map((job) => ({
+        id: job._id,
+        title: job.jobTitle,
+        company: job.companyName,
+        employmentType: job.jobType === "Full Time" ? "Full-time" : job.jobType,
+        salaryRange: formatSalary(job.salary),
+        location: job.location,
+        postedTime: timeAgo(job.createdAt),
+      })),
+    [jobs]
+  );
+
+  const [allJobs, setAllJobs] = useState<typeof mappedPageJobs>([]);
+
+  useEffect(() => {
+    setAllJobs((prev) => {
+      if (page === 1) return mappedPageJobs;
+      const seen = new Set(prev.map((j) => j.id));
+      const appended = mappedPageJobs.filter((j) => !seen.has(j.id));
+      return [...prev, ...appended];
+    });
+  }, [mappedPageJobs, page]);
+
+  const hasMore = pagination ? page < pagination.totalPages : false;
 
   // Sample blog data
   const blogs = [
@@ -128,9 +114,13 @@ export default function JobsInternshipsPage() {
             console.log("Apply for job:", jobId);
           }}
           onLoadMore={() => {
-            console.log("Load more jobs");
-            // Handle load more jobs logic here
+            if (!hasMore || isFetching) return;
+            setPage((p) => p + 1);
           }}
+          hasMore={hasMore}
+          isLoading={isLoading}
+          isError={isError}
+          isLoadingMore={isFetching && page > 1}
         />
 
         {/* Blogs Section */}

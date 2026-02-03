@@ -4,7 +4,7 @@ import React from "react";
 import Image from "next/image";
 
 export interface JobDetail {
-  id: number;
+  id: string;
   title: string;
   company: string;
   logoUrl?: string;

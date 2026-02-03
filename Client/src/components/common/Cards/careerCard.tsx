@@ -12,6 +12,7 @@ export interface CareerCardProps {
   employmentType?: string;
   workMode?: string;
   ctaLabel?: string;
+  jobId?: string;
 }
 
 export default function CareerCard({
@@ -21,6 +22,7 @@ export default function CareerCard({
   employmentType = "Full-time",
   workMode = "On-site",
   ctaLabel = "Apply",
+  jobId,
 }: CareerCardProps) {
   const router = useRouter();
   return (
@@ -70,7 +72,7 @@ export default function CareerCard({
           variant="primary"
           size="md"
           className="rounded-[30px] bg-[#513392] px-6 py-[10px] text-[14px] leading-[20px] shadow-none hover:bg-[#3f2672] "
-          onClick={() => router.push(`/jobs-internships/${1}`)}
+          onClick={() => router.push(`/jobs-internships/${jobId || '1'}`)}
         >
           {ctaLabel}
         </Button>

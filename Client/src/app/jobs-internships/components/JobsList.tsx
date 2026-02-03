@@ -6,7 +6,7 @@ import { Button } from "@/components/common/Button";
 import { ChevronDownIcon } from "@/components/common/Icons";
 
 export interface Job {
-  id: number;
+  id: string;
   title: string;
   company: string;
   logoUrl?: string;
@@ -18,9 +18,13 @@ export interface Job {
 
 interface JobsListProps {
   jobs: Job[];
-  onJobClick?: (jobId: number) => void;
-  onApply?: (jobId: number) => void;
+  onJobClick?: (jobId: string) => void;
+  onApply?: (jobId: string) => void;
   onLoadMore?: () => void;
+  hasMore?: boolean;
+  isLoading?: boolean;
+  isError?: boolean;
+  isLoadingMore?: boolean;
 }
 
 export default function JobsList({
@@ -28,6 +32,10 @@ export default function JobsList({
   onJobClick,
   onApply,
   onLoadMore,
+  hasMore = true,
+  isLoading = false,
+  isError = false,
+  isLoadingMore = false,
 }: JobsListProps) {
   return (
     <div className="flex flex-col gap-[60px]">
@@ -42,21 +50,35 @@ export default function JobsList({
       </div>
       {/* Jobs List */}
       <div className="flex flex-col gap-3 md:gap-5">
-        {jobs.map((job) => (
-          <JobCard
-            key={job.id}
-            id={job.id}
-            title={job.title}
-            company={job.company}
-            logoUrl={job.logoUrl}
-            employmentType={job.employmentType}
-            salaryRange={job.salaryRange}
-            location={job.location}
-            postedTime={job.postedTime}
-            onViewDetails={() => onJobClick?.(job.id)}
-            onApply={() => onApply?.(job.id)}
-          />
-        ))}
+        {isLoading && jobs.length === 0 ? (
+          <div className="text-[#767e92] font-poppins text-[14px] leading-[20px]">
+            Loading jobs...
+          </div>
+        ) : isError ? (
+          <div className="text-[#767e92] font-poppins text-[14px] leading-[20px]">
+            Failed to load jobs. Please try again later.
+          </div>
+        ) : jobs.length === 0 ? (
+          <div className="text-[#767e92] font-poppins text-[14px] leading-[20px]">
+            No jobs available right now.
+          </div>
+        ) : (
+          jobs.map((job) => (
+            <JobCard
+              key={job.id}
+              id={job.id}
+              title={job.title}
+              company={job.company}
+              logoUrl={job.logoUrl}
+              employmentType={job.employmentType}
+              salaryRange={job.salaryRange}
+              location={job.location}
+              postedTime={job.postedTime}
+              onViewDetails={() => onJobClick?.(job.id)}
+              onApply={() => onApply?.(job.id)}
+            />
+          ))
+        )}
       </div>
 
       {/* Load More Button */}
@@ -65,10 +87,11 @@ export default function JobsList({
           variant="primary"
           size="md"
           onClick={onLoadMore}
+          disabled={!hasMore || isLoadingMore}
           className="bg-[#513392] rounded-[60px] px-5 py-[10px] flex items-center gap-[10px] text-white hover:bg-[#3d2670] transition-colors"
         >
           <span className="font-poppins text-[16px] leading-[20px] text-white">
-            Load More Jobs
+            {!hasMore ? "No more jobs" : isLoadingMore ? "Loading..." : "Load More Jobs"}
           </span>
           <ChevronDownIcon width={18} height={18} fill="white" />
         </Button>

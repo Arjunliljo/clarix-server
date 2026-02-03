@@ -3,7 +3,7 @@
 import React from "react";
 
 export interface JobCardProps {
-  id?: number;
+  id?: string;
   title: string;
   company: string;
   logoUrl?: string;

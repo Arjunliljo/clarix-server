@@ -9,121 +9,91 @@ import AboutYou from "./components/AboutYou";
 import JobQandA from "./components/JobQandA";
 import JobDetailSidebar from "./components/JobDetailSidebar";
 import RelatedJobs from "./components/RelatedJobs";
+import { useJobById } from "@/hooks/job/useJobById";
 
-// Sample job data - in a real app, this would come from an API/database
-const jobsData = [
-  {
-    id: 1,
-    title: "Brand Designer",
-    company: "Hex",
-    employmentType: "Full-time",
-    salaryRange: "₹110,000 - ₹140,000",
-    location: "Kochi, Kerala, India",
-    postedTime: "9 hours ago",
-    benefits: ["Health insurance", "Paid time off", "Stock options"],
-  },
-  {
-    id: 2,
-    title: "Software Engineer",
-    company: "Google",
-    employmentType: "Full-time",
-    salaryRange: "₹120,000 - ₹160,000",
-    location: "San Francisco, California, USA",
-    postedTime: "5 hours ago",
-    benefits: ["Health insurance", "Paid time off", "Stock options"],
-  },
-  {
-    id: 3,
-    title: "Data Scientist",
-    company: "Facebook",
-    employmentType: "Full-time",
-    salaryRange: "₹130,000 - ₹150,000",
-    location: "Seattle, Washington, USA",
-    postedTime: "3 hours ago",
-    benefits: ["Health insurance", "Paid time off", "Stock options"],
-  },
-  {
-    id: 4,
-    title: "Product Manager",
-    company: "Amazon",
-    employmentType: "Full-time",
-    salaryRange: "₹115,000 - ₹145,000",
-    location: "Austin, Texas, USA",
-    postedTime: "1 hour ago",
-    benefits: ["Health insurance", "Paid time off", "Stock options"],
-  },
-  {
-    id: 5,
-    title: "UX Designer",
-    company: "Adobe",
-    employmentType: "Full-time",
-    salaryRange: "₹100,000 - ₹130,000",
-    location: "New York, New York, USA",
-    postedTime: "2 hours ago",
-    benefits: ["Health insurance", "Paid time off", "Stock options"],
-  },
-  {
-    id: 6,
-    title: "Systems Analyst",
-    company: "IBM",
-    employmentType: "Full-time",
-    salaryRange: "₹90,000 - ₹120,000",
-    location: "Bangalore, India",
-    postedTime: "6 hours ago",
-    benefits: ["Health insurance", "Paid time off", "Stock options"],
-  },
-  {
-    id: 7,
-    title: "Full Stack Developer",
-    company: "Microsoft",
-    employmentType: "Full-time",
-    salaryRange: "₹110,000 - ₹150,000",
-    location: "Redmond, Washington, USA",
-    postedTime: "4 hours ago",
-    benefits: ["Health insurance", "Paid time off", "Stock options"],
-  },
-  {
-    id: 8,
-    title: "Network Engineer",
-    company: "Cisco",
-    employmentType: "Full-time",
-    salaryRange: "₹95,000 - ₹125,000",
-    location: "Toronto, Canada",
-    postedTime: "8 hours ago",
-    benefits: ["Health insurance", "Paid time off", "Stock options"],
-  },
-];
+function timeAgo(isoDate?: string) {
+  if (!isoDate) return "Recently";
+  const now = Date.now();
+  const then = new Date(isoDate).getTime();
+  if (Number.isNaN(then)) return "Recently";
+
+  const diffMs = Math.max(0, now - then);
+  const diffMins = Math.floor(diffMs / (60 * 1000));
+  if (diffMins < 60) return `${diffMins || 1} min ago`;
+  const diffHours = Math.floor(diffMins / 60);
+  if (diffHours < 24) return `${diffHours} hours ago`;
+  const diffDays = Math.floor(diffHours / 24);
+  return `${diffDays} days ago`;
+}
+
+function formatSalary(salary?: { min: number; max: number; unit: string }) {
+  if (!salary) return "";
+  const min = salary.min ?? 0;
+  const max = salary.max ?? 0;
+  const unit = salary.unit ?? "";
+  if (!min && !max) return unit ? `(${unit})` : "";
+  return `₹${min} - ₹${max}${unit ? ` (${unit})` : ""}`;
+}
 
 export default function JobDetailPage() {
   const params = useParams();
   const searchParams = useSearchParams();
-  const jobId = params?.id ? parseInt(params.id as string) : 1;
+  const jobId =
+    typeof params?.id === "string"
+      ? params.id
+      : Array.isArray(params?.id)
+        ? params.id[0]
+        : undefined;
   const fromCareer = searchParams?.get("fromCareer") === "true";
 
-  // Find job by ID or use first job as default
-  const job = jobsData.find((j) => j.id === jobId) || jobsData[0];
+  const { job: apiJob, isLoading, isError } = useJobById(jobId);
+
+  const job = apiJob
+    ? {
+      id: apiJob._id,
+      title: apiJob.jobTitle,
+      company: apiJob.companyName,
+      employmentType:
+        apiJob.jobType === "Full Time" ? "Full-time" : apiJob.jobType,
+      salaryRange: formatSalary(apiJob.salary),
+      location: apiJob.location,
+      postedTime: timeAgo(apiJob.createdAt),
+    }
+    : null;
 
   return (
     <div className="bg-[#fcfcfc] min-h-screen">
       <ContentWrapper className="py-10">
-        <div className="flex gap-8 items-start justify-between">
-          {/* Main Content */}
-          <div className="flex-1 max-w-[1116px]">
-            <JobDetailHero job={job} />
-            <AboutCompany job={job} />
-            <AboutRole job={job} />
-            <AboutYou job={job} />
-            <JobQandA job={job} />
+        {isLoading ? (
+          <div className="text-[#767e92] font-poppins text-[14px] leading-[20px]">
+            Loading job...
           </div>
-
-          {/* Sidebar */}
-          <div className="w-[288px] flex-shrink-0 sticky top-[80px] self-start">
-            <JobDetailSidebar job={job} />
+        ) : isError || !job ? (
+          <div className="text-[#767e92] font-poppins text-[14px] leading-[20px]">
+            Failed to load job details.
           </div>
-        </div>
+        ) : (
+          <>
+            <div className="flex gap-8 items-start justify-between">
+              {/* Main Content */}
+              <div className="flex-1 max-w-[1116px]">
+                <JobDetailHero job={job} />
+                <AboutCompany job={job} />
+                <AboutRole job={job} />
+                <AboutYou job={job} />
+                <JobQandA job={job} />
+              </div>
 
-        {/* Related Jobs - Hide when accessed from career page */}
-        {!fromCareer && <RelatedJobs currentJobId={jobId} />}
+              {/* Sidebar */}
+              <div className="w-[288px] flex-shrink-0 sticky top-[80px] self-start">
+                <JobDetailSidebar job={job} />
+              </div>
+            </div>
+
+            {/* Related Jobs - Hide when accessed from career page */}
+            {!fromCareer && jobId && <RelatedJobs currentJobId={jobId} />}
+          </>
+        )}
       </ContentWrapper>
     </div>
   );

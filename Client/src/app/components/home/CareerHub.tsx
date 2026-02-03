@@ -6,10 +6,8 @@ import CareerCard from "@/components/common/Cards/careerCard";
 import { ArrowRightIcon } from "@/components/common/Icons";
 import ContentWrapper from "@/components/Ui/ContentWrapper";
 import { useRouter } from "next/navigation";
-const marketingLogo =
-  "http://localhost:3845/assets/45ee943941d519d6fb85cc54dc5b70a599f65af8.png";
-const productLogo =
-  "http://localhost:3845/assets/5c1893a80c50d8db19636c221e0367e2399a79df.png";
+import { useJobs } from "@/hooks/job/useJobs";
+
 const centralCareerImage = "dummyImg/doc.jpg";
 const bottomCareerImage = "dummyImg/healthcard.png";
 const topCareerImage = "dummyImg/friend.png";
@@ -21,27 +19,26 @@ const companiesStrip5 = "dummyImg/amazon.svg";
 const companiesStrip6 = "dummyImg/fedex.png";
 const accentZigzag = "/zigzag.svg";
 
-const jobCards = [
-  {
-    id: 1,
-    title: "Marketing Analyst",
-    company: "Deloitte",
-    logoUrl: marketingLogo,
-    employmentType: "Full-time",
-    workMode: "On-site",
-  },
-  {
-    id: 2,
-    title: "Product Designer",
-    company: "Google",
-    logoUrl: productLogo,
-    employmentType: "Full-time",
-    workMode: "Remote",
-  },
-];
-
 export default function CareerHub() {
   const router = useRouter();
+  const { jobs, isLoading, isError } = useJobs({
+    limit: 2,
+    status: "active",
+    sortBy: "createdAt",
+    order: "desc",
+  });
+
+  // Map API job data to CareerCard props
+  const jobCards = jobs.map((job) => ({
+    id: job._id,
+    title: job.jobTitle,
+    company: job.companyName,
+    employmentType: job.jobType === "Full Time" ? "Full-time" : job.jobType,
+    workMode: job.location?.toLowerCase().includes("remote")
+      ? "Remote"
+      : "On-site",
+  }));
+
   return (
     <section className="w-full bg-gradient-to-br from-[#060b2e] via-[#20135f] to-[#5b2bbd] py-4 sm:py-16 ">
       <ContentWrapper className="flex flex-col gap-12 lg:flex-row lg:items-center lg:justify-between px-4 md:px-10">
@@ -84,16 +81,24 @@ export default function CareerHub() {
 
           {/* Job cards */}
           <div className="mt-6 space-y-4">
-            {jobCards.map((job) => (
-              <CareerCard
-                key={job.id}
-                title={job.title}
-                company={job.company}
-                // logoUrl={job.logoUrl}
-                employmentType={job.employmentType}
-                workMode={job.workMode}
-              />
-            ))}
+            {isLoading ? (
+              <div className="text-white/80">Loading jobs...</div>
+            ) : isError ? (
+              <div className="text-white/80">Failed to load jobs. Please try again later.</div>
+            ) : jobCards.length === 0 ? (
+              <div className="text-white/80">No jobs available at the moment.</div>
+            ) : (
+              jobCards.map((job) => (
+                <CareerCard
+                  key={job.id}
+                  title={job.title}
+                  company={job.company}
+                  employmentType={job.employmentType}
+                  workMode={job.workMode}
+                  jobId={job.id}
+                />
+              ))
+            )}
           </div>
         </div>
 

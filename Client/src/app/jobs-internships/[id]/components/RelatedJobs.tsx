@@ -7,13 +7,13 @@ import { Button } from "@/components/common/Button";
 import { ChevronDownIcon } from "@/components/common/Icons";
 
 interface RelatedJobsProps {
-  currentJobId: number;
+  currentJobId: string;
 }
 
 // Sample related jobs - in a real app, this would come from an API
 const relatedJobs = [
   {
-    id: 1,
+    id: "1",
     title: "Brand Designer",
     company: "Hex",
     employmentType: "Full-time",
@@ -22,7 +22,7 @@ const relatedJobs = [
     postedTime: "9 hours ago",
   },
   {
-    id: 2,
+    id: "2",
     title: "Brand Designer",
     company: "Hex",
     employmentType: "Full-time",
@@ -31,7 +31,7 @@ const relatedJobs = [
     postedTime: "9 hours ago",
   },
   {
-    id: 3,
+    id: "3",
     title: "Brand Designer",
     company: "Hex",
     employmentType: "Full-time",
@@ -40,7 +40,7 @@ const relatedJobs = [
     postedTime: "9 hours ago",
   },
   {
-    id: 4,
+    id: "4",
     title: "Brand Designer",
     company: "Hex",
     employmentType: "Full-time",
@@ -49,7 +49,7 @@ const relatedJobs = [
     postedTime: "9 hours ago",
   },
   {
-    id: 5,
+    id: "5",
     title: "Brand Designer",
     company: "Hex",
     employmentType: "Full-time",
@@ -58,7 +58,7 @@ const relatedJobs = [
     postedTime: "9 hours ago",
   },
   {
-    id: 6,
+    id: "6",
     title: "Brand Designer",
     company: "Hex",
     employmentType: "Full-time",
@@ -67,7 +67,7 @@ const relatedJobs = [
     postedTime: "9 hours ago",
   },
   {
-    id: 7,
+    id: "7",
     title: "Brand Designer",
     company: "Hex",
     employmentType: "Full-time",
@@ -76,7 +76,7 @@ const relatedJobs = [
     postedTime: "9 hours ago",
   },
   {
-    id: 8,
+    id: "8",
     title: "Brand Designer",
     company: "Hex",
     employmentType: "Full-time",
