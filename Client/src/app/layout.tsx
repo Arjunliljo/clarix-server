@@ -5,6 +5,7 @@ import ReduxProvider from "@/global/redux/Store/ReduxProvider";
 import ReactQueryProvider from "@/providers/ReactQueryProvider";
 import "./globals.css";
 import FontLoader from "./components/FontLoader";
+import { AntdRegistry } from '@ant-design/nextjs-registry';
 
 const helveticaNeue = localFont({
   src: [
@@ -100,8 +101,10 @@ export default function RootLayout({
       >
         <ReduxProvider>
           <ReactQueryProvider>
-            <FontLoader />
-            <ConditionalLayout>{children}</ConditionalLayout>
+            <AntdRegistry>
+              <FontLoader />
+              <ConditionalLayout>{children}</ConditionalLayout>
+            </AntdRegistry>
           </ReactQueryProvider>
         </ReduxProvider>
       </body>

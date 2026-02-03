@@ -83,6 +83,11 @@ const listReviews = asyncHandler(async (req: Request, res: Response) => {
 const createReview = asyncHandler(async (req: Request, res: Response) => {
     const reviewData = req.body;
 
+    if (req.file) {
+        // @ts-ignore
+        reviewData.userAvatar = (req.file as any).location || req.file.path;
+    }
+
     const newReview = new Review({
         ...reviewData,
     });
@@ -158,10 +163,40 @@ const deleteReview = asyncHandler(async (req: Request, res: Response) => {
     );
 });
 
+const getReviewStats = asyncHandler(async (req: Request, res: Response) => {
+    const stats = await Review.aggregate([
+        {
+            $group: {
+                _id: null,
+                total: { $sum: 1 },
+                pending: {
+                    $sum: { $cond: [{ $eq: ["$status", "Pending"] }, 1, 0] }
+                },
+                approved: {
+                    $sum: { $cond: [{ $eq: ["$status", "Approved"] }, 1, 0] }
+                },
+                rejected: {
+                    $sum: { $cond: [{ $eq: ["$status", "Rejected"] }, 1, 0] }
+                }
+            }
+        }
+    ]);
+
+    const result = stats[0] || { total: 0, pending: 0, approved: 0, rejected: 0 };
+
+    return ApiResponse.success(
+        res,
+        200,
+        result,
+        'Review stats fetched successfully'
+    );
+});
+
 export const reviewController = {
     listReviews,
     createReview,
     updateReview,
     getReviewById,
     deleteReview,
+    getReviewStats,
 };

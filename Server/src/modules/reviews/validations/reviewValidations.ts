@@ -64,13 +64,19 @@ export const createReviewValidation: ValidationChain[] = [
         .withMessage('Invalid review type'),
 
     body('collegeId')
-        .if(body('reviewType').equals('College'))
-        .notEmpty()
-        .withMessage('College ID is required for college reviews')
+        .optional()
         .isMongoId()
         .withMessage('Invalid college ID format'),
 
     body('collegeName')
+        .optional()
+        .trim(),
+
+    body('city')
+        .optional()
+        .trim(),
+
+    body('course')
         .optional()
         .trim(),
 

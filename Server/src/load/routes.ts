@@ -25,6 +25,7 @@ router.use('/job', jobRoutes);
 router.use('/review', reviewRoutes);
 router.use('/stream', streamRoutes);
 router.use('/university', universityRoutes);
+router.use('/reviews', reviewRoutes);
 router.use('/cms/homepage', homePageCMSRoutes);
 router.use('/cms/blogpage', blogCMSRoutes);
 router.use('/cms/aboutpage', aboutCMSRoutes);

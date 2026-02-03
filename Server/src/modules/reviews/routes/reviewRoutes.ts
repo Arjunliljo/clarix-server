@@ -7,12 +7,17 @@ import {
     updateReviewValidation,
     reviewIdValidation,
 } from '../validations/reviewValidations';
+import { reviewUploader } from '../../../utils/uploader';
 
 const router = Router();
 
 router.route('/')
     .get(listReviewValidation, validateFirst, reviewController.listReviews)
-    .post(createReviewValidation, validate, reviewController.createReview);
+    .post(reviewUploader.single('userAvatar'), createReviewValidation, validate, reviewController.createReview);
+
+router.route('/stats')
+    .get(validateFirst, reviewController.getReviewStats);
+
 
 router.route('/:id')
     .get(reviewIdValidation, validate, reviewController.getReviewById)

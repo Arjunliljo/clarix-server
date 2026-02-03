@@ -11,6 +11,8 @@ const statusStyles: Record<string, string> = {
     active: "bg-[rgba(11,255,84,0.2)] text-[#0B9F3F]",
     Resolved: "bg-[rgba(11,255,84,0.2)] text-[#0B9F3F]",
     Live: "bg-[rgba(11,255,84,0.2)] text-[#0B9F3F]",
+    Approved: "bg-[rgba(11,255,84,0.2)] text-[#0B9F3F]",
+    approved: "bg-[rgba(11,255,84,0.2)] text-[#0B9F3F]",
 
     // Red
     Closed: "bg-[#FFCECE] text-[#AB0808]",

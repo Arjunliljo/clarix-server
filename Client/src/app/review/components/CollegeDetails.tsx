@@ -2,18 +2,23 @@
 
 import Input from "@/components/common/input";
 import FormField from "@/components/common/FormField";
-import { Search, Info, Upload } from "lucide-react";
-import { useState } from "react";
+import { Search, Info, Upload, User } from "lucide-react";
+import React from "react";
 
-export default function CollegeDetails() {
-    const [collegeName, setCollegeName] = useState("");
-    const [city, setCity] = useState("");
-    const [course, setCourse] = useState("");
-    const [reviewerImage, setReviewerImage] = useState<File | null>(null);
+interface CollegeDetailsProps {
+    formData: any;
+    setFormData: (data: any) => void;
+}
+
+export default function CollegeDetails({ formData, setFormData }: CollegeDetailsProps) {
+
+    const handleChange = (field: string, value: any) => {
+        setFormData((prev: any) => ({ ...prev, [field]: value }));
+    };
 
     const handleImageUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
         if (e.target.files && e.target.files[0]) {
-            setReviewerImage(e.target.files[0]);
+            handleChange('userAvatar', e.target.files[0]);
         }
     };
 
@@ -29,6 +34,26 @@ export default function CollegeDetails() {
 
             {/* Form Fields */}
             <div className="flex flex-col gap-[20px]">
+
+                {/* User Name */}
+                <FormField
+                    label={
+                        <span className="font-inter font-medium text-[14px] leading-[20px] tracking-[-0.1px] text-[#162447]">
+                            Your Name
+                        </span>
+                    }
+                    className="flex flex-col gap-[10px]"
+                >
+                    <Input
+                        type="text"
+                        placeholder="Enter your full name"
+                        value={formData.userName || ''}
+                        onChange={(e) => handleChange('userName', e.target.value)}
+                        leftIcon={<User className="w-4 h-4" />}
+                        className="h-[44px]"
+                    />
+                </FormField>
+
                 {/* College Name */}
                 <FormField
                     label={
@@ -41,8 +66,8 @@ export default function CollegeDetails() {
                     <Input
                         type="search"
                         placeholder="Search your college name"
-                        value={collegeName}
-                        onChange={(e) => setCollegeName(e.target.value)}
+                        value={formData.collegeName || ''}
+                        onChange={(e) => handleChange('collegeName', e.target.value)}
                         leftIcon={<Search className="w-4 h-4" />}
                         className="h-[44px]"
                     />
@@ -68,8 +93,8 @@ export default function CollegeDetails() {
                         <Input
                             type="text"
                             placeholder="e.g., Mumbai"
-                            value={city}
-                            onChange={(e) => setCity(e.target.value)}
+                            value={formData.city || ''}
+                            onChange={(e) => handleChange('city', e.target.value)}
                             className="h-[44px]"
                         />
                     </FormField>
@@ -86,8 +111,8 @@ export default function CollegeDetails() {
                         <Input
                             type="text"
                             placeholder="e.g., Engineering"
-                            value={course}
-                            onChange={(e) => setCourse(e.target.value)}
+                            value={formData.course || ''}
+                            onChange={(e) => handleChange('course', e.target.value)}
                             className="h-[44px]"
                         />
                     </FormField>
@@ -116,7 +141,7 @@ export default function CollegeDetails() {
                         >
                             <Upload className="w-4 h-4 text-[#667085]" />
                             <span className="font-inter font-medium text-[14px] leading-[20px] text-[#344054]">
-                                {reviewerImage ? reviewerImage.name : "Upload Image"}
+                                {formData.userAvatar ? formData.userAvatar.name : "Upload Image"}
                             </span>
                         </label>
                     </div>

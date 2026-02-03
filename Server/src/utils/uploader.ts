@@ -179,6 +179,12 @@ export const generalUploader = createUploader(
     10 * 1024 * 1024
 );
 
+export const reviewUploader = createUploader(
+    "reviews",
+    ["image/jpeg", "image/jpg", "image/png", "image/webp"],
+    5 * 1024 * 1024
+);
+
 
 // ==================== CMS UPLOADERS ====================
 

@@ -12,6 +12,8 @@ interface IReview extends Document {
     isActive: boolean;
     createdAt: Date;
     updatedAt: Date;
+    city: string;
+    course: string;
 }
 
 const reviewSchema = new Schema<IReview>(
@@ -34,11 +36,16 @@ const reviewSchema = new Schema<IReview>(
         collegeId: {
             type: Schema.Types.ObjectId,
             ref: 'College',
-            required: function (this: IReview) {
-                return this.reviewType === 'College';
-            },
         },
         collegeName: {
+            type: String,
+            trim: true,
+        },
+        city: {
+            type: String,
+            trim: true,
+        },
+        course: {
             type: String,
             trim: true,
         },
