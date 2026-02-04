@@ -15,7 +15,16 @@ export interface CmsHomepageHero {
 
 export interface CmsHomepageData {
   hero?: CmsHomepageHero;
-  // other sections exist, but are not needed by the Client hero right now
+  location?: {
+    enabled?: boolean;
+    title?: string;
+    items?: Array<{
+      name?: string;
+      slug?: string;
+      image?: string;
+      isActive?: boolean;
+    }>;
+  };
 }
 
 interface CmsHomepageResponse {
@@ -41,6 +50,7 @@ export function useCmsHomepage() {
     homePage: query.data,
     hero: query.data?.hero ?? null,
     heroImages,
+    location: query.data?.location ?? null,
     isLoading: query.isLoading,
     isFetching: query.isFetching,
     isError: query.isError,

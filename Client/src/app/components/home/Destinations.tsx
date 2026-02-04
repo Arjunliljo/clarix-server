@@ -6,8 +6,9 @@ import ContentWrapper from "@/components/Ui/ContentWrapper";
 import { ChevronLeftIcon, ChevronRightIcon } from "@/components/common/Icons";
 import { Button } from "@/components/common/Button";
 import SectionHeading from "@/components/common/Section/SectionHeading";
+import { useCmsHomepage } from "@/hooks/cms/useCmsHomepage";
 
-const destinations = [
+const FALLBACK_DESTINATIONS = [
     {
         name: "Mumbai",
         image: "https://images.unsplash.com/photo-1562979314-bee7453e911c?q=80&w=2000&auto=format&fit=crop",
@@ -47,6 +48,8 @@ const destinations = [
 ];
 
 export default function Destinations() {
+    const { location } = useCmsHomepage();
+
     const [currentIndex, setCurrentIndex] = useState(0);
     const [cardsPerView, setCardsPerView] = useState(1);
     const [stepSizePx, setStepSizePx] = useState(0);
@@ -76,8 +79,19 @@ export default function Destinations() {
         return () => window.removeEventListener("resize", measureLayout);
     }, []);
 
-    const maxIndex = Math.max(0, destinations.length - cardsPerView);
-    const totalPages = Math.ceil(destinations.length / cardsPerView);
+    const cmsDestinations =
+        (location?.items ?? [])
+            .filter((item) => (item?.isActive ?? true) && item?.name && item?.image)
+            .map((item) => ({
+                name: item!.name as string,
+                image: item!.image as string,
+            }));
+
+    const destinationsToShow =
+        cmsDestinations.length > 0 ? cmsDestinations : FALLBACK_DESTINATIONS;
+
+    const maxIndex = Math.max(0, destinationsToShow.length - cardsPerView);
+    const totalPages = Math.ceil(destinationsToShow.length / cardsPerView);
 
     // Auto-slide effect - slides one card at a time
     useEffect(() => {
@@ -107,7 +121,7 @@ export default function Destinations() {
                 {/* Header Section */}
                 <div className="flex items-end justify-between mb-12 sm:mb-16">
                     <SectionHeading
-                        title="Popular Study Destinations in India"
+                        title={location?.title?.trim() || "Popular Study Destinations in India"}
                     />
 
 
@@ -137,7 +151,7 @@ export default function Destinations() {
                             transform: `translateX(-${currentIndex * stepSizePx}px)`,
                         }}
                     >
-                        {destinations.map((city, index) => (
+                        {destinationsToShow.map((city, index) => (
                             <div
                                 key={`${city.name}-${index}`}
                                 ref={index === 0 ? cardRef : undefined}
