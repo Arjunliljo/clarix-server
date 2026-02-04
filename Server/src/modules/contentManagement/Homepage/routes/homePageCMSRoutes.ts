@@ -9,7 +9,7 @@ const router = Router();
 
 // Upload middleware for background media file
 const cmsUploadMiddleware = cmsHomePageUploader.fields([
-    { name: 'hero[backgroundMedia][backgroundFile]', maxCount: 1 },
+    { name: 'hero[backgroundMedia][backgroundFile]', maxCount: 20 },
 ]);
 
 router.route('/')

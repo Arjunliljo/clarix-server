@@ -72,10 +72,10 @@ const homePageSchema = new Schema<IHomePage>(
             headline: String,
             subHeadline: String,
             paragraph: String,
-            PrimaryctaText: String,
-            PrimaryctaLink: String,
-            SecondaryctaText: String,
-            SecondaryctaLink: String,
+            PrimaryCtaText: String,
+            PrimaryCtaLink: String,
+            SecondaryCtaText: String,
+            SecondaryCtaLink: String,
             images: [String]
         },
 

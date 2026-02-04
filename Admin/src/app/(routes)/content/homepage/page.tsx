@@ -43,8 +43,7 @@ export default function HomePage() {
                 },
                 backgroundMedia: {
                     isEnabled: true,
-                    backgroundType: "image",
-                    backgroundFile: (api.hero?.images && api.hero.images[0]) || null,
+                    backgroundImages: Array.isArray(api.hero?.images) ? api.hero.images : [],
                 },
             },
             streams: {
@@ -168,16 +167,16 @@ export default function HomePage() {
                 formData.append("hero[SecondaryctaLink]", data.hero.cta.secondaryLink);
             }
 
-            // Handle background media file
-            if (data.hero.backgroundMedia.backgroundFile) {
-                if (data.hero.backgroundMedia.backgroundFile instanceof File) {
-                    // Append the file with the exact field name expected by multer
-                    formData.append("hero[backgroundMedia][backgroundFile]", data.hero.backgroundMedia.backgroundFile);
-                } else if (typeof data.hero.backgroundMedia.backgroundFile === 'string') {
-                    // If it's already a URL string, append it to images array
-                    formData.append("hero[images][]", data.hero.backgroundMedia.backgroundFile);
+            // Handle hero background images (existing URLs + newly selected File uploads)
+            (data.hero.backgroundMedia.backgroundImages || []).forEach((item) => {
+                if (item instanceof File) {
+                    // Append each file using the field name expected by multer
+                    formData.append("hero[backgroundMedia][backgroundFile]", item);
+                } else if (typeof item === "string" && item.trim()) {
+                    // Persist existing image URLs
+                    formData.append("hero[images][]", item);
                 }
-            }
+            });
 
             // Streams section (append full state, including empty strings so backend can clear/update)
             formData.append("streams[enabled]", String(data.streams.enabled));

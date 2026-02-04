@@ -12,7 +12,7 @@ export default function CareerPage() {
       <CareerHero />
       <OurPeopleSection />
       <JoinOurTeamSection />
-      <ContactSection />
+      {/* <ContactSection /> */}
     </div>
   );
 }

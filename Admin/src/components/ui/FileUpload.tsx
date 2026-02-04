@@ -73,6 +73,7 @@ export function UploadProgress({
 interface UploadZoneProps {
     id: string;
     onFileSelect?: (file: File) => void;
+    onFilesSelect?: (files: File[]) => void;
     accept?: string;
     multiple?: boolean;
     title?: React.ReactNode;
@@ -86,6 +87,7 @@ interface UploadZoneProps {
 export function UploadZone({
     id,
     onFileSelect,
+    onFilesSelect,
     accept,
     multiple = false,
     title = "Drag and drop or click to upload",
@@ -125,15 +127,27 @@ export function UploadZone({
     const handleDrop = (e: React.DragEvent) => {
         e.preventDefault();
         setIsDragging(false);
-        const files = e.dataTransfer.files;
-        if (files && files[0]) {
+        const fileList = e.dataTransfer.files;
+        if (!fileList || fileList.length === 0) return;
+
+        const files = Array.from(fileList);
+        if (multiple) {
+            onFilesSelect?.(files);
+            if (!onFilesSelect && files[0]) onFileSelect?.(files[0]);
+        } else if (files[0]) {
             onFileSelect?.(files[0]);
         }
     };
 
     const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-        const files = e.target.files;
-        if (files && files[0]) {
+        const fileList = e.target.files;
+        if (!fileList || fileList.length === 0) return;
+
+        const files = Array.from(fileList);
+        if (multiple) {
+            onFilesSelect?.(files);
+            if (!onFilesSelect && files[0]) onFileSelect?.(files[0]);
+        } else if (files[0]) {
             onFileSelect?.(files[0]);
         }
     };
@@ -215,4 +229,3 @@ export function UploadZone({
         </div>
     );
 }
-

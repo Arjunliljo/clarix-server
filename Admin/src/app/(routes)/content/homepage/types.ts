@@ -17,8 +17,12 @@ export interface HomePageState {
         };
         backgroundMedia: {
             isEnabled: boolean;
-            backgroundType: string;
-            backgroundFile: File | null;
+            /**
+             * Admin-side representation of hero background images.
+             * - `string`: existing image URL from API
+             * - `File`: newly selected upload(s)
+             */
+            backgroundImages: Array<File | string>;
         };
     };
     // Streams Section
@@ -89,8 +93,7 @@ export const INITIAL_HOMEPAGE_STATE: HomePageState = {
         },
         backgroundMedia: {
             isEnabled: true,
-            backgroundType: "image",
-            backgroundFile: null,
+            backgroundImages: [],
         },
     },
     location: {

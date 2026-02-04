@@ -24,6 +24,12 @@ import NotificationsDrawer from "@/components/common/NotificationsDrawer";
 import { useAppSelector } from "@/global/redux/hooks";
 import ProfilePopover from "@/components/common/ProfilePopover";
 import { Edit, Edit2 } from "lucide-react";
+import { useCmsHomepage } from "@/hooks/cms/useCmsHomepage";
+
+const FALLBACK_BG_IMAGES = [
+  "https://marketlube-website-assets.s3.ap-south-1.amazonaws.com/clarix/hero/clarixhero.png",
+  "https://images.unsplash.com/photo-1498243691581-b145c3f54a5a?q=80&w=2100&auto=format&fit=crop",
+];
 
 export default function Hero() {
   const router = useRouter();
@@ -31,17 +37,19 @@ export default function Hero() {
   const [isNotificationsOpen, setIsNotificationsOpen] = useState(false);
   const [activeTab, setActiveTab] = useState("Colleges");
   const isLoggedIn = useAppSelector((state: any) => state.auth.isLoggedIn);
-
-  const backgroundImages = [
-    "https://marketlube-website-assets.s3.ap-south-1.amazonaws.com/clarix/hero/clarixhero.png",
-    "https://images.unsplash.com/photo-1498243691581-b145c3f54a5a?q=80&w=2100&auto=format&fit=crop",
-    "https://marketlube-website-assets.s3.ap-south-1.amazonaws.com/clarix/hero/clarixhero.png",
-    "https://images.unsplash.com/photo-1498243691581-b145c3f54a5a?q=80&w=2100&auto=format&fit=crop",
-  ];
+  const { heroImages } = useCmsHomepage();
+  const backgroundImages = heroImages.length ? heroImages : FALLBACK_BG_IMAGES;
 
   const [currentBg, setCurrentBg] = useState(0);
 
   useEffect(() => {
+    if (currentBg >= backgroundImages.length) {
+      setCurrentBg(0);
+    }
+  }, [backgroundImages.length, currentBg]);
+
+  useEffect(() => {
+    if (backgroundImages.length <= 1) return;
     const timer = setInterval(() => {
       setCurrentBg((prev) => (prev + 1) % backgroundImages.length);
     }, 5000);
@@ -70,7 +78,7 @@ export default function Hero() {
       <div className="absolute inset-0 z-0">
         {backgroundImages.map((src, idx) => (
           <div
-            key={src}
+            key={`${src}-${idx}`}
             className={`absolute inset-0 transition-opacity duration-1000 ease-in-out ${idx === currentBg ? "opacity-100" : "opacity-0"
               }`}
           >

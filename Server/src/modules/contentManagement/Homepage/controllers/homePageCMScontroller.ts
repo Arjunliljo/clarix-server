@@ -8,53 +8,53 @@ const parseNestedFormData = (flatData: any): any => {
     if (!flatData || typeof flatData !== 'object') {
         return flatData || {};
     }
-    
+
     const result: Record<string, any> = {};
     const keys = Object.keys(flatData);
-    
+
     for (const key of keys) {
-        
+
         const value = flatData[key];
         // Match bracket notation like "hero[enabled]" or "streams[items][0][name]"
         const match = key.match(/^([^\[]+)(.*)$/);
-        
+
         if (!match || !match[1]) {
             result[key] = value;
             continue;
         }
-        
+
         const rootKey = match[1];
         const bracketPart = match[2] || '';
-        
+
         if (!bracketPart) {
             // Simple key without brackets
             result[rootKey] = value;
             continue;
         }
-        
+
         // Parse bracket notation
         const bracketMatches = bracketPart.match(/\[([^\]]+)\]/g);
         if (!bracketMatches || bracketMatches.length === 0) {
             result[rootKey] = value;
             continue;
         }
-        
+
         const path = bracketMatches.map((b: string) => b.slice(1, -1)).filter((s): s is string => s !== undefined);
-        
+
         // Initialize root key if needed
         if (!result[rootKey]) {
             result[rootKey] = {};
         }
-        
+
         let current: any = result[rootKey];
-        
+
         // Navigate through the path
         for (let i = 0; i < path.length - 1; i++) {
             const segment = path[i];
             if (segment === undefined || segment === '') continue;
-            
+
             const isArrayIndex = /^\d+$/.test(segment);
-            
+
             if (isArrayIndex) {
                 const index = parseInt(segment, 10);
                 if (!Array.isArray(current)) {
@@ -74,7 +74,7 @@ const parseNestedFormData = (flatData: any): any => {
                 current = current[segment];
             }
         }
-        
+
         // Set the final value
         const lastSegment = path[path.length - 1];
         if (lastSegment === undefined || lastSegment === '') {
@@ -117,7 +117,7 @@ const parseNestedFormData = (flatData: any): any => {
             }
         }
     }
-    
+
     return result;
 };
 
@@ -150,21 +150,21 @@ const updateHomePage = asyncHandler(async (req: Request, res: Response) => {
     const updateData = parseNestedFormData(bodyData);
     const files = req.files as { [fieldname: string]: Express.MulterS3.File[] };
 
-    // Extract uploaded background media file URL
-    const backgroundFile = files?.['hero[backgroundMedia][backgroundFile]']?.[0]?.location;
-    
-    // If a new file was uploaded, add it to hero.images array
-    if (backgroundFile) {
+    // Extract uploaded background media file URLs (multiple supported)
+    const backgroundFiles = (files?.['hero[backgroundMedia][backgroundFile]'] ?? [])
+        .map((f) => f?.location)
+        .filter(Boolean) as string[];
+
+    // If new files were uploaded, add them to hero.images array
+    if (backgroundFiles.length) {
         if (!updateData.hero) {
             updateData.hero = {};
         }
         if (!updateData.hero.images) {
             updateData.hero.images = [];
         }
-        // Add the new file URL to the images array
-        updateData.hero.images = Array.isArray(updateData.hero.images) 
-            ? [...updateData.hero.images, backgroundFile]
-            : [backgroundFile];
+        const current = Array.isArray(updateData.hero.images) ? updateData.hero.images : [updateData.hero.images];
+        updateData.hero.images = [...current, ...backgroundFiles];
     }
 
     console.log(updateData, "update Data");
@@ -196,21 +196,21 @@ const createHomePage = asyncHandler(async (req: Request, res: Response) => {
     const data = parseNestedFormData(bodyData);
     const files = req.files as { [fieldname: string]: Express.MulterS3.File[] };
 
-    // Extract uploaded background media file URL
-    const backgroundFile = files?.['hero[backgroundMedia][backgroundFile]']?.[0]?.location;
-    
-    // If a new file was uploaded, add it to hero.images array
-    if (backgroundFile) {
+    // Extract uploaded background media file URLs (multiple supported)
+    const backgroundFiles = (files?.['hero[backgroundMedia][backgroundFile]'] ?? [])
+        .map((f) => f?.location)
+        .filter(Boolean) as string[];
+
+    // If new files were uploaded, add them to hero.images array
+    if (backgroundFiles.length) {
         if (!data.hero) {
             data.hero = {};
         }
         if (!data.hero.images) {
             data.hero.images = [];
         }
-        // Add the new file URL to the images array
-        data.hero.images = Array.isArray(data.hero.images) 
-            ? [...data.hero.images, backgroundFile]
-            : [backgroundFile];
+        const current = Array.isArray(data.hero.images) ? data.hero.images : [data.hero.images];
+        data.hero.images = [...current, ...backgroundFiles];
     }
 
     let homePage = await HomePage.findOne();
