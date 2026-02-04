@@ -12,15 +12,30 @@ interface ContentBlockProps {
 }
 
 export default function ContentBlock({ data, updateContentBlocksData }: ContentBlockProps) {
+    const contentBlocksData = data?.contentBlocks || {};
+
+    const handleUpdate = (updates: Partial<HomePageState['contentBlocks']>) => {
+        updateContentBlocksData({ ...contentBlocksData, ...updates });
+    };
+
     return (
         <div className="flex flex-col gap-6">
             <ExploreCollege
-                data={data?.contentBlocks || {}}
-                updateData={(updates) => updateContentBlocksData({ ...data?.contentBlocks || {}, ...updates })}
+                data={contentBlocksData}
+                updateData={handleUpdate}
             />
-            <StayUpdated />
-            <StudentStories />
-            <Blogs />
+            <StayUpdated
+                data={contentBlocksData}
+                updateData={handleUpdate}
+            />
+            <StudentStories
+                data={contentBlocksData}
+                updateData={handleUpdate}
+            />
+            <Blogs
+                data={contentBlocksData}
+                updateData={handleUpdate}
+            />
         </div>
     )
 }
