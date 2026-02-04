@@ -18,8 +18,9 @@ import {
   CropIcon,
 } from "@/components/common/Icons";
 import { useRouter } from "next/navigation";
+import { useCmsHomepage } from "@/hooks/cms/useCmsHomepage";
 
-const careerStreams = [
+const fallbackCareerStreams = [
   {
     id: 1,
     title: "Engineering & Technology",
@@ -100,6 +101,17 @@ const careerStreams = [
 
 export default function CareerStreams() {
   const router = useRouter();
+  const { streams } = useCmsHomepage();
+
+  const headingTitle =
+    streams?.title?.trim() ||
+    "Find what you love. Build a career around it.";
+
+  const descriptionText =
+    streams?.paragraph?.trim() ||
+    "Start your journey with the field that excites you most. Choose a stream you're passionate about and discover the perfect colleges, courses, exams, and career paths curated just for you.";
+
+  const careerStreams = fallbackCareerStreams;
 
   const handleExploreAllStreams = () => {
     router.push("/exams");
@@ -113,7 +125,7 @@ export default function CareerStreams() {
           {/* Left: Heading */}
           <div className="flex-1 lg:w-[519px]">
             <SectionHeading
-              title="Find what you love. Build a career around it."
+              title={headingTitle}
               className=""
             />
           </div>
@@ -121,9 +133,7 @@ export default function CareerStreams() {
           {/* Right: Description and Button */}
           <div className="flex-1 lg:w-[458px] flex flex-col gap-[31px]">
             <SectionDescription>
-              Start your journey with the field that excites you most. Choose a
-              stream you're passionate about and discover the perfect colleges,
-              courses, exams, and career paths curated just for you.
+              {descriptionText}
             </SectionDescription>
 
             <Button

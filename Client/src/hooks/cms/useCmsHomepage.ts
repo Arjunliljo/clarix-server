@@ -15,6 +15,15 @@ export interface CmsHomepageHero {
 
 export interface CmsHomepageData {
   hero?: CmsHomepageHero;
+  streams?: {
+    enabled?: boolean;
+    title?: string;
+    paragraph?: string;
+    items?: Array<{
+      name?: string;
+      icon?: string;
+    }>;
+  };
   location?: {
     enabled?: boolean;
     title?: string;
@@ -49,6 +58,7 @@ export function useCmsHomepage() {
   return {
     homePage: query.data,
     hero: query.data?.hero ?? null,
+    streams: query.data?.streams ?? null,
     heroImages,
     location: query.data?.location ?? null,
     isLoading: query.isLoading,
