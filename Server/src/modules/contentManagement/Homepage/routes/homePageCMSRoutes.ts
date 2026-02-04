@@ -7,10 +7,12 @@ import { cmsHomePageUploader } from '../../../../utils/uploader';
 
 const router = Router();
 
-// Upload middleware for background media file and location images
+// Upload middleware for background media file, location images and career hub assets
 const cmsUploadMiddleware = cmsHomePageUploader.fields([
     { name: 'hero[backgroundMedia][backgroundFile]', maxCount: 20 },
     { name: 'location[images][]', maxCount: 50 },
+    { name: 'careerHub[images][]', maxCount: 20 },
+    { name: 'careerHub[logo][]', maxCount: 20 },
 ]);
 
 router.route('/')

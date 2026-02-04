@@ -204,11 +204,21 @@ export default function HomePage() {
             formData.append("careerHub[enabled]", String(data.careerHub.enabled));
             formData.append("careerHub[title]", data.careerHub.title ?? "");
             formData.append("careerHub[paragraph]", data.careerHub.paragraph ?? "");
-            (data.careerHub.images || []).forEach((image: string) => {
-                formData.append("careerHub[images][]", image ?? "");
+            (data.careerHub.images || []).forEach((image) => {
+                if (image instanceof File) {
+                    // New upload - let multer handle it
+                    formData.append("careerHub[images][]", image);
+                } else if (typeof image === "string" && image.trim()) {
+                    // Existing URL - keep as string
+                    formData.append("careerHub[images][]", image);
+                }
             });
-            (data.careerHub.logo || []).forEach((logo: string) => {
-                formData.append("careerHub[logo][]", logo ?? "");
+            (data.careerHub.logo || []).forEach((logo) => {
+                if (logo instanceof File) {
+                    formData.append("careerHub[logo][]", logo);
+                } else if (typeof logo === "string" && logo.trim()) {
+                    formData.append("careerHub[logo][]", logo);
+                }
             });
 
             // FAQ section (append full state, including empty strings so backend can clear/update)

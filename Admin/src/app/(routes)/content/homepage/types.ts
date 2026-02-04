@@ -58,8 +58,13 @@ export interface HomePageState {
         enabled: boolean;
         title?: string;
         paragraph?: string;
-        images?: string[];
-        logo?: string[];
+        /**
+         * Admin-side representation of career hub images & logos.
+         * - `string`: existing image URL from API
+         * - `File`: newly selected upload(s)
+         */
+        images?: Array<File | string>;
+        logo?: Array<File | string>;
     };
     // FAQ Section
     faq: {

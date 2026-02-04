@@ -162,6 +162,15 @@ const updateHomePage = asyncHandler(async (req: Request, res: Response) => {
         .map((f) => f?.location)
         .filter(Boolean) as string[];
 
+    // Extract uploaded career hub images & logos (multiple supported)
+    const careerHubImageFiles = (files?.['careerHub[images][]'] ?? [])
+        .map((f) => f?.location)
+        .filter(Boolean) as string[];
+
+    const careerHubLogoFiles = (files?.['careerHub[logo][]'] ?? [])
+        .map((f) => f?.location)
+        .filter(Boolean) as string[];
+
     // If new files were uploaded, add them to hero.images array
     if (backgroundFiles.length) {
         if (!updateData.hero) {
@@ -191,6 +200,31 @@ const updateHomePage = asyncHandler(async (req: Request, res: Response) => {
 
             return item;
         });
+    }
+
+    // If new career hub images/logos were uploaded, append them to the arrays
+    if (careerHubImageFiles.length || careerHubLogoFiles.length) {
+        if (!updateData.careerHub) {
+            updateData.careerHub = {};
+        }
+
+        if (careerHubImageFiles.length) {
+            const currentImages = updateData.careerHub.images
+                ? (Array.isArray(updateData.careerHub.images)
+                    ? updateData.careerHub.images
+                    : [updateData.careerHub.images])
+                : [];
+            updateData.careerHub.images = [...currentImages, ...careerHubImageFiles];
+        }
+
+        if (careerHubLogoFiles.length) {
+            const currentLogos = updateData.careerHub.logo
+                ? (Array.isArray(updateData.careerHub.logo)
+                    ? updateData.careerHub.logo
+                    : [updateData.careerHub.logo])
+                : [];
+            updateData.careerHub.logo = [...currentLogos, ...careerHubLogoFiles];
+        }
     }
 
     console.log(updateData, "update Data");
@@ -266,6 +300,15 @@ const createHomePage = asyncHandler(async (req: Request, res: Response) => {
         .map((f) => f?.location)
         .filter(Boolean) as string[];
 
+    // Extract uploaded career hub images & logos (multiple supported)
+    const careerHubImageFiles = (files?.['careerHub[images][]'] ?? [])
+        .map((f) => f?.location)
+        .filter(Boolean) as string[];
+
+    const careerHubLogoFiles = (files?.['careerHub[logo][]'] ?? [])
+        .map((f) => f?.location)
+        .filter(Boolean) as string[];
+
     // If new files were uploaded, add them to hero.images array
     if (backgroundFiles.length) {
         if (!data.hero) {
@@ -295,6 +338,31 @@ const createHomePage = asyncHandler(async (req: Request, res: Response) => {
 
             return item;
         });
+    }
+
+    // If new career hub images/logos were uploaded, initialize arrays with those URLs
+    if (careerHubImageFiles.length || careerHubLogoFiles.length) {
+        if (!data.careerHub) {
+            data.careerHub = {} as any;
+        }
+
+        if (careerHubImageFiles.length) {
+            const currentImages = data.careerHub.images
+                ? (Array.isArray(data.careerHub.images)
+                    ? data.careerHub.images
+                    : [data.careerHub.images])
+                : [];
+            data.careerHub.images = [...currentImages, ...careerHubImageFiles];
+        }
+
+        if (careerHubLogoFiles.length) {
+            const currentLogos = data.careerHub.logo
+                ? (Array.isArray(data.careerHub.logo)
+                    ? data.careerHub.logo
+                    : [data.careerHub.logo])
+                : [];
+            data.careerHub.logo = [...currentLogos, ...careerHubLogoFiles];
+        }
     }
 
     let homePage = await HomePage.findOne();

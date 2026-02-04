@@ -1,13 +1,17 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 import { Building2, Image as ImageIcon } from "lucide-react";
 import { ContentSection } from "@/src/components/ui/ContentSection";
 import { UploadZone } from "@/src/components/ui/FileUpload";
-import { cn } from "@/lib/utils";
+import { HomePageState } from "../../../types";
 
-export default function Companylogo() {
-    const [isEnabled, setIsEnabled] = useState(true);
+interface CompanylogoProps {
+    data: HomePageState['careerHub'];
+    updateData: (updates: Partial<HomePageState['careerHub']>) => void;
+}
+
+export default function Companylogo({ data, updateData }: CompanylogoProps) {
 
     return (
         <ContentSection
@@ -15,14 +19,26 @@ export default function Companylogo() {
             title="Company Logo"
             description="Manage and display logos of top recruiting companies"
             icon={<Building2 className="w-4 h-4 text-[#10B981]" />}
-            isEnabled={isEnabled}
-            onToggle={setIsEnabled}
+            isEnabled={data.enabled}
+            onToggle={(enabled) => updateData({ enabled })}
         >
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                {[1, 2, 3].map((idx) => (
+                {[0, 1, 2, 3, 4, 5].map((idx) => (
                     <UploadZone
                         key={idx}
-                        id={`company-logo-${idx}`}
+                        id={`company-logo-${idx + 1}`}
+                        file={data.logo?.[idx] ?? null}
+                        accept="image/*"
+                        onFileSelect={(file) => {
+                            const logo = [...(data.logo || [])];
+                            logo[idx] = file;
+                            updateData({ logo });
+                        }}
+                        onClear={() => {
+                            const logo = [...(data.logo || [])];
+                            logo.splice(idx, 1);
+                            updateData({ logo });
+                        }}
                         title="Add here"
                         description="Max size: 3 MB"
                         className="py-10 px-4"
