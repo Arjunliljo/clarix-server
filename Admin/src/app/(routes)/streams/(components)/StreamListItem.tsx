@@ -40,7 +40,7 @@ export function StreamListItem({
                         {/* Stream Image/Icon */}
                         <div className="h-12 w-12 rounded-xl overflow-hidden bg-purple-50 flex-shrink-0 flex items-center justify-center">
                             {stream.image ? (
-                                <img src={stream.image} alt={stream.title} className="w-full h-full object-cover" />
+                                <img src={stream.image} alt={stream.name} className="w-full h-full object-cover" />
                             ) : (
                                 <Layers className="w-6 h-6 text-purple-600" />
                             )}
@@ -50,7 +50,7 @@ export function StreamListItem({
                         <div className="flex flex-col gap-0.5">
                             <div className="flex gap-2 items-center">
                                 <h3 className="font-medium text-base leading-5 text-[#364440] whitespace-nowrap">
-                                    {stream.title}
+                                    {stream.name}
                                 </h3>
                                 <span className={`text-[10px] px-2 py-0.5 rounded-full ${stream.enabled ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-700'}`}>
                                     {stream.enabled ? 'Enabled' : 'Disabled'}
@@ -58,23 +58,22 @@ export function StreamListItem({
                             </div>
                             <div className="flex gap-2 items-center">
                                 <span className="text-xs font-normal leading-4 text-[rgba(54,68,62,0.6)] tracking-[-0.28px] whitespace-nowrap max-w-[300px] truncate">
-                                    {stream.subheadline}
+                                    {stream.collegesCount} Colleges
                                 </span>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                {/* Right Section: Stats and Options */}
+                {/* Right Section: Colleges count and options */}
                 <div className="flex gap-6 items-center px-0">
-
-                    {/* Call to Action Preview */}
                     <div className="flex flex-col gap-0.5 items-end min-w-[80px]">
-                        <span className="text-xs text-[#868f8b]">Buttons Link to:</span>
-                        <div className="flex gap-2">
-                            <span className="text-xs bg-gray-50 px-1 rounded text-gray-600 border border-gray-100 truncate max-w-[100px]">{stream.callToActionButtons?.topCoursesButton}</span>
-                            <span className="text-xs bg-gray-50 px-1 rounded text-gray-600 border border-gray-100 truncate max-w-[100px]">{stream.callToActionButtons?.popularCareersButton}</span>
-                        </div>
+                        <span className="text-xs text-[#868f8b]">Colleges</span>
+                        <span className="text-sm font-medium text-[#364440]">
+                            {typeof stream.collegesCount === 'number'
+                                ? stream.collegesCount.toLocaleString()
+                                : stream.collegesCount}
+                        </span>
                     </div>
 
                     <ActionMenu

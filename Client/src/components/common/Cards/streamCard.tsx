@@ -1,27 +1,30 @@
 "use client";
-import React, { forwardRef, ReactNode } from "react";
+import React, { forwardRef } from "react";
 
 export interface StreamCardProps {
   title: string;
   description: string;
-  icon: ReactNode;
+  image: string;
   className?: string;
 }
 
 const StreamCard = forwardRef<HTMLDivElement, StreamCardProps>(
-  (
-    { title, description, icon, className = "" },
-    ref
-  ) => {
+  ({ title, description, image, className = "" }, ref) => {
     return (
       <div
         ref={ref}
         className={`shrink-0 bg-white rounded-[26px] p-[24px] shadow-[0px_6px_32.4px_0px_rgba(0,0,0,0.05)] hover:shadow-[0px_6px_32.4px_0px_rgba(0,0,0,0.08)] transition-shadow flex flex-col gap-[24px] ${className}`}
       >
-        {/* Icon */}
+        {/* Image */}
         <div className="border-[#f2f2f2] border-[0.5px] border-solid flex items-center p-[5px] rounded-[10px] w-fit">
           <div className="bg-[#faf9f6] border-[#f2f2f2] border-[0.5px] border-solid flex items-center rounded-[10px] w-[55px] h-[55px] justify-center text-[#513392]">
-            {icon}
+            {image && (
+              <img
+                src={image}
+                alt={title}
+                className="w-[40px] h-[40px] object-cover rounded-[8px]"
+              />
+            )}
           </div>
         </div>
 

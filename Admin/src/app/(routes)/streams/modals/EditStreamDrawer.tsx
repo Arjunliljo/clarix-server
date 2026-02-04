@@ -24,24 +24,16 @@ interface EditStreamDrawerProps {
 }
 
 interface StreamFormState {
-  title: string;
-  subheadline: string;
+  name: string;
+  collegesCount: string;
   enabled: boolean;
-  topCoursesButton: string;
-  topCoursesLink: string;
-  popularCareersButton: string;
-  popularCareersLink: string;
   image: File | string | null;
 }
 
 const EMPTY_STATE: StreamFormState = {
-  title: "",
-  subheadline: "",
+  name: "",
+  collegesCount: "",
   enabled: true,
-  topCoursesButton: "",
-  topCoursesLink: "",
-  popularCareersButton: "",
-  popularCareersLink: "",
   image: null,
 };
 
@@ -62,16 +54,12 @@ export default function EditStreamDrawer({
   useEffect(() => {
     if (stream) {
       setFormData({
-        title: stream.title || "",
-        subheadline: stream.subheadline || "",
+        name: stream.name || "",
+        collegesCount:
+          stream.collegesCount !== undefined && stream.collegesCount !== null
+            ? String(stream.collegesCount)
+            : "",
         enabled: !!stream.enabled,
-        topCoursesButton:
-          stream.callToActionButtons?.topCoursesButton || "",
-        topCoursesLink: stream.callToActionButtons?.topCoursesLink || "",
-        popularCareersButton:
-          stream.callToActionButtons?.popularCareersButton || "",
-        popularCareersLink:
-          stream.callToActionButtons?.popularCareersLink || "",
         image: null,
       });
       setImagePreview(stream.image || null);
@@ -110,20 +98,9 @@ export default function EditStreamDrawer({
 
     const formDataToSend = new FormData();
 
-    formDataToSend.append("title", formData.title);
-    formDataToSend.append("subheadline", formData.subheadline);
+    formDataToSend.append("name", formData.name);
+    formDataToSend.append("collegesCount", formData.collegesCount);
     formDataToSend.append("enabled", String(formData.enabled));
-
-    const callToActionButtons = {
-      topCoursesButton: formData.topCoursesButton,
-      topCoursesLink: formData.topCoursesLink,
-      popularCareersButton: formData.popularCareersButton,
-      popularCareersLink: formData.popularCareersLink,
-    };
-    formDataToSend.append(
-      "callToActionButtons",
-      JSON.stringify(callToActionButtons)
-    );
 
     // Only append image if a new File was selected
     if (formData.image && typeof formData.image !== "string") {
@@ -183,31 +160,34 @@ export default function EditStreamDrawer({
           <>
             <div className="flex-1 overflow-y-auto px-5 py-2">
               <div className="grid grid-cols-1 gap-y-7">
-                {/* Stream Title */}
+                {/* Stream Name */}
                 <FormField
-                  label="Stream Title"
-                  name="title"
+                  label="Stream Name"
+                  name="name"
                   className="space-y-2.5"
                 >
                   <Input
                     type="text"
                     placeholder="e.g., Engineering & Technology"
-                    value={formData.title}
-                    onChange={(e) => updateField("title", e.target.value)}
+                    value={formData.name}
+                    onChange={(e) => updateField("name", e.target.value)}
                   />
                 </FormField>
 
-                {/* Subheadline */}
+                {/* Number of Colleges */}
                 <FormField
-                  label="Subheadline"
-                  name="subheadline"
+                  label="Number of Colleges"
+                  name="collegesCount"
                   className="space-y-2.5"
                 >
                   <Input
-                    type="text"
-                    placeholder="e.g., Build solutions, innovate, and shape the future of tech."
-                    value={formData.subheadline}
-                    onChange={(e) => updateField("subheadline", e.target.value)}
+                    type="number"
+                    min={0}
+                    placeholder="e.g., 3500"
+                    value={formData.collegesCount}
+                    onChange={(e) =>
+                      updateField("collegesCount", e.target.value)
+                    }
                   />
                 </FormField>
 
@@ -230,70 +210,6 @@ export default function EditStreamDrawer({
                     }
                   />
                 </FormField>
-
-                {/* Call To Action Buttons Section */}
-                <div className="space-y-4 pt-4 border-t border-gray-100/80">
-                  <h3 className="text-sm font-semibold text-gray-900">
-                    Call to Action Buttons
-                  </h3>
-                  <div className="grid grid-cols-2 gap-x-6 gap-y-6">
-                    {/* Top Courses Button */}
-                    <FormField
-                      label="Top Courses Button Text"
-                      name="topCoursesButton"
-                      className="space-y-2.5"
-                    >
-                      <Input
-                        placeholder="e.g., B.Tech, CSE, AI & DS"
-                        value={formData.topCoursesButton}
-                        onChange={(e) =>
-                          updateField("topCoursesButton", e.target.value)
-                        }
-                      />
-                    </FormField>
-                    <FormField
-                      label="Top Courses Link"
-                      name="topCoursesLink"
-                      className="space-y-2.5"
-                    >
-                      <Input
-                        placeholder="e.g., /courses/engineering"
-                        value={formData.topCoursesLink}
-                        onChange={(e) =>
-                          updateField("topCoursesLink", e.target.value)
-                        }
-                      />
-                    </FormField>
-
-                    {/* Popular Careers Button */}
-                    <FormField
-                      label="Popular Careers Button Text"
-                      name="popularCareersButton"
-                      className="space-y-2.5"
-                    >
-                      <Input
-                        placeholder="e.g., Software Engineer, Data Analyst"
-                        value={formData.popularCareersButton}
-                        onChange={(e) =>
-                          updateField("popularCareersButton", e.target.value)
-                        }
-                      />
-                    </FormField>
-                    <FormField
-                      label="Popular Careers Link"
-                      name="popularCareersLink"
-                      className="space-y-2.5"
-                    >
-                      <Input
-                        placeholder="e.g., /careers/engineering"
-                        value={formData.popularCareersLink}
-                        onChange={(e) =>
-                          updateField("popularCareersLink", e.target.value)
-                        }
-                      />
-                    </FormField>
-                  </div>
-                </div>
               </div>
 
               {/* Image Upload Area */}
@@ -376,5 +292,3 @@ export default function EditStreamDrawer({
     </Sheet>
   );
 }
-
-

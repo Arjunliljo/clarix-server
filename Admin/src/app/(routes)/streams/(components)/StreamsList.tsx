@@ -11,16 +11,10 @@ import EditStreamDrawer from "../modals/EditStreamDrawer";
 
 interface Stream {
     _id: string;
-    title: string;
-    subheadline: string;
+    name: string;
     image: string;
     enabled: boolean;
-    callToActionButtons: {
-        topCoursesButton: string;
-        topCoursesLink: string;
-        popularCareersButton: string;
-        popularCareersLink: string;
-    };
+    collegesCount: number;
     createdAt: string;
     updatedAt: string;
 }

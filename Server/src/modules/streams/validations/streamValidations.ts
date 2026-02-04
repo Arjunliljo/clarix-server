@@ -1,49 +1,23 @@
 import { body, param, query, ValidationChain } from 'express-validator';
 
 export const createStreamValidation: ValidationChain[] = [
-    body('title')
+    body('name')
         .trim()
         .notEmpty()
-        .withMessage('Stream title is required')
+        .withMessage('Stream name is required')
         .isLength({ min: 2, max: 100 })
-        .withMessage('Stream title must be between 2 and 100 characters'),
+        .withMessage('Stream name must be between 2 and 100 characters'),
 
-    body('subheadline')
-        .trim()
+    body('collegesCount')
         .notEmpty()
-        .withMessage('Subheadline is required')
-        .isLength({ max: 200 })
-        .withMessage('Subheadline must not exceed 200 characters'),
+        .withMessage('Number of colleges is required')
+        .isInt({ min: 0 })
+        .withMessage('Number of colleges must be a non-negative integer'),
 
     body('enabled')
         .optional()
         .isBoolean()
         .withMessage('Enabled must be a boolean value'),
-
-    // Call to action buttons validation
-    body('callToActionButtons.topCoursesButton')
-        .optional()
-        .trim()
-        .notEmpty()
-        .withMessage('Top courses button text is required if provided'),
-
-    body('callToActionButtons.topCoursesLink')
-        .optional()
-        .trim()
-        .notEmpty()
-        .withMessage('Top courses link is required if provided'),
-
-    body('callToActionButtons.popularCareersButton')
-        .optional()
-        .trim()
-        .notEmpty()
-        .withMessage('Popular careers button text is required if provided'),
-
-    body('callToActionButtons.popularCareersLink')
-        .optional()
-        .trim()
-        .notEmpty()
-        .withMessage('Popular careers link is required if provided'),
 ];
 
 export const updateStreamValidation: ValidationChain[] = [
@@ -53,42 +27,21 @@ export const updateStreamValidation: ValidationChain[] = [
         .isMongoId()
         .withMessage('Invalid stream ID format'),
 
-    body('title')
+    body('name')
         .optional()
         .trim()
         .isLength({ min: 2, max: 100 })
-        .withMessage('Stream title must be between 2 and 100 characters'),
+        .withMessage('Stream name must be between 2 and 100 characters'),
 
-    body('subheadline')
+    body('collegesCount')
         .optional()
-        .trim()
-        .isLength({ max: 200 })
-        .withMessage('Subheadline must not exceed 200 characters'),
+        .isInt({ min: 0 })
+        .withMessage('Number of colleges must be a non-negative integer'),
 
     body('enabled')
         .optional()
         .isBoolean()
         .withMessage('Enabled must be a boolean value'),
-
-    body('callToActionButtons.topCoursesButton')
-        .optional()
-        .trim()
-        .notEmpty(),
-
-    body('callToActionButtons.topCoursesLink')
-        .optional()
-        .trim()
-        .notEmpty(),
-
-    body('callToActionButtons.popularCareersButton')
-        .optional()
-        .trim()
-        .notEmpty(),
-
-    body('callToActionButtons.popularCareersLink')
-        .optional()
-        .trim()
-        .notEmpty(),
 ];
 
 export const getStreamByIdValidation: ValidationChain[] = [
@@ -122,8 +75,8 @@ export const listStreamsValidation: ValidationChain[] = [
 
     query('sortBy')
         .optional()
-        .isIn(['title', 'createdAt', 'updatedAt'])
-        .withMessage('Sort by must be one of: title, createdAt, updatedAt'),
+        .isIn(['name', 'createdAt', 'updatedAt'])
+        .withMessage('Sort by must be one of: name, createdAt, updatedAt'),
 
     query('order')
         .optional()
@@ -138,4 +91,3 @@ export const deleteStreamValidation: ValidationChain[] = [
         .isMongoId()
         .withMessage('Invalid stream ID format'),
 ];
-

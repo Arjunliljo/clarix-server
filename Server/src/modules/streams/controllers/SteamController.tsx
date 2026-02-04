@@ -2,26 +2,14 @@ import { Request, Response } from 'express';
 import { asyncHandler, ApiResponse, ApiError } from '../../../utils';
 import { Stream } from '../model/streamModel';
 
-const parseJSON = (value: any) => {
-    if (!value) return undefined;
-    if (typeof value === 'string') {
-        try {
-            return JSON.parse(value);
-        } catch {
-            return value;
-        }
-    }
-    return value;
-};
-
 const listStreams = asyncHandler(async (req: Request, res: Response) => {
-    const { 
-        page = 1, 
-        limit = 10, 
-        search, 
+    const {
+        page = 1,
+        limit = 10,
+        search,
         enabled,
-        sortBy = 'createdAt', 
-        order = 'desc' 
+        sortBy = 'createdAt',
+        order = 'desc'
     } = req.query;
 
     const pageNum = Number(page);
@@ -33,8 +21,7 @@ const listStreams = asyncHandler(async (req: Request, res: Response) => {
 
     if (search) {
         filter.$or = [
-            { title: { $regex: search, $options: 'i' } },
-            { subheadline: { $regex: search, $options: 'i' } },
+            { name: { $regex: search, $options: 'i' } },
         ];
     }
 
@@ -79,21 +66,16 @@ const createStream = asyncHandler(async (req: Request, res: Response) => {
     // Extract uploaded image URL
     const image = files?.image?.[0]?.location;
 
-    // Parse callToActionButtons if it's a JSON string
-    const callToActionButtons = parseJSON(streamData.callToActionButtons);
-
     // Build stream data object
     const processedData = {
-        title: streamData.title,
-        subheadline: streamData.subheadline,
+        name: streamData.name,
+        collegesCount: streamData.collegesCount !== undefined
+            ? Number(streamData.collegesCount)
+            : 0,
         image: image || streamData.image || '',
-        enabled: streamData.enabled !== undefined ? streamData.enabled === 'true' : true,
-        callToActionButtons: callToActionButtons || {
-            topCoursesButton: streamData.topCoursesButton || '',
-            topCoursesLink: streamData.topCoursesLink || '',
-            popularCareersButton: streamData.popularCareersButton || '',
-            popularCareersLink: streamData.popularCareersLink || '',
-        },
+        enabled: streamData.enabled !== undefined
+            ? (streamData.enabled === 'true' || streamData.enabled === true)
+            : true,
     };
 
     // Create and save new stream
@@ -120,26 +102,16 @@ const updateStream = asyncHandler(async (req: Request, res: Response) => {
     const processedUpdateData: any = {};
 
     // Handle simple fields
-    if (updateData.title !== undefined) processedUpdateData.title = updateData.title;
-    if (updateData.subheadline !== undefined) processedUpdateData.subheadline = updateData.subheadline;
-    if (updateData.enabled !== undefined) processedUpdateData.enabled = updateData.enabled === 'true';
-    
+    if (updateData.name !== undefined) processedUpdateData.name = updateData.name;
+    if (updateData.collegesCount !== undefined) {
+        processedUpdateData.collegesCount = Number(updateData.collegesCount);
+    }
+    if (updateData.enabled !== undefined) {
+        processedUpdateData.enabled = updateData.enabled === 'true' || updateData.enabled === true;
+    }
+
     // Handle image update
     if (image) processedUpdateData.image = image;
-
-    // Handle callToActionButtons
-    if (updateData.callToActionButtons) {
-        processedUpdateData.callToActionButtons = parseJSON(updateData.callToActionButtons);
-    } else if (updateData.topCoursesButton || updateData.topCoursesLink || 
-               updateData.popularCareersButton || updateData.popularCareersLink) {
-        // If individual button fields are provided
-        processedUpdateData.callToActionButtons = {
-            ...(updateData.topCoursesButton && { topCoursesButton: updateData.topCoursesButton }),
-            ...(updateData.topCoursesLink && { topCoursesLink: updateData.topCoursesLink }),
-            ...(updateData.popularCareersButton && { popularCareersButton: updateData.popularCareersButton }),
-            ...(updateData.popularCareersLink && { popularCareersLink: updateData.popularCareersLink }),
-        };
-    }
 
     // Update stream
     const updatedStream = await Stream.findByIdAndUpdate(
@@ -222,4 +194,3 @@ export const streamController = {
     deleteStream,
     toggleStreamStatus,
 };
-

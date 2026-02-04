@@ -1,107 +1,18 @@
 "use client";
-
-import React from "react";
 import { Button } from "@/components/common/Button";
 import StreamCard from "@/components/common/Cards/streamCard";
 import SectionHeading from "@/components/common/Section/SectionHeading";
 import SectionDescription from "@/components/common/Section/SectionDescription";
 import ContentWrapper from "@/components/Ui/ContentWrapper";
-import {
-  ArrowRightIcon,
-  LaptopIcon,
-  CodeIcon,
-  StethoscopeIcon,
-  HeartRateIcon,
-  BusinessSuitCaseIcon,
-  GraphUpIcon,
-  PaintIcon,
-  CropIcon,
-} from "@/components/common/Icons";
+import { ArrowRightIcon } from "@/components/common/Icons";
 import { useRouter } from "next/navigation";
 import { useCmsHomepage } from "@/hooks/cms/useCmsHomepage";
-
-const fallbackCareerStreams = [
-  {
-    id: 1,
-    title: "Engineering & Technology",
-    description: "3500 Colleges",
-    icon: (
-      <div className="relative w-[32px] h-[32px]">
-        <LaptopIcon
-          width={22}
-          height={22}
-          className="absolute left-0 top-0 opacity-70"
-        />
-        <CodeIcon
-          width={22}
-          height={22}
-          className="absolute right-0 bottom-0"
-        />
-      </div>
-    ),
-  },
-  {
-    id: 2,
-    title: "Medical & Healthcare",
-    description: "2400 Colleges",
-    icon: (
-      <div className="relative w-[32px] h-[32px]">
-        <StethoscopeIcon
-          width={22}
-          height={22}
-          className="absolute left-0 top-0 opacity-70"
-        />
-        <HeartRateIcon
-          width={22}
-          height={22}
-          className="absolute right-0 bottom-0"
-        />
-      </div>
-    ),
-  },
-  {
-    id: 3,
-    title: "Management & Business",
-    description: "2100 Colleges",
-    icon: (
-      <div className="relative w-[32px] h-[32px]">
-        <BusinessSuitCaseIcon
-          width={22}
-          height={22}
-          className="absolute left-0 top-0 opacity-70"
-        />
-        <GraphUpIcon
-          width={22}
-          height={22}
-          className="absolute right-0 bottom-0"
-        />
-      </div>
-    ),
-  },
-  {
-    id: 4,
-    title: "Arts, Design & Humanities",
-    description: "1900 Colleges",
-    icon: (
-      <div className="relative w-[32px] h-[32px]">
-        <PaintIcon
-          width={22}
-          height={22}
-          className="absolute left-0 top-0 opacity-70"
-        />
-        <CropIcon
-          width={22}
-          height={22}
-          className="absolute right-0 bottom-0"
-        />
-      </div>
-    ),
-  },
-];
+import { useStreams } from "@/hooks/stream/useStreams";
 
 export default function CareerStreams() {
   const router = useRouter();
   const { streams } = useCmsHomepage();
+  const { data } = useStreams();
 
   const headingTitle =
     streams?.title?.trim() ||
@@ -111,7 +22,7 @@ export default function CareerStreams() {
     streams?.paragraph?.trim() ||
     "Start your journey with the field that excites you most. Choose a stream you're passionate about and discover the perfect colleges, courses, exams, and career paths curated just for you.";
 
-  const careerStreams = fallbackCareerStreams;
+  const apiStreams = data?.data?.streams ?? [];
 
   const handleExploreAllStreams = () => {
     router.push("/exams");
@@ -150,12 +61,12 @@ export default function CareerStreams() {
         {/* Grid Container */}
         <ContentWrapper className="px-0 sm:px-10">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 pt-16">
-            {careerStreams.map((stream) => (
+            {apiStreams.map((stream) => (
               <StreamCard
-                key={stream.id}
-                title={stream.title}
-                description={stream.description}
-                icon={stream.icon}
+                key={stream._id}
+                title={stream.name}
+                description={`${stream.collegesCount} Colleges`}
+                image={stream.image}
                 className="w-full"
               />
             ))}

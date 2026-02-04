@@ -3,16 +3,10 @@ import api from '../../lib/api';
 
 interface Stream {
     _id: string;
-    title: string;
-    subheadline: string;
+    name: string;
     image: string;
     enabled: boolean;
-    callToActionButtons: {
-        topCoursesButton: string;
-        topCoursesLink: string;
-        popularCareersButton: string;
-        popularCareersLink: string;
-    };
+    collegesCount: number;
     createdAt: string;
     updatedAt: string;
 }
@@ -69,14 +63,13 @@ export const useStreams = (overrides: UseStreamsParams = {}) => {
         placeholderData: (previousData) => previousData,
     });
 
-    return { 
-        data, 
-        isLoading, 
+    return {
+        data,
+        isLoading,
         isFetching,
-        error, 
-        refetch 
+        error,
+        refetch
     };
 };
 
 export type { Stream, StreamResponse, UseStreamsParams };
-

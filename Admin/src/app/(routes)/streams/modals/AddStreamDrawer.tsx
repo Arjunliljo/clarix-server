@@ -19,24 +19,16 @@ interface AddStreamDrawerProps {
 }
 
 interface StreamFormData {
-    title: string;
-    subheadline: string;
+    name: string;
+    collegesCount: string;
     enabled: boolean;
-    topCoursesButton: string;
-    topCoursesLink: string;
-    popularCareersButton: string;
-    popularCareersLink: string;
     image: File | null;
 }
 
 const INITIAL_FORM_STATE: StreamFormData = {
-    title: '',
-    subheadline: '',
+    name: '',
+    collegesCount: '',
     enabled: true,
-    topCoursesButton: '',
-    topCoursesLink: '',
-    popularCareersButton: '',
-    popularCareersLink: '',
     image: null,
 };
 
@@ -76,23 +68,14 @@ export default function AddStreamDrawer({ isOpen, onClose }: AddStreamDrawerProp
         const data = new FormData();
 
         // Basic fields
-        data.append('title', formData.title);
-        data.append('subheadline', formData.subheadline);
+        data.append('name', formData.name);
+        data.append('collegesCount', formData.collegesCount);
         data.append('enabled', String(formData.enabled));
 
         // Image
         if (formData.image) {
             data.append('image', formData.image);
         }
-
-        // Call to action buttons as JSON
-        const callToActionButtons = {
-            topCoursesButton: formData.topCoursesButton,
-            topCoursesLink: formData.topCoursesLink,
-            popularCareersButton: formData.popularCareersButton,
-            popularCareersLink: formData.popularCareersLink,
-        };
-        data.append('callToActionButtons', JSON.stringify(callToActionButtons));
 
         addStream(data, {
             onSuccess: () => {
@@ -124,23 +107,24 @@ export default function AddStreamDrawer({ isOpen, onClose }: AddStreamDrawerProp
                 <div className="flex-1 overflow-y-auto px-5 py-2">
                     <div className="grid grid-cols-1 gap-y-7">
 
-                        {/* Stream Title */}
-                        <FormField label="Stream Title" name="title" className="space-y-2.5">
+                        {/* Stream Name */}
+                        <FormField label="Stream Name" name="name" className="space-y-2.5">
                             <Input
                                 type="text"
                                 placeholder="e.g., Engineering & Technology"
-                                value={formData.title}
-                                onChange={(e) => updateField('title', e.target.value)}
+                                value={formData.name}
+                                onChange={(e) => updateField('name', e.target.value)}
                             />
                         </FormField>
 
-                        {/* Subheadline */}
-                        <FormField label="Subheadline" name="subheadline" className="space-y-2.5">
+                        {/* Number of Colleges */}
+                        <FormField label="Number of Colleges" name="collegesCount" className="space-y-2.5">
                             <Input
-                                type="text"
-                                placeholder="e.g., Build solutions, innovate, and shape the future of tech."
-                                value={formData.subheadline}
-                                onChange={(e) => updateField('subheadline', e.target.value)}
+                                type="number"
+                                min={0}
+                                placeholder="e.g., 3500"
+                                value={formData.collegesCount}
+                                onChange={(e) => updateField('collegesCount', e.target.value)}
                             />
                         </FormField>
 
@@ -158,44 +142,6 @@ export default function AddStreamDrawer({ isOpen, onClose }: AddStreamDrawerProp
                             />
                         </FormField>
 
-                        {/* Call To Action Buttons Section */}
-                        <div className="space-y-4 pt-4 border-t border-gray-100/80">
-                            <h3 className="text-sm font-semibold text-gray-900">Call to Action Buttons</h3>
-                            <div className="grid grid-cols-2 gap-x-6 gap-y-6">
-                                {/* Top Courses Button */}
-                                <FormField label="Top Courses Button Text" name="topCoursesButton" className="space-y-2.5">
-                                    <Input 
-                                        placeholder="e.g., B.Tech, CSE, AI & DS"
-                                        value={formData.topCoursesButton}
-                                        onChange={(e) => updateField('topCoursesButton', e.target.value)}
-                                    />
-                                </FormField>
-                                <FormField label="Top Courses Link" name="topCoursesLink" className="space-y-2.5">
-                                    <Input 
-                                        placeholder="e.g., /courses/engineering"
-                                        value={formData.topCoursesLink}
-                                        onChange={(e) => updateField('topCoursesLink', e.target.value)}
-                                    />
-                                </FormField>
-
-                                {/* Popular Careers Button */}
-                                <FormField label="Popular Careers Button Text" name="popularCareersButton" className="space-y-2.5">
-                                    <Input 
-                                        placeholder="e.g., Software Engineer, Data Analyst"
-                                        value={formData.popularCareersButton}
-                                        onChange={(e) => updateField('popularCareersButton', e.target.value)}
-                                    />
-                                </FormField>
-                                <FormField label="Popular Careers Link" name="popularCareersLink" className="space-y-2.5">
-                                    <Input 
-                                        placeholder="e.g., /careers/engineering"
-                                        value={formData.popularCareersLink}
-                                        onChange={(e) => updateField('popularCareersLink', e.target.value)}
-                                    />
-                                </FormField>
-                            </div>
-                        </div>
-
                     </div>
 
                     {/* Image Upload Area */}
@@ -208,10 +154,10 @@ export default function AddStreamDrawer({ isOpen, onClose }: AddStreamDrawerProp
                                 onChange={handleImageChange}
                             />
                             {imagePreview ? (
-                                <img 
-                                    src={imagePreview} 
-                                    alt="Preview" 
-                                    className="w-full h-full object-cover absolute inset-0"
+                                <img
+                                    src={imagePreview}
+                                    alt="Preview"
+                                    className="w-full h-full object-contain absolute inset-0"
                                 />
                             ) : (
                                 <>

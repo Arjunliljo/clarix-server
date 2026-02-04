@@ -70,18 +70,18 @@ export default function ViewStreamDrawer({
               <div className="grid grid-cols-2 gap-4 text-sm">
                 <div className="col-span-2">
                   <p className="text-[12px] font-medium text-[#364440] mb-1">
-                    Title
+                    Stream Name
                   </p>
                   <p className="px-3 py-2 rounded-lg border border-gray-200 bg-white text-gray-800">
-                    {stream.title}
+                    {stream.name}
                   </p>
                 </div>
-                <div className="col-span-2">
+                <div>
                   <p className="text-[12px] font-medium text-[#364440] mb-1">
-                    Subheadline
+                    Number of Colleges
                   </p>
                   <p className="px-3 py-2 rounded-lg border border-gray-200 bg-white text-gray-800">
-                    {stream.subheadline}
+                    {stream.collegesCount ?? "—"}
                   </p>
                 </div>
                 <div>
@@ -90,47 +90,6 @@ export default function ViewStreamDrawer({
                   </p>
                   <p className="px-3 py-2 rounded-lg border border-gray-200 bg-white text-gray-800">
                     {stream.enabled ? "Enabled" : "Disabled"}
-                  </p>
-                </div>
-              </div>
-            </section>
-
-            {/* Call To Action */}
-            <section className="bg-gray-50 rounded-xl p-5 space-y-3">
-              <h3 className="text-sm font-semibold text-gray-900 mb-1">
-                Call to Action Buttons
-              </h3>
-              <div className="grid grid-cols-2 gap-4 text-sm">
-                <div>
-                  <p className="text-[12px] font-medium text-[#364440] mb-1">
-                    Top Courses Button
-                  </p>
-                  <p className="px-3 py-2 rounded-lg border border-gray-200 bg-white text-gray-800 truncate">
-                    {stream.callToActionButtons?.topCoursesButton || "—"}
-                  </p>
-                </div>
-                <div>
-                  <p className="text-[12px] font-medium text-[#364440] mb-1">
-                    Top Courses Link
-                  </p>
-                  <p className="px-3 py-2 rounded-lg border border-gray-200 bg-white text-gray-800 truncate">
-                    {stream.callToActionButtons?.topCoursesLink || "—"}
-                  </p>
-                </div>
-                <div>
-                  <p className="text-[12px] font-medium text-[#364440] mb-1">
-                    Popular Careers Button
-                  </p>
-                  <p className="px-3 py-2 rounded-lg border border-gray-200 bg-white text-gray-800 truncate">
-                    {stream.callToActionButtons?.popularCareersButton || "—"}
-                  </p>
-                </div>
-                <div>
-                  <p className="text-[12px] font-medium text-[#364440] mb-1">
-                    Popular Careers Link
-                  </p>
-                  <p className="px-3 py-2 rounded-lg border border-gray-200 bg-white text-gray-800 truncate">
-                    {stream.callToActionButtons?.popularCareersLink || "—"}
                   </p>
                 </div>
               </div>
@@ -145,8 +104,8 @@ export default function ViewStreamDrawer({
                 <div className="w-full h-40 border border-gray-200 rounded-xl bg-gray-50 flex items-center justify-center overflow-hidden">
                   <img
                     src={stream.image}
-                    alt={stream.title}
-                    className="max-h-full max-w-full object-cover"
+                    alt={stream.name}
+                    className="max-h-full max-w-full object-contain"
                   />
                 </div>
               </section>
@@ -157,5 +116,3 @@ export default function ViewStreamDrawer({
     </Sheet>
   );
 }
-
-
