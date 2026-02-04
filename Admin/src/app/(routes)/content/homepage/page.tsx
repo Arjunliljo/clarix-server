@@ -194,6 +194,12 @@ export default function HomePage() {
                 formData.append(`location[items][${index}][id]`, item?.id ?? "");
                 formData.append(`location[items][${index}][name]`, item?.name ?? "");
                 formData.append(`location[items][${index}][slug]`, item?.slug ?? "");
+                // If a new image file was selected in the drawer, append it so multer uploads it.
+                if (item?.imageFile instanceof File) {
+                    formData.append("location[images][]", item.imageFile);
+                }
+                // Always send the current image value (may be an existing URL or a temporary blob URL);
+                // the backend will replace blob URLs with the uploaded file URL.
                 formData.append(`location[items][${index}][image]`, item?.image ?? "");
                 formData.append(`location[items][${index}][isActive]`, String(item?.isActive ?? true));
             });

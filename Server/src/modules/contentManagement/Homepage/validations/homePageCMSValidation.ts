@@ -34,6 +34,15 @@ export const updateHomePageValidation: ValidationChain[] = [
     body('careerHub.images').optional().isArray(),
     body('careerHub.logo').optional().isArray(),
 
+    // Location
+    body('location.enabled').optional().isBoolean(),
+    body('location.title').optional().trim().isString(),
+    body('location.items').optional().isArray(),
+    body('location.items.*.name').optional().trim().isString(),
+    body('location.items.*.slug').optional().trim().isString(),
+    body('location.items.*.image').optional().trim().isString(),
+    body('location.items.*.isActive').optional().isBoolean(),
+
     // FAQ
     body('faq.enabled').optional().isBoolean(),
     body('faq.title').optional().trim().isString(),

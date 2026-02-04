@@ -56,12 +56,26 @@ interface FaqSection {
     items: FaqItem[];
 }
 
+interface LocationItem {
+    name?: string;
+    slug?: string;
+    image?: string;
+    isActive?: boolean;
+}
+
+interface LocationSection {
+    enabled: boolean;
+    title?: string;
+    items: LocationItem[];
+}
+
 interface IHomePage {
     hero: HeroSection;
     streams: StreamsSection;
     contentBlocks: ContentBlocksSection;
     careerHub: CareerHubSection;
     faq: FaqSection;
+    location: LocationSection;
 
 }
 
@@ -83,12 +97,6 @@ const homePageSchema = new Schema<IHomePage>(
             enabled: { type: Boolean, default: true },
             title: String,
             paragraph: String,
-            items: [
-                {
-                    name: String,
-                    icon: String,
-                },
-            ],
         },
 
         contentBlocks: {
@@ -118,6 +126,19 @@ const homePageSchema = new Schema<IHomePage>(
                 {
                     question: String,
                     answer: String,
+                },
+            ],
+        },
+
+        location: {
+            enabled: { type: Boolean, default: true },
+            title: String,
+            items: [
+                {
+                    name: String,
+                    slug: String,
+                    image: String,
+                    isActive: { type: Boolean, default: true },
                 },
             ],
         },

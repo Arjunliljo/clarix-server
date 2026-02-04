@@ -11,13 +11,20 @@ import { FormField } from "@/src/components/ui/FormField";
 import { Input } from "@/src/components/ui/input";
 import { Switch } from "@/src/components/ui/switch";
 import { UploadZone } from "@/src/components/ui/FileUpload";
-import { X, Globe, Image as ImageIcon } from "lucide-react";
+import { X, Image as ImageIcon } from "lucide-react";
 
 interface LocationItem {
   id: string;
   name: string;
   slug: string;
+  /**
+   * Display image URL (existing from API or local preview).
+   */
   image?: string;
+  /**
+   * New image file selected in the drawer; used when publishing.
+   */
+  imageFile?: File | null;
   isActive: boolean;
 }
 
@@ -33,6 +40,7 @@ const INITIAL_FORM_STATE: LocationItem = {
   name: "",
   slug: "",
   image: "",
+  imageFile: null,
   isActive: true,
 };
 
@@ -48,7 +56,11 @@ export default function AddLocationDrawer({
   useEffect(() => {
     if (open) {
       if (editItem) {
-        setFormData(editItem);
+        setFormData({
+          ...INITIAL_FORM_STATE,
+          ...editItem,
+          imageFile: null,
+        });
         setUploadedFile(null);
       } else {
         setFormData({
@@ -62,9 +74,9 @@ export default function AddLocationDrawer({
 
   const handleFileSelect = (file: File) => {
     setUploadedFile(file);
-    // Create a preview URL for the image field
+    // Create a preview URL for the image field while keeping the File
     const objectUrl = URL.createObjectURL(file);
-    setFormData({ ...formData, image: objectUrl });
+    setFormData({ ...formData, image: objectUrl, imageFile: file });
   };
 
   const handleSave = () => {
@@ -121,7 +133,7 @@ export default function AddLocationDrawer({
               file={uploadedFile || formData.image || null}
               onClear={() => {
                 setUploadedFile(null);
-                setFormData({ ...formData, image: "" });
+                setFormData({ ...formData, image: "", imageFile: null });
               }}
               icon={
                 <div className="w-12 h-12 rounded-xl bg-white border border-[#F3F4F6] flex items-center justify-center shadow-sm">
@@ -138,18 +150,6 @@ export default function AddLocationDrawer({
               value={formData.slug}
               onChange={(e) => setFormData({ ...formData, slug: e.target.value })}
             />
-          </FormField>
-
-          <FormField label="Tap to link URL" name="location-image" className="space-y-[14px]">
-            <div className="bg-[#fcfdfd] border-[0.5px] border-[rgba(170,196,188,0.5)] flex gap-[5px] h-[38px] items-center pl-4 py-[7px] rounded-[8px] w-full">
-              <Globe className="w-4 h-4 shrink-0 text-[#4a5565]" />
-              <Input
-                placeholder="/bengaluru-colleges"
-                value={formData.image || ""}
-                onChange={(e) => setFormData({ ...formData, image: e.target.value })}
-                className="flex-1 h-auto p-0 border-0 bg-transparent text-[14px] text-[#4a5565] placeholder:text-[#4a5565] focus-visible:ring-0 focus-visible:outline-none"
-              />
-            </div>
           </FormField>
 
           <FormField label="" name="location-status" className="w-full">

@@ -1,6 +1,7 @@
 import { Request, Response } from 'express';
 import { asyncHandler, ApiResponse, ApiError } from '../../../../utils';
 import { HomePage } from '../model/homePageCmsModel';
+import { deleteMultipleFilesFromS3 } from '../../../../utils/uploader';
 
 // Helper function to parse flat FormData fields with bracket notation into nested objects
 const parseNestedFormData = (flatData: any): any => {
@@ -130,7 +131,8 @@ const getHomePage = asyncHandler(async (req: Request, res: Response) => {
             streams: { enabled: true, items: [] },
             contentBlocks: { enabled: true, blocks: [] },
             careerHub: { enabled: true, images: [], logo: [] },
-            faq: { enabled: true, items: [] }
+            faq: { enabled: true, items: [] },
+            location: { enabled: true, title: '', items: [] }
         });
     }
 
@@ -155,6 +157,11 @@ const updateHomePage = asyncHandler(async (req: Request, res: Response) => {
         .map((f) => f?.location)
         .filter(Boolean) as string[];
 
+    // Extract uploaded location image URLs (multiple supported)
+    const locationFiles = (files?.['location[images][]'] ?? [])
+        .map((f) => f?.location)
+        .filter(Boolean) as string[];
+
     // If new files were uploaded, add them to hero.images array
     if (backgroundFiles.length) {
         if (!updateData.hero) {
@@ -167,9 +174,55 @@ const updateHomePage = asyncHandler(async (req: Request, res: Response) => {
         updateData.hero.images = [...current, ...backgroundFiles];
     }
 
+    // If new location images were uploaded, map them onto location.items,
+    // replacing any temporary blob URLs or empty image fields.
+    if (locationFiles.length && updateData.location?.items && Array.isArray(updateData.location.items)) {
+        let fileIndex = 0;
+        updateData.location.items = updateData.location.items.map((item: any) => {
+            if (fileIndex >= locationFiles.length) return item;
+
+            const img: string | undefined = item?.image;
+            const needsReplace = !img || (typeof img === 'string' && img.startsWith('blob:'));
+
+            if (needsReplace) {
+                const url = locationFiles[fileIndex++];
+                return { ...item, image: url };
+            }
+
+            return item;
+        });
+    }
+
     console.log(updateData, "update Data");
 
+    // Load current homepage to detect which location images should be deleted
     let homePage = await HomePage.findOne();
+    const imagesToDelete: string[] = [];
+
+    if (homePage && updateData.location?.items && Array.isArray(updateData.location.items)) {
+        const existingItems = (homePage.location?.items ?? []) as any[];
+        const existingById = new Map<string, any>();
+
+        existingItems.forEach((loc: any) => {
+            const key = String(loc?._id ?? '');
+            if (key) existingById.set(key, loc);
+        });
+
+        updateData.location.items.forEach((item: any) => {
+            const id = item?.id;
+            if (!id) return;
+            const existing = existingById.get(String(id));
+            if (!existing) return;
+
+            const oldImage: string | undefined = existing.image;
+            const newImage: string | undefined = item.image;
+
+            // If image URL changed, schedule old one for deletion
+            if (oldImage && newImage && oldImage !== newImage) {
+                imagesToDelete.push(oldImage);
+            }
+        });
+    }
 
     if (!homePage) {
         homePage = await HomePage.create(updateData);
@@ -179,6 +232,13 @@ const updateHomePage = asyncHandler(async (req: Request, res: Response) => {
             { $set: updateData },
             { new: true, runValidators: true }
         );
+    }
+
+    // Best-effort delete of replaced location images from S3
+    if (imagesToDelete.length) {
+        deleteMultipleFilesFromS3(imagesToDelete).catch((err) => {
+            console.error('Failed to delete old location images from S3:', err);
+        });
     }
 
     return ApiResponse.success(
@@ -201,6 +261,11 @@ const createHomePage = asyncHandler(async (req: Request, res: Response) => {
         .map((f) => f?.location)
         .filter(Boolean) as string[];
 
+    // Extract uploaded location image URLs (multiple supported)
+    const locationFiles = (files?.['location[images][]'] ?? [])
+        .map((f) => f?.location)
+        .filter(Boolean) as string[];
+
     // If new files were uploaded, add them to hero.images array
     if (backgroundFiles.length) {
         if (!data.hero) {
@@ -211,6 +276,25 @@ const createHomePage = asyncHandler(async (req: Request, res: Response) => {
         }
         const current = Array.isArray(data.hero.images) ? data.hero.images : [data.hero.images];
         data.hero.images = [...current, ...backgroundFiles];
+    }
+
+    // If new location images were uploaded, map them onto location.items,
+    // replacing any temporary blob URLs or empty image fields.
+    if (locationFiles.length && data.location?.items && Array.isArray(data.location.items)) {
+        let fileIndex = 0;
+        data.location.items = data.location.items.map((item: any) => {
+            if (fileIndex >= locationFiles.length) return item;
+
+            const img: string | undefined = item?.image;
+            const needsReplace = !img || (typeof img === 'string' && img.startsWith('blob:'));
+
+            if (needsReplace) {
+                const url = locationFiles[fileIndex++];
+                return { ...item, image: url };
+            }
+
+            return item;
+        });
     }
 
     let homePage = await HomePage.findOne();
