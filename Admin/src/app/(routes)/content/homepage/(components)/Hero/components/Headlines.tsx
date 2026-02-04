@@ -9,7 +9,6 @@ interface HeadlinesProps {
         isEnabled: boolean;
         primaryHeadline: string;
         subHeadline: string;
-        paragraph: string;
     };
     updateData: (updates: Partial<HeadlinesProps['data']>) => void;
 }
@@ -18,35 +17,26 @@ export default function Headlines({ data, updateData }: HeadlinesProps) {
     return (
         <ContentSection
             id="headlines"
-            title="Headlines"
-            description="Main text that appears prominently in the hero section"
+            title="Hero Heading & Badge"
+            description="Configure the main hero heading and the verification badge pill"
             icon={<Type className="w-4 h-4 text-[#10B981]" />}
             isEnabled={data.isEnabled}
             onToggle={(enabled) => updateData({ isEnabled: enabled })}
         >
             <CounterField
-                label="Primary Headline"
+                label="Hero Heading"
                 value={data.primaryHeadline}
                 onChange={(value) => updateData({ primaryHeadline: value })}
-                maxLength={50}
-                placeholder="Enter primary headline"
+                maxLength={80}
+                placeholder="Discover Colleges That Match Your Goals"
             />
 
             <CounterField
-                label="Sub headline"
+                label="Badge Text"
                 value={data.subHeadline}
                 onChange={(value) => updateData({ subHeadline: value })}
-                maxLength={80}
-                placeholder="Enter sub headline"
-            />
-
-            <CounterField
-                label="Paragraph"
-                value={data.paragraph}
-                onChange={(value) => updateData({ paragraph: value })}
-                maxLength={200}
-                placeholder="Enter paragraph text"
-                isTextArea
+                maxLength={60}
+                placeholder="Verified by 100K+ Students"
             />
         </ContentSection>
     );

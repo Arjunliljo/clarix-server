@@ -37,8 +37,18 @@ export default function Hero() {
   const [isNotificationsOpen, setIsNotificationsOpen] = useState(false);
   const [activeTab, setActiveTab] = useState("Colleges");
   const isLoggedIn = useAppSelector((state: any) => state.auth.isLoggedIn);
-  const { heroImages } = useCmsHomepage();
+  const { hero, heroImages } = useCmsHomepage();
   const backgroundImages = heroImages.length ? heroImages : FALLBACK_BG_IMAGES;
+
+  const isHeroEnabled = hero?.enabled ?? true;
+  const badgeText =
+    hero?.subHeadline?.trim() || "Verified by 100K+ Students";
+  const heroHeading =
+    hero?.headline?.trim() || "Discover Colleges That Match Your Goals";
+  const primaryCtaText =
+    hero?.PrimaryCtaText?.trim() || "Start Exploring";
+  const primaryCtaLink =
+    hero?.PrimaryCtaLink?.trim() || "/colleges";
 
   const [currentBg, setCurrentBg] = useState(0);
 
@@ -218,17 +228,21 @@ export default function Hero() {
 
         {/* Hero Main Content */}
         <div className="flex-1 flex flex-col items-center justify-end pb-16 animate-in fade-in slide-in-from-bottom-4 duration-700 ease-out fill-mode-forwards">
-          {/* Verified Badge */}
-          <div className="mb-6 rounded-[30px] border border-white/50 bg-white/20 backdrop-blur-[42px] px-5 py-1.5 shadow-[0_4px_4px_rgba(0,0,0,0.05)] hover:bg-white/30 transition-colors cursor-default">
-            <p className="font-poppins text-[12px] leading-[20px] text-white whitespace-nowrap font-medium">
-              Verified by 100K+ Students
-            </p>
-          </div>
+          {isHeroEnabled && (
+            <>
+              {/* Verified Badge */}
+              <div className="mb-6 rounded-[30px] border border-white/50 bg-white/20 backdrop-blur-[42px] px-5 py-1.5 shadow-[0_4px_4px_rgba(0,0,0,0.05)] hover:bg-white/30 transition-colors cursor-default">
+                <p className="font-poppins text-[12px] leading-[20px] text-white whitespace-nowrap font-medium">
+                  {badgeText}
+                </p>
+              </div>
 
-          {/* Headline */}
-          <h1 className="text-white font-helvetica text-[36px] md:text-[48px] font-medium leading-tight tracking-[-1.2px] text-center mb-10 transition-all">
-            Discover Colleges That <br /> Match Your Goals
-          </h1>
+              {/* Headline */}
+              <h1 className="text-white font-helvetica text-[36px] md:text-[48px] font-medium leading-tight tracking-[-1.2px] text-center mb-10 transition-all">
+                {heroHeading}
+              </h1>
+            </>
+          )}
 
           {/* Floating Tabs Bar */}
           <div className="bg-white border-[10px] border-white/24 rounded-[20px] mb-8 flex items-center justify-center w-full max-w-[1000px] shadow-[0_4px_12px_rgba(0,0,0,0.05)]">
@@ -260,12 +274,12 @@ export default function Hero() {
             </div>
           </div>
 
-          {/* Start Exploring Button */}
+          {/* Primary CTA Button */}
           <button
-            onClick={() => router.push("/colleges")}
+            onClick={() => router.push(primaryCtaLink)}
             className="group flex items-center gap-4 bg-[#513392] hover:bg-[#412876] text-white rounded-[40px] px-6 py-3 transition-all shadow-[0_8px_24px_rgba(81,51,146,0.3)] hover:shadow-[0_12px_32px_rgba(81,51,146,0.4)] hover:-translate-y-0.5 active:translate-y-0 cursor-pointer"
           >
-            <span className="text-[16px] font-semibold font-poppins">Start Exploring</span>
+            <span className="text-[16px] font-semibold font-poppins">{primaryCtaText}</span>
             <div className="bg-white p-1 rounded-full flex items-center justify-center transition-transform group-hover:translate-x-1">
               <ChevronRightIcon width={20} height={20} fill="#513392" />
             </div>

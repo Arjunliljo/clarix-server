@@ -4,11 +4,8 @@ interface HeroSection {
     enabled: boolean;
     headline?: string;
     subHeadline?: string;
-    paragraph?: string;
-    PrimaryctaText?: string;
-    PrimaryctaLink?: string;
-    SecondaryctaText?: string;
-    SecondaryctaLink?: string;
+    PrimaryCtaText?: string;
+    PrimaryCtaLink?: string;
     images?: string[];
 
 }
@@ -85,11 +82,8 @@ const homePageSchema = new Schema<IHomePage>(
             enabled: { type: Boolean, default: true },
             headline: String,
             subHeadline: String,
-            paragraph: String,
             PrimaryCtaText: String,
             PrimaryCtaLink: String,
-            SecondaryCtaText: String,
-            SecondaryCtaLink: String,
             images: [String]
         },
 

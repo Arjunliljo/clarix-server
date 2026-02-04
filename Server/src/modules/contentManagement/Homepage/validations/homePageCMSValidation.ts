@@ -5,11 +5,8 @@ export const updateHomePageValidation: ValidationChain[] = [
     body('hero.enabled').optional().isBoolean(),
     body('hero.headline').optional().trim().isString(),
     body('hero.subHeadline').optional().trim().isString(),
-    body('hero.paragraph').optional().trim().isString(),
-    body('hero.PrimaryctaText').optional().trim().isString(),
-    body('hero.PrimaryctaLink').optional().trim().isString(),
-    body('hero.SecondaryctaText').optional().trim().isString(),
-    body('hero.SecondaryctaLink').optional().trim().isString(),
+    body('hero.PrimaryCtaText').optional().trim().isString(),
+    body('hero.PrimaryCtaLink').optional().trim().isString(),
     body('hero.images').optional().isArray(),
 
     // Streams Section

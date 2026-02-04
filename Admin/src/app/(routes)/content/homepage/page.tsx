@@ -32,14 +32,11 @@ export default function HomePage() {
                     isEnabled: api.hero?.enabled ?? true,
                     primaryHeadline: api.hero?.headline ?? "",
                     subHeadline: api.hero?.subHeadline ?? "",
-                    paragraph: api.hero?.paragraph ?? "",
                 },
                 cta: {
                     isEnabled: api.hero?.enabled ?? true,
-                    primaryText: api.hero?.PrimaryctaText ?? "",
-                    primaryLink: api.hero?.PrimaryctaLink ?? "",
-                    secondaryText: api.hero?.SecondaryctaText ?? "",
-                    secondaryLink: api.hero?.SecondaryctaLink ?? "",
+                    primaryText: api.hero?.PrimaryCtaText ?? "",
+                    primaryLink: api.hero?.PrimaryCtaLink ?? "",
                 },
                 backgroundMedia: {
                     isEnabled: true,
@@ -151,20 +148,11 @@ export default function HomePage() {
             if (data.hero.headlines.subHeadline) {
                 formData.append("hero[subHeadline]", data.hero.headlines.subHeadline);
             }
-            if (data.hero.headlines.paragraph) {
-                formData.append("hero[paragraph]", data.hero.headlines.paragraph);
-            }
             if (data.hero.cta.primaryText) {
-                formData.append("hero[PrimaryctaText]", data.hero.cta.primaryText);
+                formData.append("hero[PrimaryCtaText]", data.hero.cta.primaryText);
             }
             if (data.hero.cta.primaryLink) {
-                formData.append("hero[PrimaryctaLink]", data.hero.cta.primaryLink);
-            }
-            if (data.hero.cta.secondaryText) {
-                formData.append("hero[SecondaryctaText]", data.hero.cta.secondaryText);
-            }
-            if (data.hero.cta.secondaryLink) {
-                formData.append("hero[SecondaryctaLink]", data.hero.cta.secondaryLink);
+                formData.append("hero[PrimaryCtaLink]", data.hero.cta.primaryLink);
             }
 
             // Handle hero background images (existing URLs + newly selected File uploads)

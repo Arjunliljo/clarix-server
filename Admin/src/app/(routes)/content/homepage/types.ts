@@ -6,14 +6,11 @@ export interface HomePageState {
             isEnabled: boolean;
             primaryHeadline: string;
             subHeadline: string;
-            paragraph: string;
         };
         cta: {
             isEnabled: boolean;
             primaryText: string;
             primaryLink: string;
-            secondaryText: string;
-            secondaryLink: string;
         };
         backgroundMedia: {
             isEnabled: boolean;
@@ -82,14 +79,11 @@ export const INITIAL_HOMEPAGE_STATE: HomePageState = {
             isEnabled: true,
             primaryHeadline: "Your Dreams Deserve the Right Direction",
             subHeadline: "Where Verified Data Meets Real Student Voices",
-            paragraph: "Make confident education decisions with verified data, authentic peer reviews, scholarships, and job outcomes all in one platform built for Indian students.",
         },
         cta: {
             isEnabled: true,
             primaryText: "Start Exploring",
             primaryLink: "/colleges",
-            secondaryText: "Compare Colleges",
-            secondaryLink: "/Compare",
         },
         backgroundMedia: {
             isEnabled: true,
