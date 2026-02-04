@@ -1,40 +1,30 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 import { Type, Plus } from "lucide-react";
 import { ContentSection, CounterField } from "@/src/components/ui/ContentSection";
 import { cn } from "@/lib/utils";
+import { AboutCardItem, AboutThirdSection } from "../types";
 
-interface CardData {
-    id: number;
-    title: string;
-    description: string;
-    icon?: string;
+interface ThirdSectionProps {
+    data: AboutThirdSection;
+    onChange: (updates: Partial<AboutThirdSection>) => void;
 }
 
-export default function ThirdSection() {
-    const [isEnabled, setIsEnabled] = useState(true);
-    const [headline, setHeadline] = useState("What Clarix Offers");
-    const [paragraph, setParagraph] = useState("");
-    const [cards, setCards] = useState<CardData[]>([
-        {
-            id: 1,
-            title: "Search Colleges & Courses",
-            description: "Discover the perfect college and course with advanced filters and personalized recommendations."
-        },
-        {
-            id: 2,
-            title: "",
-            description: ""
-        }
-    ]);
-
+export default function ThirdSection({ data, onChange }: ThirdSectionProps) {
     const addCard = () => {
-        setCards([...cards, { id: Date.now(), title: "", description: "" }]);
+        const nextCards: AboutCardItem[] = [
+            ...data.cards,
+            { title: "", description: "" },
+        ];
+        onChange({ cards: nextCards });
     };
 
-    const updateCard = (id: number, field: keyof CardData, value: string) => {
-        setCards(cards.map(card => card.id === id ? { ...card, [field]: value } : card));
+    const updateCard = (index: number, field: keyof AboutCardItem, value: string) => {
+        const nextCards = data.cards.map((card, i) =>
+            i === index ? { ...card, [field]: value } : card
+        );
+        onChange({ cards: nextCards });
     };
 
     return (
@@ -43,22 +33,22 @@ export default function ThirdSection() {
             title="Third Section"
             description="Main text that appears prominently in the who we are section"
             icon={<Type className="w-4 h-4 text-[#10B981]" />}
-            isEnabled={isEnabled}
-            onToggle={setIsEnabled}
+            isEnabled={data.enabled}
+            onToggle={(enabled) => onChange({ enabled })}
         >
             <div className="space-y-6">
                 <CounterField
                     label="Primary Headline"
-                    value={headline}
-                    onChange={setHeadline}
+                    value={data.headline}
+                    onChange={(value) => onChange({ headline: value })}
                     maxLength={100}
                     placeholder="Enter primary headline"
                 />
 
                 <CounterField
                     label="Paragraph"
-                    value={paragraph}
-                    onChange={setParagraph}
+                    value={data.paragraph}
+                    onChange={(value) => onChange({ paragraph: value })}
                     maxLength={1000}
                     placeholder="Enter rich text content..."
                     isTextArea
@@ -66,20 +56,20 @@ export default function ThirdSection() {
                 />
 
                 <div className="grid grid-cols-2 gap-4">
-                    {cards.map((card, index) => (
-                        <div key={card.id} className="space-y-3">
+                    {data.cards.map((card, index) => (
+                        <div key={index} className="space-y-3">
                             <label className="text-sm font-medium text-[#364440]">Card {index + 1}</label>
                             <div className="bg-[#fdfdfd] border border-[#DEE7E4] rounded-[12px] p-4 space-y-3">
                                 <input
                                     type="text"
                                     value={card.title}
-                                    onChange={(e) => updateCard(card.id, "title", e.target.value)}
+                                    onChange={(e) => updateCard(index, "title", e.target.value)}
                                     placeholder="Enter title"
                                     className="w-full bg-transparent text-sm font-semibold text-[#364440] placeholder:text-[#868F8B] outline-none"
                                 />
                                 <textarea
                                     value={card.description}
-                                    onChange={(e) => updateCard(card.id, "description", e.target.value)}
+                                    onChange={(e) => updateCard(index, "description", e.target.value)}
                                     placeholder="Enter a specification (press Enter for next point)"
                                     className="w-full bg-transparent text-xs text-[#868F8B] placeholder:text-[#868F8B] outline-none resize-none h-16"
                                 />

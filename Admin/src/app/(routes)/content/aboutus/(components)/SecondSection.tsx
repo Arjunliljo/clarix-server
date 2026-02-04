@@ -1,39 +1,39 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 import { Type, ImageIcon } from "lucide-react";
 import { ContentSection, CounterField } from "@/src/components/ui/ContentSection";
 import { UploadZone } from "@/src/components/ui/FileUpload";
+import { AboutSecondSection } from "../types";
 
-export default function SecondSection() {
-    const [isEnabled, setIsEnabled] = useState(true);
-    const [headline, setHeadline] = useState("Who We Are");
-    const [paragraph, setParagraph] = useState("");
-    const [mission, setMission] = useState("");
-    const [vision, setVision] = useState("");
+interface SecondSectionProps {
+    data: AboutSecondSection;
+    onChange: (updates: Partial<AboutSecondSection>) => void;
+}
 
+export default function SecondSection({ data, onChange }: SecondSectionProps) {
     return (
         <ContentSection
             id="about-second-section"
             title="Second Section"
             description="Main text that appears prominently in the who we are section"
             icon={<Type className="w-4 h-4 text-[#10B981]" />}
-            isEnabled={isEnabled}
-            onToggle={setIsEnabled}
+            isEnabled={data.enabled}
+            onToggle={(enabled) => onChange({ enabled })}
         >
             <div className="space-y-6">
                 <CounterField
                     label="Primary Headline"
-                    value={headline}
-                    onChange={setHeadline}
+                    value={data.headline}
+                    onChange={(value) => onChange({ headline: value })}
                     maxLength={100}
                     placeholder="Enter primary headline"
                 />
 
                 <CounterField
                     label="Paragraph"
-                    value={paragraph}
-                    onChange={setParagraph}
+                    value={data.paragraph}
+                    onChange={(value) => onChange({ paragraph: value })}
                     maxLength={1000}
                     placeholder="Enter rich text content..."
                     isTextArea
@@ -42,8 +42,8 @@ export default function SecondSection() {
 
                 <CounterField
                     label="Our Mission"
-                    value={mission}
-                    onChange={setMission}
+                    value={data.mission}
+                    onChange={(value) => onChange({ mission: value })}
                     maxLength={500}
                     placeholder="Enter rich text content..."
                     isTextArea
@@ -52,8 +52,8 @@ export default function SecondSection() {
 
                 <CounterField
                     label="Our Vision"
-                    value={vision}
-                    onChange={setVision}
+                    value={data.vision}
+                    onChange={(value) => onChange({ vision: value })}
                     maxLength={500}
                     placeholder="Enter rich text content..."
                     isTextArea

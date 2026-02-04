@@ -1,37 +1,39 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 import { Type, ImageIcon } from "lucide-react";
 import { ContentSection, CounterField } from "@/src/components/ui/ContentSection";
 import { UploadZone } from "@/src/components/ui/FileUpload";
+import { AboutFourthSection } from "../types";
 
-export default function FourthSection() {
-    const [isEnabled, setIsEnabled] = useState(true);
-    const [headline, setHeadline] = useState("Our Story");
-    const [paragraph, setParagraph] = useState("");
+interface FourthSectionProps {
+    data: AboutFourthSection;
+    onChange: (updates: Partial<AboutFourthSection>) => void;
+}
 
+export default function FourthSection({ data, onChange }: FourthSectionProps) {
     return (
         <ContentSection
             id="about-fourth-section"
             title="Fourth Section"
             description="Main text that appears prominently in the who we are section"
             icon={<Type className="w-4 h-4 text-[#10B981]" />}
-            isEnabled={isEnabled}
-            onToggle={setIsEnabled}
+            isEnabled={data.enabled}
+            onToggle={(enabled) => onChange({ enabled })}
         >
             <div className="space-y-6">
                 <CounterField
                     label="Primary Headline"
-                    value={headline}
-                    onChange={setHeadline}
+                    value={data.headline}
+                    onChange={(value) => onChange({ headline: value })}
                     maxLength={100}
                     placeholder="Enter primary headline"
                 />
 
                 <CounterField
                     label="Paragraph"
-                    value={paragraph}
-                    onChange={setParagraph}
+                    value={data.paragraph}
+                    onChange={(value) => onChange({ paragraph: value })}
                     maxLength={1000}
                     placeholder="Enter rich text content..."
                     isTextArea
