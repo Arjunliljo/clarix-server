@@ -6,6 +6,7 @@ interface BlogSectionTabsProps {
 }
 
 const tabs = [
+    { id: "list", label: "Blog List" },
     { id: "hero", label: "Hero Section" },
     { id: "create", label: "Create a Blog" },
 ];

@@ -20,5 +20,7 @@ export {
     examFilesUploader,
     scholarshipDocumentsUploader,
     galleryImagesUploader,
-    generalUploader
+    generalUploader,
+    cmsHomePageUploader,
+    cmsBlogPageUploader
 } from './uploader';

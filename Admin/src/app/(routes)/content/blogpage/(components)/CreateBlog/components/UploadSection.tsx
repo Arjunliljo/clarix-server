@@ -3,9 +3,14 @@
 import React from "react";
 import { ImageIcon, Layout } from "lucide-react";
 import { ContentSection } from "@/src/components/ui/ContentSection";
-import { UploadZone, UploadProgress } from "@/src/components/ui/FileUpload";
+import { UploadZone } from "@/src/components/ui/FileUpload";
 
-export default function UploadSection() {
+interface UploadSectionProps {
+    thumbnail: File | string | null;
+    onThumbnailChange: (file: File | null) => void;
+}
+
+export default function UploadSection({ thumbnail, onThumbnailChange }: UploadSectionProps) {
     return (
         <ContentSection
             id="upload-section"
@@ -16,21 +21,18 @@ export default function UploadSection() {
             <div className="space-y-4">
                 <UploadZone
                     id="blog-main-image"
+                    accept="image/*"
                     title="Drag and drop or click to upload"
-                    description="PNG up to 5MB each"
+                    description="PNG or JPG up to 5MB"
+                    file={thumbnail || null}
+                    onFileSelect={(file) => onThumbnailChange(file)}
+                    onClear={() => onThumbnailChange(null)}
                     icon={
                         <div className="w-10 h-10 rounded-lg bg-[#F0FDF4] border border-[#DCFCE7] flex items-center justify-center">
                             <ImageIcon className="w-5 h-5 text-[#10B981]" />
                         </div>
                     }
                     className="py-10"
-                />
-
-                <UploadProgress
-                    fileName="Uploading"
-                    progress={48}
-                    onCancel={() => { }}
-                    onPause={() => { }}
                 />
             </div>
         </ContentSection>

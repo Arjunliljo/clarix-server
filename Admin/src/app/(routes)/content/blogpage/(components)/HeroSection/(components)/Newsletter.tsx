@@ -1,29 +1,40 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 import { Type, ImageIcon } from "lucide-react";
 import { ContentSection, CounterField } from "@/src/components/ui/ContentSection";
-import { UploadZone, UploadProgress } from "@/src/components/ui/FileUpload";
+import { UploadZone } from "@/src/components/ui/FileUpload";
+import { BlogPageNewsletterState } from "../../../types";
 
-export default function Newsletter() {
-    const [isEnabled, setIsEnabled] = useState(true);
-    const [title, setTitle] = useState("Stay Ahead in Your Education Journey !");
-    const [subHeadline, setSubHeadline] = useState("Subscribe to the newsletter for the latest news");
+interface NewsletterProps {
+    enabled: boolean;
+    title: string;
+    subHeadline: string;
+    image: BlogPageNewsletterState["image"];
+    onChange: (updates: Partial<BlogPageNewsletterState>) => void;
+}
 
+export default function Newsletter({
+    enabled,
+    title,
+    subHeadline,
+    image,
+    onChange,
+}: NewsletterProps) {
     return (
         <ContentSection
             id="newsletter-block"
             title="Newsletter Block"
-            description="2 fields"
+            description="Newsletter heading and optional banner image"
             icon={<Type className="w-4 h-4 text-[#10B981]" />}
-            isEnabled={isEnabled}
-            onToggle={setIsEnabled}
+            isEnabled={enabled}
+            onToggle={(value) => onChange({ enabled: value })}
         >
             <div className="space-y-6">
                 <CounterField
                     label="Newsletter Title"
                     value={title}
-                    onChange={setTitle}
+                    onChange={(value) => onChange({ title: value })}
                     maxLength={100}
                     placeholder="Enter newsletter title"
                 />
@@ -31,7 +42,7 @@ export default function Newsletter() {
                 <CounterField
                     label="Sub headline"
                     value={subHeadline}
-                    onChange={setSubHeadline}
+                    onChange={(value) => onChange({ subHeadline: value })}
                     maxLength={200}
                     placeholder="Enter sub headline"
                 />
@@ -40,21 +51,18 @@ export default function Newsletter() {
                     <label className="text-sm font-medium text-[#364440]">Upload Image</label>
                     <UploadZone
                         id="newsletter-image"
+                        accept="image/*"
                         title="Drag and drop or click to upload"
-                        description="PNG up to 5MB each"
+                        description="PNG up to 5MB"
+                        file={image || null}
+                        onFileSelect={(file) => onChange({ image: file })}
+                        onClear={() => onChange({ image: null })}
                         icon={
                             <div className="w-10 h-10 rounded-lg bg-[#F0FDF4] border border-[#DCFCE7] flex items-center justify-center">
                                 <ImageIcon className="w-5 h-5 text-[#10B981]" />
                             </div>
                         }
                         className="py-10"
-                    />
-
-                    <UploadProgress
-                        fileName="Uploading"
-                        progress={48}
-                        onCancel={() => { }}
-                        onPause={() => { }}
                     />
                 </div>
             </div>

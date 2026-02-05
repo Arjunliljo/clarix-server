@@ -194,6 +194,12 @@ export const cmsHomePageUploader = createUploader(
     10 * 1024 * 1024 // 10MB max
 );
 
+export const cmsBlogPageUploader = createUploader(
+    "cms/blogpage",
+    ["image/jpeg", "image/jpg", "image/png", "image/webp"],
+    5 * 1024 * 1024 // 5MB max
+);
+
 
 export const getFileUrl = (key: string): string => {
     const bucket = process.env.DO_SPACES_BUCKET || "clarix-uploads";

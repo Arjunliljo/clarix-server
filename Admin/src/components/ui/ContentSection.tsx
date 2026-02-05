@@ -111,12 +111,13 @@ export function CounterField({
     className,
 }: CounterFieldProps) {
     const Component = isTextArea ? Textarea : Input;
+    const safeValue = typeof value === "string" ? value : value ?? "";
 
     return (
         <div>
             <FormField label={label} name={label.toLowerCase().replace(/\s+/g, '-')} className="space-y-1">
                 <Component
-                    value={value}
+                    value={safeValue}
                     onChange={(e: any) => onChange(e.target.value)}
                     placeholder={placeholder}
                     maxLength={maxLength}
@@ -129,7 +130,7 @@ export function CounterField({
             </FormField>
             <div className="flex justify-end mt-1">
                 <span className="text-[11px] text-[#868F8B]">
-                    {value.length.toString().padStart(2, '0')}/{maxLength} characters
+                    {safeValue.length.toString().padStart(2, '0')}/{maxLength} characters
                 </span>
             </div>
         </div>

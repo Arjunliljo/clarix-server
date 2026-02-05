@@ -1,30 +1,30 @@
-import React, { useState } from "react";
+"use client";
+
+import React from "react";
 import { ContentSection, CounterField } from "@/src/components/ui/ContentSection";
 import Toolbar from "./Toolbar";
-import { cn } from "@/lib/utils";
 
-export default function Customize() {
-    const [isEnabled, setIsEnabled] = useState(true);
-    const [content, setContent] = useState("");
+interface CustomizeProps {
+    content: string;
+    onChange: (value: string) => void;
+}
 
+export default function Customize({ content, onChange }: CustomizeProps) {
     return (
         <ContentSection
             id="customize-blog"
             title=""
             description=""
             icon={<Toolbar />}
-            isEnabled={isEnabled}
-            onToggle={setIsEnabled}
             className="customize-section"
         >
-
             <div className="space-y-6 pt-2">
                 <CounterField
-                    label="Sub headline"
+                    label="Content"
                     value={content}
-                    onChange={setContent}
-                    maxLength={200}
-                    placeholder="Enter rich text content..."
+                    onChange={onChange}
+                    maxLength={5000}
+                    placeholder="Enter blog content..."
                     isTextArea
                     className="min-h-[200px] border-[#DEE7E4] rounded-[8px] focus-visible:ring-[#10B981]"
                 />
@@ -38,4 +38,3 @@ export default function Customize() {
         </ContentSection>
     );
 }
-

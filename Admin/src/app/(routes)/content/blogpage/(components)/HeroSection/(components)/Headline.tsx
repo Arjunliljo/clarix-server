@@ -1,30 +1,37 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 import { Type } from "lucide-react";
 import { ContentSection, CounterField } from "@/src/components/ui/ContentSection";
+import { BlogPageHeroState } from "../../../types";
 
-export default function Headline() {
-    const [isEnabled, setIsEnabled] = useState(true);
-    const [primaryHeadline, setPrimaryHeadline] = useState("Explore Guides, Insights & Stories to Shape Your Education Journey");
-    const [subHeadline, setSubHeadline] = useState(
-        "Stay updated with the latest exam news, college rankings, scholarships, career tips, and student experiences — all curated to help you make smarter decision"
-    );
+interface HeadlineProps {
+    enabled?: boolean;
+    primaryHeadline?: string;
+    subHeadline?: string;
+    onChange?: (updates: Partial<BlogPageHeroState>) => void;
+}
 
+export default function Headline({
+    enabled = true,
+    primaryHeadline = "",
+    subHeadline = "",
+    onChange,
+}: HeadlineProps) {
     return (
         <ContentSection
             id="blog-headlines"
             title="Headlines"
             description="Main text that appears prominently in the hero section"
             icon={<Type className="w-4 h-4 text-[#10B981]" />}
-            isEnabled={isEnabled}
-            onToggle={setIsEnabled}
+            isEnabled={enabled}
+            onToggle={(value) => onChange?.({ enabled: value })}
         >
             <div className="space-y-6">
                 <CounterField
                     label="Primary Headline"
                     value={primaryHeadline}
-                    onChange={setPrimaryHeadline}
+                    onChange={(value) => onChange?.({ headline: value })}
                     maxLength={100}
                     placeholder="Enter primary headline"
                 />
@@ -32,7 +39,7 @@ export default function Headline() {
                 <CounterField
                     label="Sub headline"
                     value={subHeadline}
-                    onChange={setSubHeadline}
+                    onChange={(value) => onChange?.({ subHeadline: value })}
                     maxLength={250}
                     placeholder="Enter sub headline"
                     isTextArea
