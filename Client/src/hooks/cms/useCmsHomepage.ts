@@ -25,6 +25,14 @@ export interface CmsHomepageContentBlocksSection {
   blocks?: CmsHomepageContentBlock[];
 }
 
+export interface CmsHomepageCareerHub {
+  enabled?: boolean;
+  title?: string;
+  paragraph?: string;
+  images?: string[];
+  logo?: string[];
+}
+
 export interface CmsHomepageData {
   hero?: CmsHomepageHero;
   streams?: {
@@ -37,6 +45,7 @@ export interface CmsHomepageData {
     }>;
   };
   contentBlocks?: CmsHomepageContentBlocksSection;
+  careerHub?: CmsHomepageCareerHub;
   location?: {
     enabled?: boolean;
     title?: string;
@@ -74,6 +83,7 @@ export function useCmsHomepage() {
     streams: query.data?.streams ?? null,
     contentBlocks: query.data?.contentBlocks ?? null,
     heroImages,
+    careerHub: query.data?.careerHub ?? null,
     location: query.data?.location ?? null,
     isLoading: query.isLoading,
     isFetching: query.isFetching,

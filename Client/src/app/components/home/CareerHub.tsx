@@ -7,16 +7,8 @@ import { ArrowRightIcon } from "@/components/common/Icons";
 import ContentWrapper from "@/components/Ui/ContentWrapper";
 import { useRouter } from "next/navigation";
 import { useJobs } from "@/hooks/job/useJobs";
+import { useCmsHomepage } from "@/hooks/cms/useCmsHomepage";
 
-const centralCareerImage = "dummyImg/doc.jpg";
-const bottomCareerImage = "dummyImg/healthcard.png";
-const topCareerImage = "dummyImg/friend.png";
-const companiesStrip = "dummyImg/googlebanner.svg";
-const companiesStrip2 = "dummyImg/amazon.svg";
-const companiesStrip3 = "dummyImg/fedex.png";
-const companiesStrip4 = "dummyImg/googlebanner.svg";
-const companiesStrip5 = "dummyImg/amazon.svg";
-const companiesStrip6 = "dummyImg/fedex.png";
 const accentZigzag = "/zigzag.svg";
 
 export default function CareerHub() {
@@ -39,6 +31,23 @@ export default function CareerHub() {
       : "On-site",
   }));
 
+  // CMS content for Career Hub section
+  const { careerHub } = useCmsHomepage();
+  const title = careerHub?.title ?? "";
+  const description = careerHub?.paragraph ?? "";
+
+  // Main imagery from CMS (careerHub.images)
+  const cmsImages = (careerHub?.images ?? []).filter(Boolean);
+  const bottomImageSrc = cmsImages[0];
+  const topImageSrc = cmsImages[1];
+  const centralImageSrc = cmsImages[2];
+
+  // Recruiter logos from CMS (careerHub.logo)
+  const cmsLogos = (careerHub?.logo ?? []).filter(Boolean);
+
+  const firstRowLogos = cmsLogos.slice(0, 3);
+  const secondRowLogos = cmsLogos.slice(3, 6);
+
   return (
     <section className="w-full bg-gradient-to-br from-[#060b2e] via-[#20135f] to-[#5b2bbd] py-4 sm:py-16 ">
       <ContentWrapper className="flex flex-col gap-12 lg:flex-row lg:items-center lg:justify-between px-4 md:px-10">
@@ -54,7 +63,7 @@ export default function CareerHub() {
           {/* Main heading */}
           <div className="">
             <SectionHeading
-              title="Kick-start Your Career with Verified Opportunities"
+              title={title}
               className="text-[32px] leading-[40px] md:text-[40px] md:leading-[44px] lg:text-[48px] lg:leading-[48px] text-[#faf9f6]"
               style={{
                 color: "#faf9f6",
@@ -65,8 +74,7 @@ export default function CareerHub() {
           {/* Description + CTA */}
           <div className="mt-4 flex flex-col gap-6 ">
             <SectionDescription className="text-[rgba(255,255,255,0.8)]">
-              Explore internships, part-time roles, and graduate jobs curated
-              from verified colleges and recruiters.
+              {description}
             </SectionDescription>
           </div>
           <Button
@@ -109,49 +117,41 @@ export default function CareerHub() {
             <div className="flex min-h-[540px] flex-col justify-end gap-4 md:gap-6">
               <div className="h-[220px] rounded-[12px] border border-white/20 bg-white/10 p-[6px] backdrop-blur-sm">
                 <div className="h-full w-full overflow-hidden rounded-[10px]">
-                  <img
-                    src={bottomCareerImage}
-                    alt="Healthcare professional"
-                    className="h-full w-full object-cover"
-                  />
+                  {bottomImageSrc && (
+                    <img
+                      src={bottomImageSrc}
+                      alt="Healthcare professional"
+                      className="h-full w-full object-cover"
+                    />
+                  )}
                 </div>
               </div>
 
               <div className="flex flex-col items-center justify-between gap-4">
                 <div className="w-full rounded-[12px] border border-white/20 bg-white/80 px-4 py-3 shadow-[0_10px_30px_rgba(0,0,0,0.15)]">
                   <div className="flex flex-wrap items-center justify-between gap-3 ">
-                    <img
-                      src={companiesStrip}
-                      alt="Top recruiters group 1"
-                      className="h-6 w-auto object-contain"
-                    />
-                    <img
-                      src={companiesStrip2}
-                      alt="Top recruiters group 2"
-                      className="h-5 w-auto object-contain"
-                    />
-                    <img
-                      src={companiesStrip3}
-                      alt="Top recruiters group 3"
-                      className="h-4 w-auto object-contain"
-                    />
+                    {firstRowLogos.map((logoSrc, index) =>
+                      logoSrc ? (
+                        <img
+                          key={`recruiter-row1-${index}`}
+                          src={logoSrc}
+                          alt={`Top recruiter logo ${index + 1}`}
+                          className="h-6 w-auto object-contain"
+                        />
+                      ) : null
+                    )}
                   </div>{" "}
                   <div className="flex flex-wrap items-center justify-between gap-3 ">
-                    <img
-                      src={companiesStrip4}
-                      alt="Top recruiters group 1"
-                      className="h-6 w-auto object-contain"
-                    />
-                    <img
-                      src={companiesStrip5}
-                      alt="Top recruiters group 2"
-                      className="h-5 w-auto object-contain"
-                    />
-                    <img
-                      src={companiesStrip6}
-                      alt="Top recruiters group 3"
-                      className="h-4 w-auto object-contain"
-                    />
+                    {secondRowLogos.map((logoSrc, index) =>
+                      logoSrc ? (
+                        <img
+                          key={`recruiter-row2-${index}`}
+                          src={logoSrc}
+                          alt={`Top recruiter logo ${index + 4}`}
+                          className="h-6 w-auto object-contain"
+                        />
+                      ) : null
+                    )}
                   </div>
                 </div>
                 <img
@@ -166,20 +166,24 @@ export default function CareerHub() {
             <div className="flex flex-col gap-4 md:gap-6">
               <div className="h-[190px] rounded-[12px] border border-white/20 bg-white/10 p-[6px] backdrop-blur-sm">
                 <div className="h-full w-full overflow-hidden rounded-[10px]">
-                  <img
-                    src={topCareerImage}
-                    alt="Students collaborating"
-                    className="h-full w-full object-cover"
-                  />
+                  {topImageSrc && (
+                    <img
+                      src={topImageSrc}
+                      alt="Students collaborating"
+                      className="h-full w-full object-cover"
+                    />
+                  )}
                 </div>
               </div>
               <div className="h-[320px] rounded-[12px] border border-white/20 bg-white/10 p-[6px] backdrop-blur-sm">
                 <div className="h-full w-full overflow-hidden rounded-[10px]">
-                  <img
-                    src={centralCareerImage}
-                    alt="Professional at work"
-                    className="h-full w-full object-cover"
-                  />
+                  {centralImageSrc && (
+                    <img
+                      src={centralImageSrc}
+                      alt="Professional at work"
+                      className="h-full w-full object-cover"
+                    />
+                  )}
                 </div>
               </div>
             </div>
