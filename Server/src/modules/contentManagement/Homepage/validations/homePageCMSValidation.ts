@@ -23,6 +23,7 @@ export const updateHomePageValidation: ValidationChain[] = [
     body('contentBlocks.blocks.*.title').optional().trim().isString(),
     body('contentBlocks.blocks.*.description').optional().trim().isString(),
     body('contentBlocks.blocks.*.image').optional().trim().isString(),
+    body('contentBlocks.blocks.*.sectionKey').optional().trim().isString(),
 
     // Career Hub
     body('careerHub.enabled').optional().isBoolean(),

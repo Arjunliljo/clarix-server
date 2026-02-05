@@ -13,6 +13,7 @@ import {
 import ContentWrapper from "@/components/Ui/ContentWrapper";
 import { useRouter } from "next/navigation";
 import { useColleges } from "@/hooks/college/useColleges";
+import { useCmsHomepage } from "@/hooks/cms/useCmsHomepage";
 const collegeCards = [
   {
     id: 1,
@@ -47,6 +48,12 @@ const collegeCards = [
 export default function ExploreColleges() {
   const { colleges, isLoading, error } = useColleges({ limit: 4 });
   const router = useRouter();
+  const { contentBlocks } = useCmsHomepage();
+
+  const firstContentBlock = contentBlocks?.blocks?.[0];
+  const title = firstContentBlock?.title ?? "";
+  const description = firstContentBlock?.description ?? "";
+
   return (
     <section className="w-full bg-white py-4 sm:py-16">
       <ContentWrapper className="px-4 sm:px-10">
@@ -55,18 +62,11 @@ export default function ExploreColleges() {
         <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-4 sm:gap-50 mb-12 ">
           {/* Left: Heading */}
           <div className="flex-1 lg:w-[600px]">
-            <SectionHeading
-              title="Browse Colleges Easily — Compare What Matters Most"
-              className=" "
-            />
+            <SectionHeading title={title} className=" " />
           </div>
           {/* Right: Description and Button */}
           <div className="flex-1 lg:w-[358px] flex flex-col gap-[31px]">
-            <SectionDescription>
-              Explore verified colleges, review fees, placements, facilities,
-              and student experiences — then compare them side-by-side
-              instantly.
-            </SectionDescription>
+            <SectionDescription>{description}</SectionDescription>
 
             <Button
               variant="primary"

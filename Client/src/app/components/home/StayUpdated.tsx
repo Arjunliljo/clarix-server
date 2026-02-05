@@ -3,19 +3,30 @@ import SectionHeading from "@/components/common/Section/SectionHeading";
 import SectionDescription from "@/components/common/Section/SectionDescription";
 import { Button } from "@/components/common/Button";
 import ExamCard from "@/components/common/Cards/examCard";
-import {
-  ChevronRightIcon,
-} from "@/components/common/Icons";
+import { ChevronRightIcon } from "@/components/common/Icons";
 import ContentWrapper from "@/components/Ui/ContentWrapper";
 import { useRouter } from "next/navigation";
 import { useExams } from "@/hooks/exam/useExams";
 import { Loader2 } from "lucide-react";
+import { useCmsHomepage } from "@/hooks/cms/useCmsHomepage";
 
 export default function StayUpdated() {
   const router = useRouter();
 
   // Fetch exams using the hook. Fetching first 4 for display.
   const { data: examsData, isLoading } = useExams(1, 4);
+
+  // CMS content for this section
+  const { contentBlocks } = useCmsHomepage();
+
+  // Prefer a block explicitly tagged for this section, otherwise fall back to index 1
+  const stayBlock =
+    contentBlocks?.blocks?.find(
+      (block) => block.sectionKey === "stay-updated"
+    ) ?? contentBlocks?.blocks?.[1];
+
+  const title = stayBlock?.title ?? "";
+  const description = stayBlock?.description ?? "";
 
   const exams = examsData?.data?.exams || [];
 
@@ -27,17 +38,14 @@ export default function StayUpdated() {
           {/* Left: Heading */}
           <div className="flex-1 lg:w-[600px]">
             <SectionHeading
-              title="Stay Ahead of Every Deadline"
+              title={title}
               className="text-[32px] leading-[40px] md:text-[40px] md:leading-[44px] lg:text-[48px] lg:leading-[48px]"
             />
           </div>
 
           {/* Right: Description and Button */}
           <div className="flex-1 lg:w-[358px] flex flex-col gap-[31px]">
-            <SectionDescription>
-              Track upcoming exams, results, and scholarship deadlines with live
-              countdowns, eligibility info, and apply links.
-            </SectionDescription>
+            <SectionDescription>{description}</SectionDescription>
 
             <Button
               variant="primary"

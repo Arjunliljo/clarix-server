@@ -8,6 +8,7 @@ import { ArrowRightIcon } from "@/components/common/Icons";
 import ContentWrapper from "@/components/Ui/ContentWrapper";
 import StoryCard from "@/components/common/Cards/storieCard";
 import { useReviews } from "@/hooks/review/useReviews";
+import { useCmsHomepage } from "@/hooks/cms/useCmsHomepage";
 
 export default function StudentStories() {
   const [showAll, setShowAll] = useState(false);
@@ -20,6 +21,18 @@ export default function StudentStories() {
   const reviews = data?.data?.reviews ?? [];
   const totalReviews = data?.data?.pagination?.total ?? 0;
   const hasMoreThanInitial = totalReviews > 3;
+
+  // CMS content for this section
+  const { contentBlocks } = useCmsHomepage();
+
+  // Prefer block tagged for this section; otherwise fall back to third block (index 2)
+  const storiesBlock =
+    contentBlocks?.blocks?.find(
+      (block) => block.sectionKey === "student-stories"
+    ) ?? contentBlocks?.blocks?.[2];
+
+  const title = storiesBlock?.title ?? "";
+  const description = storiesBlock?.description ?? "";
 
   return (
     <section className="w-full bg-[#F6F7FF] py-4 sm:py-16">
@@ -34,12 +47,11 @@ export default function StudentStories() {
         {/* Heading + description */}
         <div className="mx-auto mb-10  text-center space-y-4">
           <SectionHeading
-            title="Real Students. Real Experiences. "
+            title={title}
             className="text-[32px] leading-[40px] md:text-[40px] md:leading-[44px] lg:text-[48px] lg:leading-[48px]"
           />
           <SectionDescription className="">
-            Over 100,000 verified reviews from real students across <br></br>
-            India — helping you make confident college choices.
+            {description}
           </SectionDescription>
         </div>
 

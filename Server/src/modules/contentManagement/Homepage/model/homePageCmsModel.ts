@@ -26,6 +26,8 @@ interface ContentBlock {
     title?: string;
     description?: string;
     image?: string;
+    // Optional identifier to map a block to a specific frontend section
+    sectionKey?: string;
 }
 
 interface ContentBlocksSection {
@@ -100,6 +102,7 @@ const homePageSchema = new Schema<IHomePage>(
                     title: String,
                     description: String,
                     image: String,
+                    sectionKey: String,
                 },
             ],
         },

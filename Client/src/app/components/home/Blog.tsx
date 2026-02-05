@@ -5,6 +5,7 @@ import { Button } from "@/components/common/Button";
 import { ArrowRightIcon } from "@/components/common/Icons";
 import ContentWrapper from "@/components/Ui/ContentWrapper";
 import { useRouter } from "next/navigation";
+import { useCmsHomepage } from "@/hooks/cms/useCmsHomepage";
 const mockBlogs = [
   {
     id: 1,
@@ -38,6 +39,16 @@ const mockBlogs = [
 
 export default function Blog() {
   const router = useRouter();
+  const { contentBlocks } = useCmsHomepage();
+
+  // Prefer a block tagged for this section; otherwise fall back to fourth block (index 3)
+  const blogBlock =
+    contentBlocks?.blocks?.find((block) => block.sectionKey === "blog") ??
+    contentBlocks?.blocks?.[3];
+
+  const title = blogBlock?.title ?? "";
+  const description = blogBlock?.description ?? "";
+
   return (
     <section className="w-full bg-white py-10 md:py-20 lg:py-24">
       <ContentWrapper className="flex flex-col items-center px-4 md:px-10">
@@ -49,11 +60,10 @@ export default function Blog() {
             </p>
           </div>
           <h2 className="font-helvetica text-[32px] leading-[38px] tracking-[-0.02em] text-(--text-headline) md:text-[40px] md:leading-[46px] lg:text-[48px] lg:leading-[48px]">
-            Explore Education Trends, Careers &amp; College Life
+            {title}
           </h2>
           <p className="font-poppins text-base leading-5 text-text-sub md:max-w-[472px]">
-            Explore internships, part-time roles, and graduate jobs curated from
-            verified colleges and recruiters.
+            {description}
           </p>
         </header>
 
@@ -64,7 +74,7 @@ export default function Blog() {
               <BlogCard
                 date={blog.date}
                 title={blog.title}
-                // imageUrl={blog.imageUrl}
+              // imageUrl={blog.imageUrl}
               />
             </div>
           ))}

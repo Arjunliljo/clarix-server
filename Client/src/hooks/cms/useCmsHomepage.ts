@@ -13,6 +13,18 @@ export interface CmsHomepageHero {
   images?: string[];
 }
 
+export interface CmsHomepageContentBlock {
+  title?: string;
+  description?: string;
+  image?: string;
+  sectionKey?: string;
+}
+
+export interface CmsHomepageContentBlocksSection {
+  enabled?: boolean;
+  blocks?: CmsHomepageContentBlock[];
+}
+
 export interface CmsHomepageData {
   hero?: CmsHomepageHero;
   streams?: {
@@ -24,6 +36,7 @@ export interface CmsHomepageData {
       icon?: string;
     }>;
   };
+  contentBlocks?: CmsHomepageContentBlocksSection;
   location?: {
     enabled?: boolean;
     title?: string;
@@ -59,6 +72,7 @@ export function useCmsHomepage() {
     homePage: query.data,
     hero: query.data?.hero ?? null,
     streams: query.data?.streams ?? null,
+    contentBlocks: query.data?.contentBlocks ?? null,
     heroImages,
     location: query.data?.location ?? null,
     isLoading: query.isLoading,
