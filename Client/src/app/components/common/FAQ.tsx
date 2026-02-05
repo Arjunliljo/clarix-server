@@ -6,6 +6,7 @@ import SectionHeading from "@/components/common/Section/SectionHeading";
 import SectionDescription from "@/components/common/Section/SectionDescription";
 import { faqsDummyData } from "@/app/utilities/DummyData";
 import ContentWrapper from "@/components/Ui/ContentWrapper";
+import { useCmsHomepage } from "@/hooks/cms/useCmsHomepage";
 
 type FAQItem = {
   question: string;
@@ -22,6 +23,19 @@ export default function FAQ({
   variant = "default",
 }: FAQProps) {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
+  const { faq } = useCmsHomepage();
+
+  const title = faq?.title ?? "";
+  const description = faq?.paragraph ?? "";
+
+  // Prefer questions from CMS FAQ section when available
+  const cmsQuestions: FAQItem[] =
+    (faq?.items ?? []).map((item) => ({
+      question: item.question ?? "",
+      answer: item.answer ?? "",
+    })) ?? [];
+
+  const effectiveQuestions = cmsQuestions.length > 0 ? cmsQuestions : questions;
 
   const toggleIndex = (index: number) => {
     setOpenIndex((current) => (current === index ? null : index));
@@ -34,16 +48,15 @@ export default function FAQ({
         <div className="flex flex-col gap-6">
           {/* Heading & description */}
           <div className="space-y-4">
-            <SectionHeading title="Frequently Asked Questions" />
+            <SectionHeading title={title} />
             <SectionDescription className="max-w-full">
-              Find quick answers to the most common questions about admissions,
-              courses, fees, placements, and campus facilities.
+              {description}
             </SectionDescription>
           </div>
 
           {/* FAQ list */}
           <div className="space-y-3">
-            {questions?.map((item, index) => {
+            {effectiveQuestions?.map((item, index) => {
               const isOpen = openIndex === index;
               return (
                 <FAQCard
@@ -66,16 +79,15 @@ export default function FAQ({
       <ContentWrapper className="grid grid-cols-1 gap-10 md:grid-cols-[minmax(0,420px)_minmax(0,1fr)] items-start !px-0">
         {/* Left column – heading & description */}
         <div className="space-y-4">
-          <SectionHeading title="Frequently Asked Questions" />
+          <SectionHeading title={title} />
           <SectionDescription className="max-w-[426px]">
-            Find quick answers to the most common questions about admissions,
-            courses, fees, placements, and campus facilities.
+            {description}
           </SectionDescription>
         </div>
 
         {/* Right column – FAQ list */}
         <div className="space-y-3 ">
-          {questions?.map((item, index) => {
+          {effectiveQuestions?.map((item, index) => {
             const isOpen = openIndex === index;
             return (
               <FAQCard

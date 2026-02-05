@@ -33,6 +33,18 @@ export interface CmsHomepageCareerHub {
   logo?: string[];
 }
 
+export interface CmsHomepageFaqItem {
+  question?: string;
+  answer?: string;
+}
+
+export interface CmsHomepageFaqSection {
+  enabled?: boolean;
+  title?: string;
+  paragraph?: string;
+  items?: CmsHomepageFaqItem[];
+}
+
 export interface CmsHomepageData {
   hero?: CmsHomepageHero;
   streams?: {
@@ -56,6 +68,7 @@ export interface CmsHomepageData {
       isActive?: boolean;
     }>;
   };
+  faq?: CmsHomepageFaqSection;
 }
 
 interface CmsHomepageResponse {
@@ -85,6 +98,7 @@ export function useCmsHomepage() {
     heroImages,
     careerHub: query.data?.careerHub ?? null,
     location: query.data?.location ?? null,
+    faq: query.data?.faq ?? null,
     isLoading: query.isLoading,
     isFetching: query.isFetching,
     isError: query.isError,
