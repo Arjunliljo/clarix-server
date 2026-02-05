@@ -1,38 +1,75 @@
 "use client";
 
-import { useState } from "react";
-import { Menu, Edit3, Plus } from "lucide-react";
+import { useMemo, useState } from "react";
+import { Menu, Plus, Trash2 } from "lucide-react";
 import { ContentSection } from "@/src/components/ui/ContentSection";
 import { Input } from "@/src/components/ui/input";
 import { cn } from "@/lib/utils";
+import { FooterLink as FooterLinkType } from "../types";
 
-interface FooterLinkItem {
-    id: string;
-    label: string;
+interface FooterLinkProps {
+    data: {
+        exploreColleges: FooterLinkType[];
+        courses: FooterLinkType[];
+        exams: FooterLinkType[];
+        admissions: FooterLinkType[];
+        scholarships: FooterLinkType[];
+        about: FooterLinkType[];
+    };
+    onChange: (category: keyof FooterLinkProps["data"], links: FooterLinkType[]) => void;
 }
 
 interface FooterCategoryProps {
     title: string;
-    links: FooterLinkItem[];
-    onAdd: () => void;
-    onUpdate: (id: string, value: string) => void;
+    links: FooterLinkType[];
     columns?: number;
+    onAdd: () => void;
+    onUpdate: (index: number, next: FooterLinkType) => void;
+    onDelete: (index: number) => void;
 }
 
-const FooterCategory = ({ title, links, onAdd, onUpdate, columns = 1 }: FooterCategoryProps) => (
+const FooterCategory = ({
+    title,
+    links,
+    onAdd,
+    onUpdate,
+    onDelete,
+    columns = 1,
+}: FooterCategoryProps) => (
     <div className="space-y-3">
         <h3 className="text-[14px] font-medium text-[#364440]">{title}</h3>
         <div className={cn("grid gap-4", columns === 2 ? "grid-cols-2" : "grid-cols-1")}>
-            {links.map((link) => (
-                <div key={link.id} className="relative group">
+            {links.map((link, index) => (
+                <div
+                    key={`${title}-${index}`}
+                    className="flex items-center gap-2 rounded-lg border border-[#DEE7E4] bg-white px-2 py-2"
+                >
                     <Input
                         value={link.label}
-                        onChange={(e) => onUpdate(link.id, e.target.value)}
-                        className="h-[42px] pr-10 bg-[#fdfdfd] border-[#DEE7E4] focus-visible:ring-[#10B981] text-[12px]"
+                        onChange={(e) => onUpdate(index, { ...link, label: e.target.value })}
+                        placeholder="Label"
+                        className="h-[38px] flex-1 bg-[#fdfdfd] border-[#DEE7E4] focus-visible:ring-[#10B981] text-[12px]"
                     />
-                    <Edit3 className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#868F8B]" />
+
+                    <Input
+                        value={link.url}
+                        onChange={(e) => onUpdate(index, { ...link, url: e.target.value })}
+                        placeholder="Link (e.g. /colleges)"
+                        className="h-[38px] flex-1 bg-[#fdfdfd] border-[#DEE7E4] focus-visible:ring-[#10B981] text-[12px]"
+                    />
+
+                    <button
+                        type="button"
+                        onClick={() => onDelete(index)}
+                        className="h-[38px] w-[38px] flex items-center justify-center rounded-md border border-[#DEE7E4] bg-white hover:bg-red-50 hover:border-red-200 transition-colors"
+                        aria-label="Delete"
+                        title="Delete"
+                    >
+                        <Trash2 className="w-4 h-4 text-red-500" />
+                    </button>
                 </div>
             ))}
+
             <button
                 onClick={onAdd}
                 className="h-[42px] border border-dashed border-[#DEE7E4] rounded-lg bg-transparent hover:bg-gray-50 flex items-center justify-center gap-1 text-[12px] text-[#364440] transition-colors"
@@ -45,35 +82,37 @@ const FooterCategory = ({ title, links, onAdd, onUpdate, columns = 1 }: FooterCa
     </div>
 );
 
-export default function FooterLink() {
+export default function FooterLink({ data, onChange }: FooterLinkProps) {
     const [isEnabled, setIsEnabled] = useState(true);
 
-    const [colleges, setColleges] = useState<FooterLinkItem[]>([
-        { id: "1", label: "/Engineering Colleges" },
-        { id: "2", label: "/Medical Colleges" },
-        { id: "3", label: "/Management Colleges" },
-        { id: "4", label: "/Law Colleges" },
-    ]);
+    const meta = useMemo(
+        () =>
+            ({
+                exploreColleges: { title: "Explore Colleges", columns: 1 },
+                courses: { title: "Courses", columns: 1 },
+                exams: { title: "Exams", columns: 1 },
+                admissions: { title: "Admissions", columns: 1 },
+                scholarships: { title: "Scholarships", columns: 1 },
+                about: { title: "About", columns: 1 },
+            }) as const,
+        []
+    );
 
-    const [courses, setCourses] = useState<FooterLinkItem[]>([]);
-    const [exams, setExams] = useState<FooterLinkItem[]>([]);
-    const [admissions, setAdmissions] = useState<FooterLinkItem[]>([]);
-    const [scholarships, setScholarships] = useState<FooterLinkItem[]>([]);
-
-    const [about, setAbout] = useState<FooterLinkItem[]>([
-        { id: "a1", label: "/About Us" },
-        { id: "a2", label: "/Careers" },
-        { id: "a3", label: "/Contact" },
-        { id: "a4", label: "/Compare Colleges" },
-        { id: "a5", label: "/Jobs & Internships" },
-    ]);
-
-    const handleUpdate = (setter: any) => (id: string, value: string) => {
-        setter((prev: FooterLinkItem[]) => prev.map(link => link.id === id ? { ...link, label: value } : link));
+    const updateLink = (category: keyof FooterLinkProps["data"], index: number, next: FooterLinkType) => {
+        const current = data[category] ?? [];
+        const updated = current.map((item, i) => (i === index ? next : item));
+        onChange(category, updated);
     };
 
-    const handleAdd = (setter: any) => () => {
-        setter((prev: FooterLinkItem[]) => [...prev, { id: Date.now().toString(), label: "/" }]);
+    const addLink = (category: keyof FooterLinkProps["data"]) => {
+        const current = data[category] ?? [];
+        onChange(category, [...current, { label: "", url: "/" }]);
+    };
+
+    const deleteLink = (category: keyof FooterLinkProps["data"], index: number) => {
+        const current = data[category] ?? [];
+        const updated = current.filter((_, i) => i !== index);
+        onChange(category, updated);
     };
 
     return (
@@ -87,47 +126,57 @@ export default function FooterLink() {
         >
             <div className="space-y-8">
                 <FooterCategory
-                    title="Explore Colleges"
-                    links={colleges}
-                    onAdd={handleAdd(setColleges)}
-                    onUpdate={handleUpdate(setColleges)}
-                    columns={2}
+                    title={meta.exploreColleges.title}
+                    links={data.exploreColleges}
+                    columns={meta.exploreColleges.columns}
+                    onAdd={() => addLink("exploreColleges")}
+                    onUpdate={(index, next) => updateLink("exploreColleges", index, next)}
+                    onDelete={(index) => deleteLink("exploreColleges", index)}
                 />
 
                 <FooterCategory
-                    title="Courses"
-                    links={courses}
-                    onAdd={handleAdd(setCourses)}
-                    onUpdate={handleUpdate(setCourses)}
+                    title={meta.courses.title}
+                    links={data.courses}
+                    columns={meta.courses.columns}
+                    onAdd={() => addLink("courses")}
+                    onUpdate={(index, next) => updateLink("courses", index, next)}
+                    onDelete={(index) => deleteLink("courses", index)}
                 />
 
                 <FooterCategory
-                    title="Exams"
-                    links={exams}
-                    onAdd={handleAdd(setExams)}
-                    onUpdate={handleUpdate(setExams)}
+                    title={meta.exams.title}
+                    links={data.exams}
+                    columns={meta.exams.columns}
+                    onAdd={() => addLink("exams")}
+                    onUpdate={(index, next) => updateLink("exams", index, next)}
+                    onDelete={(index) => deleteLink("exams", index)}
                 />
 
                 <FooterCategory
-                    title="Admissions"
-                    links={admissions}
-                    onAdd={handleAdd(setAdmissions)}
-                    onUpdate={handleUpdate(setAdmissions)}
+                    title={meta.admissions.title}
+                    links={data.admissions}
+                    columns={meta.admissions.columns}
+                    onAdd={() => addLink("admissions")}
+                    onUpdate={(index, next) => updateLink("admissions", index, next)}
+                    onDelete={(index) => deleteLink("admissions", index)}
                 />
 
                 <FooterCategory
-                    title="Scholarships"
-                    links={scholarships}
-                    onAdd={handleAdd(setScholarships)}
-                    onUpdate={handleUpdate(setScholarships)}
+                    title={meta.scholarships.title}
+                    links={data.scholarships}
+                    columns={meta.scholarships.columns}
+                    onAdd={() => addLink("scholarships")}
+                    onUpdate={(index, next) => updateLink("scholarships", index, next)}
+                    onDelete={(index) => deleteLink("scholarships", index)}
                 />
 
                 <FooterCategory
-                    title="About"
-                    links={about}
-                    onAdd={handleAdd(setAbout)}
-                    onUpdate={handleUpdate(setAbout)}
-                    columns={2}
+                    title={meta.about.title}
+                    links={data.about}
+                    columns={meta.about.columns}
+                    onAdd={() => addLink("about")}
+                    onUpdate={(index, next) => updateLink("about", index, next)}
+                    onDelete={(index) => deleteLink("about", index)}
                 />
             </div>
         </ContentSection>

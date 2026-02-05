@@ -1,16 +1,16 @@
 "use client";
 
-import { useState } from "react";
 import { Type, Link2 } from "lucide-react";
 import { ContentSection, CounterField } from "@/src/components/ui/ContentSection";
 import { Input } from "@/src/components/ui/input";
+import { NewsletterSection } from "../types";
 
-export default function NewLetter() {
-    const [isEnabled, setIsEnabled] = useState(true);
-    const [primaryHeadline, setPrimaryHeadline] = useState("Ready to Find Your Perfect College?");
-    const [subHeadline, setSubHeadline] = useState("Join thousands of students who found their dream college through Clarix Education");
-    const [buttonText, setButtonText] = useState("Start Your Search");
-    const [buttonLink, setButtonLink] = useState("/colleges");
+interface NewLetterProps {
+    data: NewsletterSection;
+    onChange: (updates: Partial<NewsletterSection>) => void;
+}
+
+export default function NewLetter({ data, onChange }: NewLetterProps) {
 
     return (
         <ContentSection
@@ -18,22 +18,22 @@ export default function NewLetter() {
             title="News Letter"
             description="Main text that appears prominently in the who we are section"
             icon={<Type className="w-4 h-4 text-[#10B981]" />}
-            isEnabled={isEnabled}
-            onToggle={setIsEnabled}
+            isEnabled={data.enabled}
+            onToggle={(enabled) => onChange({ enabled })}
         >
             <div className="space-y-6">
                 <CounterField
                     label="Primary Headline"
-                    value={primaryHeadline}
-                    onChange={setPrimaryHeadline}
+                    value={data.primaryHeadline || ""}
+                    onChange={(value) => onChange({ primaryHeadline: value })}
                     maxLength={100}
                     placeholder="Enter the headline"
                 />
 
                 <CounterField
                     label="Sub headline"
-                    value={subHeadline}
-                    onChange={setSubHeadline}
+                    value={data.subHeadline || ""}
+                    onChange={(value) => onChange({ subHeadline: value })}
                     maxLength={350}
                     placeholder="Enter rich text content..."
                     isTextArea
@@ -52,8 +52,8 @@ export default function NewLetter() {
                             <label className="text-sm font-medium text-[#364440]">Primary Button</label>
                             <Input
                                 placeholder="Button text"
-                                value={buttonText}
-                                onChange={(e) => setButtonText(e.target.value)}
+                                value={data.primaryButtonText || ""}
+                                onChange={(e) => onChange({ primaryButtonText: e.target.value })}
                                 className="h-[48px] bg-[#fdfdfd] border-[#DEE7E4] focus-visible:ring-[#10B981]"
                             />
                         </div>
@@ -61,8 +61,8 @@ export default function NewLetter() {
                             <label className="text-sm font-medium text-[#364440]">Primary Button Link</label>
                             <Input
                                 placeholder="Link (e.g. /colleges)"
-                                value={buttonLink}
-                                onChange={(e) => setButtonLink(e.target.value)}
+                                value={data.primaryButtonLink || ""}
+                                onChange={(e) => onChange({ primaryButtonLink: e.target.value })}
                                 className="h-[48px] bg-[#fdfdfd] border-[#DEE7E4] focus-visible:ring-[#10B981]"
                             />
                         </div>

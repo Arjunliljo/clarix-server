@@ -1,16 +1,16 @@
 "use client";
 
-import { useState } from "react";
 import { Type, ImageIcon } from "lucide-react";
 import { ContentSection, CounterField } from "@/src/components/ui/ContentSection";
 import { UploadZone } from "@/src/components/ui/FileUpload";
+import { CareersSecondSection } from "../types";
 
-export default function SecondSection() {
-    const [isEnabled, setIsEnabled] = useState(true);
-    const [headline, setHeadline] = useState("Our People Make Clarix What It Is");
-    const [paragraph, setParagraph] = useState(
-        "EnAt Clarix, our strength lies in our people — a young, energetic, and purpose-driven team committed to improving how students across India make education decisions. We come from diverse backgrounds, disciplines, and cities, but we share one belief: every student deserves clarity, transparency, and opportunity. Our people work with empathy, ownership, and creativity to build a platform that genuinely helps learners discover their future with confidence.\nWe brainstorm together, design together, fail together, learn together — and celebrate every small win as a team. When you join Clarix, you’re not just joining a company. You’re joining a community built on trust, passion, and a shared mission to change lives."
-    );
+interface SecondSectionProps {
+    data: CareersSecondSection;
+    onChange: (updates: Partial<CareersSecondSection>) => void;
+}
+
+export default function SecondSection({ data, onChange }: SecondSectionProps) {
 
     return (
         <ContentSection
@@ -18,22 +18,22 @@ export default function SecondSection() {
             title="Second Section"
             description="Main text that appears prominently in the who we are section"
             icon={<Type className="w-4 h-4 text-[#10B981]" />}
-            isEnabled={isEnabled}
-            onToggle={setIsEnabled}
+            isEnabled={data.enabled}
+            onToggle={(enabled) => onChange({ enabled })}
         >
             <div className="space-y-6">
                 <CounterField
                     label="Primary Headline"
-                    value={headline}
-                    onChange={setHeadline}
+                    value={data.primaryHeadline}
+                    onChange={(value) => onChange({ primaryHeadline: value })}
                     maxLength={100}
                     placeholder="Enter the headline"
                 />
 
                 <CounterField
                     label="Paragraph"
-                    value={paragraph}
-                    onChange={setParagraph}
+                    value={data.paragraph}
+                    onChange={(value) => onChange({ paragraph: value })}
                     maxLength={1000}
                     placeholder="Enter rich text content..."
                     isTextArea

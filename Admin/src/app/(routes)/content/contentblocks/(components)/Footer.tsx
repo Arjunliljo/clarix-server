@@ -1,17 +1,16 @@
 "use client";
 
-import { useState } from "react";
 import { Type } from "lucide-react";
 import { ContentSection, CounterField } from "@/src/components/ui/ContentSection";
 import { Input } from "@/src/components/ui/input";
+import { FooterSection } from "../types";
 
-export default function Footer() {
-    const [isEnabled, setIsEnabled] = useState(true);
-    const [primaryHeadline, setPrimaryHeadline] = useState("");
-    const [subHeadline, setSubHeadline] = useState("");
-    const [location, setLocation] = useState("");
-    const [contactNumber, setContactNumber] = useState("");
-    const [email, setEmail] = useState("clarix@gmail.com");
+interface FooterProps {
+    data: FooterSection & { enabled: boolean };
+    onChange: (updates: Partial<FooterSection & { enabled: boolean }>) => void;
+}
+
+export default function Footer({ data, onChange }: FooterProps) {
 
     return (
         <ContentSection
@@ -19,22 +18,22 @@ export default function Footer() {
             title="Footer"
             description="Manage footer content: Update legal text, social links, and branding. Changes preview live for seamless updates."
             icon={<Type className="w-4 h-4 text-[#10B981]" />}
-            isEnabled={isEnabled}
-            onToggle={setIsEnabled}
+            isEnabled={data.enabled}
+            onToggle={(enabled) => onChange({ enabled })}
         >
             <div className="space-y-6">
                 <CounterField
                     label="Primary Headline"
-                    value={primaryHeadline}
-                    onChange={setPrimaryHeadline}
+                    value={data.primaryHeadline || ""}
+                    onChange={(value) => onChange({ primaryHeadline: value })}
                     maxLength={100}
                     placeholder="Enter the headline"
                 />
 
                 <CounterField
                     label="Sub headline"
-                    value={subHeadline}
-                    onChange={setSubHeadline}
+                    value={data.subHeadline || ""}
+                    onChange={(value) => onChange({ subHeadline: value })}
                     maxLength={350}
                     placeholder="Enter rich text content..."
                     isTextArea
@@ -46,8 +45,8 @@ export default function Footer() {
                         <label className="text-sm font-medium text-[#364440]">Location</label>
                         <Input
                             placeholder="Location link"
-                            value={location}
-                            onChange={(e) => setLocation(e.target.value)}
+                            value={data.locationLink || ""}
+                            onChange={(e) => onChange({ locationLink: e.target.value })}
                             className="h-[48px] bg-[#fdfdfd] border-[#DEE7E4] focus-visible:ring-[#10B981]"
                         />
                     </div>
@@ -55,8 +54,8 @@ export default function Footer() {
                         <label className="text-sm font-medium text-[#364440]">Contact Number</label>
                         <Input
                             placeholder="Write Clarix Contact number"
-                            value={contactNumber}
-                            onChange={(e) => setContactNumber(e.target.value)}
+                            value={data.contactNumber || ""}
+                            onChange={(e) => onChange({ contactNumber: e.target.value })}
                             className="h-[48px] bg-[#fdfdfd] border-[#DEE7E4] focus-visible:ring-[#10B981]"
                         />
                     </div>
@@ -66,9 +65,11 @@ export default function Footer() {
                     <div className="space-y-3">
                         <label className="text-sm font-medium text-[#364440]">Email</label>
                         <Input
+                            type="email"
                             placeholder="clarix@gmail.com"
-                            value={email}
-                            onChange={(e) => setEmail(e.target.value)}
+                            value={data.email || ""}
+                            onChange={(e) => onChange({ email: e.target.value.trim() })}
+                            onBlur={(e) => onChange({ email: e.target.value.trim() })}
                             className="h-[48px] bg-[#fdfdfd] border-[#DEE7E4] focus-visible:ring-[#10B981]"
                         />
                     </div>
