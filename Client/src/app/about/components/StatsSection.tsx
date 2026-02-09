@@ -1,7 +1,8 @@
 "use client";
 
-import React from "react";
+import React, { useMemo } from "react";
 import ContentWrapper from "@/components/Ui/ContentWrapper";
+import { useCmsAboutPage } from "@/hooks/cms/useCmsAboutpage";
 
 interface Stat {
   id: number;
@@ -9,30 +10,23 @@ interface Stat {
   label: string;
 }
 
-const stats: Stat[] = [
-  {
-    id: 1,
-    value: "10,000+",
-    label: "Colleges",
-  },
-  {
-    id: 2,
-    value: "50,000+",
-    label: "Courses",
-  },
-  {
-    id: 3,
-    value: "1M+",
-    label: "Student Reviews",
-  },
-  {
-    id: 4,
-    value: "12,000+",
-    label: "Job Listings",
-  },
-];
-
 export default function StatsSection() {
+  const { keyStatistics } = useCmsAboutPage();
+
+  const stats: Stat[] = useMemo(() => {
+    const items = keyStatistics?.stats ?? [];
+
+    return items.map((item, index) => ({
+      id: index + 1,
+      label: item.label ?? "",
+      value: item.value ?? "",
+    }));
+  }, [keyStatistics]);
+
+  if (keyStatistics && keyStatistics.enabled === false) {
+    return null;
+  }
+
   return (
     <section className="w-full py-0 md:py-16">
       <ContentWrapper>

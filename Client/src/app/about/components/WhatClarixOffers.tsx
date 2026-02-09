@@ -1,7 +1,8 @@
 "use client";
 
-import React from "react";
+import React, { useMemo } from "react";
 import ContentWrapper from "@/components/Ui/ContentWrapper";
+import { useCmsAboutPage } from "@/hooks/cms/useCmsAboutpage";
 import {
   Search,
   LineChart,
@@ -18,7 +19,7 @@ interface Feature {
   icon?: React.ReactNode;
 }
 
-const features: Feature[] = [
+const DEFAULT_FEATURES: Feature[] = [
   {
     id: 1,
     title: "Search Colleges & Courses",
@@ -64,17 +65,54 @@ const features: Feature[] = [
 ];
 
 export default function WhatClarixOffers() {
+  const { thirdSection } = useCmsAboutPage();
+
+  const features: Feature[] = useMemo(() => {
+    const cards = thirdSection?.cards ?? [];
+
+    if (!cards.length) {
+      return DEFAULT_FEATURES;
+    }
+
+    const iconMap: Record<string, React.ReactNode> = {
+      search: <Search size={32} strokeWidth={1.5} color="#513392" />,
+      compare: <LineChart size={32} strokeWidth={1.5} color="#513392" />,
+      reviews: <MessageSquareText size={32} strokeWidth={1.5} color="#513392" />,
+      exams: <Calendar size={32} strokeWidth={1.5} color="#513392" />,
+      jobs: <Briefcase size={32} strokeWidth={1.5} color="#513392" />,
+      ai: <Sparkles size={32} strokeWidth={1.5} color="#513392" />,
+    };
+
+    return cards.map((card, index) => {
+      const fallback = DEFAULT_FEATURES[index];
+
+      return {
+        id: index + 1,
+        title: card.title ?? fallback?.title ?? "",
+        description: card.description ?? fallback?.description ?? "",
+        icon:
+          (card.icon && iconMap[card.icon]) ??
+          fallback?.icon ??
+          iconMap.search,
+      };
+    });
+  }, [thirdSection]);
+
+  if (thirdSection && thirdSection.enabled === false) {
+    return null;
+  }
+
   return (
     <section className="w-full py-6 md:py-16 bg-[#f6f7ff]">
       <ContentWrapper className="flex flex-col gap-16">
         {/* Header */}
         <div className="flex flex-col gap-2 md:gap-6 items-center text-center">
           <h2 className="font-helvetica font-medium leading-[48px] text-[#162447] text-[32px] md:text-[40px] tracking-[-0.96px]">
-            What Clarix Offers
+            {thirdSection?.headline || "What Clarix Offers"}
           </h2>
           <p className="font-poppins text-[14px] md:text-[16px] leading-[20px] md:leading-[24px] text-[#767e92] max-w-[416px]">
-            Smart tools, verified data, and student-first features designed to
-            simplify your education journey.
+            {thirdSection?.paragraph ||
+              "Smart tools, verified data, and student-first features designed to simplify your education journey."}
           </p>
         </div>
 

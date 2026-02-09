@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { Type, Plus } from "lucide-react";
+import { Type, Plus, Trash2 } from "lucide-react";
 import { ContentSection, CounterField } from "@/src/components/ui/ContentSection";
 import { cn } from "@/lib/utils";
 import { AboutCardItem, AboutThirdSection } from "../types";
@@ -24,6 +24,11 @@ export default function ThirdSection({ data, onChange }: ThirdSectionProps) {
         const nextCards = data.cards.map((card, i) =>
             i === index ? { ...card, [field]: value } : card
         );
+        onChange({ cards: nextCards });
+    };
+
+    const deleteCard = (index: number) => {
+        const nextCards = data.cards.filter((_, i) => i !== index);
         onChange({ cards: nextCards });
     };
 
@@ -58,7 +63,19 @@ export default function ThirdSection({ data, onChange }: ThirdSectionProps) {
                 <div className="grid grid-cols-2 gap-4">
                     {data.cards.map((card, index) => (
                         <div key={index} className="space-y-3">
-                            <label className="text-sm font-medium text-[#364440]">Card {index + 1}</label>
+                            <div className="flex items-center justify-between">
+                                <label className="text-sm font-medium text-[#364440]">
+                                    Card {index + 1}
+                                </label>
+                                <button
+                                    type="button"
+                                    onClick={() => deleteCard(index)}
+                                    className="inline-flex items-center justify-center rounded-full p-1.5 text-[#B91C1C] hover:bg-red-50 transition-colors"
+                                    aria-label={`Delete card ${index + 1}`}
+                                >
+                                    <Trash2 className="w-4 h-4" />
+                                </button>
+                            </div>
                             <div className="bg-[#fdfdfd] border border-[#DEE7E4] rounded-[12px] p-4 space-y-3">
                                 <input
                                     type="text"

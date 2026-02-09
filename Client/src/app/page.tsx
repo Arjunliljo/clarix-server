@@ -7,6 +7,7 @@ import StudentStories from "@/app/components/home/StudentStories";
 import Blog from "@/app/components/home/Blog";
 import FAQ from "@/app/components/common/FAQ";
 
+
 import StayUpdated from "@/app/components/home/StayUpdated";
 import Destinations from "./components/home/Destinations";
 
