@@ -7,7 +7,8 @@ type Variant =
   | "secondary"
   | "outline"
   | "primaryRound"
-  | "secondaryRound";
+  | "secondaryRound"
+  | "heroOutline";
 type Size = "sm" | "md" | "lg";
 
 export interface ButtonProps
@@ -30,6 +31,8 @@ const variantClasses: Record<Variant, string> = {
     "bg-[var(--primary-color)] text-white hover:bg-[var(--primary-hover)] shadow-[0_6px_18px_rgba(0,0,0,0.25)] cursor-pointer",
   secondaryRound:
     "bg-white text-[var(--primary-color)] border border-white/40 hover:bg-gray-100 shadow-[0_6px_18px_rgba(0,0,0,0.25)] cursor-pointer",
+  heroOutline:
+    "bg-transparent text-white border border-white/80 hover:bg-white/10 shadow-[0_10px_30px_rgba(0,0,0,0.3)] cursor-pointer",
 };
 
 const sizeClasses: Record<Size, string> = {

@@ -3,10 +3,13 @@
 import React from "react";
 import { ChevronRightIcon } from "@/components/common/Icons";
 import { Button } from "@/components/common/Button";
-import { ArrowRightIcon } from "@/components/common/Icons";
+import { ChevronRight } from "lucide-react";
 import ContentWrapper from "@/components/Ui/ContentWrapper";
+import { useCmsCareerPage } from "@/hooks/cms/useCmsCareerpage";
 
 export default function CareerHero() {
+  const { heroSection } = useCmsCareerPage();
+
   return (
     <section className="relative min-h-[560px] w-full overflow-hidden bg-gradient-to-br from-[#513392] via-[#6041ad] to-[#6846b6]">
       <ContentWrapper className="relative h-full py-16">
@@ -29,22 +32,26 @@ export default function CareerHero() {
         <div className="flex flex-col gap-[40px] items-start max-w-[721px]">
           <div className="flex flex-col gap-[30px]">
             <h1 className="font-helvetica font-medium leading-[40px] sm:leading-[48px] text-white text-[36px] sm:text-[48px] tracking-[-0.96px]">
-              Work With Us to Make Education Transparent for Everyone
+              {heroSection?.primaryHeadline ||
+                "Work With Us to Make Education Transparent for Everyone"}
             </h1>
             <p className="font-poppins text-[14px] sm:text-[16px] leading-[20px] text-[rgba(255,255,255,0.7)] max-w-[581px]">
-              Join a mission-driven team shaping India's most transparent,
-              student-first education discovery platform — trusted by thousands
-              of learners, parents, and institutions.
+              {heroSection?.subHeadline ||
+                "Join a mission-driven team shaping India's most transparent, student-first education discovery platform — trusted by thousands of learners, parents, and institutions."}
             </p>
           </div>
           <Button
-            variant="secondaryRound"
+            variant="heroOutline"
             size="lg"
-            className="border border-[rgba(255,255,255,0.75)] bg-transparent text-white hover:bg-white/10 px-[18px] py-[14px] rounded-[40px]"
+            className="px-10 sm:px-6 border-2"
           >
-            <div className="flex items-center gap-[4px]">
-              <span>See Open Roles</span>
-              <ArrowRightIcon width={24} height={24} fill="white" />
+            <div className="flex items-center gap-2">
+              <span className="font-poppins text-[16px] leading-[20px]">
+                See Open Roles
+              </span>
+
+
+              <ChevronRight />
             </div>
           </Button>
         </div>

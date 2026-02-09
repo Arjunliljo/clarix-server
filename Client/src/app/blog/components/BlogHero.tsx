@@ -4,18 +4,18 @@ import React from "react";
 import { ChevronRightIcon, SearchIcon } from "@/components/common/Icons";
 import { Button } from "@/components/common/Button";
 import ContentWrapper from "@/components/Ui/ContentWrapper";
-
-const categories = [
-  "College Rankings",
-  "Student Life",
-  "Exam Updates",
-  "Study Abroad",
-  "Scholarship Guides",
-  "Tips & Tricks",
-  "Career Advice",
-];
+import { useCmsBlogPage } from "@/hooks/cms/useCmsBlogpage";
 
 export default function BlogHero() {
+  const { hero, searchFilters } = useCmsBlogPage();
+
+  const categories =
+    searchFilters?.filters && searchFilters.filters.length > 0
+      ? searchFilters.filters
+        .map((item) => item.label || item.value)
+        .filter((item): item is string => Boolean(item))
+      : [];
+
   return (
     <section className="relative min-h-[560px] w-full overflow-hidden bg-gradient-to-br from-[#513392] via-[#6041ad] to-[#6846b6]">
       <ContentWrapper className="relative h-full py-16">
@@ -39,12 +39,10 @@ export default function BlogHero() {
           {/* Left: Title and Description */}
           <div className="flex flex-col gap-[30px] max-w-[595px]">
             <h1 className="font-helvetica font-medium leading-[32px] md:leading-[48px] text-white text-[24px] md:text-[40px] lg:text-[48px] tracking-[-0.96px]">
-              Explore Guides, Insights & Stories to Shape Your Education Journey
+              {hero?.headline}
             </h1>
             <p className="font-poppins text-[14px] md:text-[16px] leading-[20px] text-[rgba(255,255,255,0.7)] max-w-[548px]">
-              Stay updated with the latest exam news, college rankings,
-              scholarships, career tips, and student experiences — all curated
-              to help you make smarter decision
+              {hero?.subHeadline}
             </p>
           </div>
 
