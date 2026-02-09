@@ -4,6 +4,7 @@ import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import dynamic from "next/dynamic";
 import {
   ChevronDownIcon,
   SearchIcon,
@@ -22,9 +23,13 @@ import ExplorePopover from "@/components/common/ExplorePopover";
 import AboutPopover from "@/components/common/AboutPopover";
 import NotificationsDrawer from "@/components/common/NotificationsDrawer";
 import { useAppSelector } from "@/global/redux/hooks";
-import ProfilePopover from "@/components/common/ProfilePopover";
 import { Edit, Edit2 } from "lucide-react";
 import { useCmsHomepage } from "@/hooks/cms/useCmsHomepage";
+
+const ProfilePopover = dynamic(
+  () => import("@/components/common/ProfilePopover"),
+  { ssr: false }
+);
 
 const FALLBACK_BG_IMAGES = [
   "https://marketlube-website-assets.s3.ap-south-1.amazonaws.com/clarix/hero/clarixhero.png",

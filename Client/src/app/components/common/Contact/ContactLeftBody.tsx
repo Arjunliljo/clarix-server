@@ -1,6 +1,7 @@
 import SectionDescription from "@/components/common/Section/SectionDescription";
 import SectionHeading from "@/components/common/Section/SectionHeading";
 import { MapPin, PhoneIcon, MailIcon } from "lucide-react";
+import { useCmsFooter } from "@/hooks/cms/useCmsFooter";
 
 type InfoItemProps = {
   icon: React.ReactNode;
@@ -27,25 +28,39 @@ function InfoItem({ icon, title, value }: InfoItemProps) {
 }
 
 export default function ContactLeftBody() {
+  const { footer } = useCmsFooter();
+
+  const title =
+    footer?.primaryHeadline || "Get Personalized Guidance";
+  const description =
+    footer?.subHeadline ||
+    "Our expert counsellors will help you find the best colleges and career path.";
+
+  const location =
+    footer?.locationLink || "Palakkad, Kerala, India";
+  const phone =
+    footer?.contactNumber || "+9100000000";
+  const email =
+    footer?.email || "Clarixedu@gmail.com";
+
   return (
     <div className="max-w-[15rem] md:max-w-[24rem] space-y-6 self-start">
-      <SectionHeading title="Get Personalized Guidance" />
+      <SectionHeading title={title} />
       <SectionDescription className="max-w-[426px]">
-        Our expert counsellors will help you find the best colleges and career
-        path.
+        {description}
       </SectionDescription>
 
       <div className="space-y-[24px]">
         <InfoItem
           icon={<MapPin />}
           title="Location"
-          value="Palakkad, Kerala, India"
+          value={location}
         />
-        <InfoItem icon={<PhoneIcon />} title="Call us" value="+9100000000" />
+        <InfoItem icon={<PhoneIcon />} title="Call us" value={phone} />
         <InfoItem
           icon={<MailIcon />}
           title="Email"
-          value="Clarixedu@gmail.com"
+          value={email}
         />
       </div>
     </div>
