@@ -17,8 +17,14 @@ const Facility = ["Hostel", "Wifi", "Sports", "Labs", "Library"]
 
 
 export default function CollegeCard({
-  college
-}: any) {
+  college,
+  onToggleCompare,
+  isSelectedForCompare,
+}: {
+  college: any;
+  onToggleCompare?: (college: any) => void;
+  isSelectedForCompare?: boolean;
+}) {
   console.log(college, "college in colege card")
   const router = useRouter();
 
@@ -79,7 +85,7 @@ export default function CollegeCard({
         </div>
 
         <div className="flex items-center gap-2">
-          
+
           <div className="bg-[#fff4ae] rounded-full px-[8px] py-[4px] flex items-center gap-[4px]">
             <span className="inline-flex size-[16px] items-center justify-center">
               <StarIcon width={16} height={16} />
@@ -190,9 +196,13 @@ export default function CollegeCard({
         <Button
           variant="secondary"
           size="sm"
-          className="flex-1 rounded-[30px] border-[#513392] border px-4 py-[8px] text-xs whitespace-nowrap h-[32px]"
+          className={`flex-1 rounded-[30px] border px-4 py-[8px] text-xs whitespace-nowrap h-[32px] border-[#513392] transition-colors ${isSelectedForCompare
+            ? "bg-[#513392] text-white"
+            : "bg-transparent text-[#513392]"
+            }`}
+          onClick={() => onToggleCompare?.(college)}
         >
-          Add to Compare
+          {isSelectedForCompare ? "Added" : "Add to Compare"}
         </Button>
       </div>
     </div>
