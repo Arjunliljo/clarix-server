@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { X, GitCompareArrows } from "lucide-react";
 import CollegeCard from "@/components/common/Cards/collageCard";
 import SectionDescription from "@/components/common/Section/SectionDescription";
 import SectionHeading from "@/components/common/Section/SectionHeading";
@@ -90,7 +91,7 @@ export default function CollegesPage() {
       {selectedColleges.length > 0 && (
         <div className="fixed inset-x-0 bottom-0 z-30 px-0 pb-0">
           <div className="w-full rounded-t-[24px] bg-white shadow-[0_-18px_40px_rgba(0,0,0,0.12)] border-t border-[#f0f2ff] px-4 py-3 md:px-8 md:py-4">
-            <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between md:gap-6">
+            <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between md:gap-6 max-w-[1750px] mx-auto">
               <div className="flex-1 min-w-0">
                 <p className="font-helvetica text-xs md:text-sm text-[#767e92] mb-2">
                   Your Compared Colleges ({selectedColleges.length}/4)
@@ -135,9 +136,9 @@ export default function CollegesPage() {
                       <button
                         type="button"
                         onClick={() => handleRemoveFromBar(college._id)}
-                        className="ml-1 text-lg text-[#162447] hover:text-[#0e1630] transition-colors"
+                        className="ml-1 text-[#162447] hover:text-[#0e1630] transition-colors"
                       >
-                        ×
+                        <X className="" />
                       </button>
                     </div>
                   ))}
@@ -162,23 +163,7 @@ export default function CollegesPage() {
                     }`}
                 >
                   <span className="inline-flex h-6 w-6 items-center justify-center rounded-full border border-white/40">
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      viewBox="0 0 24 24"
-                      className="h-3.5 w-3.5"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="1.8"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    >
-                      <path d="M6 4v14" />
-                      <path d="M12 4v6" />
-                      <path d="M18 4v10" />
-                      <circle cx="6" cy="18" r="1.4" />
-                      <circle cx="12" cy="12" r="1.4" />
-                      <circle cx="18" cy="16" r="1.4" />
-                    </svg>
+                    <GitCompareArrows className="h-4 w-4" />
                   </span>
                   Compare Now
                 </button>
