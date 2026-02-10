@@ -5,212 +5,107 @@ import HeroSection from "./components/HeroSection";
 import NoCollegesSelected from "./components/NoCollegesSelected";
 import NeedHelpDeciding from "./components/NeedHelpDeciding";
 import CompareView, { College } from "./components/CompareView";
+import api from "@/lib/api";
 
-// Sample colleges data for initial state
-const sampleColleges: College[] = [
-  {
-    id: "1",
-    name: "MIT College of Engineering Mumbai",
-    location: "Mumbai, Maharashtra",
-    image: "/Testcollergeimage.png",
-    logo: "/collegelogo.png",
-    type: "Government",
-    establishedYear: "1961",
-    naacAccreditation: "A++",
-    nirfRank: "#2",
-    category: "Engineering & Technology",
-    popularCourses: [
-      "B.Tech Computer Science",
-      "B.Tech Electrical",
-      "M.Tech AI/ML",
-      "MBA",
-    ],
-    entranceExams: ["JEE Advanced", "GATE", "CAT"],
-    eligibility: "75% in 10+2 PCM + JEE Advanced Rank",
-    courseDuration: "4 Years (B.Tech)",
+// Transform API college data to CompareView College format
+const transformCollegeData = (apiCollege: any): College => {
+  const formatSalary = (amount: number | undefined) => {
+    if (!amount) return "N/A";
+    if (amount >= 10000000) {
+      return `₹${(amount / 10000000).toFixed(1)} Cr`;
+    } else if (amount >= 100000) {
+      return `₹${(amount / 100000).toFixed(1)} LPA`;
+    }
+    return `₹${amount.toLocaleString()}`;
+  };
+
+  const formatFees = (fee: string | number | undefined) => {
+    if (!fee) return "N/A";
+    if (typeof fee === "number") {
+      return `₹${fee.toLocaleString()}`;
+    }
+    return fee;
+  };
+
+  return {
+    id: apiCollege._id || apiCollege.id || "",
+    name: apiCollege.name || "N/A",
+    location: apiCollege.city && apiCollege.state
+      ? `${apiCollege.city}, ${apiCollege.state}`
+      : apiCollege.city || apiCollege.state || "N/A",
+    image: apiCollege.bannerImageUrl || apiCollege.campusImages?.[0] || "/Testcollergeimage.png",
+    logo: apiCollege.logo || "/collegelogo.png",
+    type: apiCollege.type || "N/A",
+    establishedYear: apiCollege.establishedYear?.toString() || "N/A",
+    naacAccreditation: apiCollege.accreditation?.[0] || "N/A",
+    nirfRank: apiCollege.nirfRank || "#N/A",
+    category: apiCollege.university?.name || "Engineering & Technology",
+    popularCourses: apiCollege.courses?.map((course: any) => course.name || course)?.slice(0, 4) || [],
+    entranceExams: apiCollege.entranceExam?.name ? [apiCollege.entranceExam.name] : [],
+    eligibility: "Check college website for eligibility criteria",
+    courseDuration: apiCollege.courses?.[0]?.duration || "4 Years",
     courseType: "UG/PG/PhD",
-    tuitionFee: "₹2,25,000/year",
-    hostelFee: "₹45,000/year",
+    tuitionFee: formatFees(apiCollege.annualFee || apiCollege.avgAnnualFee),
+    hostelFee: formatFees(apiCollege.hostelFee),
     registrationFee: "₹5,000",
     examFee: "₹2,000/sem",
-    estimatedTotalCost: "₹11-12 Lakhs (4 years)",
-    scholarships: [
-      "Merit Scholarship",
-      "Need-Based Scholarship",
-      "Sports Scholarship",
-    ],
-    avgPackage: "₹21.5 LPA",
-    highestPackage: "₹2.4 Cr (International)",
-    topRecruiters: ["Google", "Apple", "Microsoft"],
-    placementRate: 95,
-    internshipOpportunities: "₹8,500/month",
-    alumniNetwork: "Strong global network",
-    campusSize: "320 Acres",
-    libraryLabs: "Central Library with 5L+ books, 50+ Research Labs",
-    hostelFacilities: "13 Hostels, AC Rooms, WiFi, Mess",
-    sportsRecreation: "Olympic-size Pool, Stadium, Gym, Multiple Courts",
-    techInfrastructure: "High-speed WiFi, Smart Classrooms, HPC Center",
-    safetySecurity: "24/7 Security, CCTV, Medical Center",
-    overallRating: 4.8,
-    ratingCount: 1234,
-    facultyRating: 4.7,
-    campusLifeRating: 4.6,
-    placementRating: 4.9,
+    estimatedTotalCost: apiCollege.annualFeesRange || "Check college website",
+    scholarships:
+      (apiCollege.scholarships || [])
+        .map((sch: any) => {
+          if (!sch) return "";
+          if (typeof sch === "string") return sch;
+          // Handle scholarship objects from API
+          return (
+            sch.scholarshipName ||
+            sch.name ||
+            sch.title ||
+            sch.fundingType ||
+            ""
+          );
+        })
+        .filter(Boolean),
+    avgPackage: formatSalary(apiCollege.averageSalary),
+    highestPackage: formatSalary(apiCollege.highestSalary),
+    topRecruiters: apiCollege.recruiters?.map((rec: any) => rec.name || rec)?.slice(0, 3) || [],
+    placementRate: apiCollege.placementPercentage || 0,
+    internshipOpportunities: apiCollege.avgStipend ? `₹${apiCollege.avgStipend.toLocaleString()}/month` : "Available",
+    alumniNetwork: "Strong network",
+    campusSize: apiCollege.campusSize || "N/A",
+    libraryLabs: "Well-equipped library and labs",
+    hostelFacilities: apiCollege.hostelImages?.length ? "Hostel facilities available" : "Check availability",
+    sportsRecreation: "Sports and recreation facilities",
+    techInfrastructure: "Modern tech infrastructure",
+    safetySecurity: "24/7 Security",
+    overallRating: apiCollege.rating || 0,
+    ratingCount: apiCollege.ratingCount || 0,
+    facultyRating: apiCollege.rating ? Number((apiCollege.rating * 0.95).toFixed(1)) : 0,
+    campusLifeRating: apiCollege.rating ? Number((apiCollege.rating * 0.9).toFixed(1)) : 0,
+    placementRating: apiCollege.rating ? Number((apiCollege.rating * 1.05).toFixed(1)) : 0,
     reviewHighlights: [
-      "Top 1% Engineering College in India",
-      "World-class Research Facilities",
-      "Strong Industry Connect",
+      apiCollege.description?.substring(0, 50) || "Quality education",
     ],
-    admissionProcess: "JEE Advanced → JoSAA Counselling",
-    importantDates: "JEE Advanced: May 2024, Counselling: June-July",
-    counsellingMode: "Online (JoSAA)",
+    admissionProcess: apiCollege.admissionMode?.[0]?.mode || "Check website",
+    importantDates: apiCollege.entranceExamDate
+      ? `Entrance Exam: ${new Date(apiCollege.entranceExamDate).toLocaleDateString()}`
+      : "Check college website",
+    counsellingMode: apiCollege.counsellingStartsFrom ? "Online" : "Check website",
     documentsRequired: [
       "10th & 12th Marksheets",
-      "JEE Scorecard",
+      "Entrance Exam Scorecard",
       "Category Certificate",
       "Photo & ID",
     ],
-    applicationFee: "₹2,800",
-    contactPhone: "+91-11-2659-7135",
-    contactEmail: "admissions@clarix.in",
-  },
-  {
-    id: "2",
-    name: "SDM Institute of Management Delhi",
-    location: "Delhi",
-    image: "/Testcollergeimage.png",
-    logo: "/collegelogo.png",
-    type: "Deemed",
-    establishedYear: "1964",
-    naacAccreditation: "A",
-    nirfRank: "#26",
-    category: "Engineering & Science",
-    popularCourses: [
-      "B.Tech Computer Science",
-      "B.Tech Electrical",
-      "M.Tech AI/ML",
-      "MBA",
-    ],
-    entranceExams: ["JEE Advanced", "GATE", "CAT"],
-    eligibility: "75% in 10+2 PCM + JEE Advanced Rank",
-    courseDuration: "4 Years (B.Tech)",
-    courseType: "UG/PG/PhD",
-    tuitionFee: "₹2,25,000/year",
-    hostelFee: "₹45,000/year",
-    registrationFee: "₹5,000",
-    examFee: "₹2,000/sem",
-    estimatedTotalCost: "₹11-12 Lakhs (4 years)",
-    scholarships: ["Merit Scholarship", "Need-Based Scholarship"],
-    avgPackage: "₹25 LPA",
-    highestPackage: "₹3 Cr (National)",
-    topRecruiters: ["Amazon", "Facebook", "IBM"],
-    placementRate: 92,
-    internshipOpportunities: "₹10,000/month",
-    alumniNetwork: "Strong regional network",
-    campusSize: "250 Acres",
-    libraryLabs: "Science Library with 3L+ books, 30+ Research Labs",
-    hostelFacilities:
-      "8 Hostels, Shared Rooms, High-Speed Internet, Dining Hall",
-    sportsRecreation:
-      "Standard Pool, Sports Complex, Fitness Room, Tennis Courts",
-    techInfrastructure: "Fast WiFi, Interactive Classrooms, Tech Lab",
-    safetySecurity: "24/7 Surveillance, Emergency Services, Health Clinic",
-    overallRating: 4.6,
-    ratingCount: 987,
-    facultyRating: 4.5,
-    campusLifeRating: 4.4,
-    placementRating: 4.7,
-    reviewHighlights: [
-      "Ranked Among Top 10 Colleges for Technology",
-      "Strong Alumni Network",
-      "Cutting-Edge Research",
-    ],
-    admissionProcess: "NEET UG → MCC Counselling",
-    importantDates: "NEET UG: June 2024, Counselling: July-August",
-    counsellingMode: "Online (MCC)",
-    documentsRequired: [
-      "10th & 12th Marksheets",
-      "NEET Scorecard",
-      "Aadhaar ID",
-      "Passport Size Photo",
-    ],
-    applicationFee: "₹1,500",
-    contactPhone: "+91-22-1234-5678",
-    contactEmail: "admissions@clarix.in",
-  },
-  {
-    id: "3",
-    name: "IIMA College of Engineering Pilani",
-    location: "Pilani, Rajasthan",
-    image: "/Testcollergeimage.png",
-    logo: "/collegelogo.png",
-    type: "Private",
-    establishedYear: "1964",
-    naacAccreditation: "A++",
-    nirfRank: "#11",
-    category: "Engineering & Science",
-    popularCourses: [
-      "B.Tech Computer Science",
-      "B.Tech Electrical",
-      "M.Tech AI/ML",
-      "MBA",
-    ],
-    entranceExams: ["JEE Advanced", "GATE", "CAT"],
-    eligibility: "75% in 10+2 PCM + JEE Advanced Rank",
-    courseDuration: "4 Years (B.Tech)",
-    courseType: "UG/PG/PhD",
-    tuitionFee: "₹2,25,000/year",
-    hostelFee: "₹45,000/year",
-    registrationFee: "₹5,000",
-    examFee: "₹2,000/sem",
-    estimatedTotalCost: "₹11-12 Lakhs (4 years)",
-    scholarships: [
-      "Merit Scholarship",
-      "Need-Based Scholarship",
-      "Sports Scholarship",
-    ],
-    avgPackage: "₹30 LPA",
-    highestPackage: "₹4 Cr (Global)",
-    topRecruiters: ["Tesla", "Salesforce", "Samsung"],
-    placementRate: 98,
-    internshipOpportunities: "₹12,000/month",
-    alumniNetwork: "Elite global network",
-    campusSize: "400 Acres",
-    libraryLabs: "Digital Library with 7L+ books, 60+ Research Labs",
-    hostelFacilities: "15 Hostels, Private Rooms, Free WiFi, Cafeteria",
-    sportsRecreation:
-      "Indoor Pool, Sports Arena, Wellness Center, Multi-Sport Courts",
-    techInfrastructure: "Ultra-fast WiFi, Virtual Classrooms, Innovation Hub",
-    safetySecurity: "24/7 Monitoring, Security Booths, Wellness Center",
-    overallRating: 4.9,
-    ratingCount: 1567,
-    facultyRating: 4.8,
-    campusLifeRating: 4.7,
-    placementRating: 5.0,
-    reviewHighlights: [
-      "Top 5% Business School in Asia",
-      "Award-winning Faculty",
-      "Exceptional Career Services",
-    ],
-    admissionProcess: "GATE → IIT Admissions",
-    importantDates: "GATE: February 2024, IIT Admissions: March-April",
-    counsellingMode: "Online (IITs)",
-    documentsRequired: [
-      "10th & 12th Marksheets",
-      "GATE Scorecard",
-      "Recommendation Letter",
-      "Photo ID",
-    ],
-    applicationFee: "₹1,200",
-    contactPhone: "+91-80-2345-6789",
-    contactEmail: "admissions@clarix.in",
-  },
-];
+    applicationFee: "Check website",
+    contactPhone: "+91-XXXXXXXXXX",
+    contactEmail: "admissions@college.edu",
+  };
+};
 
 export default function CompareCollegesPage() {
-  // TODO: Replace with actual state management (context, zustand, etc.)
-  const [selectedColleges, setSelectedColleges] =
-    useState<College[]>(sampleColleges);
+  const [selectedColleges, setSelectedColleges] = useState<College[]>([]);
+  const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
   const handleRemoveCollege = (id: string) => {
     setSelectedColleges((prev) => prev.filter((college) => college.id !== id));
@@ -225,9 +120,35 @@ export default function CompareCollegesPage() {
     setSelectedColleges([]);
   };
 
-  const handleLoadSample = () => {
-    // Reset to sample data
-    setSelectedColleges(sampleColleges);
+  const handleLoadSample = async () => {
+    setIsLoading(true);
+    setError(null);
+    try {
+      // Fetch colleges from API (limit to 3 for sample comparison)
+      const { data } = await api.get("/college", {
+        params: {
+          page: 1,
+          limit: 3,
+        },
+      });
+
+      const colleges = data?.data?.colleges || [];
+
+      if (colleges.length === 0) {
+        setError("No colleges found. Please try again later.");
+        setIsLoading(false);
+        return;
+      }
+
+      // Transform API data to CompareView format
+      const transformedColleges = colleges.map(transformCollegeData);
+      setSelectedColleges(transformedColleges);
+    } catch (err: any) {
+      console.error("Error fetching colleges:", err);
+      setError(err?.response?.data?.message || "Failed to load colleges. Please try again.");
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   return (
@@ -235,7 +156,11 @@ export default function CompareCollegesPage() {
       {selectedColleges.length === 0 ? (
         <>
           <HeroSection />
-          <NoCollegesSelected onLoadSample={handleLoadSample} />
+          <NoCollegesSelected
+            onLoadSample={handleLoadSample}
+            isLoading={isLoading}
+            error={error}
+          />
           <NeedHelpDeciding />
         </>
       ) : (

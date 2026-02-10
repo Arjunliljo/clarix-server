@@ -35,10 +35,14 @@ const imgUndrawCityGirlB84P1 =
 
 interface NoCollegesSelectedProps {
   onLoadSample?: () => void;
+  isLoading?: boolean;
+  error?: string | null;
 }
 
 export default function NoCollegesSelected({
   onLoadSample,
+  isLoading = false,
+  error = null,
 }: NoCollegesSelectedProps) {
   const handleLoadSample = () => {
     if (onLoadSample) {
@@ -57,7 +61,7 @@ export default function NoCollegesSelected({
           <img
             alt="City girl illustration"
             className="block max-w-none w-full h-full object-contain"
-            src={imgUndrawCityGirlB84P1}
+            src="https://res.cloudinary.com/ds07e7rod/image/upload/v1770699792/undraw_city-girl_b84p_1_oyfrhp.png"
           />
         </div>
 
@@ -74,15 +78,53 @@ export default function NoCollegesSelected({
           </div>
 
           {/* Load Sample Comparison Button */}
-          <button
-            onClick={handleLoadSample}
-            className="border border-[#513392] flex items-center gap-[4px] px-[14px] py-[10px] rounded-[40px] hover:bg-[#513392]/5 transition-colors cursor-pointer"
-          >
-            <PlusIcon width={20} height={20} fill="#513392" />
-            <span className="font-poppins leading-[20px] text-[#513392] text-[16px] whitespace-nowrap">
-              Load Sample Comparison
-            </span>
-          </button>
+          <div className="flex flex-col items-center gap-2">
+            <button
+              onClick={handleLoadSample}
+              disabled={isLoading}
+              className="border border-[#513392] flex items-center gap-[4px] px-[14px] py-[10px] rounded-[40px] hover:bg-[#513392]/5 transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+            >
+              {isLoading ? (
+                <>
+                  <svg
+                    className="animate-spin h-5 w-5 text-[#513392]"
+                    xmlns="http://www.w3.org/2000/svg"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                  >
+                    <circle
+                      className="opacity-25"
+                      cx="12"
+                      cy="12"
+                      r="10"
+                      stroke="currentColor"
+                      strokeWidth="4"
+                    ></circle>
+                    <path
+                      className="opacity-75"
+                      fill="currentColor"
+                      d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+                    ></path>
+                  </svg>
+                  <span className="font-poppins leading-[20px] text-[#513392] text-[16px] whitespace-nowrap">
+                    Loading...
+                  </span>
+                </>
+              ) : (
+                <>
+                  <PlusIcon width={20} height={20} fill="#513392" />
+                  <span className="font-poppins leading-[20px] text-[#513392] text-[16px] whitespace-nowrap">
+                    Load Sample Comparison
+                  </span>
+                </>
+              )}
+            </button>
+            {error && (
+              <p className="text-red-500 text-sm mt-2 text-center max-w-[400px]">
+                {error}
+              </p>
+            )}
+          </div>
         </div>
       </div>
     </ContentWrapper>
