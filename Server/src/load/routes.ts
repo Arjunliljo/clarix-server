@@ -14,6 +14,7 @@ import aboutCMSRoutes from '../modules/contentManagement/Aboutpage/routes/aboutC
 import careerCMSRoutes from '../modules/contentManagement/Careerpage/routes/careerCMSRoutes';
 import footerCMSRoutes from '../modules/contentManagement/Footer/routes/footerCMSRoutes';
 import blogRoutes from '../modules/blogs/routes/blogRoutes';
+import userRoutes from '../modules/users/routes/userRoutes';
 
 const router = Router();
 
@@ -33,5 +34,6 @@ router.use('/cms/aboutpage', aboutCMSRoutes);
 router.use('/cms/careerpage', careerCMSRoutes);
 router.use('/cms/footer', footerCMSRoutes);
 router.use('/blog', blogRoutes);
+router.use('/users', userRoutes);
 
 export default router;

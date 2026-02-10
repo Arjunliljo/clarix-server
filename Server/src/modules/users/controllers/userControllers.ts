@@ -1,0 +1,284 @@
+import { Request, Response } from 'express';
+import crypto from 'crypto';
+import { asyncHandler, ApiError, ApiResponse } from '../../../utils';
+import { User } from '../model/userModel';
+
+const OTP_EXPIRY_MINUTES = 10;
+const HASH_ITERATIONS = 10000;
+const HASH_KEY_LENGTH = 64;
+const HASH_DIGEST = 'sha512';
+
+const hashPassword = (password: string): string => {
+    const salt = crypto.randomBytes(16).toString('hex');
+    const hash = crypto
+        .pbkdf2Sync(password, salt, HASH_ITERATIONS, HASH_KEY_LENGTH, HASH_DIGEST)
+        .toString('hex');
+    return `${salt}:${hash}`;
+};
+
+const verifyPassword = (password: string, stored: string): boolean => {
+    const [salt, originalHash] = stored.split(':');
+    if (!salt || !originalHash) return false;
+
+    const hash = crypto
+        .pbkdf2Sync(password, salt, HASH_ITERATIONS, HASH_KEY_LENGTH, HASH_DIGEST)
+        .toString('hex');
+
+    return crypto.timingSafeEqual(Buffer.from(originalHash, 'hex'), Buffer.from(hash, 'hex'));
+};
+
+// SIGNUP: name + email + mobileNumber (+ optional role)
+const registerUser = asyncHandler(async (req: Request, res: Response) => {
+    const { name, email, mobileNumber, role } = req.body;
+
+    const existingUser = await User.findOne({
+        $or: [{ email: email.toLowerCase() }, { mobileNumber }],
+    });
+
+    if (existingUser) {
+        throw new ApiError(409, 'User with this email or mobile number already exists');
+    }
+
+    const user = await User.create({
+        name,
+        email: email.toLowerCase(),
+        mobileNumber,
+        role: role || 'student',
+    });
+
+    return ApiResponse.created(
+        res,
+        {
+            id: user._id,
+            name: user.name,
+            email: user.email,
+            mobileNumber: user.mobileNumber,
+            role: user.role,
+            isVerified: user.isVerified,
+        },
+        'User registered successfully',
+    );
+});
+
+// ADMIN LOGIN: email + password
+const loginWithPassword = asyncHandler(async (req: Request, res: Response) => {
+    const { email, password } = req.body;
+
+    const user = await User.findOne({ email: email.toLowerCase() });
+
+    if (!user || user.role !== 'admin') {
+        throw new ApiError(401, 'Invalid email or password');
+    }
+
+    if (!user.password || !verifyPassword(password, user.password)) {
+        throw new ApiError(401, 'Invalid email or password');
+    }
+
+    return ApiResponse.success(
+        res,
+        200,
+        {
+            id: user._id,
+            name: user.name,
+            email: user.email,
+            mobileNumber: user.mobileNumber,
+            role: user.role,
+            isVerified: user.isVerified,
+        },
+        'Admin login successful',
+    );
+});
+
+// ADMIN FORGOT PASSWORD: request OTP
+const adminForgotPasswordRequest = asyncHandler(async (req: Request, res: Response) => {
+    const { email } = req.body;
+
+    const user = await User.findOne({ email: email.toLowerCase(), role: 'admin' });
+
+    if (!user) {
+        throw new ApiError(404, 'Admin not found for this email');
+    }
+
+    const otp = Math.floor(1000 + Math.random() * 9000).toString();
+    const expiresAt = new Date();
+    expiresAt.setMinutes(expiresAt.getMinutes() + OTP_EXPIRY_MINUTES);
+
+    user.otp = otp;
+    user.otpExpiresAt = expiresAt;
+    await user.save();
+
+    return ApiResponse.success(
+        res,
+        200,
+        {
+            email: user.email,
+            otp,
+            otpExpiresAt: user.otpExpiresAt,
+        },
+        'Admin OTP generated successfully',
+    );
+});
+
+// ADMIN FORGOT PASSWORD: reset with OTP + new password
+const adminResetPassword = asyncHandler(async (req: Request, res: Response) => {
+    const { email, otp, newPassword } = req.body;
+
+    const user = await User.findOne({ email: email.toLowerCase(), role: 'admin' });
+
+    if (!user || !user.otp || !user.otpExpiresAt) {
+        throw new ApiError(400, 'No OTP request found for this email');
+    }
+
+    const now = new Date();
+    if (user.otp !== otp) {
+        throw new ApiError(400, 'Invalid OTP');
+    }
+
+    if (user.otpExpiresAt < now) {
+        throw new ApiError(400, 'OTP has expired');
+    }
+
+    user.password = hashPassword(newPassword);
+    user.otp = null;
+    user.otpExpiresAt = null;
+    await user.save();
+
+    return ApiResponse.success(
+        res,
+        200,
+        {
+            id: user._id,
+            name: user.name,
+            email: user.email,
+            mobileNumber: user.mobileNumber,
+            role: user.role,
+            isVerified: user.isVerified,
+        },
+        'Password reset successfully',
+    );
+});
+
+// CREATE ADMIN WITH EMAIL + PASSWORD (hashed in DB) - general endpoint
+const createAdmin = asyncHandler(async (req: Request, res: Response) => {
+    const { name, email, mobileNumber, password } = req.body;
+
+    const existingUser = await User.findOne({
+        $or: [{ email: email.toLowerCase() }, { mobileNumber }],
+    });
+
+    if (existingUser) {
+        throw new ApiError(409, 'User with this email or mobile number already exists');
+    }
+
+    const user = await User.create({
+        name,
+        email: email.toLowerCase(),
+        mobileNumber,
+        role: 'admin',
+        password: hashPassword(password),
+        isVerified: true,
+    });
+
+    return ApiResponse.created(
+        res,
+        {
+            id: user._id,
+            name: user.name,
+            email: user.email,
+            mobileNumber: user.mobileNumber,
+            role: user.role,
+            isVerified: user.isVerified,
+        },
+        'Admin created successfully',
+    );
+});
+
+
+// STUDENT LOGIN FLOW STEP 1: request OTP using email
+const requestOtp = asyncHandler(async (req: Request, res: Response) => {
+    const { email } = req.body;
+
+    const user = await User.findOne({ email: email.toLowerCase() });
+
+    if (!user) {
+        throw new ApiError(404, 'User not found for this email');
+    }
+
+    if (user.role === 'admin') {
+        throw new ApiError(400, 'Admins must login using password');
+    }
+
+    const otp = Math.floor(1000 + Math.random() * 9000).toString();
+    const expiresAt = new Date();
+    expiresAt.setMinutes(expiresAt.getMinutes() + OTP_EXPIRY_MINUTES);
+
+    user.otp = otp;
+    user.otpExpiresAt = expiresAt;
+    await user.save();
+
+    // TODO: integrate with email/SMS provider.
+    // For now, we just return OTP in response for testing.
+    return ApiResponse.success(
+        res,
+        200,
+        {
+            email: user.email,
+            otp,
+            otpExpiresAt: user.otpExpiresAt,
+        },
+        'OTP generated successfully',
+    );
+});
+
+// STUDENT LOGIN FLOW STEP 2: verify OTP using email + otp
+const verifyOtp = asyncHandler(async (req: Request, res: Response) => {
+    const { email, otp } = req.body;
+
+    const user = await User.findOne({ email: email.toLowerCase() });
+
+    if (!user || !user.otp || !user.otpExpiresAt) {
+        throw new ApiError(400, 'No OTP request found for this email');
+    }
+
+    if (user.role === 'admin') {
+        throw new ApiError(400, 'Admins must login using password');
+    }
+
+    const now = new Date();
+    if (user.otp !== otp) {
+        throw new ApiError(400, 'Invalid OTP');
+    }
+
+    if (user.otpExpiresAt < now) {
+        throw new ApiError(400, 'OTP has expired');
+    }
+
+    user.otp = null;
+    user.otpExpiresAt = null;
+    user.isVerified = true;
+    await user.save();
+
+    return ApiResponse.success(
+        res,
+        200,
+        {
+            id: user._id,
+            name: user.name,
+            email: user.email,
+            mobileNumber: user.mobileNumber,
+            role: user.role,
+            isVerified: user.isVerified,
+        },
+        'OTP verified successfully',
+    );
+});
+
+export const userController = {
+    registerUser,
+    loginWithPassword,
+    adminForgotPasswordRequest,
+    adminResetPassword,
+    createAdmin,
+    requestOtp,
+    verifyOtp,
+};
