@@ -2,6 +2,7 @@ import { Request, Response } from 'express';
 import crypto from 'crypto';
 import { asyncHandler, ApiError, ApiResponse } from '../../../utils';
 import { User } from '../model/userModel';
+import { UserSignupOtp } from '../model/userSignupOtpModel';
 
 const OTP_EXPIRY_MINUTES = 10;
 const HASH_ITERATIONS = 10000;
@@ -194,6 +195,101 @@ const createAdmin = asyncHandler(async (req: Request, res: Response) => {
 });
 
 
+// STUDENT SIGNUP FLOW STEP 1: request OTP using name + email + mobile + password
+const signupRequestOtp = asyncHandler(async (req: Request, res: Response) => {
+    const { name, email, mobileNumber, password } = req.body;
+
+    const existingUser = await User.findOne({
+        $or: [{ email: email.toLowerCase() }, { mobileNumber }],
+    });
+
+    if (existingUser) {
+        throw new ApiError(409, 'User with this email or mobile number already exists');
+    }
+
+    const otp = Math.floor(1000 + Math.random() * 9000).toString();
+    const expiresAt = new Date();
+    expiresAt.setMinutes(expiresAt.getMinutes() + OTP_EXPIRY_MINUTES);
+
+    const passwordHash = hashPassword(password);
+
+    // Store pending signup details and OTP. Overwrite any previous pending signup for this email.
+    await UserSignupOtp.findOneAndUpdate(
+        { email: email.toLowerCase() },
+        {
+            name,
+            email: email.toLowerCase(),
+            mobileNumber,
+            passwordHash,
+            otp,
+            otpExpiresAt: expiresAt,
+        },
+        { upsert: true, new: true, setDefaultsOnInsert: true },
+    );
+
+    return ApiResponse.success(
+        res,
+        200,
+        {
+            email: email.toLowerCase(),
+            otp,
+            otpExpiresAt: expiresAt,
+        },
+        'Signup OTP generated successfully',
+    );
+});
+
+// STUDENT SIGNUP FLOW STEP 2: verify OTP and create account
+const signupVerifyOtp = asyncHandler(async (req: Request, res: Response) => {
+    const { email, otp } = req.body;
+
+    const pending = await UserSignupOtp.findOne({ email: email.toLowerCase() });
+
+    if (!pending || !pending.otp || !pending.otpExpiresAt) {
+        throw new ApiError(400, 'No signup OTP request found for this email');
+    }
+
+    const now = new Date();
+    if (pending.otp !== otp) {
+        throw new ApiError(400, 'Invalid OTP');
+    }
+
+    if (pending.otpExpiresAt < now) {
+        throw new ApiError(400, 'OTP has expired');
+    }
+
+    // Ensure user was not created in the meantime
+    const existingUser = await User.findOne({ email: pending.email });
+    if (existingUser) {
+        await UserSignupOtp.deleteOne({ _id: pending._id });
+        throw new ApiError(409, 'User with this email already exists');
+    }
+
+    const user = await User.create({
+        name: pending.name,
+        email: pending.email,
+        mobileNumber: pending.mobileNumber,
+        password: pending.passwordHash,
+        role: 'student',
+        isVerified: true,
+    });
+
+    await UserSignupOtp.deleteOne({ _id: pending._id });
+
+    return ApiResponse.created(
+        res,
+        {
+            id: user._id,
+            name: user.name,
+            email: user.email,
+            mobileNumber: user.mobileNumber,
+            role: user.role,
+            isVerified: user.isVerified,
+        },
+        'User registered successfully',
+    );
+});
+
 // STUDENT LOGIN FLOW STEP 1: request OTP using email
 const requestOtp = asyncHandler(async (req: Request, res: Response) => {
     const { email } = req.body;
@@ -279,6 +375,8 @@ export const userController = {
     adminForgotPasswordRequest,
     adminResetPassword,
     createAdmin,
+    signupRequestOtp,
+    signupVerifyOtp,
     requestOtp,
     verifyOtp,
 };

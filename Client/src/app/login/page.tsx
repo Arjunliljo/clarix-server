@@ -6,18 +6,16 @@ import { Button } from "@/components/common/Button";
 import { AuthRightPanel } from "@/components/common/AuthRightPanel";
 
 // Figma image assets
-const phoneFrame =
-  "http://localhost:3845/assets/329f38a28c495128eb9923b7c1bea4564ffb4790.svg";
 const dividerVector =
   "http://localhost:3845/assets/787832ce6135077236dc4304d3144a1256212bfc.svg";
 
 export default function LoginPage() {
-  const [mobileNumber, setMobileNumber] = useState("");
+  const [email, setEmail] = useState("");
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    // TODO: Implement OTP request logic
-    console.log("Request OTP for:", mobileNumber);
+    // TODO: Implement OTP / login request logic
+    console.log("Login with email:", email);
   };
 
   return (
@@ -37,33 +35,24 @@ export default function LoginPage() {
 
           {/* Login Form */}
           <form onSubmit={handleSubmit} className="space-y-3">
-            {/* Mobile Number Input */}
+            {/* Email Input */}
             <div className="space-y-2">
               <label className="block font-poppins text-[14px] leading-[18px] text-[#162447] whitespace-nowrap">
-                Mobile Number
+                Email
               </label>
-              <div className="relative">
-                <div className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 flex items-center justify-center z-10">
-                  <img
-                    src={phoneFrame}
-                    alt="Phone Icon"
-                    className="w-full h-full object-contain"
-                  />
-                </div>
-                <input
-                  type="tel"
-                  value={mobileNumber}
-                  onChange={(e) => setMobileNumber(e.target.value)}
-                  placeholder="+91 0000 0000 00"
-                  className="w-full bg-white border-[0.5px] border-[#e6e8e7] rounded-[10px] px-3 pl-10 py-2.5 font-poppins text-[14px] leading-[18px] text-[#162447] placeholder:text-[#767e92] focus:outline-none focus:ring-2 focus:ring-[#513392]/20 shadow-[0px_4px_6px_0px_rgba(0,0,0,0.03)] relative"
-                  style={{
-                    backgroundImage:
-                      "linear-gradient(rgba(35, 35, 35, 0) 0%, rgba(35, 35, 35, 0.02) 100%), linear-gradient(90deg, rgb(255, 255, 255) 0%, rgb(255, 255, 255) 100%)",
-                  }}
-                  required
-                />
-                <div className="absolute inset-0 pointer-events-none shadow-[inset_0px_-2px_1px_0px_rgba(0,0,0,0.03)] rounded-[10px]" />
-              </div>
+              <input
+                type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="you@example.com"
+                className="w-full bg-white border-[0.5px] border-[#e6e8e7] rounded-[10px] px-3 py-2.5 font-poppins text-[14px] leading-[18px] text-[#162447] placeholder:text-[#767e92] focus:outline-none focus:ring-2 focus:ring-[#513392]/20 shadow-[0px_4px_6px_0px_rgba(0,0,0,0.03)] relative"
+                style={{
+                  backgroundImage:
+                    "linear-gradient(rgba(35, 35, 35, 0) 0%, rgba(35, 35, 35, 0.02) 100%), linear-gradient(90deg, rgb(255, 255, 255) 0%, rgb(255, 255, 255) 100%)",
+                }}
+                required
+              />
+              <div className="absolute inset-0 pointer-events-none shadow-[inset_0px_-2px_1px_0px_rgba(0,0,0,0.03)] rounded-[10px]" />
             </div>
 
             {/* Request OTP Button and Additional Content */}
@@ -107,7 +96,7 @@ export default function LoginPage() {
                 <div className="flex items-center justify-center gap-3 font-poppins text-[14px] leading-[18px] whitespace-nowrap">
                   <p className="text-[#767e92]">Not registered yet?</p>
                   <Link
-                    href="/signup"
+                    href="/sign-in"
                     className="text-[#0080ff] hover:underline cursor-pointer"
                   >
                     Create an account

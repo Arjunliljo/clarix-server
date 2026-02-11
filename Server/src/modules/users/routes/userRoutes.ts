@@ -6,6 +6,8 @@ import {
     passwordLoginValidation,
     requestOtpValidation,
     verifyOtpValidation,
+    signupRequestOtpValidation,
+    signupVerifyOtpValidation,
     adminForgotPasswordRequestValidation,
     adminResetPasswordValidation,
     createAdminValidation,
@@ -15,6 +17,20 @@ const router = Router();
 
 // SIGNUP
 router.post('/register', registerUserValidation, validate, userController.registerUser);
+
+// STUDENT SIGNUP WITH OTP
+router.post(
+    '/signup/request-otp',
+    signupRequestOtpValidation,
+    validateFirst,
+    userController.signupRequestOtp,
+);
+router.post(
+    '/signup/verify-otp',
+    signupVerifyOtpValidation,
+    validateFirst,
+    userController.signupVerifyOtp,
+);
 
 // ADMIN LOGIN (email + password)
 router.post('/login', passwordLoginValidation, validateFirst, userController.loginWithPassword);

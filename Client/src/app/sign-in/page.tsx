@@ -1,8 +1,9 @@
 "use client";
 
-import React, { useState, useEffect, useRef } from "react";
+import React from "react";
 import Link from "next/link";
 import { AuthRightPanel } from "@/components/common/AuthRightPanel";
+import { useOtpSignIn } from "@/hooks/auth/useOtpSignIn";
 
 // Figma image assets
 const nameIcon =
@@ -19,111 +20,28 @@ const appleIcon =
   "http://localhost:3845/assets/450805c3a1633aa70989c2e2fe28324ddf8266f1.svg";
 
 export default function SignInPage() {
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
-  const [mobileNumber, setMobileNumber] = useState("");
-  const [otpRequested, setOtpRequested] = useState(false);
-  const [otp, setOtp] = useState(["", "", "", ""]);
-  const [otpError, setOtpError] = useState("");
-  const [timer, setTimer] = useState(0);
-  const otpInputRefs = useRef<(HTMLInputElement | null)[]>([]);
-
-  useEffect(() => {
-    let interval: NodeJS.Timeout;
-    if (timer > 0) {
-      interval = setInterval(() => {
-        setTimer((prev) => {
-          if (prev <= 1) {
-            return 0;
-          }
-          return prev - 1;
-        });
-      }, 1000);
-    }
-    return () => {
-      if (interval) clearInterval(interval);
-    };
-  }, [timer]);
-
-  const formatTimer = (seconds: number) => {
-    const mins = Math.floor(seconds / 60);
-    const secs = seconds % 60;
-    return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
-  };
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!otpRequested) {
-      // Request OTP
-      setOtpRequested(true);
-      setTimer(30); // 30 seconds timer
-      setOtpError("");
-      // TODO: Implement OTP request API call
-      console.log("Request OTP for:", { name, email, mobileNumber });
-      // Focus first OTP input
-      setTimeout(() => {
-        otpInputRefs.current[0]?.focus();
-      }, 100);
-    } else {
-      // Submit OTP
-      const otpValue = otp.join("");
-      if (otpValue.length !== 4) {
-        setOtpError("Please enter complete OTP");
-        return;
-      }
-      // TODO: Implement OTP verification API call
-      console.log("Submit OTP:", otpValue);
-      // For demo purposes, show error
-      setOtpError("Incorrect OTP please try again");
-    }
-  };
-
-  const handleOtpChange = (index: number, value: string) => {
-    if (value.length > 1) {
-      // Handle paste
-      const pastedValue = value.slice(0, 4);
-      const newOtp = [...otp];
-      for (let i = 0; i < pastedValue.length && index + i < 4; i++) {
-        newOtp[index + i] = pastedValue[i];
-      }
-      setOtp(newOtp);
-      // Focus next empty input or last input
-      const nextIndex = Math.min(index + pastedValue.length, 3);
-      otpInputRefs.current[nextIndex]?.focus();
-      return;
-    }
-
-    if (!/^\d*$/.test(value)) return; // Only allow digits
-
-    const newOtp = [...otp];
-    newOtp[index] = value;
-    setOtp(newOtp);
-    setOtpError("");
-
-    // Auto-focus next input
-    if (value && index < 3) {
-      otpInputRefs.current[index + 1]?.focus();
-    }
-  };
-
-  const handleOtpKeyDown = (
-    index: number,
-    e: React.KeyboardEvent<HTMLInputElement>
-  ) => {
-    if (e.key === "Backspace" && !otp[index] && index > 0) {
-      otpInputRefs.current[index - 1]?.focus();
-    }
-  };
-
-  const handleRequestAgain = () => {
-    if (timer === 0) {
-      setTimer(30);
-      setOtp(["", "", "", ""]);
-      setOtpError("");
-      // TODO: Implement resend OTP API call
-      console.log("Resend OTP");
-    }
-  };
+  const {
+    name,
+    setName,
+    email,
+    setEmail,
+    password,
+    setPassword,
+    mobileNumber,
+    setMobileNumber,
+    otpRequested,
+    otp,
+    otpError,
+    submitError,
+    timer,
+    isSubmitting,
+    otpInputRefs,
+    formatTimer,
+    handleSubmit,
+    handleOtpChange,
+    handleOtpKeyDown,
+    handleRequestAgain,
+  } = useOtpSignIn();
 
   const handleGoogleLogin = () => {
     // TODO: Implement Google login
@@ -212,6 +130,27 @@ export default function SignInPage() {
               </div>
             </div>
 
+            {/* Password Input */}
+            <div className="space-y-2">
+              <label className="block font-poppins text-[14px] leading-[18px] text-[#162447] whitespace-nowrap">
+                Password
+              </label>
+              <input
+                type="password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                placeholder="Enter your password"
+                className="w-full bg-white border-[0.5px] border-[#e6e8e7] rounded-[10px] px-3 py-2.5 font-poppins text-[14px] leading-[18px] text-[#162447] placeholder:text-[#767e92] focus:outline-none focus:ring-2 focus:ring-[#513392]/20 shadow-[0px_4px_6px_0px_rgba(0,0,0,0.03)] relative disabled:opacity-60 disabled:cursor-not-allowed"
+                style={{
+                  backgroundImage:
+                    "linear-gradient(rgba(35, 35, 35, 0) 0%, rgba(35, 35, 35, 0.02) 100%), linear-gradient(90deg, rgb(255, 255, 255) 0%, rgb(255, 255, 255) 100%)",
+                }}
+                required
+                disabled={otpRequested}
+              />
+              <div className="absolute inset-0 pointer-events-none shadow-[inset_0px_-2px_1px_0px_rgba(0,0,0,0.03)] rounded-[12px]" />
+            </div>
+
             {/* Mobile Number Input */}
             <div className="space-y-2">
               <label className="block font-poppins text-[14px] leading-[18px] text-[#162447] whitespace-nowrap">
@@ -241,6 +180,13 @@ export default function SignInPage() {
                 <div className="absolute inset-0 pointer-events-none shadow-[inset_0px_-2px_1px_0px_rgba(0,0,0,0.03)] rounded-[12px]" />
               </div>
             </div>
+
+            {/* General submit error */}
+            {submitError && (
+              <p className="font-poppins text-[14px] leading-[18px] text-[#ff2e2c] whitespace-nowrap">
+                {submitError}
+              </p>
+            )}
 
             {/* OTP Section - Shown after Request OTP */}
             {otpRequested && (
