@@ -2,20 +2,44 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { Button } from "@/components/common/Button";
 import { AuthRightPanel } from "@/components/common/AuthRightPanel";
+import api from "@/lib/api";
 
 // Figma image assets
 const dividerVector =
   "http://localhost:3845/assets/787832ce6135077236dc4304d3144a1256212bfc.svg";
 
 export default function LoginPage() {
+  const router = useRouter();
   const [email, setEmail] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [error, setError] = useState("");
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    // TODO: Implement OTP / login request logic
-    console.log("Login with email:", email);
+    if (isSubmitting) return;
+
+    setError("");
+
+    try {
+      setIsSubmitting(true);
+
+      await api.post("/users/request-otp", {
+        email,
+      });
+
+      // On success, navigate to OTP page with email in query params
+      router.push(`/login/otp?email=${encodeURIComponent(email)}`);
+    } catch (err: any) {
+      const message =
+        err?.response?.data?.message ||
+        "Failed to send OTP. Please check your email and try again.";
+      setError(message);
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -51,8 +75,14 @@ export default function LoginPage() {
                     "linear-gradient(rgba(35, 35, 35, 0) 0%, rgba(35, 35, 35, 0.02) 100%), linear-gradient(90deg, rgb(255, 255, 255) 0%, rgb(255, 255, 255) 100%)",
                 }}
                 required
+                disabled={isSubmitting}
               />
               <div className="absolute inset-0 pointer-events-none shadow-[inset_0px_-2px_1px_0px_rgba(0,0,0,0.03)] rounded-[10px]" />
+              {error && (
+                <p className="mt-1 font-poppins text-[14px] leading-[18px] text-[#ff2e2c]">
+                  {error}
+                </p>
+              )}
             </div>
 
             {/* Request OTP Button and Additional Content */}
@@ -60,10 +90,13 @@ export default function LoginPage() {
               <Button
                 type="submit"
                 variant="primary"
-                className=" w-full h-[48px] bg-[#513392] hover:bg-[#513392] border border-[#dbcdfb] font-poppins text-[14px] leading-[18px] text-white relative overflow-hidden shadow-[0px_6px_4px_0px_rgba(81,51,146,0.08)]"
+                className=" w-full h-[48px] bg-[#513392] hover:bg-[#513392] border border-[#dbcdfb] font-poppins text-[14px] leading-[18px] text-white relative overflow-hidden shadow-[0px_6px_4px_0px_rgba(81,51,146,0.08)] disabled:opacity-60 disabled:cursor-not-allowed"
                 style={{ borderRadius: "10px" }}
+                disabled={isSubmitting}
               >
-                <span className="relative z-10">Request OTP</span>
+                <span className="relative z-10">
+                  {isSubmitting ? "Requesting OTP..." : "Request OTP"}
+                </span>
                 <div className="absolute inset-0 pointer-events-none shadow-[inset_0px_-4px_2px_0px_#5c3ba4]" />
               </Button>
 

@@ -2,8 +2,10 @@
 
 import React, { useState, useRef, useEffect } from "react";
 import Link from "next/link";
+import { useRouter, useSearchParams } from "next/navigation";
 import { Button } from "@/components/common/Button";
 import { AuthRightPanel } from "@/components/common/AuthRightPanel";
+import api from "@/lib/api";
 
 // Figma image assets
 const phoneFrame =
@@ -12,11 +14,23 @@ const dividerVector =
   "http://localhost:3845/assets/787832ce6135077236dc4304d3144a1256212bfc.svg";
 
 export default function OTPPage() {
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const email = searchParams.get("email");
+
   const [otp, setOtp] = useState(["", "", "", ""]);
-  const [mobileNumber] = useState("+91 0000 0000 00"); // Pre-filled from previous step
   const [timer, setTimer] = useState(30); // 30 seconds timer
   const [canResend, setCanResend] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [error, setError] = useState("");
   const inputRefs = useRef<(HTMLInputElement | null)[]>([]);
+
+  // If email is missing (user navigated here directly), send them back to login
+  useEffect(() => {
+    if (!email) {
+      router.replace("/login");
+    }
+  }, [email, router]);
 
   // Timer countdown
   useEffect(() => {
@@ -73,22 +87,62 @@ export default function OTPPage() {
     inputRefs.current[lastFilledIndex]?.focus();
   };
 
-  const handleResend = () => {
-    if (canResend) {
+  const handleResend = async () => {
+    if (!canResend || !email || isSubmitting) return;
+
+    setError("");
+
+    try {
+      setIsSubmitting(true);
+
+      await api.post("/users/request-otp", { email });
+
       setTimer(30);
       setCanResend(false);
       setOtp(["", "", "", ""]);
-      // TODO: Implement resend OTP logic
-      console.log("Resending OTP to:", mobileNumber);
+    } catch (err: any) {
+      const message =
+        err?.response?.data?.message ||
+        "Failed to resend OTP. Please try again.";
+      setError(message);
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (isSubmitting) return;
+
     const otpValue = otp.join("");
-    if (otpValue.length === 4) {
-      // TODO: Implement OTP verification logic
-      console.log("Verifying OTP:", otpValue);
+    if (otpValue.length !== 4) {
+      setError("Please enter the complete 4-digit OTP.");
+      return;
+    }
+
+    if (!email) {
+      setError("Missing email. Please go back and request a new OTP.");
+      return;
+    }
+
+    try {
+      setIsSubmitting(true);
+      setError("");
+
+      await api.post("/users/verify-otp", {
+        email,
+        otp: otpValue,
+      });
+
+      // OTP verified successfully - redirect to main app page
+      router.push("/");
+    } catch (err: any) {
+      const message =
+        err?.response?.data?.message ||
+        "Invalid or expired OTP. Please try again.";
+      setError(message);
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
@@ -109,22 +163,22 @@ export default function OTPPage() {
 
           {/* OTP Form */}
           <form onSubmit={handleSubmit} className="space-y-3">
-            {/* Mobile Number Input (Disabled) */}
+            {/* Email Input (Disabled) */}
             <div className="space-y-2">
               <label className="block font-poppins text-[14px] leading-[18px] text-[#162447] whitespace-nowrap">
-                Mobile Number
+                Email
               </label>
               <div className="relative">
                 <div className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 flex items-center justify-center z-10">
                   <img
                     src={phoneFrame}
-                    alt="Phone Icon"
+                    alt="Email Icon"
                     className="w-full h-full object-contain"
                   />
                 </div>
                 <input
-                  type="tel"
-                  value={mobileNumber}
+                  type="email"
+                  value={email || ""}
                   disabled
                   className="w-full bg-white border-[0.5px] border-[#e6e8e7] rounded-[10px] px-3 pl-10 py-2.5 font-poppins text-[14px] leading-[18px] text-[#162447] placeholder:text-[#767e92] focus:outline-none shadow-[0px_4px_6px_0px_rgba(0,0,0,0.03)] relative opacity-60 cursor-not-allowed"
                   style={{
@@ -157,7 +211,7 @@ export default function OTPPage() {
                       className="w-[60px] h-[60px] bg-white border-[0.5px] border-[#e6e8e7] rounded-[10px] text-center font-poppins text-[16px] leading-[20px] text-[#162447] focus:outline-none focus:ring-2 focus:ring-[#513392]/20 shadow-[0px_4px_6px_0px_rgba(0,0,0,0.03)] relative"
                       style={{
                         backgroundImage:
-                          "linear-gradient(rgba(35, 35, 35, 0) 0%, rgba(35, 35, 35, 0.02) 100%), linear-gradient(90deg, rgb(255, 255, 255) 0%, rgb(255, 255, 255) 100%)",
+                          "linear-gradient(rgba(35, 35, 35, 0) 0%, rgba(35, 35, 35, 0.02) 100%), linear-gradient(90deg, rgb(255, 255, 255) 100%)",
                       }}
                     />
                     <div className="absolute inset-0 pointer-events-none shadow-[inset_0px_-2px_1px_0px_rgba(0,0,0,0.03)] rounded-[10px]" />
@@ -165,6 +219,13 @@ export default function OTPPage() {
                 ))}
               </div>
             </div>
+
+            {/* Error message */}
+            {error && (
+              <p className="font-poppins text-[14px] leading-[18px] text-[#ff2e2c]">
+                {error}
+              </p>
+            )}
 
             {/* Resend OTP Timer */}
             <div className="text-center">
@@ -174,7 +235,8 @@ export default function OTPPage() {
                   <button
                     type="button"
                     onClick={handleResend}
-                    className="text-[#0080ff] hover:underline cursor-pointer"
+                    className="text-[#0080ff] hover:underline cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
+                    disabled={isSubmitting}
                   >
                     Resend OTP
                   </button>
@@ -189,10 +251,13 @@ export default function OTPPage() {
               <Button
                 type="submit"
                 variant="primary"
-                className="w-full h-[48px] bg-[#513392] hover:bg-[#513392] border border-[#dbcdfb] font-poppins text-[14px] leading-[18px] text-white relative overflow-hidden shadow-[0px_6px_4px_0px_rgba(81,51,146,0.08)]"
+                className="w-full h-[48px] bg-[#513392] hover:bg-[#513392] border border-[#dbcdfb] font-poppins text-[14px] leading-[18px] text-white relative overflow-hidden shadow-[0px_6px_4px_0px_rgba(81,51,146,0.08)] disabled:opacity-60 disabled:cursor-not-allowed"
                 style={{ borderRadius: "10px" }}
+                disabled={isSubmitting}
               >
-                <span className="relative z-10">Submit OTP</span>
+                <span className="relative z-10">
+                  {isSubmitting ? "Verifying OTP..." : "Submit OTP"}
+                </span>
                 <div className="absolute inset-0 pointer-events-none shadow-[inset_0px_-4px_2px_0px_#5c3ba4]" />
               </Button>
 
@@ -225,7 +290,7 @@ export default function OTPPage() {
                 <div className="flex items-center justify-center gap-3 font-poppins text-[14px] leading-[18px] whitespace-nowrap">
                   <p className="text-[#767e92]">Not registered yet?</p>
                   <Link
-                    href="/sign-up"
+                    href="/sign-in"
                     className="text-[#0080ff] hover:underline cursor-pointer"
                   >
                     Create an account
