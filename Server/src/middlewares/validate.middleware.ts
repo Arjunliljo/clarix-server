@@ -1,5 +1,6 @@
-import { Request, Response, NextFunction } from 'express';
-import { validationResult, ValidationError } from 'express-validator';
+import type { Request, Response, NextFunction } from 'express';
+import { validationResult } from 'express-validator';
+import type { ValidationError } from 'express-validator';
 import { ApiError } from '../utils/index.js';
 
 

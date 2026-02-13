@@ -1,4 +1,4 @@
-import { Request, Response } from 'express';
+import type { Request, Response } from 'express';
 import crypto from 'crypto';
 import { asyncHandler, ApiError, ApiResponse } from '../../../utils/index.js';
 import { User } from '../model/userModel.js';

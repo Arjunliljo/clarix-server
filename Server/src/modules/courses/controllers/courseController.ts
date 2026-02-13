@@ -1,4 +1,4 @@
-import { Request, Response } from 'express';
+import type { Request, Response } from 'express';
 import { asyncHandler, ApiResponse, ApiError, deleteFileFromS3 } from '../../../utils';
 import { Course } from '../models/courseModel';
 import { College } from '../../colleges/models/collegeModel';

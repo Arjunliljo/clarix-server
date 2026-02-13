@@ -1,4 +1,5 @@
-import { body, param, query, ValidationChain } from 'express-validator';
+import { body, param, query } from 'express-validator';
+import type { ValidationChain } from 'express-validator';
 
 export const createRecruiterValidation: ValidationChain[] = [
     body('companyName')
@@ -103,4 +104,3 @@ export const deleteRecruiterValidation: ValidationChain[] = [
         .isMongoId()
         .withMessage('Invalid recruiter ID format'),
 ];
-

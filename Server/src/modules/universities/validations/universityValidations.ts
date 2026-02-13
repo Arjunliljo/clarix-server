@@ -1,4 +1,5 @@
-import { body, param, query, ValidationChain } from 'express-validator';
+import { body, param, query } from 'express-validator';
+import type { ValidationChain } from 'express-validator';
 
 export const createUniversityValidation: ValidationChain[] = [
     body('name')
@@ -112,4 +113,3 @@ export const deleteUniversityValidation: ValidationChain[] = [
         .isMongoId()
         .withMessage('Invalid university ID format'),
 ];
-

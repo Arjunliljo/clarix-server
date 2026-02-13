@@ -1,4 +1,5 @@
-import express, { Application } from "express";
+import express from "express";
+import type { Application } from "express";
 import helmet from "helmet";
 import cors from "cors";
 import compression from "compression";

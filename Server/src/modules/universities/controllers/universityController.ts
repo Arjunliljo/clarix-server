@@ -1,15 +1,15 @@
-import { Request, Response } from 'express';
+import type { Request, Response } from 'express';
 import { asyncHandler, ApiResponse, ApiError } from '../../../utils';
 import { University } from '../models/universityModel';
 
 const listUniversities = asyncHandler(async (req: Request, res: Response) => {
-    const { 
-        page = 1, 
-        limit = 10, 
-        search, 
+    const {
+        page = 1,
+        limit = 10,
+        search,
         type,
-        sortBy = 'createdAt', 
-        order = 'desc' 
+        sortBy = 'createdAt',
+        order = 'desc'
     } = req.query;
 
     const pageNum = Number(page);
@@ -155,4 +155,3 @@ export const universityController = {
     getUniversityById,
     deleteUniversity,
 };
-
