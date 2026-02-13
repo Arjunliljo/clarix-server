@@ -105,8 +105,8 @@ const createBlog = asyncHandler(async (req: Request, res: Response) => {
         thumbnail: thumbnailUrl || body.thumbnail || undefined,
         status,
         tags,
-        views: 0,
-    });
+        views: 0
+    } as any);
 
     return ApiResponse.created(res, blog, 'Blog created successfully');
 });
