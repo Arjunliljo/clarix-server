@@ -1,6 +1,6 @@
 import { Request, Response, NextFunction } from 'express';
 import { validationResult, ValidationError } from 'express-validator';
-import { ApiError } from '../utils';
+import { ApiError } from '../utils/index.js';
 
 
 export const validate = (req: Request, res: Response, next: NextFunction) => {
@@ -15,7 +15,7 @@ export const validate = (req: Request, res: Response, next: NextFunction) => {
                     message: error.msg,
                     value: error.value,
                 };
-                
+
             }
             return {
                 message: error.msg,

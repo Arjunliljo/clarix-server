@@ -1,5 +1,5 @@
 import { Request, Response, NextFunction } from "express";
-import { ApiError, logger } from "../utils";
+import { ApiError, logger } from "../utils/index.js";
 
 export const notFoundHandler = (_req: Request, res: Response) => {
   return res.status(404).json({
