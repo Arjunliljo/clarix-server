@@ -1,5 +1,5 @@
-import { createExpressApp } from "./load/express";
-import routes from "./load/routes";
+import { createExpressApp } from "./load/express.js";
+import routes from "./load/routes.js";
 import { notFoundHandler, errorHandler } from "./middlewares/error.middleware";
 
 const app = createExpressApp();

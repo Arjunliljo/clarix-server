@@ -1,9 +1,9 @@
 import dotenv from "dotenv";
 dotenv.config();
-import app from "./app";
+import app from "./app.js";
 
-import { connectDB, disconnectDB } from "./config/db";
-import { logger } from "./utils/logger";
+import { connectDB, disconnectDB } from "./config/db.js";
+import { logger } from "./utils/logger.js";
 
 const startServer = async () => {
   try {
