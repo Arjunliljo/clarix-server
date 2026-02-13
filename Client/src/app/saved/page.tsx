@@ -45,7 +45,23 @@ export default function SavedPage() {
   const router = useRouter();
 
   // Mock data - replace with actual saved items from Redux/API
-  const savedColleges = Array.from({ length: 4 }).map((_, i) => i);
+  const savedColleges = Array.from({ length: 4 }).map((_, i) => ({
+    _id: `${i + 1}`,
+    name: `College ${i + 1}`,
+    state: "Maharashtra",
+    city: "Mumbai",
+    logo: "/college-details-bg.png",
+    bannerImageUrl: "/college-details-bg.png",
+    annualFeesRange: "₹2L - ₹5L",
+    rating: 4.5,
+    ratingCount: 1200,
+    courses: [
+      { _id: "1", name: "Computer Science" },
+      { _id: "2", name: "Engineering" },
+    ],
+    averageSalary: "₹8L",
+    highestSalary: "₹15L",
+  }));
   const savedCourses = Array.from({ length: 4 }).map((_, i) => i);
   const savedExams = Array.from({ length: 4 }).map((_, i) => i);
   const savedScholarships = Array.from({ length: 4 }).map((_, i) => i);
@@ -71,14 +87,14 @@ export default function SavedPage() {
   const renderContent = () => {
     const items = getSavedItems();
 
-   
+
 
     switch (activeTab) {
       case "colleges":
         return savedColleges.length > 0 ? (
           <GridWrapper colsMobile={1} colsTablet={2} colsDesktop={4}>
-            {items.map((_, index) => (
-              <CollegeCard key={index} />
+            {savedColleges.map((college, index) => (
+              <CollegeCard key={college._id || index} college={college} />
             ))}
           </GridWrapper>
         ) : (
@@ -87,7 +103,7 @@ export default function SavedPage() {
 
       case "courses":
         return savedCourses.length > 0 ? (
-         <GridWrapper colsMobile={1} colsTablet={1} colsDesktop={2}>
+          <GridWrapper colsMobile={1} colsTablet={1} colsDesktop={2}>
             {items.map((_, index) => (
               <CourseCardDetailed
                 key={index}
@@ -103,7 +119,7 @@ export default function SavedPage() {
 
       case "exams":
         return savedExams.length > 0 ? (
-        <GridWrapper colsMobile={1} colsTablet={1} colsDesktop={2}>
+          <GridWrapper colsMobile={1} colsTablet={1} colsDesktop={2}>
             {items.map((_, index) => (
               <ExamCardDetailed
                 key={index}
@@ -119,12 +135,12 @@ export default function SavedPage() {
 
       case "scholarships":
         return savedScholarships.length > 0 ? (
-            <GridWrapper colsMobile={1} colsTablet={1} colsDesktop={2}>
+          <GridWrapper colsMobile={1} colsTablet={1} colsDesktop={2}>
             {items.map((_, index) => (
               <ScholarshipCardDetailed
                 key={index}
-                onApplyNow={() => {}}
-                onCheckEligibility={() => {}}
+                onApplyNow={() => { }}
+                onCheckEligibility={() => { }}
                 isBookmarked={true}
               />
             ))}
@@ -146,7 +162,7 @@ export default function SavedPage() {
                 location="Mumbai, Maharashtra"
                 postedTime="2 days ago"
                 onViewDetails={() => router.push(`/jobs-internships/${index + 1}`)}
-                onApply={() => {}}
+                onApply={() => { }}
               />
             ))}
           </GridWrapper>
@@ -180,11 +196,10 @@ export default function SavedPage() {
             <button
               key={tab.id}
               onClick={() => setActiveTab(tab.id)}
-              className={`flex items-center gap-[4px] px-[10px] sm:px-[12px] py-[6px] sm:py-[8px] rounded-[50px] border-[0.5px] transition-all shrink-0 ${
-                isActive
-                  ? "bg-[#513392] border-[#dac9ff]"
-                  : "bg-white border-[#e2e4e8] hover:border-[#513392]/30"
-              }`}
+              className={`flex items-center gap-[4px] px-[10px] sm:px-[12px] py-[6px] sm:py-[8px] rounded-[50px] border-[0.5px] transition-all shrink-0 ${isActive
+                ? "bg-[#513392] border-[#dac9ff]"
+                : "bg-white border-[#e2e4e8] hover:border-[#513392]/30"
+                }`}
             >
               <Icon width={18} height={18} className="sm:w-5 sm:h-5" fill={iconFill} />
               <span
