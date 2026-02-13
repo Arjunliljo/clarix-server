@@ -1,6 +1,6 @@
 import { Router } from 'express';
-import { userController } from '../controllers/userControllers';
-import { validate, validateFirst } from '../../../middlewares/validate.middleware';
+import { userController } from '../controllers/userControllers.js';
+import { validate, validateFirst } from '../../../middlewares/validate.middleware.js';
 import {
     registerUserValidation,
     passwordLoginValidation,
@@ -11,7 +11,7 @@ import {
     adminForgotPasswordRequestValidation,
     adminResetPasswordValidation,
     createAdminValidation,
-} from '../validations/userValidations';
+} from '../validations/userValidations.js';
 
 const router = Router();
 

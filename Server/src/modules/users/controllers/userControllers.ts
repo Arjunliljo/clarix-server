@@ -1,8 +1,8 @@
 import { Request, Response } from 'express';
 import crypto from 'crypto';
-import { asyncHandler, ApiError, ApiResponse } from '../../../utils';
-import { User } from '../model/userModel';
-import { UserSignupOtp } from '../model/userSignupOtpModel';
+import { asyncHandler, ApiError, ApiResponse } from '../../../utils/index.js';
+import { User } from '../model/userModel.js';
+import { UserSignupOtp } from '../model/userSignupOtpModel.js';
 
 const OTP_EXPIRY_MINUTES = 10;
 const HASH_ITERATIONS = 10000;

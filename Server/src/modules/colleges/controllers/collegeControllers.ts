@@ -1,7 +1,7 @@
 import { Request, Response, NextFunction } from 'express';
-import { asyncHandler, ApiResponse, ApiError, deleteFileFromS3 } from '../../../utils';
-import { College } from '../models/collegeModel';
-import { Course } from '../../courses/models/courseModel';
+import { asyncHandler, ApiResponse, ApiError, deleteFileFromS3 } from '../../../utils/index.js';
+import { College } from '../models/collegeModel.js';
+import { Course } from '../../courses/models/courseModel.js';
 
 const calculateFeesRange = (courses: any[]) => {
     if (!courses || !Array.isArray(courses) || courses.length === 0) return 'N/A';

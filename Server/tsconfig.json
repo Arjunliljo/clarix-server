@@ -29,8 +29,8 @@
     /* Disable JSX — this is a backend project */
     "jsx": "preserve",
 
-    /* Keep imports clean (no extension errors) */
-    "verbatimModuleSyntax": false
+    /* Preserve import specifiers exactly (needed for ESM on Vercel) */
+    "verbatimModuleSyntax": true
   },
 
   /* Include only backend source files */

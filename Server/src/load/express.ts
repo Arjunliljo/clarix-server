@@ -5,8 +5,8 @@ import compression from "compression";
 import rateLimit from "express-rate-limit";
 import pinoHttp from "pino-http";
 
-import { logger } from "../utils/logger";
-import { notFoundHandler, errorHandler } from "../middlewares/error.middleware";
+import { logger } from "../utils/logger.js";
+import { notFoundHandler, errorHandler } from "../middlewares/error.middleware.js";
 
 export const createExpressApp = (): Application => {
   const app = express();
