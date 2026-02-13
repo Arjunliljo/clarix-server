@@ -12,21 +12,22 @@ import { Input } from "@/src/components/ui/input";
 import { Label } from "@/src/components/ui/label";
 import { Select } from "@/src/components/ui/Selector";
 import { useAddUniversity } from "@/src/servicesHooks/universityHooks/useAddUniversity";
+import { UniversityFormData } from "@/src/servicesHooks/universityHooks/types/universityHooksType";
 
 interface AddUniversityDrawerProps {
     isOpen: boolean;
     onClose: () => void;
 }
 
-interface UniversityFormData {
+interface UniversityFormState {
     name: string;
-    type: string;
+    type: 'Public' | 'Private' | 'State' | 'Central' | 'Deemed' | '';
     state: string;
     city: string;
     establishedYear: string;
 }
 
-const INITIAL_FORM_STATE: UniversityFormData = {
+const INITIAL_FORM_STATE: UniversityFormState = {
     name: '',
     type: '',
     state: '',
@@ -44,9 +45,9 @@ const UNIVERSITY_TYPE_OPTIONS = [
 
 export default function AddUniversityDrawer({ isOpen, onClose }: AddUniversityDrawerProps) {
     const { addUniversity, isPending, isError, error } = useAddUniversity();
-    const [formData, setFormData] = useState<UniversityFormData>(INITIAL_FORM_STATE);
+    const [formData, setFormData] = useState<UniversityFormState>(INITIAL_FORM_STATE);
 
-    const updateField = (field: keyof UniversityFormData, value: any) => {
+    const updateField = (field: keyof UniversityFormState, value: any) => {
         setFormData(prev => ({ ...prev, [field]: value }));
     };
 
@@ -61,9 +62,14 @@ export default function AddUniversityDrawer({ isOpen, onClose }: AddUniversityDr
     }, [isOpen]);
 
     const handleSubmit = () => {
-        const data = {
+        if (!formData.type || formData.type === '') {
+            console.error("Please select a university type");
+            return;
+        }
+
+        const data: UniversityFormData = {
             name: formData.name,
-            type: formData.type,
+            type: formData.type as 'Public' | 'Private' | 'State' | 'Central' | 'Deemed',
             state: formData.state,
             city: formData.city,
             establishedYear: Number(formData.establishedYear),
@@ -102,7 +108,7 @@ export default function AddUniversityDrawer({ isOpen, onClose }: AddUniversityDr
                         {/* Basic Information */}
                         <div className="bg-white rounded-xl p-5 space-y-4">
                             <h3 className="text-sm font-semibold text-gray-900 mb-3">Basic Information</h3>
-                            
+
                             <div className="grid grid-cols-2 gap-4">
                                 <div className="col-span-2">
                                     <Label className="text-[12px] font-medium text-[#364440]">
@@ -199,4 +205,3 @@ export default function AddUniversityDrawer({ isOpen, onClose }: AddUniversityDr
         </Sheet>
     );
 }
-
