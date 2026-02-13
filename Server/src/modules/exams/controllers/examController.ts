@@ -1,4 +1,4 @@
-import { Request, Response } from 'express';
+import type { Request, Response } from 'express';
 import { asyncHandler, ApiResponse, ApiError } from '../../../utils';
 import { Exam } from '../model/examModel';
 
@@ -134,10 +134,10 @@ const updateExam = asyncHandler(async (req: Request, res: Response) => {
 
     // Extract logo URL from uploaded file if provided
     const logo = file?.location;
-    
+
     // Parse qualification required if it's provided and is a JSON string
-    const qualificationRequired = updateData.qualificationRequired 
-        ? parseJSON(updateData.qualificationRequired) 
+    const qualificationRequired = updateData.qualificationRequired
+        ? parseJSON(updateData.qualificationRequired)
         : undefined;
 
     const dataToUpdate: any = {

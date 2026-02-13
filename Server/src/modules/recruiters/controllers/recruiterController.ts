@@ -1,14 +1,14 @@
-import { Request, Response } from 'express';
+import type { Request, Response } from 'express';
 import { asyncHandler, ApiResponse, ApiError } from '../../../utils';
 import { Recruiter } from '../models/recruiterModel';
 
 const listRecruiters = asyncHandler(async (req: Request, res: Response) => {
-    const { 
-        page = 1, 
-        limit = 10, 
-        search, 
-        sortBy = 'createdAt', 
-        order = 'desc' 
+    const {
+        page = 1,
+        limit = 10,
+        search,
+        sortBy = 'createdAt',
+        order = 'desc'
     } = req.query;
 
     const pageNum = Number(page);
@@ -153,4 +153,3 @@ export const recruiterController = {
     getRecruiterById,
     deleteRecruiter,
 };
-

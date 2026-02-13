@@ -1,6 +1,7 @@
-import { Request, Response } from 'express';
-import { asyncHandler, ApiResponse, ApiError } from '../../../utils';
-import { BlogModel, BlogStatus } from '../model/blogModel';
+import type { Request, Response } from 'express';
+import { asyncHandler, ApiResponse, ApiError } from '../../../utils/index.js';
+import { BlogModel } from '../model/blogModel.js';
+import type { BlogStatus } from '../model/blogModel.js';
 
 const listBlogs = asyncHandler(async (req: Request, res: Response) => {
     const {

@@ -1,4 +1,4 @@
-import { Request, Response } from 'express';
+import type { Request, Response } from 'express';
 import { asyncHandler, ApiResponse, ApiError } from '../../../../utils';
 import { AboutPage } from '../model/aboutCMSmodel';
 
