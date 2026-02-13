@@ -4,7 +4,7 @@ import { SectionHeading } from "@/src/components/ui/SectionHeading";
 import { ChevronLeft } from "lucide-react";
 import { useRouter } from "next/navigation";
 import AddSidebar from "./(components)/common/AddSidebar";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import BasicInfo from "./(components)/BasicInfo/BasicInfo";
 import Overview from "./(components)/Overview/Overview";
 import Course from "./(components)/Course/Course";
@@ -20,11 +20,24 @@ import { useAddCollege } from "@/src/servicesHooks/collegeHooks/useAddCollege";
 import CampusLife from "./(components)/CampusLife/CampusLife";
 import Gallery from "./(components)/Gallery/Gallery";
 
+// Force dynamic rendering to prevent prerendering errors
+export const dynamic = 'force-dynamic';
+export const revalidate = 0;
+export const fetchCache = 'force-no-store';
 
 export default function AddCollegePage() {
+  const [mounted, setMounted] = useState(false);
   const router = useRouter();
   const { addCollege, isPending, isError, error } = useAddCollege();
   const [activeTab, setActiveTab] = useState("Basic Information");
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  if (!mounted) {
+    return null;
+  }
   const [formData, setFormData] = useState({
     name: "",
     state: "",
