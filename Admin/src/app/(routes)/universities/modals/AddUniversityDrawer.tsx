@@ -62,14 +62,14 @@ export default function AddUniversityDrawer({ isOpen, onClose }: AddUniversityDr
     }, [isOpen]);
 
     const handleSubmit = () => {
-        if (!formData.type || formData.type === '') {
+        if (formData.type === '') {
             console.error("Please select a university type");
             return;
         }
 
         const data: UniversityFormData = {
             name: formData.name,
-            type: formData.type as 'Public' | 'Private' | 'State' | 'Central' | 'Deemed',
+            type: formData.type,
             state: formData.state,
             city: formData.city,
             establishedYear: Number(formData.establishedYear),
