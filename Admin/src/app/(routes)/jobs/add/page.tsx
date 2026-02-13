@@ -18,7 +18,9 @@ import { toast } from "sonner";
 import Loader from "@/src/components/common/Loader";
 import ErrorPage from "@/src/components/common/ErrorPage";
 
-export default function AddJobPage() {
+import { Suspense } from "react";
+
+function AddJobForm() {
     const router = useRouter();
     const searchParams = useSearchParams();
     const jobId = searchParams.get("id");
@@ -238,5 +240,13 @@ export default function AddJobPage() {
                 </div>
             </div>
         </div>
+    );
+}
+
+export default function AddJobPage() {
+    return (
+        <Suspense fallback={<div className="flex items-center justify-center h-full"><Loader size="md" /></div>}>
+            <AddJobForm />
+        </Suspense>
     );
 }

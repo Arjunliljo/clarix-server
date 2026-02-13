@@ -20,10 +20,7 @@ import { useAddCollege } from "@/src/servicesHooks/collegeHooks/useAddCollege";
 import CampusLife from "./(components)/CampusLife/CampusLife";
 import Gallery from "./(components)/Gallery/Gallery";
 
-// Force dynamic rendering to prevent prerendering errors
-export const dynamic = 'force-dynamic';
-export const revalidate = 0;
-export const fetchCache = 'force-no-store';
+
 
 export default function AddCollegePage() {
   const [mounted, setMounted] = useState(false);
