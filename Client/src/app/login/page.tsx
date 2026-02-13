@@ -13,11 +13,13 @@ const dividerVector =
 
 export default function LoginPage() {
   const router = useRouter();
+  // OTP State
   const [email, setEmail] = useState("");
+
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState("");
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleOtpSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (isSubmitting) return;
 
@@ -42,6 +44,8 @@ export default function LoginPage() {
     }
   };
 
+
+
   return (
     <div className="h-full flex bg-[#fcfcfc] overflow-hidden">
       {/* Left Panel - Purple Background */}
@@ -58,7 +62,7 @@ export default function LoginPage() {
           </div>
 
           {/* Login Form */}
-          <form onSubmit={handleSubmit} className="space-y-3">
+          <form onSubmit={handleOtpSubmit} className="space-y-3">
             {/* Email Input */}
             <div className="space-y-2">
               <label className="block font-poppins text-[14px] leading-[18px] text-[#162447] whitespace-nowrap">
@@ -78,19 +82,20 @@ export default function LoginPage() {
                 disabled={isSubmitting}
               />
               <div className="absolute inset-0 pointer-events-none shadow-[inset_0px_-2px_1px_0px_rgba(0,0,0,0.03)] rounded-[10px]" />
-              {error && (
-                <p className="mt-1 font-poppins text-[14px] leading-[18px] text-[#ff2e2c]">
-                  {error}
-                </p>
-              )}
             </div>
 
-            {/* Request OTP Button and Additional Content */}
-            <div className="space-y-3">
+            {error && (
+              <p className="mt-1 font-poppins text-[14px] leading-[18px] text-[#ff2e2c]">
+                {error}
+              </p>
+            )}
+
+            {/* Request OTP Button */}
+            <div className="space-y-3 pt-2">
               <Button
                 type="submit"
                 variant="primary"
-                className=" w-full h-[48px] bg-[#513392] hover:bg-[#513392] border border-[#dbcdfb] font-poppins text-[14px] leading-[18px] text-white relative overflow-hidden shadow-[0px_6px_4px_0px_rgba(81,51,146,0.08)] disabled:opacity-60 disabled:cursor-not-allowed"
+                className="w-full h-[48px] bg-[#513392] hover:bg-[#513392] border border-[#dbcdfb] font-poppins text-[14px] leading-[18px] text-white relative overflow-hidden shadow-[0px_6px_4px_0px_rgba(81,51,146,0.08)] disabled:opacity-60 disabled:cursor-not-allowed"
                 style={{ borderRadius: "10px" }}
                 disabled={isSubmitting}
               >
@@ -99,45 +104,48 @@ export default function LoginPage() {
                 </span>
                 <div className="absolute inset-0 pointer-events-none shadow-[inset_0px_-4px_2px_0px_#5c3ba4]" />
               </Button>
-
-              {/* Divider */}
-              <div className="flex items-center gap-[10px]">
-                <div className="flex-1 h-px relative min-h-px min-w-px">
-                  <img
-                    src={dividerVector}
-                    alt=""
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-                <p className="font-poppins text-[14px] leading-[18px] text-[#767e92] whitespace-nowrap">
-                  or
-                </p>
-                <div className="flex-1 h-px relative min-h-px min-w-px">
-                  <img
-                    src={dividerVector}
-                    alt=""
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-              </div>
-
-              {/* Clarix Sign In Section */}
-              <div className="space-y-3 text-center max-w-[319px] mx-auto">
-                <p className="font-helvetica text-[18px] leading-[24px] text-[#162447] tracking-[-0.36px]">
-                  Clarix sign in
-                </p>
-                <div className="flex items-center justify-center gap-3 font-poppins text-[14px] leading-[18px] whitespace-nowrap">
-                  <p className="text-[#767e92]">Not registered yet?</p>
-                  <Link
-                    href="/sign-in"
-                    className="text-[#0080ff] hover:underline cursor-pointer"
-                  >
-                    Create an account
-                  </Link>
-                </div>
-              </div>
             </div>
           </form>
+
+          {/* Divider and Footer Section */}
+          <div className="space-y-3 mt-6">
+            {/* Divider */}
+            <div className="flex items-center gap-[10px]">
+              <div className="flex-1 h-px relative min-h-px min-w-px">
+                <img
+                  src={dividerVector}
+                  alt=""
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <p className="font-poppins text-[14px] leading-[18px] text-[#767e92] whitespace-nowrap">
+                or
+              </p>
+              <div className="flex-1 h-px relative min-h-px min-w-px">
+                <img
+                  src={dividerVector}
+                  alt=""
+                  className="w-full h-full object-cover"
+                />
+              </div>
+            </div>
+
+            {/* Clarix Sign In Section */}
+            <div className="space-y-3 text-center max-w-[319px] mx-auto">
+              <p className="font-helvetica text-[18px] leading-[24px] text-[#162447] tracking-[-0.36px]">
+                Clarix sign in
+              </p>
+              <div className="flex items-center justify-center gap-3 font-poppins text-[14px] leading-[18px] whitespace-nowrap">
+                <p className="text-[#767e92]">Not registered yet?</p>
+                <Link
+                  href="/sign-in"
+                  className="text-[#0080ff] hover:underline cursor-pointer"
+                >
+                  Create an account
+                </Link>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
       <AuthRightPanel />

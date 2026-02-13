@@ -25,6 +25,17 @@ export default function ProfilePopover({ children }: ProfilePopoverProps) {
   const [open, setOpen] = useState(false);
 
 
+  if (!user) {
+    return (
+      <Link
+        href="/login"
+        className="hidden text-sm font-medium text-white/90 transition-colors hover:text-white sm:inline"
+      >
+        Login
+      </Link>
+    );
+  }
+
   const getInitials = () => {
     if (user?.name) {
       const names = user.name.split(" ");
@@ -37,11 +48,11 @@ export default function ProfilePopover({ children }: ProfilePopoverProps) {
     if (user?.email) {
       return user.email[0].toUpperCase() + (user.email[1]?.toUpperCase() || "");
     }
-    return "SP";
+    return "US";
   };
 
-  const userName = user?.name || "Sinan Panchali";
-  const userEmail = user?.email || "sinanpanchali@gmail.com";
+  const userName = user?.name;
+  const userEmail = user?.email;
   const userInitials = getInitials();
 
   const handleLogout = () => {
