@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useRef, useEffect } from "react";
+import React, { useState, useRef, useEffect, Suspense } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Button } from "@/components/common/Button";
@@ -13,7 +13,7 @@ const phoneFrame =
 const dividerVector =
   "http://localhost:3845/assets/787832ce6135077236dc4304d3144a1256212bfc.svg";
 
-export default function OTPPage() {
+function OTPForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const email = searchParams.get("email");
@@ -305,5 +305,24 @@ export default function OTPPage() {
       {/* Right Panel - Purple Background */}
       <AuthRightPanel />
     </div>
+  );
+}
+
+export default function OTPPage() {
+  return (
+    <Suspense fallback={
+      <div className="h-full flex bg-[#fcfcfc] overflow-hidden">
+        <div className="flex-1 flex items-center justify-center px-4 py-4 lg:px-8 xl:px-16 overflow-y-auto">
+          <div className="w-full max-w-[399px] text-center">
+            <p className="font-poppins text-[14px] leading-[18px] text-[#767e92]">
+              Loading...
+            </p>
+          </div>
+        </div>
+        <AuthRightPanel />
+      </div>
+    }>
+      <OTPForm />
+    </Suspense>
   );
 }
