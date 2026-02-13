@@ -44,16 +44,17 @@ const getServerlessHandler = async () => {
 };
 
 // Export the handler for Vercel
-module.exports = async function handler(req, res) {
+// Vercel expects either module.exports or export default
+async function handler(req, res) {
   try {
     // Initialize database connection
     await initDB();
 
     // Get serverless handler
-    const handler = await getServerlessHandler();
+    const serverlessFn = await getServerlessHandler();
 
     // Handle the request
-    return handler(req, res);
+    return serverlessFn(req, res);
   } catch (error) {
     console.error("Handler error:", error);
     if (!res.headersSent) {
@@ -63,4 +64,6 @@ module.exports = async function handler(req, res) {
       });
     }
   }
-};
+}
+
+module.exports = handler;
