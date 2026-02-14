@@ -52,7 +52,6 @@ async function handler(req, res) {
     const timeoutPromise = new Promise((_, reject) =>
       setTimeout(() => reject(new Error("Database connection timed out (5s)")), 5000)
     );
-
     await Promise.race([dbPromise, timeoutPromise]);
 
     // Get serverless handler

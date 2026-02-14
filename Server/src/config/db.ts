@@ -5,7 +5,10 @@ import { logger } from "../utils/index.js";
 let isConnected = false;
 
 export const connectDB = async (): Promise<void> => {
-  if (isConnected) return;
+  if (mongoose.connections[0]?.readyState) {
+      isConnected = true;
+      return;
+  }
 
   try {
     mongoose.set("strictQuery", true);
@@ -14,6 +17,7 @@ export const connectDB = async (): Promise<void> => {
       dbName: process.env.DB_NAME as string,
       autoIndex: process.env.NODE_ENV !== "production",
       serverSelectionTimeoutMS: 5000, // Fail after 5 seconds if unable to connect
+      bufferCommands: false, // Disable Mongoose buffering
     });
 
     isConnected = true;
