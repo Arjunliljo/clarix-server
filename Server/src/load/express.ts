@@ -35,7 +35,7 @@ export const createExpressApp = (): Application => {
 
 
   // Trust Vercel's proxy to get correct IP addresses
-  app.set('trust proxy', 1);
+  app.set('trust proxy', true);
 
   app.use(
     rateLimit({
@@ -43,8 +43,11 @@ export const createExpressApp = (): Application => {
       max: 200,
       standardHeaders: true,
       legacyHeaders: false,
+      // If we can't get the IP, we shouldn't block the request in production
+      skip: (req) => !req.ip,
       validate: {
-        xForwardedForHeader: false, // Fix Vercel issue
+        xForwardedForHeader: false,
+        default: true
       },
     })
   );
