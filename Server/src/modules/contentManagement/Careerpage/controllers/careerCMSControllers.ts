@@ -1,6 +1,6 @@
 import type { Request, Response } from 'express';
-import { asyncHandler, ApiResponse, ApiError } from '../../../../utils';
-import { CareersPage } from '../model/careerCMSmodel';
+import { asyncHandler, ApiResponse, ApiError } from '../../../../utils/index.js';
+import { CareersPage } from '../model/careerCMSmodel.js';
 
 const getCareersPage = asyncHandler(async (req: Request, res: Response) => {
     let careersPage = await CareersPage.findOne();

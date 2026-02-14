@@ -1,12 +1,12 @@
 import { Router } from 'express';
-import { scholarshipController } from '../controllers/scholorshipControllers';
-import { validate, validateFirst } from '../../../middlewares/validate.middleware';
+import { scholarshipController } from '../controllers/scholorshipControllers.js';
+import { validate, validateFirst } from '../../../middlewares/validate.middleware.js';
 import {
     listScholarshipValidation,
     createScholarshipValidation,
     updateScholarshipValidation,
     scholarshipIdValidation,
-} from '../validations/scholorshipValidations';
+} from '../validations/scholorshipValidations.js';
 
 const router = Router();
 

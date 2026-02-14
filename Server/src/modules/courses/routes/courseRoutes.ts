@@ -1,14 +1,14 @@
 import { Router } from 'express';
-import { courseController } from '../controllers/courseController';
-import { validate, validateFirst } from '../../../middlewares/validate.middleware';
+import { courseController } from '../controllers/courseController.js';
+import { validate, validateFirst } from '../../../middlewares/validate.middleware.js';
 import {
     createCourseValidation,
     updateCourseValidation,
     listCoursesValidation,
     getCourseByIdValidation,
     deleteCourseValidation,
-} from '../validations/courseValidations';
-import { courseImagesUploader } from '../../../utils';
+} from '../validations/courseValidations.js';
+import { courseImagesUploader } from '../../../utils/index.js';
 
 const router = Router();
 

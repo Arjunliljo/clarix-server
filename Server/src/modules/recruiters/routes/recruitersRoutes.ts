@@ -1,14 +1,14 @@
 import { Router } from 'express';
-import { recruiterController } from '../controllers/recruiterController';
-import { validate, validateFirst } from '../../../middlewares/validate.middleware';
+import { recruiterController } from '../controllers/recruiterController.js';
+import { validate, validateFirst } from '../../../middlewares/validate.middleware.js';
 import {
     listRecruitersValidation,
     createRecruiterValidation,
     updateRecruiterValidation,
     getRecruiterByIdValidation,
     deleteRecruiterValidation,
-} from '../validations/recruiterValidations';
-import { generalUploader } from '../../../utils';
+} from '../validations/recruiterValidations.js';
+import { generalUploader } from '../../../utils/index.js';
 
 const router = Router();
 

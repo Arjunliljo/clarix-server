@@ -1,12 +1,12 @@
 import { Router } from 'express';
-import { jobController } from '../controllers/jobControllers';
-import { validate, validateFirst } from '../../../middlewares/validate.middleware';
+import { jobController } from '../controllers/jobControllers.js';
+import { validate, validateFirst } from '../../../middlewares/validate.middleware.js';
 import {
     listJobValidation,
     createJobValidation,
     updateJobValidation,
     jobIdValidation,
-} from '../validations/jobValidations';
+} from '../validations/jobValidations.js';
 
 const router = Router();
 

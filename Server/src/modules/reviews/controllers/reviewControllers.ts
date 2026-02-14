@@ -1,6 +1,6 @@
 import type { Request, Response } from 'express';
-import { asyncHandler, ApiResponse, ApiError } from '../../../utils';
-import { Review } from '../model/reviewModel';
+import { asyncHandler, ApiResponse, ApiError } from '../../../utils/index.js';
+import { Review } from '../model/reviewModel.js';
 
 const listReviews = asyncHandler(async (req: Request, res: Response) => {
     const {

@@ -1,7 +1,7 @@
 import { Router } from 'express';
-import { footerCMSController } from '../controllers/footerCMSController';
-import { validate } from '../../../../middlewares/validate.middleware';
-import { updateFooterCMSValidation } from '../validations/footerCMSValidation';
+import { footerCMSController } from '../controllers/footerCMSController.js';
+import { validate } from '../../../../middlewares/validate.middleware.js';
+import { updateFooterCMSValidation } from '../validations/footerCMSValidation.js';
 
 const router = Router();
 

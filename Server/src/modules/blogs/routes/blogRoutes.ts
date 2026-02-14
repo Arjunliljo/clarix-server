@@ -1,6 +1,6 @@
 import { Router, type RequestHandler } from 'express';
-import { blogController } from '../controllers/blogController';
-import { generalUploader } from '../../../utils';
+import { blogController } from '../controllers/blogController.js';
+import { generalUploader } from '../../../utils/index.js';
 
 const router = Router();
 

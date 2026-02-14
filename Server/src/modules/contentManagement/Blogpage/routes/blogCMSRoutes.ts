@@ -1,8 +1,8 @@
 import { Router } from 'express';
-import { blogCMSController } from '../controllers/blogCMSControllers';
-import { validate } from '../../../../middlewares/validate.middleware';
-import { updateBlogCMSValidation } from '../validations/blogCMSvalidation';
-import { cmsBlogPageUploader } from '../../../../utils';
+import { blogCMSController } from '../controllers/blogCMSControllers.js';
+import { validate } from '../../../../middlewares/validate.middleware.js';
+import { updateBlogCMSValidation } from '../validations/blogCMSvalidation.js';
+import { cmsBlogPageUploader } from '../../../../utils/index.js';
 
 const router = Router();
 

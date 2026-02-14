@@ -1,14 +1,14 @@
 import { Router } from 'express';
-import { streamController } from '../controllers/SteamController';
-import { validate, validateFirst } from '../../../middlewares/validate.middleware';
+import { streamController } from '../controllers/SteamController.js';
+import { validate, validateFirst } from '../../../middlewares/validate.middleware.js';
 import {
     createStreamValidation,
     updateStreamValidation,
     listStreamsValidation,
     getStreamByIdValidation,
     deleteStreamValidation,
-} from '../validations/streamValidations';
-import { generalUploader } from '../../../utils';
+} from '../validations/streamValidations.js';
+import { generalUploader } from '../../../utils/index.js';
 
 const router = Router();
 

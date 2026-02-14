@@ -1,13 +1,13 @@
 import { Router } from 'express';
-import { universityController } from '../controllers/universityController';
-import { validate, validateFirst } from '../../../middlewares/validate.middleware';
+import { universityController } from '../controllers/universityController.js';
+import { validate, validateFirst } from '../../../middlewares/validate.middleware.js';
 import {
     createUniversityValidation,
     updateUniversityValidation,
     listUniversitiesValidation,
     getUniversityByIdValidation,
     deleteUniversityValidation,
-} from '../validations/universityValidations';
+} from '../validations/universityValidations.js';
 
 const router = Router();
 

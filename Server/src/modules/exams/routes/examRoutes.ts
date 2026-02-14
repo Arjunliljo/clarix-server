@@ -1,13 +1,13 @@
 import { Router } from 'express';
-import { examController } from '../controllers/examController';
-import { validate, validateFirst } from '../../../middlewares/validate.middleware';
+import { examController } from '../controllers/examController.js';
+import { validate, validateFirst } from '../../../middlewares/validate.middleware.js';
 import {
     listExamsValidation,
     createExamValidation,
     updateExamValidation,
     examIdValidation,
-} from '../validations/examValidations';
-import { examLogoUploader } from '../../../utils';
+} from '../validations/examValidations.js';
+import { examLogoUploader } from '../../../utils/index.js';
 
 const router = Router();
 

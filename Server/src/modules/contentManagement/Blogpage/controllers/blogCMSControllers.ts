@@ -1,6 +1,6 @@
 import type { Request, Response } from 'express';
-import { asyncHandler, ApiResponse, ApiError } from '../../../../utils';
-import { BlogPage } from '../model/blogCMSmodel';
+import { asyncHandler, ApiResponse, ApiError } from '../../../../utils/index.js';
+import { BlogPage } from '../model/blogCMSmodel.js';
 
 // Helper function to parse flat FormData fields with bracket notation into nested objects
 const parseNestedFormData = (flatData: any): any => {

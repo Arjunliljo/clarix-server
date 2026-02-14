@@ -1,7 +1,7 @@
 import type { Request, Response } from 'express';
-import { asyncHandler, ApiResponse, ApiError, deleteFileFromS3 } from '../../../utils';
-import { Course } from '../models/courseModel';
-import { College } from '../../colleges/models/collegeModel';
+import { asyncHandler, ApiResponse, ApiError, deleteFileFromS3 } from '../../../utils/index.js';
+import { Course } from '../models/courseModel.js';
+import { College } from '../../colleges/models/collegeModel.js';
 
 
 const calculateFeesRange = (courses: any[]) => {

@@ -1,6 +1,6 @@
 import type { Request, Response } from 'express';
-import { asyncHandler, ApiResponse, ApiError } from '../../../utils';
-import { Recruiter } from '../models/recruiterModel';
+import { asyncHandler, ApiResponse, ApiError } from '../../../utils/index.js';
+import { Recruiter } from '../models/recruiterModel.js';
 
 const listRecruiters = asyncHandler(async (req: Request, res: Response) => {
     const {

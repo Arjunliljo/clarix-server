@@ -1,6 +1,6 @@
 import type { Request, Response } from 'express';
-import { asyncHandler, ApiResponse, ApiError } from '../../../../utils';
-import { FooterCMS } from '../model/footerCMSmodel';
+import { asyncHandler, ApiResponse, ApiError } from '../../../../utils/index.js';
+import { FooterCMS } from '../model/footerCMSmodel.js';
 
 const getFooter = asyncHandler(async (req: Request, res: Response) => {
     let footer = await FooterCMS.findOne();

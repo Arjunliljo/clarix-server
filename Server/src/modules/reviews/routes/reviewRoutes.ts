@@ -1,13 +1,13 @@
 import { Router } from 'express';
-import { reviewController } from '../controllers/reviewControllers';
-import { validate, validateFirst } from '../../../middlewares/validate.middleware';
+import { reviewController } from '../controllers/reviewControllers.js';
+import { validate, validateFirst } from '../../../middlewares/validate.middleware.js';
 import {
     listReviewValidation,
     createReviewValidation,
     updateReviewValidation,
     reviewIdValidation,
-} from '../validations/reviewValidations';
-import { reviewUploader } from '../../../utils/uploader';
+} from '../validations/reviewValidations.js';
+import { reviewUploader } from '../../../utils/uploader.js';
 
 const router = Router();
 

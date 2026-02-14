@@ -1,9 +1,9 @@
 
 import { Router } from 'express';
-import { homePageCMSController } from '../controllers/homePageCMScontroller';
-import { validate } from '../../../../middlewares/validate.middleware';
-import { updateHomePageValidation } from '../validations/homePageCMSValidation';
-import { cmsHomePageUploader } from '../../../../utils/uploader';
+import { homePageCMSController } from '../controllers/homePageCMScontroller.js';
+import { validate } from '../../../../middlewares/validate.middleware.js';
+import { updateHomePageValidation } from '../validations/homePageCMSValidation.js';
+import { cmsHomePageUploader } from '../../../../utils/uploader.js';
 
 const router = Router();
 

@@ -1,6 +1,6 @@
 import type { Request, Response } from 'express';
-import { asyncHandler, ApiResponse, ApiError } from '../../../utils';
-import { Scholarship } from '../model/scholorshipModel';
+import { asyncHandler, ApiResponse, ApiError } from '../../../utils/index.js';
+import { Scholarship } from '../model/scholorshipModel.js';
 
 const listScholarships = asyncHandler(async (req: Request, res: Response) => {
     const {
