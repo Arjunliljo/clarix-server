@@ -13,6 +13,7 @@ export const connectDB = async (): Promise<void> => {
     await mongoose.connect(process.env.MONGO_URI as string, {
       dbName: process.env.DB_NAME as string,
       autoIndex: process.env.NODE_ENV !== "production",
+      serverSelectionTimeoutMS: 5000, // Fail after 5 seconds if unable to connect
     });
 
     isConnected = true;
