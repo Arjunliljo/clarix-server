@@ -1,14 +1,14 @@
 import { Router } from 'express';
-import { collegeController } from '../controllers/collegeControllers';
-import { validate, validateFirst } from '../../../middlewares/validate.middleware';
+import { collegeController } from '../controllers/collegeControllers.js';
+import { validate, validateFirst } from '../../../middlewares/validate.middleware.js';
 import {
     createCollegeValidation,
     updateCollegeValidation,
     listCollegesValidation,
     getCollegeByIdValidation,
     deleteCollegeValidation,
-} from '../validations/CollegeValidations';
-import { collegeFilesUploader } from '../../../utils';
+} from '../validations/CollegeValidations.js';
+import { collegeFilesUploader } from '../../../utils/index.js';
 
 const router = Router();
 
