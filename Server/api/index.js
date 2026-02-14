@@ -47,8 +47,13 @@ const getServerlessHandler = async () => {
 // Vercel expects either module.exports or export default
 async function handler(req, res) {
   try {
-    // Initialize database connection
-    await initDB();
+    // Initialize database connection with strict timeout
+    const dbPromise = initDB();
+    const timeoutPromise = new Promise((_, reject) =>
+      setTimeout(() => reject(new Error("Database connection timed out (5s)")), 5000)
+    );
+
+    await Promise.race([dbPromise, timeoutPromise]);
 
     // Get serverless handler
     const serverlessFn = await getServerlessHandler();
@@ -60,7 +65,8 @@ async function handler(req, res) {
     if (!res.headersSent) {
       res.status(500).json({
         error: "Internal server error",
-        message: error.message
+        message: error.message,
+        stack: process.env.NODE_ENV === "development" ? error.stack : undefined
       });
     }
   }
