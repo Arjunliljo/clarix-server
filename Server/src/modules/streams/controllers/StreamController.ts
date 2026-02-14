@@ -1,6 +1,6 @@
 import type { Request, Response } from 'express';
-import { asyncHandler, ApiResponse, ApiError } from '../../../utils';
-import { Stream } from '../model/streamModel';
+import { asyncHandler, ApiResponse, ApiError } from '../../../utils/index.js';
+import { Stream } from '../model/streamModel.js';
 
 const listStreams = asyncHandler(async (req: Request, res: Response) => {
     const {
