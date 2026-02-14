@@ -21,8 +21,8 @@ export const connectDB = async (): Promise<void> => {
     logger.error({ err }, "❌ MongoDB connection failed");
 
 
-    // Retry strategy (useful for container / cloud startup lag)
-    setTimeout(connectDB, 5000);
+    // Throw error to fail fast (essential for serverless/Vercel)
+    throw err;
   }
 };
 
