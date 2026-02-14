@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import { streamController } from '../controllers/streamController.js';
+import { streamController } from '../controllers/SteamController.js';
 import { validate, validateFirst } from '../../../middlewares/validate.middleware.js';
 import {
     createStreamValidation,
