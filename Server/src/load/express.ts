@@ -34,12 +34,18 @@ export const createExpressApp = (): Application => {
   app.use(express.urlencoded({ extended: true }));
 
 
+  // Trust Vercel's proxy to get correct IP addresses
+  app.set('trust proxy', 1);
+
   app.use(
     rateLimit({
       windowMs: 15 * 60 * 1000,
       max: 200,
       standardHeaders: true,
       legacyHeaders: false,
+      validate: {
+        xForwardedForHeader: false, // Fix Vercel issue
+      },
     })
   );
 
