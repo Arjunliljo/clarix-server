@@ -1,7 +1,7 @@
 import pino from "pino";
 import type { LoggerOptions } from "pino";
 
-const isProd = process.env.NODE_ENV === "production";
+const isProd = process.env.NODE_ENV === "production" || process.env.VERCEL === "1";
 
 const options: LoggerOptions = {
   level: isProd ? "info" : "debug",
