@@ -1,5 +1,4 @@
 // Vercel serverless entry point
-// Uses dynamic import for ESM compatibility
 import dotenv from "dotenv";
 dotenv.config();
 
@@ -29,7 +28,7 @@ const getApp = async () => {
   return app;
 };
 
-// Timeout helper - prevents function from hanging for 300s
+// Timeout helper - prevents function from hanging forever
 const withTimeout = (promise, ms) => {
   return Promise.race([
     promise,
@@ -39,10 +38,11 @@ const withTimeout = (promise, ms) => {
   ]);
 };
 
-export default async function handler(req, res) {
+// Vercel serverless handler
+async function handler(req, res) {
   try {
-    // 8 second timeout for cold start initialization
-    await withTimeout(initDB(), 8000);
+    // 10 second timeout for cold start initialization (DB connection)
+    await withTimeout(initDB(), 10000);
     const expressApp = await getApp();
 
     // Let Express handle the request
@@ -52,14 +52,19 @@ export default async function handler(req, res) {
 
     // Reset connection state on error so next invocation retries
     dbConnected = false;
+    connectDB = null;
 
     res.statusCode = 500;
     res.setHeader("Content-Type", "application/json");
     res.end(
       JSON.stringify({
+        success: false,
         error: "Internal Server Error",
-        message: process.env.NODE_ENV !== "production" ? error.message : "Server initialization failed",
+        message: error.message || "Server initialization failed",
       })
     );
   }
 }
+
+// Support both ESM default export and CommonJS
+export default handler;
