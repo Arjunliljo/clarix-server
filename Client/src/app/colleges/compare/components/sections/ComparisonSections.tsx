@@ -366,29 +366,13 @@ export default function ComparisonSections({
             ),
           },
           {
-            label: "Faculty Rating",
+            label: "Academics Rating",
             getValue: (college) => (
               <div className="flex items-center gap-[6px]">
                 <div className="bg-[#fff4ae] px-[4.47px] py-[4.47px] rounded-[29.802px] flex items-center gap-[3px]">
                   <StarIcon width={12} height={12} fill="#162447" />
                   <p className="font-poppins text-[16px] leading-[20px] text-[#162447]">
-                    {college.facultyRating}
-                  </p>
-                </div>
-                <p className="font-poppins text-[16px] leading-[20px] text-[#162447] opacity-60">
-                  ({college.ratingCount} reviews)
-                </p>
-              </div>
-            ),
-          },
-          {
-            label: "Campus Life Rating",
-            getValue: (college) => (
-              <div className="flex items-center gap-[6px]">
-                <div className="bg-[#fff4ae] px-[4.47px] py-[4.47px] rounded-[29.802px] flex items-center gap-[3px]">
-                  <StarIcon width={12} height={12} fill="#162447" />
-                  <p className="font-poppins text-[16px] leading-[20px] text-[#162447]">
-                    {college.campusLifeRating}
+                    {college.academicsRating}
                   </p>
                 </div>
                 <p className="font-poppins text-[16px] leading-[20px] text-[#162447] opacity-60">
@@ -405,6 +389,54 @@ export default function ComparisonSections({
                   <StarIcon width={12} height={12} fill="#162447" />
                   <p className="font-poppins text-[16px] leading-[20px] text-[#162447]">
                     {college.placementRating}
+                  </p>
+                </div>
+                <p className="font-poppins text-[16px] leading-[20px] text-[#162447] opacity-60">
+                  ({college.ratingCount} reviews)
+                </p>
+              </div>
+            ),
+          },
+          {
+            label: "Faculty Rating",
+            getValue: (college) => (
+              <div className="flex items-center gap-[6px]">
+                <div className="bg-[#fff4ae] px-[4.47px] py-[4.47px] rounded-[29.802px] flex items-center gap-[3px]">
+                  <StarIcon width={12} height={12} fill="#162447" />
+                  <p className="font-poppins text-[16px] leading-[20px] text-[#162447]">
+                    {college.facultyRating}
+                  </p>
+                </div>
+                <p className="font-poppins text-[16px] leading-[20px] text-[#162447] opacity-60">
+                  ({college.ratingCount} reviews)
+                </p>
+              </div>
+            ),
+          },
+          {
+            label: "Infrastructure Rating",
+            getValue: (college) => (
+              <div className="flex items-center gap-[6px]">
+                <div className="bg-[#fff4ae] px-[4.47px] py-[4.47px] rounded-[29.802px] flex items-center gap-[3px]">
+                  <StarIcon width={12} height={12} fill="#162447" />
+                  <p className="font-poppins text-[16px] leading-[20px] text-[#162447]">
+                    {college.infrastructureRating}
+                  </p>
+                </div>
+                <p className="font-poppins text-[16px] leading-[20px] text-[#162447] opacity-60">
+                  ({college.ratingCount} reviews)
+                </p>
+              </div>
+            ),
+          },
+          {
+            label: "Campus Life Rating",
+            getValue: (college) => (
+              <div className="flex items-center gap-[6px]">
+                <div className="bg-[#fff4ae] px-[4.47px] py-[4.47px] rounded-[29.802px] flex items-center gap-[3px]">
+                  <StarIcon width={12} height={12} fill="#162447" />
+                  <p className="font-poppins text-[16px] leading-[20px] text-[#162447]">
+                    {college.campusLifeRating}
                   </p>
                 </div>
                 <p className="font-poppins text-[16px] leading-[20px] text-[#162447] opacity-60">
@@ -538,9 +570,8 @@ export default function ComparisonSections({
             </p>
           </div>
           <div
-            className={`w-[28px] h-[28px] flex items-center justify-center transition-transform duration-200 ${
-              isExpanded ? "rotate-180" : ""
-            }`}
+            className={`w-[28px] h-[28px] flex items-center justify-center transition-transform duration-200 ${isExpanded ? "rotate-180" : ""
+              }`}
           >
             <ChevronDownIcon width={28} height={28} fill="#162447" />
           </div>
@@ -552,20 +583,18 @@ export default function ComparisonSections({
             <div
               className="grid gap-px w-full"
               style={{
-                gridTemplateColumns: `repeat(${
-                  totalCols + 1
-                }, minmax(280px, 1fr))`,
+                gridTemplateColumns: `repeat(${totalCols + 1
+                  }, minmax(280px, 1fr))`,
               }}
             >
               {/* Criteria Column - Row Labels */}
               {section.rows.map((row, rowIdx) => (
                 <div
                   key={`label-${rowIdx}`}
-                  className={`bg-[#f6f7ff] border-b border-[#e6e7e8] flex items-center min-h-[60px] py-[20px] px-[20px] ${
-                    rowIdx === section.rows.length - 1
+                  className={`bg-[#f6f7ff] border-b border-[#e6e7e8] flex items-center min-h-[60px] py-[20px] px-[20px] ${rowIdx === section.rows.length - 1
                       ? "rounded-bl-[20px]"
                       : ""
-                  }`}
+                    }`}
                   style={{
                     gridColumn: "1",
                     gridRow: rowIdx + 1,
@@ -583,12 +612,11 @@ export default function ComparisonSections({
                 return section.rows.map((row, rowIdx) => (
                   <div
                     key={`col-${colIdx}-row-${rowIdx}`}
-                    className={`bg-white border-b border-[#e6e7e8] flex items-center min-h-[60px] py-[20px] px-[20px] ${
-                      colIdx === totalCols - 1 &&
-                      rowIdx === section.rows.length - 1
+                    className={`bg-white border-b border-[#e6e7e8] flex items-center min-h-[60px] py-[20px] px-[20px] ${colIdx === totalCols - 1 &&
+                        rowIdx === section.rows.length - 1
                         ? "rounded-br-[20px]"
                         : ""
-                    }`}
+                      }`}
                     style={{
                       gridColumn: colIdx + 2,
                       gridRow: rowIdx + 1,

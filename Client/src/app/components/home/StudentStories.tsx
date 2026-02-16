@@ -5,9 +5,8 @@ import { Carousel, Button as AntButton } from "antd";
 import { ArrowRight, PenLine } from "lucide-react";
 import StoryCard from "@/components/common/Cards/storieCard";
 import { useReviews } from "@/hooks/review/useReviews";
-import { useCmsHomepage } from "@/hooks/cms/useCmsHomepage";
 import Link from "next/link";
-import { LeftOutlined, RightOutlined } from "@ant-design/icons";
+
 
 // Helper for time ago
 function timeAgo(dateString: string) {

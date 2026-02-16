@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -23,7 +24,7 @@ import ExplorePopover from "@/components/common/ExplorePopover";
 import AboutPopover from "@/components/common/AboutPopover";
 import NotificationsDrawer from "@/components/common/NotificationsDrawer";
 import { useAppSelector } from "@/global/redux/hooks";
-import { Edit, Edit2 } from "lucide-react";
+import { Edit, Edit2, Flame } from "lucide-react";
 import { useCmsHomepage } from "@/hooks/cms/useCmsHomepage";
 
 const ProfilePopover = dynamic(
@@ -40,6 +41,29 @@ export default function Hero() {
   const router = useRouter();
   const [searchQuery, setSearchQuery] = useState("");
   const [isNotificationsOpen, setIsNotificationsOpen] = useState(false);
+  const [isSearchOpen, setIsSearchOpen] = useState(false);
+  const searchRef = useRef<HTMLFormElement>(null);
+
+  // Close search dropdown when clicking outside
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (searchRef.current && !searchRef.current.contains(event.target as Node)) {
+        setIsSearchOpen(false);
+      }
+    };
+
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, []);
+
+  const popularSearches = [
+    "Computer Science Engineering",
+    "MBA in Marketing",
+    "Medical Colleges in Delhi",
+    "B.Tech in Artificial Intelligence",
+  ];
 
   const isLoggedIn = useAppSelector((state: any) => state.auth.isLoggedIn);
   const { hero, heroImages } = useCmsHomepage();
@@ -79,11 +103,11 @@ export default function Hero() {
   };
 
   const tabs = [
-    { name: "Colleges", icon: GraduationCapIcon, onclick: () => { } },
-    { name: "Admissions", icon: OpenBookIcon, onclick: () => { } },
-    { name: "Exams", icon: DocIcon, onclick: () => { } },
-    { name: "Scholarships", icon: TrophyIcon, onclick: () => { } },
-    { name: "Compare", icon: BranchIcon, onclick: () => { } },
+    { name: "Colleges", icon: GraduationCapIcon, onclick: () => router.push("/colleges") },
+    { name: "Admissions", icon: OpenBookIcon, onclick: () => router.push("/admissions") },
+    { name: "Exams", icon: DocIcon, onclick: () => router.push("/exams") },
+    { name: "Scholarships", icon: TrophyIcon, onclick: () => router.push("/scholarships") },
+    { name: "Compare", icon: BranchIcon, onclick: () => router.push("/colleges/compare") },
     { name: "Reviews", icon: Edit2, onclick: () => router.push("/review") },
   ];
 
@@ -146,24 +170,80 @@ export default function Hero() {
           </div>
 
           {/* Search Bar - Desktop */}
-          <form
+          <motion.form
+            ref={searchRef}
             onSubmit={handleSearch}
-            className="hidden lg:flex flex-1 max-w-[650px] items-center gap-3 backdrop-blur-[5px] bg-white/12 border border-white/80 rounded-[100px] px-5 h-11 transition-all focus-within:bg-white/20 focus-within:border-white shadow-[0_4px_24px_rgba(0,0,0,0.15)]"
+            layout
+            initial={false}
+            animate={isSearchOpen ? "open" : "closed"}
+            className="hidden lg:flex flex-col absolute top-6 left-1/2 -translate-x-1/2 w-full max-w-[650px] z-50 overflow-hidden"
+            variants={{
+              open: {
+                backgroundColor: "#ffffff",
+                borderRadius: "24px",
+                borderColor: "rgba(255,255,255,0)",
+                boxShadow: "0px 8px 32px rgba(0,0,0,0.12)",
+              },
+              closed: {
+                backgroundColor: "rgba(255, 255, 255, 0.12)",
+                borderRadius: "100px",
+                borderColor: "rgba(255, 255, 255, 0.8)",
+                boxShadow: "0px 4px 24px rgba(0,0,0,0.15)",
+              }
+            }}
+            transition={{ type: "spring", stiffness: 300, damping: 30 }}
+            style={{ backdropFilter: "blur(5px)" }}
           >
-            <SearchIcon
-              width={18}
-              height={18}
-              fill="white"
-              aria-hidden="true"
-            />
-            <input
-              type="text"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search colleges, courses, exams, or scholarships.."
-              className="flex-1 bg-transparent text-white placeholder:text-white/80 text-[14px] font-helvetica focus:outline-none"
-            />
-          </form>
+            <motion.div layout="position" className={`flex items-center gap-3 px-5 h-11 w-full ${isSearchOpen ? 'border-b border-gray-100' : ''}`}>
+              <SearchIcon
+                width={18}
+                height={18}
+                fill={isSearchOpen ? "#6B7280" : "white"}
+                aria-hidden="true"
+              />
+              <input
+                type="text"
+                value={searchQuery}
+                onFocus={() => setIsSearchOpen(true)}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Search colleges, courses, exams, or scholarships.."
+                className={`flex-1 bg-transparent text-[14px] font-helvetica focus:outline-none ${isSearchOpen ? 'text-gray-900 placeholder:text-gray-400' : 'text-white placeholder:text-white/80'}`}
+              />
+            </motion.div>
+
+            <AnimatePresence>
+              {isSearchOpen && (
+                <motion.div
+                  initial={{ opacity: 0, height: 0 }}
+                  animate={{ opacity: 1, height: "auto" }}
+                  exit={{ opacity: 0, height: 0 }}
+                  transition={{ duration: 0.2 }}
+                  className="px-5 overflow-hidden"
+                >
+                  <div className="py-4 flex flex-col gap-4">
+                    <div>
+                      <h3 className="text-[#6B7280] text-[14px] font-medium mb-3">Popular Searches</h3>
+                      <div className="flex flex-col gap-2">
+                        {popularSearches.map((term, index) => (
+                          <button
+                            key={index}
+                            type="button"
+                            onClick={() => setSearchQuery(term)}
+                            className="flex items-center gap-3 text-left group p-2 hover:bg-gray-50 rounded-lg transition-colors -mx-2"
+                          >
+                            <Flame className="w-4 h-4 text-orange-500" />
+                            <span className="text-[#374151] text-[15px] group-hover:text-[#513392] transition-colors">
+                              {term}
+                            </span>
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </motion.form>
 
           {/* Right Action Items */}
           <div className="flex items-center gap-3 sm:gap-6 shrink-0">

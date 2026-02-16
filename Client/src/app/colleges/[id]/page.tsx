@@ -14,6 +14,7 @@ import FAQ from "@/app/components/common/FAQ";
 import Review from "@/app/components/common/Review/Review";
 import { useParams } from "next/navigation";
 import { useCollegeById } from "@/hooks/college/useCollegeById";
+import StudentStories from "@/app/components/home/StudentStories";
 
 export default function CollegeDetailsPage() {
   const { id } = useParams();
@@ -62,7 +63,8 @@ export default function CollegeDetailsPage() {
       </div>
 
       <div id="reviews">
-        <Review />
+        {/* <Review /> */}
+        <StudentStories />
       </div>
 
       <div id="faq">

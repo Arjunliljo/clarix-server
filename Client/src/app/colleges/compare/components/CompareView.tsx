@@ -44,6 +44,8 @@ export interface College {
   facultyRating: number;
   campusLifeRating: number;
   placementRating: number;
+  academicsRating: number;
+  infrastructureRating: number;
   reviewHighlights: string[];
   admissionProcess: string;
   importantDates: string;

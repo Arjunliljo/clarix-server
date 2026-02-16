@@ -5,6 +5,7 @@ import HeroSection from "./components/HeroSection";
 import NoCollegesSelected from "./components/NoCollegesSelected";
 import NeedHelpDeciding from "./components/NeedHelpDeciding";
 import CompareView, { College } from "./components/CompareView";
+import AddCollegeModal from "./components/AddCollegeModal";
 import api from "@/lib/api";
 
 // Transform API college data to CompareView College format
@@ -82,6 +83,8 @@ const transformCollegeData = (apiCollege: any): College => {
     facultyRating: apiCollege.rating ? Number((apiCollege.rating * 0.95).toFixed(1)) : 0,
     campusLifeRating: apiCollege.rating ? Number((apiCollege.rating * 0.9).toFixed(1)) : 0,
     placementRating: apiCollege.rating ? Number((apiCollege.rating * 1.05).toFixed(1)) : 0,
+    academicsRating: apiCollege.rating ? Number((apiCollege.rating * 0.98).toFixed(1)) : 0,
+    infrastructureRating: apiCollege.rating ? Number((apiCollege.rating * 0.92).toFixed(1)) : 0,
     reviewHighlights: [
       apiCollege.description?.substring(0, 50) || "Quality education",
     ],
@@ -106,14 +109,24 @@ export default function CompareCollegesPage() {
   const [selectedColleges, setSelectedColleges] = useState<College[]>([]);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [isModalOpen, setIsModalOpen] = useState(false);
 
   const handleRemoveCollege = (id: string) => {
     setSelectedColleges((prev) => prev.filter((college) => college.id !== id));
   };
 
   const handleAddCollege = () => {
-    // TODO: Implement add college functionality (open modal, search, etc.)
-    console.log("Add college clicked");
+    setIsModalOpen(true);
+  };
+
+  const handleSelectCollege = (apiCollege: any) => {
+    const transformedCollege = transformCollegeData(apiCollege);
+    setSelectedColleges((prev) => {
+      // Prevent duplicates
+      if (prev.some((c) => c.id === transformedCollege.id)) return prev;
+      return [...prev, transformedCollege];
+    });
+    setIsModalOpen(false);
   };
 
   const handleClearAll = () => {
@@ -171,6 +184,12 @@ export default function CompareCollegesPage() {
           onClearAll={handleClearAll}
         />
       )}
+      <AddCollegeModal
+        isOpen={isModalOpen}
+        onClose={() => setIsModalOpen(false)}
+        onSelect={handleSelectCollege}
+        existingCollegeIds={selectedColleges.map((c) => c.id)}
+      />
     </>
   );
 }

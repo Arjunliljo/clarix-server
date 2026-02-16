@@ -3,6 +3,7 @@ import {
   ArrowRightIcon,
   LocationIcon,
   LoveIcon,
+  DownloadIcon,
 } from "@/components/common/Icons";
 import Image from "next/image";
 
@@ -115,7 +116,7 @@ export default function HeroSection({ college }: any) {
               >
                 <span className="flex items-center gap-2 text-[var(--primary-color)] text-sm sm:text-base hover:underline">
                   Download Brochure{" "}
-                  <ArrowRightIcon width={16} height={16} fill="currentColor" />
+                  <DownloadIcon width={16} height={16} fill="currentColor" />
                 </span>
               </div>
             </div>
