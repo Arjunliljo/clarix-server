@@ -40,7 +40,7 @@ export default function Hero() {
   const router = useRouter();
   const [searchQuery, setSearchQuery] = useState("");
   const [isNotificationsOpen, setIsNotificationsOpen] = useState(false);
-  const [activeTab, setActiveTab] = useState("Colleges");
+
   const isLoggedIn = useAppSelector((state: any) => state.auth.isLoggedIn);
   const { hero, heroImages } = useCmsHomepage();
   const backgroundImages = heroImages.length ? heroImages : FALLBACK_BG_IMAGES;
@@ -252,30 +252,21 @@ export default function Hero() {
           {/* Floating Tabs Bar */}
           <div className="bg-white border-[6px] border-white/24 rounded-[16px] mb-6 flex items-center justify-center w-full max-w-[800px] shadow-[0_4px_12px_rgba(0,0,0,0.05)] py-1">
             <div className="bg-[#F6F7FF] rounded-[30px] p-2 flex items-center gap-1 overflow-x-auto no-scrollbar max-w-full ">
-              {tabs.map((tab) => {
-                const isActive = activeTab === tab.name;
-                return (
-                  <button
-                    key={tab.name}
-                    onClick={() => {
-                      setActiveTab(tab.name)
-                      tab.onclick()
-                    }}
-                    className={`flex items-center gap-1.5 px-4 py-2 rounded-[40px] transition-all whitespace-nowrap cursor-pointer ${isActive
-                      ? "bg-white text-[#162447] shadow-[0px_1px_4px_rgba(0,0,0,0.05)]"
-                      : "text-[#162447] hover:bg-white/50"
-                      }`}
-                  >
-                    <tab.icon
-                      width={16}
-                      height={16}
-                      fill="#162447"
-                      className="shrink-0"
-                    />
-                    <span className="font-poppins text-[14px] font-regular">{tab.name}</span>
-                  </button>
-                );
-              })}
+              {tabs.map((tab) => (
+                <button
+                  key={tab.name}
+                  onClick={tab.onclick}
+                  className="flex items-center gap-1.5 px-4 py-2 rounded-[40px] transition-all whitespace-nowrap cursor-pointer text-[#162447] hover:bg-[#513392] hover:text-white hover:shadow-[0px_1px_4px_rgba(0,0,0,0.05)]"
+                >
+                  <tab.icon
+                    width={16}
+                    height={16}
+                    fill="currentColor"
+                    className="shrink-0"
+                  />
+                  <span className="font-poppins text-[14px] font-regular">{tab.name}</span>
+                </button>
+              ))}
             </div>
           </div>
 
