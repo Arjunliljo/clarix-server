@@ -243,15 +243,15 @@ export default function Hero() {
               </div>
 
               {/* Headline */}
-              <h1 className="text-white font-helvetica text-[36px] md:text-[48px] font-medium leading-tight tracking-[-1.2px] text-center mb-10 transition-all">
+              <h1 className="text-white font-helvetica text-[36px] md:text-[48px] font-medium leading-tight tracking-[-1.2px] text-center mb-10 transition-all max-w-[600px] mx-auto">
                 {heroHeading}
               </h1>
             </>
           )}
 
           {/* Floating Tabs Bar */}
-          <div className="bg-white border-[10px] border-white/24 rounded-[20px] mb-8 flex items-center justify-center w-full max-w-[1000px] shadow-[0_4px_12px_rgba(0,0,0,0.05)]">
-            <div className="bg-[#F6F7FF] rounded-[40px] p-1 flex items-center gap-1 overflow-x-auto no-scrollbar max-w-full">
+          <div className="bg-white border-[6px] border-white/24 rounded-[16px] mb-6 flex items-center justify-center w-full max-w-[800px] shadow-[0_4px_12px_rgba(0,0,0,0.05)] py-1">
+            <div className="bg-[#F6F7FF] rounded-[30px] p-2 flex items-center gap-1 overflow-x-auto no-scrollbar max-w-full ">
               {tabs.map((tab) => {
                 const isActive = activeTab === tab.name;
                 return (
@@ -261,18 +261,18 @@ export default function Hero() {
                       setActiveTab(tab.name)
                       tab.onclick()
                     }}
-                    className={`flex items-center gap-2 px-6 py-2.5 rounded-[50px] transition-all whitespace-nowrap cursor-pointer ${isActive
+                    className={`flex items-center gap-1.5 px-4 py-2 rounded-[40px] transition-all whitespace-nowrap cursor-pointer ${isActive
                       ? "bg-white text-[#162447] shadow-[0px_1px_4px_rgba(0,0,0,0.05)]"
                       : "text-[#162447] hover:bg-white/50"
                       }`}
                   >
                     <tab.icon
-                      width={18}
-                      height={18}
+                      width={16}
+                      height={16}
                       fill="#162447"
                       className="shrink-0"
                     />
-                    <span className="font-poppins text-[16px] font-regular">{tab.name}</span>
+                    <span className="font-poppins text-[14px] font-regular">{tab.name}</span>
                   </button>
                 );
               })}
