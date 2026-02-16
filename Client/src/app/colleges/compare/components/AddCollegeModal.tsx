@@ -47,7 +47,7 @@ export default function AddCollegeModal({
     const [searchTerm, setSearchTerm] = useState("");
     const [colleges, setColleges] = useState<College[]>([]);
     const [loading, setLoading] = useState(false);
-    const searchTimeout = useRef<NodeJS.Timeout>();
+    const searchTimeout = useRef<NodeJS.Timeout | null>(null);
 
     useEffect(() => {
         if (isOpen) {
@@ -152,8 +152,8 @@ export default function AddCollegeModal({
                                         onClick={() => !isSelected && onSelect(college)}
                                         disabled={isSelected}
                                         className={`w-full flex items-center gap-3.5 p-3 rounded-[13px] border text-left transition-all ${isSelected
-                                                ? "bg-gray-50 border-gray-100 opacity-60 cursor-not-allowed"
-                                                : "bg-white border-transparent shadow-[0px_3px_14px_0px_rgba(81,51,146,0.03)] hover:border-[#513392]/30 hover:shadow-md cursor-pointer group"
+                                            ? "bg-gray-50 border-gray-100 opacity-60 cursor-not-allowed"
+                                            : "bg-white border-transparent shadow-[0px_3px_14px_0px_rgba(81,51,146,0.03)] hover:border-[#513392]/30 hover:shadow-md cursor-pointer group"
                                             }`}
                                     >
                                         {/* Logo */}
