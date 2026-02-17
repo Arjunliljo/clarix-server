@@ -1,10 +1,11 @@
 "use client";
+import { useRef } from "react";
 import { Button } from "@/components/common/Button";
 import StreamCard from "@/components/common/Cards/streamCard";
 import SectionHeading from "@/components/common/Section/SectionHeading";
 import SectionDescription from "@/components/common/Section/SectionDescription";
 import ContentWrapper from "@/components/Ui/ContentWrapper";
-import { ArrowRightIcon } from "@/components/common/Icons";
+import { ArrowRightIcon, ChevronLeftIcon, ChevronRightIcon } from "@/components/common/Icons";
 import { useRouter } from "next/navigation";
 import { useCmsHomepage } from "@/hooks/cms/useCmsHomepage";
 import { useStreams } from "@/hooks/stream/useStreams";
@@ -26,6 +27,17 @@ export default function CareerStreams() {
 
   const handleExploreAllStreams = () => {
     router.push("/exams");
+  };
+
+  const scrollRef = useRef<HTMLDivElement>(null);
+
+  const scroll = (direction: "left" | "right") => {
+    if (scrollRef.current) {
+      const { current } = scrollRef;
+      const scrollAmount = current.clientWidth * 0.8; // Scroll 80% of view
+      const amount = direction === "left" ? -scrollAmount : scrollAmount;
+      current.scrollBy({ left: amount, behavior: "smooth" });
+    }
   };
 
   return (
@@ -59,15 +71,35 @@ export default function CareerStreams() {
         </ContentWrapper>
 
         {/* Grid Container */}
-        <ContentWrapper className="px-0 sm:px-10">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 pt-16">
+        <ContentWrapper className="px-0 sm:px-10 relative">
+          <div className="hidden sm:flex justify-end gap-2 mb-4">
+            <button
+              onClick={() => scroll("left")}
+              className="p-2 rounded-full bg-white shadow-md hover:bg-[#513392] transition-all border border-gray-100 group cursor-pointer"
+              aria-label="Scroll left"
+            >
+              <ChevronLeftIcon className="w-6 h-6 text-gray-600 group-hover:text-white" fill="currentColor" />
+            </button>
+            <button
+              onClick={() => scroll("right")}
+              className="p-2 rounded-full bg-white shadow-md hover:bg-[#513392] transition-all border border-gray-100 group cursor-pointer"
+              aria-label="Scroll right"
+            >
+              <ChevronRightIcon className="w-6 h-6 text-gray-600 group-hover:text-white" fill="currentColor" />
+            </button>
+          </div>
+
+          <div
+            ref={scrollRef}
+            className="flex overflow-x-auto gap-5 pb-4 snap-x snap-mandatory scrollbar-hide lg:grid lg:grid-rows-2 lg:grid-flow-col lg:auto-cols-[calc(25%-16px)]"
+          >
             {apiStreams.map((stream) => (
               <StreamCard
                 key={stream._id}
                 title={stream.name}
                 description={`${stream.collegesCount} Colleges`}
                 image={stream.image}
-                className="w-full"
+                className="w-[85%] sm:w-[calc(50%-12px)] lg:w-full flex-shrink-0 snap-center"
               />
             ))}
           </div>

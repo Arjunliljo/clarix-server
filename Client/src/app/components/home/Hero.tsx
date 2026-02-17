@@ -24,24 +24,23 @@ import ExplorePopover from "@/components/common/ExplorePopover";
 import AboutPopover from "@/components/common/AboutPopover";
 import NotificationsDrawer from "@/components/common/NotificationsDrawer";
 import { useAppSelector } from "@/global/redux/hooks";
-import { Edit, Edit2, Flame } from "lucide-react";
+import { Edit, Edit2, Flame, X } from "lucide-react";
 import { useCmsHomepage } from "@/hooks/cms/useCmsHomepage";
+import { Drawer } from "antd";
 
 const ProfilePopover = dynamic(
   () => import("@/components/common/ProfilePopover"),
   { ssr: false }
 );
 
-const FALLBACK_BG_IMAGES = [
-  "https://marketlube-website-assets.s3.ap-south-1.amazonaws.com/clarix/hero/clarixhero.png",
-  "https://images.unsplash.com/photo-1498243691581-b145c3f54a5a?q=80&w=2100&auto=format&fit=crop",
-];
+
 
 export default function Hero() {
   const router = useRouter();
   const [searchQuery, setSearchQuery] = useState("");
   const [isNotificationsOpen, setIsNotificationsOpen] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const searchRef = useRef<HTMLFormElement>(null);
 
   // Close search dropdown when clicking outside
@@ -67,17 +66,13 @@ export default function Hero() {
 
   const isLoggedIn = useAppSelector((state: any) => state.auth.isLoggedIn);
   const { hero, heroImages } = useCmsHomepage();
-  const backgroundImages = heroImages.length ? heroImages : FALLBACK_BG_IMAGES;
+  const backgroundImages = heroImages || [];
 
   const isHeroEnabled = hero?.enabled ?? true;
-  const badgeText =
-    hero?.subHeadline?.trim() || "Verified by 100K+ Students";
-  const heroHeading =
-    hero?.headline?.trim() || "Discover Colleges That Match Your Goals";
-  const primaryCtaText =
-    hero?.PrimaryCtaText?.trim() || "Start Exploring";
-  const primaryCtaLink =
-    hero?.PrimaryCtaLink?.trim() || "/colleges";
+  const badgeText = hero?.subHeadline?.trim() || "";
+  const heroHeading = hero?.headline?.trim() || "";
+  const primaryCtaText = hero?.PrimaryCtaText?.trim() || "";
+  const primaryCtaLink = hero?.PrimaryCtaLink?.trim() || "";
 
   const [currentBg, setCurrentBg] = useState(0);
 
@@ -141,9 +136,64 @@ export default function Hero() {
         />
       </div>
 
-      <ContentWrapper className="relative z-20 w-full h-full flex flex-col px-4 sm:px-6 md:px-0 !mt-0">
-        {/* Navigation Bar */}
-        <header className="w-full flex items-center justify-between py-6 gap-4">
+      <div className="relative z-20 w-full h-full flex flex-col px-4 sm:px-6 md:px-0 !mt-0 max-w-[1550px] mx-auto">
+        {/* Mobile Header */}
+        <div className="flex w-full items-center justify-between py-5 xl:hidden">
+          {/* Hamburger Menu (Left) */}
+          <button
+            type="button"
+            className="flex flex-col justify-center gap-[5px] w-10 h-10 items-start p-1"
+            onClick={() => setIsMobileMenuOpen(true)}
+          >
+            <span className="block h-[2px] w-6 rounded-full bg-white" />
+            <span className="block h-[2px] w-6 rounded-full bg-white" />
+            <span className="block h-[2px] w-6 rounded-full bg-white" />
+          </button>
+
+          {/* Logo (Center) */}
+          <Link href="/" className="absolute left-1/2 -translate-x-1/2 flex items-center">
+            <Image
+              src="/clarixlogo.svg"
+              alt="Clarix Education"
+              width={110}
+              height={42}
+              className="h-auto"
+            />
+          </Link>
+
+          {/* Right Icons (Search & notification) */}
+          <div className="flex items-center gap-4">
+            <button
+              type="button"
+              className="p-1 cursor-pointer relative z-30"
+              aria-label="Search"
+              onMouseDown={(e) => e.stopPropagation()}
+              onClick={(e) => {
+                e.preventDefault();
+                setIsSearchOpen(true);
+              }}
+            >
+              <SearchIcon
+                width={20}
+                height={20}
+                fill="white"
+                aria-hidden="true"
+              />
+            </button>
+            <button
+              type="button"
+              onClick={() => setIsNotificationsOpen(true)}
+              className="relative p-1"
+              aria-label="Notifications"
+            >
+              <BellIcon width={22} height={22} fill="white" />
+              <span className="absolute top-1 right-1 w-2 h-2 bg-[#E11D48] rounded-full border border-white/20" />
+            </button>
+          </div>
+        </div>
+
+        {/* Desktop Header */}
+        <header className="hidden xl:flex w-full items-center justify-between py-6 gap-4">
           {/* Logo & Explore */}
           <div className="flex items-center gap-8 xl:gap-12 shrink-0">
             <Link href="/" className="flex items-center">
@@ -176,19 +226,23 @@ export default function Hero() {
             layout
             initial={false}
             animate={isSearchOpen ? "open" : "closed"}
-            className="hidden lg:flex flex-col absolute top-6 left-1/2 -translate-x-1/2 w-full max-w-[650px] z-50 overflow-hidden"
+            className={`${isSearchOpen ? "flex px-4 box-border" : "hidden lg:flex"} flex-col absolute top-6 left-1/2 -translate-x-1/2 w-full lg:w-[45%] max-w-[650px] z-50 overflow-hidden`}
             variants={{
               open: {
                 backgroundColor: "#ffffff",
                 borderRadius: "24px",
-                borderColor: "rgba(255,255,255,0)",
+                borderColor: "rgba(255, 255, 255, 0)",
                 boxShadow: "0px 8px 32px rgba(0,0,0,0.12)",
+                borderWidth: "1px",
+                borderStyle: "solid",
               },
               closed: {
                 backgroundColor: "rgba(255, 255, 255, 0.12)",
                 borderRadius: "100px",
-                borderColor: "rgba(255, 255, 255, 0.8)",
+                borderColor: "rgba(255, 255, 255, 0.2)",
                 boxShadow: "0px 4px 24px rgba(0,0,0,0.15)",
+                borderWidth: "1px",
+                borderStyle: "solid",
               }
             }}
             transition={{ type: "spring", stiffness: 300, damping: 30 }}
@@ -218,21 +272,23 @@ export default function Hero() {
                   animate={{ opacity: 1, height: "auto" }}
                   exit={{ opacity: 0, height: 0 }}
                   transition={{ duration: 0.2 }}
-                  className="px-5 overflow-hidden"
+                  className="px-10 overflow-hidden"
                 >
-                  <div className="py-4 flex flex-col gap-4">
+                  <div className="pt-8 pb-10 flex flex-col gap-5">
                     <div>
-                      <h3 className="text-[#6B7280] text-[14px] font-medium mb-3">Popular Searches</h3>
-                      <div className="flex flex-col gap-2">
+                      <h3 className="text-[#737C91] text-[16px] font-normal font-poppins mb-5">
+                        Popular Searches
+                      </h3>
+                      <div className="flex flex-col gap-5">
                         {popularSearches.map((term, index) => (
                           <button
                             key={index}
                             type="button"
                             onClick={() => setSearchQuery(term)}
-                            className="flex items-center gap-3 text-left group p-2 hover:bg-gray-50 rounded-lg transition-colors -mx-2"
+                            className="flex items-center gap-3 text-left group transition-colors"
                           >
-                            <Flame className="w-4 h-4 text-orange-500" />
-                            <span className="text-[#374151] text-[15px] group-hover:text-[#513392] transition-colors">
+                            <Flame className="w-4 h-4 text-[#162447]" strokeWidth={1.5} />
+                            <span className="text-[#162447] text-[14px] font-poppins font-normal group-hover:text-[#513392] transition-colors">
                               {term}
                             </span>
                           </button>
@@ -300,13 +356,14 @@ export default function Hero() {
               {/* CTA Button */}
               <Link
                 href="/signup"
-                className="group flex items-center gap-3 bg-white hover:bg-gray-50 text-[#513392] rounded-[40px] px-2 py-2 pl-4 transition-all shadow-[0_4px_12px_rgba(0,0,0,0.1)]"
+                className="group flex items-center gap-3 bg-white hover:bg-gray-50 text-[#513392] rounded-[40px] px-1 py-1 pl-6 transition-all shadow-[0_4px_12px_rgba(0,0,0,0.1)]"
               >
                 <span className="text-[14px] sm:text-[16px] font-bold font-helvetica leading-none">Start Free</span>
                 <div className="bg-[#513392] p-1.5 rounded-full text-white transition-transform group-hover:translate-x-0.5">
                   <ChevronRightIcon width={20} height={20} fill="white" />
                 </div>
               </Link>
+
             </div>
           </div>
         </header>
@@ -330,13 +387,13 @@ export default function Hero() {
           )}
 
           {/* Floating Tabs Bar */}
-          <div className="bg-white border-[6px] border-white/24 rounded-[16px] mb-6 flex items-center justify-center w-full max-w-[800px] shadow-[0_4px_12px_rgba(0,0,0,0.05)] py-1">
-            <div className="bg-[#F6F7FF] rounded-[30px] p-2 flex items-center gap-1 overflow-x-auto no-scrollbar max-w-full ">
+          <div className="bg-white border-[6px] border-white/24 rounded-[16px] mb-6 flex items-center justify-center w-full max-w-[800px] shadow-[0_4px_12px_rgba(0,0,0,0.05)] py-1 px-1">
+            <div className="bg-[#F6F7FF] rounded-[16px] md:rounded-[30px] p-1.5 md:p-2 grid grid-cols-3 md:flex items-center gap-2 md:gap-1 w-full md:w-auto md:overflow-x-auto md:no-scrollbar md:max-w-full">
               {tabs.map((tab) => (
                 <button
                   key={tab.name}
                   onClick={tab.onclick}
-                  className="flex items-center gap-1.5 px-4 py-2 rounded-[40px] transition-all whitespace-nowrap cursor-pointer text-[#162447] hover:bg-[#513392] hover:text-white hover:shadow-[0px_1px_4px_rgba(0,0,0,0.05)]"
+                  className="flex items-center justify-center md:justify-start w-full md:w-auto gap-1 md:gap-1.5 px-1 py-1.5 md:px-4 md:py-2 rounded-[40px] transition-all whitespace-nowrap cursor-pointer text-[#162447] hover:bg-[#513392] hover:text-white hover:shadow-[0px_1px_4px_rgba(0,0,0,0.05)]"
                 >
                   <tab.icon
                     width={16}
@@ -344,7 +401,7 @@ export default function Hero() {
                     fill="currentColor"
                     className="shrink-0"
                   />
-                  <span className="font-poppins text-[14px] font-regular">{tab.name}</span>
+                  <span className="font-poppins text-[11px] md:text-[14px] font-regular">{tab.name}</span>
                 </button>
               ))}
             </div>
@@ -353,11 +410,11 @@ export default function Hero() {
           {/* Primary CTA Button */}
           <button
             onClick={() => router.push(primaryCtaLink)}
-            className="group flex items-center gap-4 bg-[#513392] hover:bg-[#412876] text-white rounded-[40px] px-6 py-3 transition-all shadow-[0_8px_24px_rgba(81,51,146,0.3)] hover:shadow-[0_12px_32px_rgba(81,51,146,0.4)] hover:-translate-y-0.5 active:translate-y-0 cursor-pointer"
+            className="group flex items-center gap-2 md:gap-4 bg-[#513392] hover:bg-[#412876] text-white rounded-[40px] px-2 py-2 md:px-6 md:py-3 transition-all shadow-[0_8px_24px_rgba(81,51,146,0.3)] hover:shadow-[0_12px_32px_rgba(81,51,146,0.4)] hover:-translate-y-0.5 active:translate-y-0 cursor-pointer"
           >
-            <span className="text-[16px] font-semibold font-poppins">{primaryCtaText}</span>
+            <span className="text-[14px] md:text-[16px] font-semibold font-poppins">{primaryCtaText}</span>
             <div className="bg-white p-1 rounded-full flex items-center justify-center transition-transform group-hover:translate-x-1">
-              <ChevronRightIcon width={20} height={20} fill="#513392" />
+              <ChevronRightIcon width={16} height={16} className="md:w-[20px] md:h-[20px]" fill="#513392" />
             </div>
           </button>
         </div>
@@ -376,12 +433,120 @@ export default function Hero() {
             />
           ))}
         </div>
-      </ContentWrapper>
+      </div>
+
+      {/* Mobile Menu Drawer */}
+      <Drawer
+        open={isMobileMenuOpen}
+        onClose={() => setIsMobileMenuOpen(false)}
+        placement="left"
+        width={320}
+        closeIcon={null}
+        styles={{ body: { padding: 0 } }}
+      >
+        <div className="flex flex-col h-full bg-white">
+          <div className="flex items-center justify-between p-5 border-b border-gray-100">
+            <span className="font-helvetica text-lg font-bold text-[#162447]">Menu</span>
+            <button onClick={() => setIsMobileMenuOpen(false)} className="p-2 -mr-2 text-gray-500 hover:text-gray-900">
+              <X size={24} />
+            </button>
+          </div>
+
+          <div className="flex flex-col p-5 gap-6 overflow-y-auto">
+            {/* Mobile Search */}
+            <form onSubmit={handleSearch} className="relative w-full">
+              <input
+                type="text"
+                placeholder="Search..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="w-full bg-gray-50 border border-gray-200 rounded-full py-3 px-5 pl-11 text-sm outline-none focus:border-[#513392] focus:ring-1 focus:ring-[#513392] transition-all"
+              />
+              <SearchIcon
+                width={18}
+                height={18}
+                fill="#9CA3AF"
+                className="absolute left-4 top-1/2 -translate-y-1/2"
+              />
+            </form>
+
+            {/* Navigation Links */}
+            <nav className="flex flex-col gap-2">
+              <Link
+                href="/colleges"
+                className="px-4 py-3 text-[#162447] font-medium hover:bg-gray-50 rounded-xl transition-colors"
+              >
+                Colleges
+              </Link>
+              <Link
+                href="/courses"
+                className="px-4 py-3 text-[#162447] font-medium hover:bg-gray-50 rounded-xl transition-colors"
+              >
+                Courses
+              </Link>
+              <Link
+                href="/exams"
+                className="px-4 py-3 text-[#162447] font-medium hover:bg-gray-50 rounded-xl transition-colors"
+              >
+                Exams
+              </Link>
+              <Link
+                href="/scholarships"
+                className="px-4 py-3 text-[#162447] font-medium hover:bg-gray-50 rounded-xl transition-colors"
+              >
+                Scholarships
+              </Link>
+              <Link
+                href="/blog"
+                className="px-4 py-3 text-[#162447] font-medium hover:bg-gray-50 rounded-xl transition-colors"
+              >
+                Blog
+              </Link>
+              <Link
+                href="/about"
+                className="px-4 py-3 text-[#162447] font-medium hover:bg-gray-50 rounded-xl transition-colors"
+              >
+                About
+              </Link>
+            </nav>
+
+            <div className="h-px bg-gray-100 my-2" />
+
+            {/* Auth Buttons */}
+            {!isLoggedIn ? (
+              <div className="flex flex-col gap-3">
+                <Link
+                  href="/login"
+                  className="w-full py-3 text-center text-[#513392] font-semibold border border-[#513392]/20 rounded-full hover:bg-[#513392]/5 transition-colors"
+                >
+                  Login
+                </Link>
+                <Link
+                  href="/signup"
+                  className="w-full py-3 text-center text-white font-semibold bg-[#513392] rounded-full hover:bg-[#412876] transition-colors shadow-lg shadow-[#513392]/20"
+                >
+                  Start Free
+                </Link>
+              </div>
+            ) : (
+              <div className="flex flex-col gap-3">
+                <Link
+                  href="/profile"
+                  className="w-full py-3 px-4 flex items-center justify-between text-[#162447] font-medium border border-gray-200 rounded-xl hover:bg-gray-50 transition-colors"
+                >
+                  <span>My Profile</span>
+                  <UserIcon width={20} height={20} fill="#162447" />
+                </Link>
+              </div>
+            )}
+          </div>
+        </div>
+      </Drawer>
 
       <NotificationsDrawer
         open={isNotificationsOpen}
         onClose={() => setIsNotificationsOpen(false)}
       />
-    </section>
+    </section >
   );
 }
