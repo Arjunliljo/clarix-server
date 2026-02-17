@@ -50,9 +50,9 @@ export default function CareerHub() {
 
   return (
     <section className="w-full bg-gradient-to-br from-[#060b2e] via-[#20135f] to-[#5b2bbd] py-4 sm:py-16 ">
-      <ContentWrapper className="flex flex-col gap-12 lg:flex-row lg:items-center lg:justify-between px-4 md:px-10">
+      <ContentWrapper className="flex flex-col gap-8 md:gap-12 lg:flex-row lg:items-center lg:justify-between px-4 md:px-10">
         {/* Left: Heading, description, CTA, and job cards */}
-        <div className="flex-1 space-y-8 text-white w-full">
+        <div className="flex-1 space-y-6 md:space-y-8 text-white w-full">
           {/* Small pill label */}
           <div className="inline-flex items-center rounded-full border border-white/40 px-4 py-2">
             <span className="font-poppins text-[14px] leading-[20px]">
@@ -64,7 +64,7 @@ export default function CareerHub() {
           <div className="">
             <SectionHeading
               title={title}
-              className="text-[32px] leading-[40px] md:text-[40px] md:leading-[44px] lg:text-[48px] lg:leading-[48px] text-[#faf9f6]"
+              className="text-[28px] leading-[36px] md:text-[40px] md:leading-[44px] lg:text-[48px] lg:leading-[48px] text-[#faf9f6]"
               style={{
                 color: "#faf9f6",
               }}
@@ -80,11 +80,11 @@ export default function CareerHub() {
           <Button
             variant="secondaryRound"
             size="md"
-            className="mt-2 flex items-center gap-2 rounded-[30px] bg-white px-6 py-[10px] font-poppins text-[16px] leading-[20px] !text-[#162447]"
+            className="mt-2 flex items-center gap-2 rounded-[30px] bg-white px-4 py-2 text-[14px] md:px-6 md:py-[10px] md:text-[16px] font-poppins leading-[20px] !text-[#162447]"
             onClick={() => router.push("/jobs-internships")}
           >
             View All Opportunities
-            <ArrowRightIcon width={24} height={24} fill="#162447" />
+            <ArrowRightIcon className="w-5 h-5 md:w-6 md:h-6" width={24} height={24} fill="#162447" />
           </Button>
 
           {/* Job cards */}
@@ -112,10 +112,10 @@ export default function CareerHub() {
 
         {/* Right: Career imagery collage */}
         <div className="relative flex-1">
-          <div className="relative mx-auto grid max-w-[520px] gap-4 grid-cols-2 md:gap-6">
+          <div className="relative mx-auto grid max-w-[520px] gap-3 sm:gap-4 grid-cols-2 md:gap-6">
             {/* Left column: bottom career image + recruiters */}
-            <div className="flex min-h-[540px] flex-col justify-end gap-4 md:gap-6">
-              <div className="h-[220px] rounded-[12px] border border-white/20 bg-white/10 p-[6px] backdrop-blur-sm">
+            <div className="flex min-h-[300px] sm:min-h-[540px] flex-col justify-end gap-3 sm:gap-4 md:gap-6">
+              <div className="h-[150px] sm:h-[220px] rounded-[12px] border border-white/20 bg-white/10 p-[6px] backdrop-blur-sm">
                 <div className="h-full w-full overflow-hidden rounded-[10px]">
                   {bottomImageSrc && (
                     <img
@@ -163,8 +163,8 @@ export default function CareerHub() {
             </div>
 
             {/* Right column: top + central images */}
-            <div className="flex flex-col gap-4 md:gap-6">
-              <div className="h-[190px] rounded-[12px] border border-white/20 bg-white/10 p-[6px] backdrop-blur-sm">
+            <div className="flex flex-col gap-3 sm:gap-4 md:gap-6">
+              <div className="h-[130px] sm:h-[190px] rounded-[12px] border border-white/20 bg-white/10 p-[6px] backdrop-blur-sm">
                 <div className="h-full w-full overflow-hidden rounded-[10px]">
                   {topImageSrc && (
                     <img
@@ -175,7 +175,7 @@ export default function CareerHub() {
                   )}
                 </div>
               </div>
-              <div className="h-[320px] rounded-[12px] border border-white/20 bg-white/10 p-[6px] backdrop-blur-sm">
+              <div className="h-[220px] sm:h-[320px] rounded-[12px] border border-white/20 bg-white/10 p-[6px] backdrop-blur-sm">
                 <div className="h-full w-full overflow-hidden rounded-[10px]">
                   {centralImageSrc && (
                     <img

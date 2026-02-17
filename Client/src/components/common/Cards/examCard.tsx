@@ -38,8 +38,8 @@ export default function ExamCard({
     <div className="w-full max-w-[340px] rounded-[24px] bg-white px-5 py-4 ">
       {/* Top badges */}
       <div className="mb-4 flex items-center justify-between gap-3">
-        <Badge>{tagLabel}</Badge>
-        <Badge variant={statusLabel === 'Closing Soon' ? 'danger' : 'primary'}>{statusLabel}</Badge>
+        <Badge variant="accent">{tagLabel}</Badge>
+        <Badge variant={statusLabel === 'Open' ? 'success' : statusLabel === 'Closing Soon' ? 'danger' : 'primary'}>{statusLabel}</Badge>
       </div>
 
       {/* Main content row */}
@@ -104,7 +104,7 @@ export default function ExamCard({
         type="button"
         variant="primary"
         size="md"
-        className="flex w-full items-center justify-center gap-2 rounded-full text-[13px] leading-[18px]  hover:from-[#43297a] hover:to-[#6a46c0]"
+        className="flex w-fit items-center justify-center gap-2 rounded-full text-[13px] leading-[18px]  hover:from-[#43297a] hover:to-[#6a46c0]"
       >
         <span>View Details</span>
         <ArrowRightIcon width={18} height={18} fill="currentColor" />

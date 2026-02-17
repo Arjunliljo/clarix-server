@@ -99,7 +99,7 @@ export default function Hero() {
 
   const tabs = [
     { name: "Colleges", icon: GraduationCapIcon, onclick: () => router.push("/colleges") },
-    { name: "Admissions", icon: OpenBookIcon, onclick: () => router.push("/admissions") },
+    { name: "Course", icon: OpenBookIcon, onclick: () => router.push("/courses") },
     { name: "Exams", icon: DocIcon, onclick: () => router.push("/exams") },
     { name: "Scholarships", icon: TrophyIcon, onclick: () => router.push("/scholarships") },
     { name: "Compare", icon: BranchIcon, onclick: () => router.push("/colleges/compare") },
@@ -412,7 +412,7 @@ export default function Hero() {
             onClick={() => router.push(primaryCtaLink)}
             className="group flex items-center gap-2 md:gap-4 bg-[#513392] hover:bg-[#412876] text-white rounded-[40px] px-2 py-2 md:px-6 md:py-3 transition-all shadow-[0_8px_24px_rgba(81,51,146,0.3)] hover:shadow-[0_12px_32px_rgba(81,51,146,0.4)] hover:-translate-y-0.5 active:translate-y-0 cursor-pointer"
           >
-            <span className="text-[14px] md:text-[16px] font-semibold font-poppins">{primaryCtaText}</span>
+            <span className="text-[14px] md:text-[16px] font-normal font-poppins">{primaryCtaText}</span>
             <div className="bg-white p-1 rounded-full flex items-center justify-center transition-transform group-hover:translate-x-1">
               <ChevronRightIcon width={16} height={16} className="md:w-[20px] md:h-[20px]" fill="#513392" />
             </div>

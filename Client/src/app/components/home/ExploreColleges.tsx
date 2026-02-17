@@ -70,11 +70,11 @@ export default function ExploreColleges() {
 
             <Button
               variant="primary"
-              className="flex items-center gap-2 px-5 py-[10px] rounded-[30px] font-poppins text-[16px] leading-[20px] w-fit"
+              className="flex items-center gap-1.5 sm:gap-2 px-3 py-2 sm:px-5 sm:py-[10px] rounded-[30px] font-poppins text-[13px] sm:text-[16px] leading-[16px] sm:leading-[20px] w-fit whitespace-nowrap"
               onClick={() => router.push("/colleges")}
             >
               View All Colleges
-              <ArrowRightIcon width={24} height={24} />
+              <ArrowRightIcon width={16} height={16} className="sm:w-[24px] sm:h-[24px]" />
             </Button>
           </div>
         </div>

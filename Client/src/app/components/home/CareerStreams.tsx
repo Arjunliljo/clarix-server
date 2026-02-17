@@ -59,14 +59,33 @@ export default function CareerStreams() {
               {descriptionText}
             </SectionDescription>
 
-            <Button
-              variant="primary"
-              className="flex items-center gap-2 px-5 py-[10px] rounded-[30px] font-poppins text-[16px] leading-[20px] w-fit"
-              onClick={handleExploreAllStreams}
-            >
-              Explore All Streams
-              <ArrowRightIcon width={24} height={24} fill="#faf9f6" />
-            </Button>
+            <div className="flex items-center justify-between sm:justify-start gap-4 w-full">
+              <Button
+                variant="primary"
+                className="flex items-center gap-1.5 sm:gap-2 px-3 py-2 sm:px-5 sm:py-[10px] rounded-[30px] font-poppins text-[13px] sm:text-[16px] leading-[16px] sm:leading-[20px] w-fit whitespace-nowrap"
+                onClick={handleExploreAllStreams}
+              >
+                Explore All Streams
+                <ArrowRightIcon width={16} height={16} className="sm:w-[24px] sm:h-[24px]" fill="#faf9f6" />
+              </Button>
+
+              <div className="flex sm:hidden gap-2">
+                <button
+                  onClick={() => scroll("left")}
+                  className="p-1.5 rounded-full bg-white shadow-md hover:bg-[#513392] transition-all border border-gray-100 group cursor-pointer"
+                  aria-label="Scroll left"
+                >
+                  <ChevronLeftIcon className="w-5 h-5 text-gray-600 group-hover:text-white" fill="currentColor" />
+                </button>
+                <button
+                  onClick={() => scroll("right")}
+                  className="p-1.5 rounded-full bg-white shadow-md hover:bg-[#513392] transition-all border border-gray-100 group cursor-pointer"
+                  aria-label="Scroll right"
+                >
+                  <ChevronRightIcon className="w-5 h-5 text-gray-600 group-hover:text-white" fill="currentColor" />
+                </button>
+              </div>
+            </div>
           </div>
         </ContentWrapper>
 

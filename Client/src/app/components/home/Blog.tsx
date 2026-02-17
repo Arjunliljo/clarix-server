@@ -85,11 +85,11 @@ export default function Blog() {
           <Button
             variant="primaryRound"
             size="md"
-            className="gap-3 px-6 py-2.5 font-poppins text-base cursor-pointer"
+            className="gap-2 px-4 py-2 md:gap-3 md:px-6 md:py-2.5 font-poppins text-[14px] md:text-base cursor-pointer"
             onClick={() => router.push("/blog")}
           >
             <span>Read More Blog</span>
-            <ArrowRightIcon width={24} height={24} fill="#FAF9F6" />
+            <ArrowRightIcon className="w-5 h-5 md:w-6 md:h-6" width={24} height={24} fill="#FAF9F6" />
           </Button>
         </div>
       </ContentWrapper>
