@@ -35,7 +35,7 @@ export default function ExamCard({
   logo,
 }: ExamCardProps) {
   return (
-    <div className="w-full max-w-[340px] rounded-[24px] bg-white px-5 py-4 ">
+    <div className="w-full sm:max-w-[340px] mx-auto rounded-[24px] bg-white px-5 py-4 ">
       {/* Top badges */}
       <div className="mb-4 flex items-center justify-between gap-3">
         <Badge variant="accent">{tagLabel}</Badge>

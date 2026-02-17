@@ -61,7 +61,7 @@ export default function StayUpdated() {
         {/* Cards Section */}
         <div className="space-y-6">
           {/* Cards */}
-          <div className="mt-2 grid gap-4 overflow-x-auto pb-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 bg-[#F6F7FF]">
+          <div className="mt-2 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 bg-[#F6F7FF]">
             {isLoading ? (
               <div className="col-span-full flex justify-center py-10">
                 <Loader2 className="w-8 h-8 animate-spin text-[#513392]" />
