@@ -444,100 +444,101 @@ export default function Hero() {
         closeIcon={null}
         styles={{ body: { padding: 0 } }}
       >
-        <div className="flex flex-col h-full bg-white">
-          <div className="flex items-center justify-between p-5 border-b border-gray-100">
-            <span className="font-helvetica text-lg font-bold text-[#162447]">Menu</span>
-            <button onClick={() => setIsMobileMenuOpen(false)} className="p-2 -mr-2 text-gray-500 hover:text-gray-900">
+        <div className="flex flex-col h-full bg-white font-helvetica">
+          {/* Header */}
+          <div className="flex items-center justify-between p-5 pb-2">
+            <Link href="/" onClick={() => setIsMobileMenuOpen(false)}>
+              <Image
+                src="/logo-footer.svg"
+                alt="Clarix Education"
+                width={100}
+                height={32}
+                className="h-8 w-auto"
+              />
+            </Link>
+            <button
+              onClick={() => setIsMobileMenuOpen(false)}
+              className="p-2 -mr-2 text-gray-400 hover:text-gray-900"
+            >
               <X size={24} />
             </button>
           </div>
 
-          <div className="flex flex-col p-5 gap-6 overflow-y-auto">
-            {/* Mobile Search */}
-            <form onSubmit={handleSearch} className="relative w-full">
-              <input
-                type="text"
-                placeholder="Search..."
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full bg-gray-50 border border-gray-200 rounded-full py-3 px-5 pl-11 text-sm outline-none focus:border-[#513392] focus:ring-1 focus:ring-[#513392] transition-all"
-              />
-              <SearchIcon
-                width={18}
-                height={18}
-                fill="#9CA3AF"
-                className="absolute left-4 top-1/2 -translate-y-1/2"
-              />
-            </form>
+          <div className="flex flex-col px-6 py-6 overflow-y-auto flex-1 no-scrollbar">
+            <div className="text-[#9CA3AF] text-sm font-medium mb-4 pl-1">Explore</div>
 
-            {/* Navigation Links */}
-            <nav className="flex flex-col gap-2">
-              <Link
-                href="/colleges"
-                className="px-4 py-3 text-[#162447] font-medium hover:bg-gray-50 rounded-xl transition-colors"
-              >
-                Colleges
-              </Link>
-              <Link
-                href="/courses"
-                className="px-4 py-3 text-[#162447] font-medium hover:bg-gray-50 rounded-xl transition-colors"
-              >
-                Courses
-              </Link>
-              <Link
-                href="/exams"
-                className="px-4 py-3 text-[#162447] font-medium hover:bg-gray-50 rounded-xl transition-colors"
-              >
-                Exams
-              </Link>
-              <Link
-                href="/scholarships"
-                className="px-4 py-3 text-[#162447] font-medium hover:bg-gray-50 rounded-xl transition-colors"
-              >
-                Scholarships
-              </Link>
+            <nav className="flex flex-col gap-1">
+              {[
+                { name: "Colleges", href: "/colleges" },
+                { name: "Courses", href: "/courses" },
+                { name: "Exams", href: "/exams" },
+                { name: "Scholarships", href: "/scholarships" },
+                { name: "Jobs & Internships", href: "/jobs-internships" },
+              ].map((item) => (
+                <Link
+                  key={item.name}
+                  href={item.href}
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  className="flex items-center justify-between py-3 px-1 text-[#162447] font-medium text-[16px] border-b border-gray-50 hover:bg-gray-50 transition-colors"
+                >
+                  <span>{item.name}</span>
+                  <ChevronRightIcon width={16} height={16} fill="#9CA3AF" />
+                </Link>
+              ))}
+
               <Link
                 href="/blog"
-                className="px-4 py-3 text-[#162447] font-medium hover:bg-gray-50 rounded-xl transition-colors"
+                onClick={() => setIsMobileMenuOpen(false)}
+                className="flex items-center justify-between py-3 px-1 text-[#162447] font-medium text-[16px] border-b border-gray-50 hover:bg-gray-50 transition-colors"
               >
-                Blog
+                <span>Blog</span>
               </Link>
+
               <Link
                 href="/about"
-                className="px-4 py-3 text-[#162447] font-medium hover:bg-gray-50 rounded-xl transition-colors"
+                onClick={() => setIsMobileMenuOpen(false)}
+                className="flex items-center justify-between py-3 px-1 text-[#162447] font-medium text-[16px] border-b border-gray-50 hover:bg-gray-50 transition-colors"
               >
-                About
+                <span>About</span>
+                <ChevronRightIcon width={16} height={16} fill="#9CA3AF" />
               </Link>
             </nav>
+          </div>
 
-            <div className="h-px bg-gray-100 my-2" />
-
-            {/* Auth Buttons */}
-            {!isLoggedIn ? (
-              <div className="flex flex-col gap-3">
+          {/* Footer Buttons */}
+          <div className="p-5 border-t border-gray-100 mt-auto">
+            {isLoggedIn ? (
+              <div className="flex items-center gap-3">
                 <Link
                   href="/login"
-                  className="w-full py-3 text-center text-[#513392] font-semibold border border-[#513392]/20 rounded-full hover:bg-[#513392]/5 transition-colors"
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  className="flex-1 flex items-center justify-between px-4 py-3 text-[#513392] font-semibold border border-[#513392] rounded-full hover:bg-[#513392]/5 transition-colors group"
                 >
-                  Login
+                  <span>Login</span>
+                  <div className="bg-[#513392] rounded-full p-1 transition-transform group-hover:translate-x-1">
+                    <ChevronRightIcon width={10} height={10} fill="white" />
+                  </div>
                 </Link>
                 <Link
                   href="/signup"
-                  className="w-full py-3 text-center text-white font-semibold bg-[#513392] rounded-full hover:bg-[#412876] transition-colors shadow-lg shadow-[#513392]/20"
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  className="flex-1 flex items-center justify-between px-4 py-3 text-white font-semibold bg-[#513392] rounded-full hover:bg-[#412876] transition-colors shadow-lg shadow-[#513392]/20 group"
                 >
-                  Start Free
+                  <span>Start Free</span>
+                  <div className="bg-white rounded-full p-1 transition-transform group-hover:translate-x-1">
+                    <ChevronRightIcon width={10} height={10} fill="#513392" />
+                  </div>
                 </Link>
               </div>
             ) : (
-              <div className="flex flex-col gap-3">
-                <Link
-                  href="/profile"
-                  className="w-full py-3 px-4 flex items-center justify-between text-[#162447] font-medium border border-gray-200 rounded-xl hover:bg-gray-50 transition-colors"
-                >
-                  <span>My Profile</span>
-                  <UserIcon width={20} height={20} fill="#162447" />
-                </Link>
-              </div>
+              <Link
+                href="/profile"
+                onClick={() => setIsMobileMenuOpen(false)}
+                className="w-full py-3 px-4 flex items-center justify-between text-[#162447] font-medium border border-gray-200 rounded-xl hover:bg-gray-50 transition-colors"
+              >
+                <span>My Profile</span>
+                <UserIcon width={20} height={20} fill="#162447" />
+              </Link>
             )}
           </div>
         </div>
