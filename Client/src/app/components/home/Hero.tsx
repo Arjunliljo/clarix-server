@@ -272,7 +272,7 @@ export default function Hero() {
                   animate={{ opacity: 1, height: "auto" }}
                   exit={{ opacity: 0, height: 0 }}
                   transition={{ duration: 0.2 }}
-                  className="px-10 overflow-hidden"
+                  className="px-10 overflow-hidden hidden md:block"
                 >
                   <div className="pt-8 pb-10 flex flex-col gap-5">
                     <div>
