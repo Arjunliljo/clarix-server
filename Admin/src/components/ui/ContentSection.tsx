@@ -22,6 +22,7 @@ interface ContentSectionProps {
     children: React.ReactNode;
     className?: string;
     showIcon?: boolean;
+    readOnly?: boolean;
 }
 
 export function ContentSection({
@@ -34,6 +35,7 @@ export function ContentSection({
     children,
     className,
     showIcon = true,
+    readOnly = false,
 }: ContentSectionProps) {
     return (
         <Accordion type="single" collapsible defaultValue={id} className={cn("w-full", className)}>
@@ -57,8 +59,8 @@ export function ContentSection({
                     <div className="flex items-center gap-3 mr-4 ml-auto" onClick={(e) => e.stopPropagation()}>
                         <div
                             role="button"
-                            tabIndex={0}
-                            onClick={() => onToggle?.(!isEnabled)}
+                            tabIndex={readOnly ? -1 : 0}
+                            onClick={() => !readOnly && onToggle?.(!isEnabled)}
                             onKeyDown={(e) => {
                                 if (e.key === 'Enter' || e.key === ' ') {
                                     e.preventDefault();
@@ -66,7 +68,7 @@ export function ContentSection({
                                 }
                             }}
                             className={cn(
-                                "relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#10B981] focus-visible:ring-offset-2",
+                                readOnly ? "cursor-not-allowed opacity-50" : "cursor-pointer",
                                 isEnabled ? "bg-[#10B981]" : "bg-gray-200"
                             )}
                         >
@@ -99,6 +101,7 @@ interface CounterFieldProps {
     placeholder?: string;
     isTextArea?: boolean;
     className?: string;
+    disabled?: boolean;
 }
 
 export function CounterField({
@@ -109,6 +112,7 @@ export function CounterField({
     placeholder,
     isTextArea = false,
     className,
+    disabled = false,
 }: CounterFieldProps) {
     const Component = isTextArea ? Textarea : Input;
     const safeValue = typeof value === "string" ? value : value ?? "";
@@ -121,6 +125,7 @@ export function CounterField({
                     onChange={(e: any) => onChange(e.target.value)}
                     placeholder={placeholder}
                     maxLength={maxLength}
+                    disabled={disabled}
                     className={cn(
                         "border-[#DEE7E4] focus-visible:ring-[#10B981]",
                         isTextArea ? "min-h-[100px] resize-none py-2.5" : "h-10",

@@ -82,6 +82,7 @@ interface UploadZoneProps {
     className?: string;
     file?: File | string | null;
     onClear?: () => void;
+    disabled?: boolean;
 }
 
 export function UploadZone({
@@ -96,6 +97,7 @@ export function UploadZone({
     className,
     file,
     onClear,
+    disabled = false,
 }: UploadZoneProps) {
     const [isDragging, setIsDragging] = useState(false);
     const [previewUrl, setPreviewUrl] = useState<string | null>(null);
@@ -160,10 +162,11 @@ export function UploadZone({
                     alt="Preview"
                     className="w-full h-full object-contain"
                 />
-                <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2">
+                <div className={cn("absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2", disabled && "hidden")}>
                     <button
-                        onClick={() => document.getElementById(id)?.click()}
+                        onClick={() => !disabled && document.getElementById(id)?.click()}
                         className="bg-white text-gray-700 px-3 py-1.5 rounded-lg text-sm font-medium hover:bg-gray-50"
+                        disabled={disabled}
                     >
                         Change
                     </button>
@@ -193,13 +196,14 @@ export function UploadZone({
 
     return (
         <div
-            onDragOver={handleDragOver}
-            onDragLeave={handleDragLeave}
-            onDrop={handleDrop}
-            onClick={() => document.getElementById(id)?.click()}
+            onDragOver={!disabled ? handleDragOver : undefined}
+            onDragLeave={!disabled ? handleDragLeave : undefined}
+            onDrop={!disabled ? handleDrop : undefined}
+            onClick={() => !disabled && document.getElementById(id)?.click()}
             className={cn(
-                "border border-dashed rounded-2xl h-[180px] flex flex-col items-center justify-center gap-3 cursor-pointer transition-all",
-                isDragging ? "border-[#10B981] bg-[#ECFDF5]" : "border-[#DEE7E4] bg-[#F9FAFB] hover:bg-[#F3F4F6]",
+                "border border-dashed rounded-2xl h-[180px] flex flex-col items-center justify-center gap-3 transition-all",
+                disabled ? "cursor-not-allowed opacity-60 bg-gray-50 border-gray-200" : "cursor-pointer",
+                !disabled && isDragging ? "border-[#10B981] bg-[#ECFDF5]" : !disabled && "border-[#DEE7E4] bg-[#F9FAFB] hover:bg-[#F3F4F6]",
                 className
             )}
         >
@@ -210,6 +214,7 @@ export function UploadZone({
                 multiple={multiple}
                 className="hidden"
                 onChange={handleChange}
+                disabled={disabled}
             />
             <div className="flex items-center justify-center">
                 {icon || (

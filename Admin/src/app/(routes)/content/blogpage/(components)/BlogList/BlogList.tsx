@@ -22,9 +22,10 @@ const statusColors: Record<BlogStatus, string> = {
 
 interface BlogListProps {
   onEdit: (id: string) => void;
+  onView: (id: string) => void;
 }
 
-export default function BlogList({ onEdit }: BlogListProps) {
+export default function BlogList({ onEdit, onView }: BlogListProps) {
   const [search, setSearch] = useState("");
   const [typeFilter, setTypeFilter] = useState<"All Types" | "Blog" | "Article">(
     "All Types"
@@ -206,7 +207,10 @@ export default function BlogList({ onEdit }: BlogListProps) {
                     <div className="absolute right-0 z-10 mt-1 w-32 overflow-hidden rounded-xl border border-[#E2EAE6] bg-white py-1 shadow-[0_10px_40px_rgba(12,32,24,0.16)]">
                       <button
                         type="button"
-                        onClick={() => setOpenMenuId(null)}
+                        onClick={() => {
+                          onView(blog.id);
+                          setOpenMenuId(null);
+                        }}
                         className="flex w-full items-center gap-2 px-3 py-2 text-left text-xs text-[#364440] hover:bg-[#F4F7F6]"
                       >
                         <Eye className="h-3.5 w-3.5 text-[#8B9892]" />

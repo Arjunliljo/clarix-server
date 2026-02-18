@@ -10,6 +10,7 @@ interface HeadlineProps {
     primaryHeadline?: string;
     subHeadline?: string;
     onChange?: (updates: Partial<BlogPageHeroState>) => void;
+    disabled?: boolean;
 }
 
 export default function Headline({
@@ -17,6 +18,7 @@ export default function Headline({
     primaryHeadline = "",
     subHeadline = "",
     onChange,
+    disabled = false,
 }: HeadlineProps) {
     return (
         <ContentSection
@@ -26,6 +28,7 @@ export default function Headline({
             icon={<Type className="w-4 h-4 text-[#10B981]" />}
             isEnabled={enabled}
             onToggle={(value) => onChange?.({ enabled: value })}
+            readOnly={disabled}
         >
             <div className="space-y-6">
                 <CounterField
@@ -34,6 +37,7 @@ export default function Headline({
                     onChange={(value) => onChange?.({ headline: value })}
                     maxLength={100}
                     placeholder="Enter primary headline"
+                    disabled={disabled}
                 />
 
                 <CounterField
@@ -43,6 +47,7 @@ export default function Headline({
                     maxLength={250}
                     placeholder="Enter sub headline"
                     isTextArea
+                    disabled={disabled}
                 />
             </div>
         </ContentSection>

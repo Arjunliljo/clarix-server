@@ -13,9 +13,10 @@ import Toolbar from "./Toolbar";
 interface CustomizeProps {
     content: string;
     onChange: (value: string) => void;
+    readOnly?: boolean;
 }
 
-export default function Customize({ content, onChange }: CustomizeProps) {
+export default function Customize({ content, onChange, readOnly = false }: CustomizeProps) {
     const editor = useEditor({
         extensions: [
             StarterKit,
@@ -45,18 +46,21 @@ export default function Customize({ content, onChange }: CustomizeProps) {
             onChange(editor.getHTML());
         },
         immediatelyRender: false,
+        editable: !readOnly,
     });
 
     // Handle external content updates (e.g. form reset)
     useEffect(() => {
         if (editor && content !== editor.getHTML()) {
-            // only update if content is actually different to avoid cursor jumps
-            // simple check might be enough for reset (empty string)
-            if (content === "") {
-                editor.commands.setContent(content);
-            }
+            editor.commands.setContent(content);
         }
     }, [content, editor]);
+
+    useEffect(() => {
+        if (editor) {
+            editor.setEditable(!readOnly);
+        }
+    }, [editor, readOnly]);
 
     return (
         <ContentSection
@@ -65,6 +69,7 @@ export default function Customize({ content, onChange }: CustomizeProps) {
             description=""
             icon={<Toolbar editor={editor} />}
             className="customize-section"
+            readOnly={readOnly}
         >
             <div className="space-y-6 pt-2">
                 <div className="border border-[#DEE7E4] rounded-[8px] focus-within:ring-2 focus-within:ring-[#10B981] overflow-hidden bg-white">

@@ -16,6 +16,7 @@ import { useUpdateCMSBlogPage } from "@/src/servicesHooks/contentHooks/blogpage/
 export default function BlogPage() {
     const [activeTab, setActiveTab] = useState("hero");
     const [editingBlogId, setEditingBlogId] = useState<string | null>(null);
+    const [viewMode, setViewMode] = useState(false);
     const [data, setData] = useState<BlogPageState>(INITIAL_BLOGPAGE_STATE);
 
     const { data: cmsResponse } = useCMSBlogPage();
@@ -118,12 +119,29 @@ export default function BlogPage() {
             <div className="flex flex-col gap-6 max-w-[55rem] mx-auto pb-5">
                 <BlogSectionTabs
                     activeTab={activeTab}
-                    setActiveTab={setActiveTab}
+                    setActiveTab={(tab) => {
+                        setActiveTab(tab);
+                        if (tab === "create" && !editingBlogId) {
+                            // If switching to Create tab manually, reset edit/view mode
+                            setEditingBlogId(null);
+                            setViewMode(false);
+                        }
+                        if (tab === "hero" || tab === "list") {
+                            setEditingBlogId(null);
+                            setViewMode(false);
+                        }
+                    }}
                 />
                 {activeTab === "list" && (
                     <BlogList
                         onEdit={(id) => {
                             setEditingBlogId(id);
+                            setViewMode(false);
+                            setActiveTab("create");
+                        }}
+                        onView={(id) => {
+                            setEditingBlogId(id);
+                            setViewMode(true);
                             setActiveTab("create");
                         }}
                     />
@@ -141,8 +159,10 @@ export default function BlogPage() {
                 {activeTab === "create" && (
                     <CreateBlog
                         blogId={editingBlogId}
+                        viewMode={viewMode}
                         onSuccess={() => {
                             setEditingBlogId(null);
+                            setViewMode(false);
                             setActiveTab("list");
                         }}
                     />

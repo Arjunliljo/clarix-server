@@ -22,9 +22,10 @@ interface BlogFormState {
 interface CreateBlogProps {
   blogId?: string | null;
   onSuccess?: () => void;
+  viewMode?: boolean;
 }
 
-export default function CreateBlog({ blogId, onSuccess }: CreateBlogProps) {
+export default function CreateBlog({ blogId, onSuccess, viewMode = false }: CreateBlogProps) {
   const [blog, setBlog] = useState<BlogFormState>({
     title: "",
     excerpt: "",
@@ -103,17 +104,20 @@ export default function CreateBlog({ blogId, onSuccess }: CreateBlogProps) {
         enabled
         primaryHeadline={blog.title}
         subHeadline={blog.excerpt}
-        onChange={handleHeadlineChange}
+        onChange={!viewMode ? handleHeadlineChange : undefined}
+        disabled={viewMode}
       />
 
       <UploadSection
         thumbnail={blog.thumbnail}
-        onThumbnailChange={(file) => setBlog((prev) => ({ ...prev, thumbnail: file }))}
+        onThumbnailChange={!viewMode ? (file) => setBlog((prev) => ({ ...prev, thumbnail: file })) : () => { }}
+        disabled={viewMode}
       />
 
       <Customize
         content={blog.content}
-        onChange={(value) => setBlog((prev) => ({ ...prev, content: value }))}
+        onChange={!viewMode ? (value) => setBlog((prev) => ({ ...prev, content: value })) : () => { }}
+        readOnly={viewMode}
       />
 
       <div className="flex items-center justify-between mt-4">
@@ -127,21 +131,24 @@ export default function CreateBlog({ blogId, onSuccess }: CreateBlogProps) {
                 status: e.target.value as BlogStatus,
               }))
             }
-            className="h-9 rounded-md border border-[#D5E1DB] bg-white px-3 text-sm text-[#364440] focus:border-[#0DBA85] focus:outline-none"
+            disabled={viewMode}
+            className={`h-9 rounded-md border border-[#D5E1DB] bg-white px-3 text-sm text-[#364440] focus:border-[#0DBA85] focus:outline-none ${viewMode ? "opacity-50 cursor-not-allowed" : ""}`}
           >
             <option value="Draft">Draft</option>
             <option value="Published">Published</option>
           </select>
         </div>
 
-        <Button
-          type="button"
-          className="bg-[#0dba85] hover:bg-[#0aa67b] text-white h-9 px-6 rounded-md text-sm font-normal"
-          onClick={handleSubmit}
-          disabled={isPending}
-        >
-          {isPending ? (blogId ? "Updating..." : "Publishing...") : (blogId ? "Update Blog" : "Create Blog")}
-        </Button>
+        {!viewMode && (
+          <Button
+            type="button"
+            className="bg-[#0dba85] hover:bg-[#0aa67b] text-white h-9 px-6 rounded-md text-sm font-normal"
+            onClick={handleSubmit}
+            disabled={isPending}
+          >
+            {isPending ? (blogId ? "Updating..." : "Publishing...") : (blogId ? "Update Blog" : "Create Blog")}
+          </Button>
+        )}
       </div>
     </div>
   );

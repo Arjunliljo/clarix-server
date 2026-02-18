@@ -8,15 +8,17 @@ import { UploadZone } from "@/src/components/ui/FileUpload";
 interface UploadSectionProps {
     thumbnail: File | string | null;
     onThumbnailChange: (file: File | null) => void;
+    disabled?: boolean;
 }
 
-export default function UploadSection({ thumbnail, onThumbnailChange }: UploadSectionProps) {
+export default function UploadSection({ thumbnail, onThumbnailChange, disabled = false }: UploadSectionProps) {
     return (
         <ContentSection
             id="upload-section"
             title="Upload Image"
             description="Manage and upload images for your blog"
             icon={<Layout className="w-4 h-4 text-[#10B981]" />}
+            readOnly={disabled}
         >
             <div className="space-y-4">
                 <UploadZone
@@ -27,6 +29,7 @@ export default function UploadSection({ thumbnail, onThumbnailChange }: UploadSe
                     file={thumbnail || null}
                     onFileSelect={(file) => onThumbnailChange(file)}
                     onClear={() => onThumbnailChange(null)}
+                    disabled={disabled}
                     icon={
                         <div className="w-10 h-10 rounded-lg bg-[#F0FDF4] border border-[#DCFCE7] flex items-center justify-center">
                             <ImageIcon className="w-5 h-5 text-[#10B981]" />
