@@ -112,7 +112,24 @@ const createBlog = asyncHandler(async (req: Request, res: Response) => {
     return ApiResponse.created(res, blog, 'Blog created successfully');
 });
 
+const deleteBlog = asyncHandler(async (req: Request, res: Response) => {
+    const { id } = req.params;
+
+    if (!id) {
+        throw new ApiError(400, 'Blog ID is required');
+    }
+
+    const blog = await BlogModel.findByIdAndDelete(id);
+
+    if (!blog) {
+        throw new ApiError(404, 'Blog not found');
+    }
+
+    return ApiResponse.success(res, 200, null, 'Blog deleted successfully');
+});
+
 export const blogController = {
     listBlogs,
     createBlog,
+    deleteBlog,
 };

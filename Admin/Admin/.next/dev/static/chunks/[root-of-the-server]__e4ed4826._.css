@@ -3456,6 +3456,10 @@
     color: #ef4444;
   }
 
+  .text-\[\#FF4D4F\] {
+    color: #ff4d4f;
+  }
+
   .text-\[\#a01e1e\] {
     color: #a01e1e;
   }
@@ -4232,6 +4236,12 @@
   @media (hover: hover) {
     .hover\:bg-\[\#F4F7F6\]:hover {
       background-color: #f4f7f6;
+    }
+  }
+
+  @media (hover: hover) {
+    .hover\:bg-\[\#FEF2F2\]:hover {
+      background-color: #fef2f2;
     }
   }
 

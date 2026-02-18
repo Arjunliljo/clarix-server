@@ -1,7 +1,8 @@
 import { useMemo, useState } from "react";
 import Image from "next/image";
-import { ChevronDown, MoreHorizontal } from "lucide-react";
+import { ChevronDown, MoreHorizontal, Eye, Pencil, Trash } from "lucide-react";
 import { useBlogs } from "@/src/servicesHooks/contentHooks/blogpage/useBlogs";
+import { useDeleteBlog } from "@/src/servicesHooks/contentHooks/blogpage/useDeleteBlog";
 
 type BlogStatus = "Published" | "Draft";
 
@@ -27,8 +28,10 @@ export default function BlogList() {
   const [statusFilter, setStatusFilter] = useState<"All Status" | BlogStatus>("All Status");
   const [isTypeOpen, setIsTypeOpen] = useState(false);
   const [isStatusOpen, setIsStatusOpen] = useState(false);
+  const [openMenuId, setOpenMenuId] = useState<string | null>(null);
 
   const { data, isLoading } = useBlogs();
+  const { deleteBlog } = useDeleteBlog();
 
   const blogs: BlogItem[] = useMemo(() => {
     const apiBlogs = (data?.data?.blogs as any[]) || [];
@@ -186,19 +189,49 @@ export default function BlogList() {
                   {blog.status}
                 </span>
 
-                <div className="text-right text-xs text-[#8B9892]">
-                  <p className="font-semibold text-[#12211C]">
-                    {blog.views.toLocaleString()}
-                  </p>
-                  <p>Views</p>
-                </div>
+                <div className="relative">
+                  <button
+                    type="button"
+                    onClick={() => setOpenMenuId(openMenuId === blog.id ? null : blog.id)}
+                    className="inline-flex h-8 w-8 items-center justify-center rounded-full text-[#8B9892] hover:bg-[#F1F5F3]"
+                  >
+                    <MoreHorizontal className="h-4 w-4" />
+                  </button>
 
-                <button
-                  type="button"
-                  className="inline-flex h-8 w-8 items-center justify-center rounded-full text-[#8B9892] hover:bg-[#F1F5F3]"
-                >
-                  <MoreHorizontal className="h-4 w-4" />
-                </button>
+                  {openMenuId === blog.id && (
+                    <div className="absolute right-0 z-10 mt-1 w-32 overflow-hidden rounded-xl border border-[#E2EAE6] bg-white py-1 shadow-[0_10px_40px_rgba(12,32,24,0.16)]">
+                      <button
+                        type="button"
+                        onClick={() => setOpenMenuId(null)}
+                        className="flex w-full items-center gap-2 px-3 py-2 text-left text-xs text-[#364440] hover:bg-[#F4F7F6]"
+                      >
+                        <Eye className="h-3.5 w-3.5 text-[#8B9892]" />
+                        View
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setOpenMenuId(null)}
+                        className="flex w-full items-center gap-2 px-3 py-2 text-left text-xs text-[#364440] hover:bg-[#F4F7F6]"
+                      >
+                        <Pencil className="h-3.5 w-3.5 text-[#8B9892]" />
+                        Edit
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          if (confirm("Are you sure you want to delete this blog?")) {
+                            deleteBlog(blog.id);
+                          }
+                          setOpenMenuId(null);
+                        }}
+                        className="flex w-full items-center gap-2 px-3 py-2 text-left text-xs text-[#FF4D4F] hover:bg-[#FEF2F2]"
+                      >
+                        <Trash className="h-3.5 w-3.5" />
+                        Delete
+                      </button>
+                    </div>
+                  )}
+                </div>
               </div>
             </div>
           </div>
