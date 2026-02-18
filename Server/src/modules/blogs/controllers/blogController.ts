@@ -106,7 +106,10 @@ const createBlog = asyncHandler(async (req: Request, res: Response) => {
         thumbnail: thumbnailUrl || body.thumbnail || undefined,
         status,
         tags,
-        views: 0
+        views: 0,
+        date: body.date ? new Date(body.date) : undefined,
+        readTime: String(body.readTime || '').trim(),
+        category: String(body.category || '').trim()
     } as any);
 
     return ApiResponse.created(res, blog, 'Blog created successfully');
@@ -146,6 +149,10 @@ const updateBlog = asyncHandler(async (req: Request, res: Response) => {
     if (body.status && (body.status === 'Published' || body.status === 'Draft')) {
         existingBlog.status = body.status;
     }
+    
+    if (body.date) existingBlog.date = new Date(body.date);
+    if (body.readTime) existingBlog.readTime = String(body.readTime).trim();
+    if (body.category) existingBlog.category = String(body.category).trim();
 
     if (body.tags) {
         existingBlog.tags = typeof body.tags === 'string'

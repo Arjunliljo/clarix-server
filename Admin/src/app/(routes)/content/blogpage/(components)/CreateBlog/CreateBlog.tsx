@@ -5,6 +5,7 @@ import { Button } from "@/src/components/ui/button";
 import Headline from "../HeroSection/(components)/Headline";
 import UploadSection from "./components/UploadSection";
 import Customize from "./components/Customize";
+import BlogMeta from "./components/BlogMeta";
 import { useCreateBlog } from "@/src/servicesHooks/contentHooks/blogpage/useCreateBlog";
 import { useBlog } from "@/src/servicesHooks/contentHooks/blogpage/useBlog";
 import { useUpdateBlog } from "@/src/servicesHooks/contentHooks/blogpage/useUpdateBlog";
@@ -17,6 +18,9 @@ interface BlogFormState {
   content: string;
   thumbnail: File | string | null;
   status: BlogStatus;
+  date: string;
+  readTime: string;
+  category: string;
 }
 
 interface CreateBlogProps {
@@ -32,6 +36,9 @@ export default function CreateBlog({ blogId, onSuccess, viewMode = false }: Crea
     content: "",
     thumbnail: null,
     status: "Published",
+    date: "",
+    readTime: "",
+    category: "",
   });
 
   const { createBlog, isPending: isCreating } = useCreateBlog();
@@ -48,6 +55,9 @@ export default function CreateBlog({ blogId, onSuccess, viewMode = false }: Crea
         content: b.content || "",
         thumbnail: b.thumbnail || null,
         status: (b.status as BlogStatus) || "Draft",
+        date: b.date ? new Date(b.date).toISOString().split('T')[0] : "",
+        readTime: b.readTime || "",
+        category: b.category || "",
       });
     }
   }, [blogData]);
@@ -76,6 +86,10 @@ export default function CreateBlog({ blogId, onSuccess, viewMode = false }: Crea
       formData.append("thumbnail", blog.thumbnail.trim());
     }
 
+    if (blog.date) formData.append("date", blog.date);
+    if (blog.readTime) formData.append("readTime", blog.readTime);
+    if (blog.category) formData.append("category", blog.category);
+
     const options = {
       onSuccess: () => {
         setBlog({
@@ -84,6 +98,9 @@ export default function CreateBlog({ blogId, onSuccess, viewMode = false }: Crea
           content: "",
           thumbnail: null,
           status: "Published",
+          date: "",
+          readTime: "",
+          category: "",
         });
         if (onSuccess) onSuccess();
       },
@@ -111,6 +128,14 @@ export default function CreateBlog({ blogId, onSuccess, viewMode = false }: Crea
       <UploadSection
         thumbnail={blog.thumbnail}
         onThumbnailChange={!viewMode ? (file) => setBlog((prev) => ({ ...prev, thumbnail: file })) : () => { }}
+        disabled={viewMode}
+      />
+
+      <BlogMeta
+        date={blog.date}
+        readTime={blog.readTime}
+        category={blog.category}
+        onChange={(field, value) => setBlog((prev) => ({ ...prev, [field]: value }))}
         disabled={viewMode}
       />
 

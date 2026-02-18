@@ -3,15 +3,16 @@ import { cn } from "@/lib/utils";
 interface BlogSectionTabsProps {
     activeTab: string;
     setActiveTab: (tab: string) => void;
+    createTabLabel?: string;
 }
 
-const tabs = [
-    { id: "list", label: "Blog List" },
-    { id: "hero", label: "Hero Section" },
-    { id: "create", label: "Create a Blog" },
-];
+export function BlogSectionTabs({ activeTab, setActiveTab, createTabLabel = "Create a Blog" }: BlogSectionTabsProps) {
+    const tabs = [
+        { id: "list", label: "Blog List" },
+        { id: "hero", label: "Hero Section" },
+        { id: "create", label: createTabLabel },
+    ];
 
-export function BlogSectionTabs({ activeTab, setActiveTab }: BlogSectionTabsProps) {
     return (
         <div className="flex justify-center py-6">
             <div className="flex items-center p-1 bg-white border border-[#E2E2E2] rounded-[10px] w-fit">

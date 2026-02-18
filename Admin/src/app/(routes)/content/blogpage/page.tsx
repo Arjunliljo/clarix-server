@@ -112,6 +112,8 @@ export default function BlogPage() {
         });
     };
 
+    const createTabLabel = viewMode ? "View Blog" : editingBlogId ? "Edit Blog" : "Create a Blog";
+
     return (
         <div>
             <PageHeader title="Blog & Articles" onPublish={handlePublish} />
@@ -131,6 +133,7 @@ export default function BlogPage() {
                             setViewMode(false);
                         }
                     }}
+                    createTabLabel={createTabLabel}
                 />
                 {activeTab === "list" && (
                     <BlogList

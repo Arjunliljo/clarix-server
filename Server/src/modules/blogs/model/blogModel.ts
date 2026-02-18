@@ -11,6 +11,9 @@ export interface Blog {
     status: BlogStatus;
     tags?: string[];
     views: number;
+    date?: Date;
+    readTime?: string;
+    category?: string;
 }
 
 const blogSchema = new Schema<Blog>(
@@ -27,6 +30,9 @@ const blogSchema = new Schema<Blog>(
         },
         tags: [{ type: String, trim: true }],
         views: { type: Number, default: 0, min: 0 },
+        date: { type: Date },
+        readTime: { type: String, trim: true },
+        category: { type: String, trim: true },
     },
     {
         timestamps: true,
