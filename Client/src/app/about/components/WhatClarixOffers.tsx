@@ -102,6 +102,9 @@ export default function WhatClarixOffers() {
     return null;
   }
 
+
+  console.log(features, "asjgdsjgksgj");
+
   return (
     <section className="w-full py-6 md:py-16 bg-[#f6f7ff]">
       <ContentWrapper className="flex flex-col gap-16">

@@ -23,7 +23,7 @@ export default function CreateBlog() {
     excerpt: "",
     content: "",
     thumbnail: null,
-    status: "Draft",
+    status: "Published",
   });
 
   const { createBlog, isPending } = useCreateBlog();
@@ -59,7 +59,7 @@ export default function CreateBlog() {
           excerpt: "",
           content: "",
           thumbnail: null,
-          status: "Draft",
+          status: "Published",
         });
       },
     });
