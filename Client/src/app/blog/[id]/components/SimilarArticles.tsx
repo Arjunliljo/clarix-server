@@ -6,15 +6,16 @@ import Image from "next/image";
 import { BookmarkIcon } from "@/components/common/Icons";
 
 interface SimilarArticle {
-  id: number;
+  id: string;
   imageUrl: string;
   date: string;
   title: string;
+  slug: string;
 }
 
 interface SimilarArticlesProps {
   articles: SimilarArticle[];
-  currentArticleId: number;
+  currentArticleId: string;
 }
 
 export default function SimilarArticles({
@@ -39,7 +40,7 @@ export default function SimilarArticles({
           <div
             key={article.id}
             className="bg-white rounded-[20px] shadow-[1px_6px_41px_0px_rgba(0,0,0,0.04)] flex-shrink-0 w-[280px] sm:w-[302px] cursor-pointer hover:shadow-[1px_6px_41px_0px_rgba(0,0,0,0.08)] transition-shadow"
-            onClick={() => router.push(`/blog/${article.id}`)}
+            onClick={() => router.push(`/blog/${article.slug}`)}
           >
             <div className="flex flex-col gap-[16px] p-[16px] pb-[34px]">
               {/* Image */}
@@ -48,7 +49,7 @@ export default function SimilarArticles({
                   src={article.imageUrl}
                   alt={article.title}
                   fill
-                  className="object-cover"
+                  className={undefined}
                 />
               </div>
 

@@ -117,7 +117,18 @@ const createBlog = asyncHandler(async (req: Request, res: Response) => {
 
 const getBlogById = asyncHandler(async (req: Request, res: Response) => {
     const { id } = req.params;
-    const blog = await BlogModel.findById(id).lean();
+    let blog;
+    
+    // Check if id is a valid ObjectId
+    if (id.match(/^[0-9a-fA-F]{24}$/)) {
+        blog = await BlogModel.findById(id).lean();
+    } 
+    
+    // If not found by ID or id is not ObjectId, try slug
+    if (!blog) {
+        blog = await BlogModel.findOne({ slug: id }).lean();
+    }
+
     if (!blog) {
         throw new ApiError(404, 'Blog not found');
     }

@@ -24,9 +24,18 @@ export default function BlogContent({ content, imageUrl }: BlogContentProps) {
       )}
 
       {/* Main Content Text */}
-      <p className="font-helvetica font-normal leading-[28px] text-[#767e92] text-[16px] md:text-[20px] tracking-[-0.4px] max-w-[930px]">
-        {content}
-      </p>
+      <div
+        className="font-helvetica font-normal leading-[28px] text-[#767e92] text-[16px] md:text-[20px] tracking-[-0.4px] max-w-[930px] 
+        prose prose-lg max-w-none 
+        prose-headings:font-medium prose-headings:text-[#162447] 
+        prose-p:text-[#767e92] prose-p:leading-[28px] prose-p:mb-4
+        prose-a:text-[#513392] prose-a:no-underline hover:prose-a:underline
+        prose-strong:text-[#162447] prose-strong:font-bold
+        prose-ul:list-disc prose-ul:pl-5 prose-ul:my-4
+        prose-ol:list-decimal prose-ol:pl-5 prose-ol:my-4
+        prose-li:text-[#767e92] prose-li:my-2"
+        dangerouslySetInnerHTML={{ __html: content }}
+      />
 
       {/* Guide Section */}
       <div className="flex flex-col gap-[16px] max-w-[795px]">

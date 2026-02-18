@@ -4,22 +4,25 @@ import React from "react";
 import { ChevronRightIcon, ClockIcon } from "@/components/common/Icons";
 
 export interface BlogCardDetailedProps {
-  id?: number;
+  id?: string;
   imageUrl: string;
   category: string;
   readTime: string;
   title: string;
   description: string;
+  className?: string;
   onReadMore?: () => void;
   onBookmark?: () => void;
 }
 
 export default function BlogCardDetailed({
+  id,
   imageUrl,
   category,
   readTime,
   title,
   description,
+  className = "",
   onReadMore,
   onBookmark,
 }: BlogCardDetailedProps) {

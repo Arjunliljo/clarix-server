@@ -5,12 +5,12 @@ import BlogCard from "@/components/common/Cards/blogCard";
 
 interface LatestArticlesSectionProps {
   blogs: Array<{
-    id: number;
+    id: string;
     imageUrl: string;
     date: string;
     title: string;
   }>;
-  onBlogClick?: (blogId: number) => void;
+  onBlogClick?: (blogId: string) => void;
 }
 
 export default function LatestArticlesSection({

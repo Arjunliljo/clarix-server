@@ -12,6 +12,8 @@ export interface BlogCardProps {
   title?: string;
   /** Optional extra class names for layout control from the parent */
   className?: string;
+  /** Blog slug for navigation */
+  slug?: string;
 }
 
 export default function BlogCard({
@@ -19,6 +21,7 @@ export default function BlogCard({
   date = "July 25, 2025",
   title = "List of Colleges for 60-70 Percentile in JEE Main 2026",
   className = "",
+  slug = "",
 }: BlogCardProps) {
   const router = useRouter();
   return (
@@ -43,7 +46,7 @@ export default function BlogCard({
           type="button"
           aria-label="Bookmark blog post"
           className="flex items-center justify-center rounded-full border border-[#dac9ff] p-1 size-[32px] cursor-pointer transition-colors group-hover:bg-[#513392]"
-          onClick={() => router.push(`/blog/${1}`)}
+          onClick={() => router.push(`/blog/${slug}`)}
         >
           <ChevronRight
             strokeWidth={2}

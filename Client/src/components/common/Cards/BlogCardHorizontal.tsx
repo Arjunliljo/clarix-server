@@ -4,7 +4,7 @@ import React from "react";
 import { ChevronRightIcon, ClockIcon } from "@/components/common/Icons";
 
 export interface BlogCardHorizontalProps {
-  id?: number;
+  id: string;
   imageUrl: string;
   category: string;
   readTime: string;
@@ -14,6 +14,7 @@ export interface BlogCardHorizontalProps {
 }
 
 export default function BlogCardHorizontal({
+  id,
   imageUrl,
   category,
   readTime,

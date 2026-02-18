@@ -9,7 +9,7 @@ import { useCmsBlogPage } from "@/hooks/cms/useCmsBlogpage";
 
 interface FeaturedBlogSectionProps {
   featuredBlog: {
-    id: number;
+    id: string;
     imageUrl: string;
     category: string;
     readTime: string;
@@ -17,14 +17,14 @@ interface FeaturedBlogSectionProps {
     description: string;
   };
   horizontalBlogs: Array<{
-    id: number;
+    id: string;
     imageUrl: string;
     category: string;
     readTime: string;
     title: string;
   }>;
-  onBlogClick?: (blogId: number) => void;
-  onBookmark?: (blogId: number) => void;
+  onBlogClick?: (blogId: string) => void;
+  onBookmark?: (blogId: string) => void;
 }
 
 export default function FeaturedBlogSection({

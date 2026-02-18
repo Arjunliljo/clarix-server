@@ -6,40 +6,12 @@ import { ArrowRightIcon } from "@/components/common/Icons";
 import ContentWrapper from "@/components/Ui/ContentWrapper";
 import { useRouter } from "next/navigation";
 import { useCmsHomepage } from "@/hooks/cms/useCmsHomepage";
-const mockBlogs = [
-  {
-    id: 1,
-    date: "July 25, 2025",
-    title: "List of Colleges for 60-70 Percentile in JEE Main 2026",
-    imageUrl:
-      "http://localhost:3845/assets/eb71958dd86cb1aa6c4106b9c21ab5f2f15e4cf6.png",
-  },
-  {
-    id: 2,
-    date: "July 26, 2025",
-    title: "Top Engineering Colleges Accepting JEE Main Scores",
-    imageUrl:
-      "http://localhost:3845/assets/6e9884ae711decb9794b83683177d10e81d763b9.png",
-  },
-  {
-    id: 3,
-    date: "July 27, 2025",
-    title: "Colleges with Lower Cut-Offs for JEE Main Candidates",
-    imageUrl:
-      "http://localhost:3845/assets/1019b736bf78ac31c1cdb70cff0e0894b18c242f.png",
-  },
-  {
-    id: 4,
-    date: "July 28, 2025",
-    title: "Best Private Colleges for JEE Main Aspirants",
-    imageUrl:
-      "http://localhost:3845/assets/b115c7b6b00304f348e05852cde51756e6960cf8.png",
-  },
-];
+import { useBlogs } from "@/hooks/blog/useBlogs";
 
 export default function Blog() {
   const router = useRouter();
   const { contentBlocks } = useCmsHomepage();
+  const { data } = useBlogs();
 
   // Prefer a block tagged for this section; otherwise fall back to fourth block (index 3)
   const blogBlock =
@@ -48,6 +20,8 @@ export default function Blog() {
 
   const title = blogBlock?.title ?? "";
   const description = blogBlock?.description ?? "";
+
+  const blogs = data?.blogs || [];
 
   return (
     <section className="w-full bg-white py-10 md:py-20 lg:py-24">
@@ -69,12 +43,13 @@ export default function Blog() {
 
         {/* Blog cards */}
         <div className="mt-10 grid w-full grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-4">
-          {mockBlogs.map((blog) => (
-            <div key={blog.id} className="flex justify-center">
+          {blogs.slice(0, 4).map((blog) => (
+            <div key={blog._id} className="flex justify-center">
               <BlogCard
-                date={blog.date}
+                date={blog.date ? new Date(blog.date).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" }) : new Date(blog.createdAt).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })}
                 title={blog.title}
-              // imageUrl={blog.imageUrl}
+                imageUrl={blog.thumbnail}
+                slug={blog.slug}
               />
             </div>
           ))}

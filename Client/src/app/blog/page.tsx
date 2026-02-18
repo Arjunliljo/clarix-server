@@ -7,116 +7,46 @@ import BlogHero from "./components/BlogHero";
 import FeaturedBlogSection from "./components/FeaturedBlogSection";
 import LatestArticlesSection from "./components/LatestArticlesSection";
 import Pagination from "@/components/Ui/Pagination";
+import { useBlogs } from "@/hooks/blog/useBlogs";
 
 export default function BlogPage() {
   const router = useRouter();
   const [currentPage, setCurrentPage] = useState(1);
   const cardsPerPage = 8;
 
-  // Featured blog data
-  const featuredBlog = {
-    id: 1,
-    imageUrl: "/dummyimg/blogcard.png",
-    category: "Admissions",
-    readTime: "15 - 20 mins read",
-    title: "How to Choose the Right College After 12th",
-    description:
-      "Learn the top factors students must consider before selecting a college. From placements to campus culture, we cover it all.",
-  };
+  const { data } = useBlogs();
+  const blogs = data?.blogs || [];
 
-  // Horizontal blog cards
-  const horizontalBlogs = [
-    {
-      id: 2,
-      imageUrl: "/dummyimg/blogcard.png",
-      category: "Exam Preparation",
-      readTime: "15 - 20 mins read",
-      title: "NEET 2025: Updated Syllabus, Pattern & Preparation Plan",
-    },
-    {
-      id: 3,
-      imageUrl: "/dummyimg/blogcard.png",
-      category: "Exam Preparation",
-      readTime: "15 - 20 mins read",
-      title: "NEET 2025: Updated Syllabus, Pattern & Preparation Plan",
-    },
-  ];
+  // Featured blog: First blog
+  const featuredBlogData = blogs[0];
+  const featuredBlog = featuredBlogData ? {
+    id: featuredBlogData._id,
+    imageUrl: featuredBlogData.thumbnail || "/dummyimg/blogcard.png",
+    category: featuredBlogData.category || "General",
+    readTime: featuredBlogData.readTime || "5 min read",
+    title: featuredBlogData.title,
+    description: featuredBlogData.excerpt || "Read more about this topic.",
+  } : null;
 
-  // All blog articles
-  const allBlogs = [
-    {
-      id: 4,
-      imageUrl: "/dummyimg/blogcard.png",
-      date: "July 25, 2025",
-      title: "List of Colleges for 60-70 Percentile in JEE Main 2026",
-    },
-    {
-      id: 5,
-      imageUrl: "/dummyimg/blogcard.png",
-      date: "July 26, 2025",
-      title: "Top Engineering Colleges Accepting JEE Main Scores",
-    },
-    {
-      id: 6,
-      imageUrl: "/dummyimg/blogcard.png",
-      date: "July 27, 2025",
-      title: "Colleges with Lower Cut-Offs for JEE Main Candidates",
-    },
-    {
-      id: 7,
-      imageUrl: "/dummyimg/blogcard.png",
-      date: "July 28, 2025",
-      title: "Best Private Colleges for JEE Main Aspirants",
-    },
-    {
-      id: 8,
-      imageUrl: "/dummyimg/blogcard.png",
-      date: "July 29, 2025",
-      title: "Emerging Engineering Colleges in India",
-    },
-    {
-      id: 9,
-      imageUrl: "/dummyimg/blogcard.png",
-      date: "July 30, 2025",
-      title: "Colleges Offering Direct Admission for JEE Main",
-    },
-    {
-      id: 10,
-      imageUrl: "/dummyimg/blogcard.png",
-      date: "July 31, 2025",
-      title: "Top Government Colleges for JEE Main Scores",
-    },
-    {
-      id: 11,
-      imageUrl: "/dummyimg/blogcard.png",
-      date: "August 1, 2025",
-      title: "Colleges with Special Scholarships for JEE Students",
-    },
-    {
-      id: 12,
-      imageUrl: "/dummyimg/blogcard.png",
-      date: "August 2, 2025",
-      title: "How to Prepare for JEE Main 2026: Complete Guide",
-    },
-    {
-      id: 13,
-      imageUrl: "/dummyimg/blogcard.png",
-      date: "August 3, 2025",
-      title: "JEE Main Cut-Off Trends: What to Expect",
-    },
-    {
-      id: 14,
-      imageUrl: "/dummyimg/blogcard.png",
-      date: "August 4, 2025",
-      title: "Best Study Materials for JEE Main Preparation",
-    },
-    {
-      id: 15,
-      imageUrl: "/dummyimg/blogcard.png",
-      date: "August 5, 2025",
-      title: "JEE Main vs JEE Advanced: Key Differences",
-    },
-  ];
+  // Horizontal blogs: Next 2 blogs
+  const horizontalBlogsData = blogs.slice(1, 3);
+  const horizontalBlogs = horizontalBlogsData.map((blog) => ({
+    id: blog._id,
+    imageUrl: blog.thumbnail || "/dummyimg/blogcard.png",
+    category: blog.category || "General",
+    readTime: blog.readTime || "5 min read",
+    title: blog.title,
+  }));
+
+  // All blog articles: Remaining blogs
+  const allBlogsData = blogs.slice(3);
+  const allBlogs = allBlogsData.map((blog) => ({
+    id: blog._id,
+    imageUrl: blog.thumbnail || "/dummyimg/blogcard.png",
+    date: blog.date ? new Date(blog.date).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" }) : new Date(blog.createdAt).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" }),
+    title: blog.title,
+    slug: blog.slug,
+  }));
 
   // Calculate pagination
   const totalPages = Math.ceil(allBlogs.length / cardsPerPage);
@@ -132,33 +62,47 @@ export default function BlogPage() {
       {/* Main Content */}
       <ContentWrapper className="flex flex-col gap-8 md:gap-16 py-4 md:py-16">
         {/* Featured Blog Section */}
-        <FeaturedBlogSection
-          featuredBlog={featuredBlog}
-          horizontalBlogs={horizontalBlogs}
-          onBlogClick={(blogId) => {
-            router.push(`/blog/${blogId}`);
-          }}
-          onBookmark={(blogId) => {
-            console.log("Bookmark blog:", blogId);
-          }}
-        />
+        {featuredBlog && (
+          <FeaturedBlogSection
+            featuredBlog={featuredBlog}
+            horizontalBlogs={horizontalBlogs}
+            onBlogClick={(blogId) => {
+              // Find the slug from the original data if possible, or navigate by ID if slug not available in this scope easily
+              // Actually, best to pass slug to components, but let's stick to requested interface or navigate by ID/slug
+              // We'll navigate by slug if we can find it, or ID.
+              // Since the components pass back 'blogId', which we mapped to '_id' (string), we can find the blog.
+              const blog = blogs.find(b => b._id === blogId);
+              if (blog) {
+                router.push(`/blog/${blog.slug}`);
+              }
+            }}
+            onBookmark={(blogId) => {
+              console.log("Bookmark blog:", blogId);
+            }}
+          />
+        )}
 
         {/* Latest Articles Section */}
         <LatestArticlesSection
           blogs={currentBlogs}
           onBlogClick={(blogId) => {
-            router.push(`/blog/${blogId}`);
+            const blog = blogs.find(b => b._id === blogId);
+            if (blog) {
+              router.push(`/blog/${blog.slug}`);
+            }
           }}
         />
 
         {/* Pagination */}
-        <div className="flex justify-center">
-          <Pagination
-            totalPages={totalPages}
-            currentPage={currentPage}
-            onPageChange={setCurrentPage}
-          />
-        </div>
+        {allBlogs.length > 0 && (
+          <div className="flex justify-center">
+            <Pagination
+              totalPages={totalPages}
+              currentPage={currentPage}
+              onPageChange={setCurrentPage}
+            />
+          </div>
+        )}
       </ContentWrapper>
     </div>
   );
