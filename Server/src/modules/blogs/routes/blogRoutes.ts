@@ -10,6 +10,8 @@ const blogUploadMiddleware: RequestHandler = generalUploader.fields([
 
 router.get('/', blogController.listBlogs);
 router.post('/', blogUploadMiddleware, blogController.createBlog);
+router.get('/:id', blogController.getBlogById);
+router.patch('/:id', blogUploadMiddleware, blogController.updateBlog);
 router.delete('/:id', blogController.deleteBlog);
 
 export default router;

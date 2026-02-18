@@ -1,11 +1,13 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Button } from "@/src/components/ui/button";
 import Headline from "../HeroSection/(components)/Headline";
 import UploadSection from "./components/UploadSection";
 import Customize from "./components/Customize";
 import { useCreateBlog } from "@/src/servicesHooks/contentHooks/blogpage/useCreateBlog";
+import { useBlog } from "@/src/servicesHooks/contentHooks/blogpage/useBlog";
+import { useUpdateBlog } from "@/src/servicesHooks/contentHooks/blogpage/useUpdateBlog";
 
 type BlogStatus = "Draft" | "Published";
 
@@ -17,7 +19,12 @@ interface BlogFormState {
   status: BlogStatus;
 }
 
-export default function CreateBlog() {
+interface CreateBlogProps {
+  blogId?: string | null;
+  onSuccess?: () => void;
+}
+
+export default function CreateBlog({ blogId, onSuccess }: CreateBlogProps) {
   const [blog, setBlog] = useState<BlogFormState>({
     title: "",
     excerpt: "",
@@ -26,7 +33,23 @@ export default function CreateBlog() {
     status: "Published",
   });
 
-  const { createBlog, isPending } = useCreateBlog();
+  const { createBlog, isPending: isCreating } = useCreateBlog();
+  const { updateBlog, isPending: isUpdating } = useUpdateBlog();
+
+  const { data: blogData } = useBlog(blogId || null);
+
+  useEffect(() => {
+    if (blogData?.data) {
+      const b = blogData.data;
+      setBlog({
+        title: b.title || "",
+        excerpt: b.excerpt || "",
+        content: b.content || "",
+        thumbnail: b.thumbnail || null,
+        status: (b.status as BlogStatus) || "Draft",
+      });
+    }
+  }, [blogData]);
 
   const handleHeadlineChange = (updates: { headline?: string; subHeadline?: string }) => {
     setBlog((prev) => ({
@@ -52,7 +75,7 @@ export default function CreateBlog() {
       formData.append("thumbnail", blog.thumbnail.trim());
     }
 
-    createBlog(formData, {
+    const options = {
       onSuccess: () => {
         setBlog({
           title: "",
@@ -61,9 +84,18 @@ export default function CreateBlog() {
           thumbnail: null,
           status: "Published",
         });
+        if (onSuccess) onSuccess();
       },
-    });
+    };
+
+    if (blogId) {
+      updateBlog({ id: blogId, formData }, options);
+    } else {
+      createBlog(formData, options);
+    }
   };
+
+  const isPending = isCreating || isUpdating;
 
   return (
     <div className="flex flex-col gap-6">
@@ -108,7 +140,7 @@ export default function CreateBlog() {
           onClick={handleSubmit}
           disabled={isPending}
         >
-          {isPending ? "Publishing..." : "Create Blog"}
+          {isPending ? (blogId ? "Updating..." : "Publishing...") : (blogId ? "Update Blog" : "Create Blog")}
         </Button>
       </div>
     </div>

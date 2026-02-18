@@ -20,7 +20,11 @@ const statusColors: Record<BlogStatus, string> = {
   Draft: "bg-[#FFF3D9] text-[#D08B18]",
 };
 
-export default function BlogList() {
+interface BlogListProps {
+  onEdit: (id: string) => void;
+}
+
+export default function BlogList({ onEdit }: BlogListProps) {
   const [search, setSearch] = useState("");
   const [typeFilter, setTypeFilter] = useState<"All Types" | "Blog" | "Article">(
     "All Types"
@@ -210,7 +214,10 @@ export default function BlogList() {
                       </button>
                       <button
                         type="button"
-                        onClick={() => setOpenMenuId(null)}
+                        onClick={() => {
+                          onEdit(blog.id);
+                          setOpenMenuId(null);
+                        }}
                         className="flex w-full items-center gap-2 px-3 py-2 text-left text-xs text-[#364440] hover:bg-[#F4F7F6]"
                       >
                         <Pencil className="h-3.5 w-3.5 text-[#8B9892]" />

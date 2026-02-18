@@ -112,6 +112,54 @@ const createBlog = asyncHandler(async (req: Request, res: Response) => {
     return ApiResponse.created(res, blog, 'Blog created successfully');
 });
 
+const getBlogById = asyncHandler(async (req: Request, res: Response) => {
+    const { id } = req.params;
+    const blog = await BlogModel.findById(id).lean();
+    if (!blog) {
+        throw new ApiError(404, 'Blog not found');
+    }
+    return ApiResponse.success(res, 200, blog, 'Blog fetched successfully');
+});
+
+const updateBlog = asyncHandler(async (req: Request, res: Response) => {
+    const { id } = req.params;
+    const body = req.body;
+    const files = req.files as { [fieldname: string]: Express.MulterS3.File[] } | undefined;
+
+    const existingBlog = await BlogModel.findById(id);
+    if (!existingBlog) {
+        throw new ApiError(404, 'Blog not found');
+    }
+
+    const thumbnailUrl = files?.thumbnail?.[0]?.location;
+
+    if (body.title) existingBlog.title = String(body.title).trim();
+    
+    // Only update slug if title changed significantly or explicitly requested, 
+    // but usually slug should remain stable to preserve SEO. 
+    // Let's assume slug updates are optional or manual.
+    if (body.slug) existingBlog.slug = String(body.slug).trim();
+
+    if (body.excerpt !== undefined) existingBlog.excerpt = String(body.excerpt).trim();
+    if (body.content) existingBlog.content = String(body.content).trim();
+    if (thumbnailUrl) existingBlog.thumbnail = thumbnailUrl;
+    if (body.status && (body.status === 'Published' || body.status === 'Draft')) {
+        existingBlog.status = body.status;
+    }
+
+    if (body.tags) {
+        existingBlog.tags = typeof body.tags === 'string'
+            ? body.tags.split(',').map((t: string) => t.trim()).filter(Boolean)
+            : Array.isArray(body.tags)
+                ? body.tags.map((t: any) => String(t || '').trim()).filter(Boolean)
+                : existingBlog.tags;
+    }
+
+    await existingBlog.save();
+
+    return ApiResponse.success(res, 200, existingBlog, 'Blog updated successfully');
+});
+
 const deleteBlog = asyncHandler(async (req: Request, res: Response) => {
     const { id } = req.params;
 
@@ -131,5 +179,7 @@ const deleteBlog = asyncHandler(async (req: Request, res: Response) => {
 export const blogController = {
     listBlogs,
     createBlog,
+    getBlogById,
+    updateBlog,
     deleteBlog,
 };

@@ -15,6 +15,7 @@ import { useUpdateCMSBlogPage } from "@/src/servicesHooks/contentHooks/blogpage/
 
 export default function BlogPage() {
     const [activeTab, setActiveTab] = useState("hero");
+    const [editingBlogId, setEditingBlogId] = useState<string | null>(null);
     const [data, setData] = useState<BlogPageState>(INITIAL_BLOGPAGE_STATE);
 
     const { data: cmsResponse } = useCMSBlogPage();
@@ -119,7 +120,14 @@ export default function BlogPage() {
                     activeTab={activeTab}
                     setActiveTab={setActiveTab}
                 />
-                {activeTab === "list" && <BlogList />}
+                {activeTab === "list" && (
+                    <BlogList
+                        onEdit={(id) => {
+                            setEditingBlogId(id);
+                            setActiveTab("create");
+                        }}
+                    />
+                )}
                 {activeTab === "hero" && (
                     <HeroSection
                         hero={data.hero}
@@ -130,7 +138,15 @@ export default function BlogPage() {
                         onNewsletterChange={updateNewsletter}
                     />
                 )}
-                {activeTab === "create" && <CreateBlog />}
+                {activeTab === "create" && (
+                    <CreateBlog
+                        blogId={editingBlogId}
+                        onSuccess={() => {
+                            setEditingBlogId(null);
+                            setActiveTab("list");
+                        }}
+                    />
+                )}
             </div>
         </div>
     );
