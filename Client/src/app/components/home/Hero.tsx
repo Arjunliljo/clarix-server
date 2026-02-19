@@ -27,6 +27,8 @@ import { useAppSelector } from "@/global/redux/hooks";
 import { Edit, Edit2, Flame, X } from "lucide-react";
 import { useCmsHomepage } from "@/hooks/cms/useCmsHomepage";
 import { Drawer } from "antd";
+import { useDebounce } from "@/hooks/useDebounce";
+import { useGlobalSearch } from "@/hooks/search/useGlobalSearch";
 
 const ProfilePopover = dynamic(
   () => import("@/components/common/ProfilePopover"),
@@ -38,6 +40,8 @@ const ProfilePopover = dynamic(
 export default function Hero() {
   const router = useRouter();
   const [searchQuery, setSearchQuery] = useState("");
+  const debouncedSearchQuery = useDebounce(searchQuery, 300);
+  const { results: searchResults, isLoading } = useGlobalSearch(debouncedSearchQuery);
   const [isNotificationsOpen, setIsNotificationsOpen] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -272,29 +276,182 @@ export default function Hero() {
                   animate={{ opacity: 1, height: "auto" }}
                   exit={{ opacity: 0, height: 0 }}
                   transition={{ duration: 0.2 }}
-                  className="px-10 overflow-hidden hidden md:block"
+                  className="px-10 overflow-hidden hidden md:block max-h-[60vh] overflow-y-auto"
                 >
                   <div className="pt-8 pb-10 flex flex-col gap-5">
-                    <div>
-                      <h3 className="text-[#737C91] text-[16px] font-normal font-poppins mb-5">
-                        Popular Searches
-                      </h3>
-                      <div className="flex flex-col gap-5">
-                        {popularSearches.map((term, index) => (
-                          <button
-                            key={index}
-                            type="button"
-                            onClick={() => setSearchQuery(term)}
-                            className="flex items-center gap-3 text-left group transition-colors"
-                          >
-                            <Flame className="w-4 h-4 text-[#162447]" strokeWidth={1.5} />
-                            <span className="text-[#162447] text-[14px] font-poppins font-normal group-hover:text-[#513392] transition-colors">
-                              {term}
-                            </span>
-                          </button>
-                        ))}
+                    {debouncedSearchQuery ? (
+                      isLoading ? (
+                        <div className="flex justify-center items-center py-8">
+                          <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-[#513392]" />
+                        </div>
+                      ) : (
+                        <div className="flex flex-col gap-6">
+                          {searchResults.colleges?.length > 0 && (
+                            <div>
+                              <h3 className="text-[#737C91] text-[14px] font-medium font-poppins mb-3 uppercase tracking-wider">
+                                Colleges
+                              </h3>
+                              <div className="flex flex-col gap-3">
+                                {searchResults.colleges.map((college: any) => (
+                                  <Link
+                                    key={college._id}
+                                    href={`/colleges/${college._id}`}
+                                    className="flex items-center gap-3 group hover:bg-gray-50 p-2 rounded-lg transition-colors"
+                                  >
+                                    <div className="w-8 h-8 relative rounded-full overflow-hidden bg-gray-100 flex-shrink-0">
+                                      {college.logo ? (
+                                        <Image
+                                          src={college.logo}
+                                          alt={college.name}
+                                          fill
+                                          className="object-cover"
+                                        />
+                                      ) : (
+                                        <GraduationCapIcon width={16} height={16} className="text-gray-400 absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2" />
+                                      )}
+                                    </div>
+                                    <div>
+                                      <p className="text-[#162447] text-[14px] font-medium group-hover:text-[#513392] transition-colors line-clamp-1">
+                                        {college.name}
+                                      </p>
+                                      <p className="text-gray-500 text-[12px] line-clamp-1">
+                                        {college.city}, {college.state}
+                                      </p>
+                                    </div>
+                                  </Link>
+                                ))}
+                              </div>
+                            </div>
+                          )}
+
+                          {searchResults.courses?.length > 0 && (
+                            <div>
+                              <h3 className="text-[#737C91] text-[14px] font-medium font-poppins mb-3 uppercase tracking-wider">
+                                Courses
+                              </h3>
+                              <div className="flex flex-col gap-3">
+                                {searchResults.courses.map((course: any) => (
+                                  <Link
+                                    key={course._id}
+                                    href={`/courses/${course._id}`}
+                                    className="flex items-center gap-3 group hover:bg-gray-50 p-2 rounded-lg transition-colors"
+                                  >
+                                    <div className="w-8 h-8 rounded-full bg-blue-50 flex items-center justify-center flex-shrink-0">
+                                      <OpenBookIcon width={16} height={16} className="text-blue-600" />
+                                    </div>
+                                    <div>
+                                      <p className="text-[#162447] text-[14px] font-medium group-hover:text-[#513392] transition-colors line-clamp-1">
+                                        {course.name}
+                                      </p>
+                                      <p className="text-gray-500 text-[12px] line-clamp-1">
+                                        {course.duration} • {course.type}
+                                      </p>
+                                    </div>
+                                  </Link>
+                                ))}
+                              </div>
+                            </div>
+                          )}
+
+                          {searchResults.exams?.length > 0 && (
+                            <div>
+                              <h3 className="text-[#737C91] text-[14px] font-medium font-poppins mb-3 uppercase tracking-wider">
+                                Exams
+                              </h3>
+                              <div className="flex flex-col gap-3">
+                                {searchResults.exams.map((exam: any) => (
+                                  <Link
+                                    key={exam._id}
+                                    href={`/exams/${exam._id}`}
+                                    className="flex items-center gap-3 group hover:bg-gray-50 p-2 rounded-lg transition-colors"
+                                  >
+                                    <div className="w-8 h-8 relative rounded-full overflow-hidden bg-gray-100 flex-shrink-0">
+                                      {exam.logo ? (
+                                        <Image
+                                          src={exam.logo}
+                                          alt={exam.shortName}
+                                          fill
+                                          className="object-cover"
+                                        />
+                                      ) : (
+                                        <DocIcon width={16} height={16} className="text-gray-400 absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2" />
+                                      )}
+                                    </div>
+                                    <div>
+                                      <p className="text-[#162447] text-[14px] font-medium group-hover:text-[#513392] transition-colors line-clamp-1">
+                                        {exam.fullName} ({exam.shortName})
+                                      </p>
+                                      <p className="text-gray-500 text-[12px] line-clamp-1">
+                                        {new Date(exam.examDate).toLocaleDateString()}
+                                      </p>
+                                    </div>
+                                  </Link>
+                                ))}
+                              </div>
+                            </div>
+                          )}
+
+                          {searchResults.jobs?.length > 0 && (
+                            <div>
+                              <h3 className="text-[#737C91] text-[14px] font-medium font-poppins mb-3 uppercase tracking-wider">
+                                Jobs
+                              </h3>
+                              <div className="flex flex-col gap-3">
+                                {searchResults.jobs.map((job: any) => (
+                                  <Link
+                                    key={job._id}
+                                    href={`/jobs-internships/${job._id}`}
+                                    className="flex items-center gap-3 group hover:bg-gray-50 p-2 rounded-lg transition-colors"
+                                  >
+                                    <div className="w-8 h-8 rounded-full bg-purple-50 flex items-center justify-center flex-shrink-0">
+                                      <TrophyIcon width={16} height={16} className="text-purple-600" />
+                                    </div>
+                                    <div>
+                                      <p className="text-[#162447] text-[14px] font-medium group-hover:text-[#513392] transition-colors line-clamp-1">
+                                        {job.jobTitle}
+                                      </p>
+                                      <p className="text-gray-500 text-[12px] line-clamp-1">
+                                        {job.companyName} • {job.location}
+                                      </p>
+                                    </div>
+                                  </Link>
+                                ))}
+                              </div>
+                            </div>
+                          )}
+
+                          {!searchResults.colleges?.length &&
+                            !searchResults.courses?.length &&
+                            !searchResults.exams?.length &&
+                            !searchResults.jobs?.length && (
+                              <div className="text-center py-8 text-gray-500 text-sm">
+                                No results found for "{searchQuery}"
+                              </div>
+                            )}
+                        </div>
+                      )
+                    ) : (
+                      <div>
+                        <h3 className="text-[#737C91] text-[16px] font-normal font-poppins mb-5">
+                          Popular Searches
+                        </h3>
+                        <div className="flex flex-col gap-5">
+                          {popularSearches.map((term, index) => (
+                            <button
+                              key={index}
+                              type="button"
+                              onClick={() => setSearchQuery(term)}
+                              className="flex items-center gap-3 text-left group transition-colors"
+                            >
+                              <Flame className="w-4 h-4 text-[#162447]" strokeWidth={1.5} />
+                              <span className="text-[#162447] text-[14px] font-poppins font-normal group-hover:text-[#513392] transition-colors">
+                                {term}
+                              </span>
+                            </button>
+                          ))}
+                        </div>
                       </div>
-                    </div>
+                    )}
                   </div>
                 </motion.div>
               )}
@@ -440,9 +597,8 @@ export default function Hero() {
         open={isMobileMenuOpen}
         onClose={() => setIsMobileMenuOpen(false)}
         placement="left"
-        width={320}
         closeIcon={null}
-        styles={{ body: { padding: 0 } }}
+        styles={{ body: { padding: 0 }, wrapper: { width: 320 } }}
       >
         <div className="flex flex-col h-full bg-white font-helvetica">
           {/* Header */}
