@@ -4,15 +4,16 @@ import React from "react";
 import BlogCard from "@/components/common/Cards/blogCard";
 
 interface Blog {
-  id: number;
-  imageUrl: string;
-  date: string;
+  _id: string;
+  thumbnail?: string;
+  date?: string;
   title: string;
+  slug: string;
 }
 
 interface BlogsSectionProps {
   blogs: Blog[];
-  onBlogClick?: (blogId: number) => void;
+  onBlogClick?: (blogId: string) => void;
 }
 
 export default function BlogsSection({
@@ -41,14 +42,15 @@ export default function BlogsSection({
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-[22px] w-full">
         {blogs.map((blog) => (
           <div
-            key={blog.id}
-            onClick={() => onBlogClick?.(blog.id)}
+            key={blog._id}
+            onClick={() => onBlogClick?.(blog._id)}
             className="cursor-pointer"
           >
             <BlogCard
-              imageUrl={blog.imageUrl}
+              imageUrl={blog.thumbnail || "/dummyimg/blogcard.png"}
               date={blog.date}
               title={blog.title}
+              slug={blog.slug}
             />
           </div>
         ))}

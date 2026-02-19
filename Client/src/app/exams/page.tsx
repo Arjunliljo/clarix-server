@@ -17,6 +17,8 @@ export default function ExamsPage() {
   const exams = examsData?.data?.exams || [];
   const totalPages = examsData?.data?.pagination?.totalPages || 0;
 
+  console.log(exams, "examsasdsadsa");
+
   const mappedExams = exams.map((exam) => ({
     id: exam._id,
     title: exam.shortName,

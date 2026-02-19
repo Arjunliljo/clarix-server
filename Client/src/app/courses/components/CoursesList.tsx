@@ -3,6 +3,7 @@
 import { useRef } from "react";
 import CourseCardDetailed from "@/components/common/Cards/CourseCardDetailed";
 import Pagination from "@/components/Ui/Pagination";
+import { useCmsCoursesPage } from "@/hooks/cms/useCmsCoursesPage";
 
 interface Course {
   id: string; // Changed from number to string to match API _id
@@ -35,6 +36,7 @@ export default function CoursesList({
   onBookmark,
 }: CoursesListProps) {
   const coursesGridRef = useRef<HTMLDivElement>(null);
+  const { heroSection } = useCmsCoursesPage();
 
   const handlePageChange = (page: number) => {
     onPageChange(page);
@@ -51,16 +53,18 @@ export default function CoursesList({
     <>
       {/* Header Section */}
       <div className="flex flex-col gap-[12px] md:gap-[30px] items-start">
-        <h1 className="font-helvetica font-medium leading-[24px] md:leading-[48px] text-[#162447] text-[24px] md:text-[48px] tracking-[-0.48px] md:tracking-[-0.96px] max-w-[501px]">
-          Explore Courses Across Every Stream
-        </h1>
-        <div className="font-poppins leading-5 text-[#767e92] text-[12px] md:text-[16px] max-w-[763px]">
-          <p className="mb-0">
-            Discover 500+ undergraduate, postgraduate, diploma and certification
-            programs across Engineering, Medical, Management, Arts, Commerce,
-            Law, IT, Design, Science and more.
-          </p>
-        </div>
+        {heroSection?.enabled !== false && (
+          <>
+            <h1 className="font-helvetica font-medium leading-[24px] md:leading-[48px] text-[#162447] text-[24px] md:text-[48px] tracking-[-0.48px] md:tracking-[-0.96px] max-w-[501px]">
+              {heroSection?.primaryHeadline}
+            </h1>
+            <div className="font-poppins leading-5 text-[#767e92] text-[12px] md:text-[16px] max-w-[763px]">
+              <p className="mb-0">
+                {heroSection?.subHeadline}
+              </p>
+            </div>
+          </>
+        )}
       </div>
 
       {/* Courses Grid */}

@@ -1,4 +1,4 @@
-import { Home, BookOpen, Info, Briefcase, MessageSquare } from "lucide-react";
+import { Home, BookOpen, Info, Briefcase, MessageSquare, GraduationCap, FileText, Library } from "lucide-react";
 
 export const contentCardsData = [
     {
@@ -45,5 +45,32 @@ export const contentCardsData = [
         updateBy: "Admin",
         Icon: MessageSquare,
         navigateTo: "/content/contentblocks"
+    },
+    {
+        title: "Jobs & Internships",
+        description: "Manage job listings, internship opportunities, and application requests.",
+        status: "Draft",
+        updatedAt: "Just now",
+        updateBy: "Admin",
+        Icon: GraduationCap,
+        navigateTo: "/content/jobs-internships"
+    },
+    {
+        title: "Exam Page",
+        description: "Manage exam details, schedules, and preparation materials.",
+        status: "Draft",
+        updatedAt: "Just now",
+        updateBy: "Admin",
+        Icon: FileText,
+        navigateTo: "/content/exampage"
+    },
+    {
+        title: "Courses Page",
+        description: "Manage course listings, details, and curriculum.",
+        status: "Draft",
+        updatedAt: "Just now",
+        updateBy: "Admin",
+        Icon: Library,
+        navigateTo: "/content/coursespage"
     },
 ];

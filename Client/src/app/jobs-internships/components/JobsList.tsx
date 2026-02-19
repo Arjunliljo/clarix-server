@@ -4,6 +4,7 @@ import React from "react";
 import JobCard from "@/components/common/Cards/JobCard";
 import { Button } from "@/components/common/Button";
 import { ChevronDownIcon } from "@/components/common/Icons";
+import { useCmsJobsInternshipsPage } from "@/hooks/cms/useCmsJobsInternshipsPage";
 
 export interface Job {
   id: string;
@@ -27,6 +28,8 @@ interface JobsListProps {
   isLoadingMore?: boolean;
 }
 
+
+
 export default function JobsList({
   jobs,
   onJobClick,
@@ -37,17 +40,24 @@ export default function JobsList({
   isError = false,
   isLoadingMore = false,
 }: JobsListProps) {
+  const { heroSection } = useCmsJobsInternshipsPage();
+
+  const title = heroSection?.primaryHeadline;
+  const description = heroSection?.subHeadline;
+
   return (
     <div className="flex flex-col gap-[60px]">
       {/* Header */}
-      <div className="flex flex-col gap-[16px]">
-        <h1 className="font-helvetica font-medium leading-[32px] md:leading-[48px] text-[#162447] text-[24px] md:text-[42px] tracking-[-0.96px] max-w-[629px]">
-          Find Real Jobs & Internships That Kickstart Your Career #1
-        </h1>
-        <p className="text-[12px] md:text-[16px] leading-[20px] text-[#767e92]">
-          Discover 500+ undergraduate, postgraduate, diploma and certification programs across Engineering, Medical, Management, Arts, Commerce, Law, IT, Design, Science and more.
-        </p>
-      </div>
+      {heroSection?.enabled !== false && (
+        <div className="flex flex-col gap-[16px]">
+          <h1 className="font-helvetica font-medium leading-[32px] md:leading-[48px] text-[#162447] text-[24px] md:text-[42px] tracking-[-0.96px] max-w-[629px]">
+            {title}
+          </h1>
+          <p className="text-[12px] md:text-[16px] leading-[20px] text-[#767e92]">
+            {description}
+          </p>
+        </div>
+      )}
       {/* Jobs List */}
       <div className="flex flex-col gap-3 md:gap-5">
         {isLoading && jobs.length === 0 ? (

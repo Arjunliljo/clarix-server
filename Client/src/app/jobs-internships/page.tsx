@@ -8,6 +8,7 @@ import BlogsSection from "./components/BlogsSection";
 import FAQ from "@/app/components/common/FAQ";
 import { jobsInternshipsFaqsData } from "@/app/utilities/DummyData";
 import { useJobs } from "@/hooks/job/useJobs";
+import { useBlogs } from "@/hooks/blog/useBlogs";
 
 function timeAgo(isoDate?: string) {
   if (!isoDate) return "Recently";
@@ -73,33 +74,8 @@ export default function JobsInternshipsPage() {
 
   const hasMore = pagination ? page < pagination.totalPages : false;
 
-  // Sample blog data
-  const blogs = [
-    {
-      id: 1,
-      imageUrl: "/dummyimg/blogcard.png",
-      date: "July 25, 2025",
-      title: "How to get internships as a fresher",
-    },
-    {
-      id: 2,
-      imageUrl: "/dummyimg/blogcard.png",
-      date: "July 26, 2025",
-      title: "Resume tips for college students",
-    },
-    {
-      id: 3,
-      imageUrl: "/dummyimg/blogcard.png",
-      date: "July 27, 2025",
-      title: "Interview preparation guides",
-    },
-    {
-      id: 4,
-      imageUrl: "/dummyimg/blogcard.png",
-      date: "July 28, 2025",
-      title: "Best career options after graduation",
-    },
-  ];
+  const { data: blogData } = useBlogs();
+  const blogs = blogData?.blogs?.slice(0, 4) || [];
 
   return (
     <section className="py-10 min-h-screen">
