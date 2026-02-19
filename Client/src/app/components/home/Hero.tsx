@@ -507,7 +507,7 @@ export default function Hero() {
 
               {/* CTA Button */}
               <Link
-                href="/signup"
+                href="/sign-in"
                 className="group flex items-center gap-3 bg-white hover:bg-gray-50 text-[#513392] rounded-[40px] px-1 py-1 pl-6 transition-all shadow-[0_4px_12px_rgba(0,0,0,0.1)]"
               >
                 <span className="text-[14px] sm:text-[16px] font-bold font-helvetica leading-none">Start Free</span>
@@ -671,7 +671,7 @@ export default function Hero() {
                   </div>
                 </Link>
                 <Link
-                  href="/signup"
+                  href="/sign-in"
                   onClick={() => setIsMobileMenuOpen(false)}
                   className="flex-1 flex items-center justify-between px-4 py-3 text-white font-semibold bg-[#513392] rounded-full hover:bg-[#412876] transition-colors shadow-lg shadow-[#513392]/20 group"
                 >
