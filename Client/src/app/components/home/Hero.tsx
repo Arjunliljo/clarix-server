@@ -61,16 +61,11 @@ export default function Hero() {
     };
   }, []);
 
-  const popularSearches = [
-    "Computer Science Engineering",
-    "MBA in Marketing",
-    "Medical Colleges in Delhi",
-    "B.Tech in Artificial Intelligence",
-  ];
-
   const isLoggedIn = useAppSelector((state: any) => state.auth.isLoggedIn);
   const { hero, heroImages } = useCmsHomepage();
   const backgroundImages = heroImages || [];
+
+  const popularSearches = hero?.popularSearches || [];
 
   const isHeroEnabled = hero?.enabled ?? true;
   const badgeText = hero?.subHeadline?.trim() || "";

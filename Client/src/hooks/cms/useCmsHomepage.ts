@@ -11,6 +11,7 @@ export interface CmsHomepageHero {
   SecondaryCtaText?: string;
   SecondaryCtaLink?: string;
   images?: string[];
+  popularSearches?: string[];
 }
 
 export interface CmsHomepageContentBlock {

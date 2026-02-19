@@ -7,7 +7,7 @@ interface HeroSection {
     PrimaryCtaText?: string;
     PrimaryCtaLink?: string;
     images?: string[];
-
+    popularSearches?: string[];
 }
 
 interface StreamItem {
@@ -86,7 +86,9 @@ const homePageSchema = new Schema<IHomePage>(
             subHeadline: String,
             PrimaryCtaText: String,
             PrimaryCtaLink: String,
-            images: [String]
+            title: String,
+            images: [String],
+            popularSearches: [String]
         },
 
         streams: {

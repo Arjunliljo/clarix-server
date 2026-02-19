@@ -123,17 +123,47 @@ const parseNestedFormData = (flatData: any): any => {
 };
 
 const getHomePage = asyncHandler(async (req: Request, res: Response) => {
-    let homePage = await HomePage.findOne();
+    let homePage = await HomePage.findOne().lean();
+
+    const defaultPopularSearches = [
+       "Computer Science Engineering",
+       "MBA in Marketing",
+       "Medical Colleges in Delhi",
+       "B.Tech in Artificial Intelligence",
+    ];
 
     if (!homePage) {
+        // Create with defaults if not exists
         homePage = await HomePage.create({
-            hero: { enabled: true, headline: 'Default Headline' },
+            hero: { 
+                enabled: true, 
+                headline: 'Default Headline',
+                popularSearches: defaultPopularSearches 
+            },
             streams: { enabled: true, items: [] },
             contentBlocks: { enabled: true, blocks: [] },
             careerHub: { enabled: true, images: [], logo: [] },
             faq: { enabled: true, items: [] },
             location: { enabled: true, title: '', items: [] }
         });
+        // Convert to plain object to match type if we were using lean() above, 
+        // but create returns a document.
+        // To be consistent with the logic below, we might want to cast or just use it.
+        // However, since we are doing logic below, let's keep it simple.
+    }
+
+    // Ensure popularSearches is populated in the response headers/data if empty
+    // We use 'lean()' above (added in this edit) so we can modify the object easily, 
+    // or we convert to object if we didn't use lean. 
+    // Wait, the original code didn't use lean().
+    // I will use toObject() or just modify it if I didn't use lean();
+    // But modifying a Mongoose document directly without save() only affects the in-memory instance which is fine for response.
+    
+    // Effectively, we want to return defaults if empty.
+    if (homePage && homePage.hero) {
+        if (!homePage.hero.popularSearches || homePage.hero.popularSearches.length === 0) {
+            homePage.hero.popularSearches = defaultPopularSearches;
+        }
     }
 
     return ApiResponse.success(

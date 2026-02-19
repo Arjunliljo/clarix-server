@@ -55,7 +55,7 @@ export default function StudentStories() {
 
           {/* 'Write a Review' Button */}
           <div className="mb-8 md:mb-16 flex justify-center">
-            <Link href="/write-review">
+            <Link href="/reviews">
               <button className="group flex items-center gap-2 rounded-full bg-primary px-4 py-2 md:px-8 md:py-3 font-poppins text-[14px] md:text-[16px] font-medium text-white transition-all hover:bg-primary-hover hover:shadow-lg">
                 Write a Review
                 <PenLine className="h-4 w-4" />

@@ -87,6 +87,9 @@ const helveticaNeue = localFont({
 export const metadata: Metadata = {
   title: "Clarix Education",
   description: "Clarix demo routes with placeholder pages",
+  icons: {
+    icon: "/favicon.ico",
+  },
 };
 
 export default function RootLayout({

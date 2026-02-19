@@ -1,4 +1,5 @@
 "use client";
+import React, { useState } from "react";
 import SectionHeading from "@/components/common/Section/SectionHeading";
 import SectionDescription from "@/components/common/Section/SectionDescription";
 import { Button } from "@/components/common/Button";
@@ -12,47 +13,48 @@ import {
 } from "@/components/common/Icons";
 import ContentWrapper from "@/components/Ui/ContentWrapper";
 import { useRouter } from "next/navigation";
-import { useColleges } from "@/hooks/college/useColleges";
 import { useCmsHomepage } from "@/hooks/cms/useCmsHomepage";
-const collegeCards = [
-  {
-    id: 1,
-    name: "MIT College of Engineering",
-    location: "Mumbai, Maharashtra",
-    image: "",
-    logo: "",
-  },
-  {
-    id: 2,
-    name: "SDM Institute of Management",
-    location: "Mumbai, Maharashtra",
-    image: "",
-    logo: "",
-  },
-  {
-    id: 3,
-    name: "MIT College of Engineering",
-    location: "Mumbai, Maharashtra",
-    image: "",
-    logo: "",
-  },
-  {
-    id: 4,
-    name: "MIT College of Engineering",
-    location: "Mumbai, Maharashtra",
-    image: "",
-    logo: "",
-  },
-];
+import { useExploreTopColleges, FilterType } from "@/hooks/college/useExploreTopColleges";
 
 export default function ExploreColleges() {
-  const { colleges, isLoading, error } = useColleges({ limit: 4 });
+  const {
+    colleges,
+    isLoading,
+    activeFilter,
+    toggleFilter
+  } = useExploreTopColleges();
+
   const router = useRouter();
   const { contentBlocks } = useCmsHomepage();
 
   const firstContentBlock = contentBlocks?.blocks?.[0];
   const title = firstContentBlock?.title ?? "";
   const description = firstContentBlock?.description ?? "";
+
+  const renderFilterButton = (
+    filter: FilterType,
+    label: string,
+    Icon: React.ElementType
+  ) => {
+    const isActive = activeFilter === filter;
+    return (
+      <button
+        onClick={() => toggleFilter(filter)}
+        className={`flex items-center gap-2 whitespace-nowrap rounded-full px-4 py-2 text-sm transition-colors ${isActive
+          ? "bg-[#513392] font-medium text-white shadow-sm"
+          : "border border-[#E2E4E8] text-[#767E92] hover:bg-gray-50"
+          }`}
+      >
+        <Icon
+          width={16}
+          height={16}
+          fill={isActive ? "white" : "#767E92"}
+          className={isActive ? "" : "text-[#767E92]"}
+        />
+        <span>{label}</span>
+      </button>
+    );
+  };
 
   return (
     <section className="w-full bg-white py-4 sm:py-16">
@@ -80,34 +82,30 @@ export default function ExploreColleges() {
         </div>
         <div className="">
           {/* Filters */}
-          <div className="mb-8 flex flex-nowrap gap-3 overflow-x-auto sm:flex-wrap sm:overflow-x-visible">
-            <button className="flex items-center gap-2 whitespace-nowrap rounded-full bg-[#513392] px-4 py-2 text-sm font-medium text-white shadow-sm">
-              <MedalIcon width={16} height={16} fill="white" />
-              <span>By Reviews</span>
-            </button>
-            <button className="flex items-center gap-2 whitespace-nowrap rounded-full border border-[#E2E4E8] px-4 py-2 text-sm text-[#767E92]">
-              <BadgeIcon width={16} height={16} />
-              <span>By Placements</span>
-            </button>
-            <button className="flex items-center gap-2 whitespace-nowrap rounded-full border border-[#E2E4E8] px-4 py-2 text-sm text-[#767E92]">
-              <FundingIcon width={16} height={16} />
-              <span>By Fees</span>
-            </button>
-            <button className="flex items-center gap-2 whitespace-nowrap rounded-full border border-[#E2E4E8] px-4 py-2 text-sm text-[#767E92]">
-              <ShieldIcon width={16} height={16} />
-              <span>Featured</span>
-            </button>
+          <div className="mb-8 flex items-center flex-nowrap gap-3 overflow-x-auto sm:flex-wrap sm:overflow-x-visible">
+            {renderFilterButton("reviews", "By Reviews", MedalIcon)}
+            {renderFilterButton("placements", "By Placements", BadgeIcon)}
+            {renderFilterButton("fees", "By Fees", FundingIcon)}
+            {renderFilterButton("featured", "Featured", ShieldIcon)}
+
+
           </div>
 
           {/* Cards */}
-          <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-4">
-            {colleges?.map((college) => (
-              <CollegeCard
-                college={college}
-                key={college._id}
-              />
-            ))}
-          </div>
+          {colleges && colleges.length > 0 ? (
+            <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-4">
+              {colleges.map((college) => (
+                <CollegeCard
+                  college={college}
+                  key={college._id}
+                />
+              ))}
+            </div>
+          ) : (
+            <div className="text-center text-gray-500 py-10 w-full">
+              No colleges found.
+            </div>
+          )}
         </div>
       </ContentWrapper>
     </section>
