@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import HeroSection from "./components/HeroSection";
 import NoCollegesSelected from "./components/NoCollegesSelected";
 import NeedHelpDeciding from "./components/NeedHelpDeciding";
@@ -110,6 +110,54 @@ export default function CompareCollegesPage() {
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [isLoaded, setIsLoaded] = useState(false);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+
+    try {
+      const saved = localStorage.getItem("compare_colleges_list");
+      let currentList: College[] = saved ? JSON.parse(saved) : [];
+
+      const pending = localStorage.getItem("pending_compare_college");
+      if (pending) {
+        const raw = JSON.parse(pending);
+        const transformed = transformCollegeData(raw);
+        // Do not remove pending item here to avoid strict mode issues
+
+        if (!currentList.some((c) => c.id === transformed.id)) {
+          currentList = [...currentList, transformed];
+        }
+      }
+
+      setSelectedColleges(currentList);
+    } catch (err) {
+      console.error("Failed to load compare list", err);
+    } finally {
+      setIsLoaded(true);
+    }
+  }, []);
+
+  useEffect(() => {
+    if (isLoaded && typeof window !== "undefined") {
+      localStorage.setItem("compare_colleges_list", JSON.stringify(selectedColleges));
+
+      // Remove pending item only if it's now in the list
+      const pending = localStorage.getItem("pending_compare_college");
+      if (pending) {
+        try {
+          const raw = JSON.parse(pending);
+          const pendingId = raw._id || raw.id;
+          if (selectedColleges.some((c) => c.id === pendingId)) {
+            localStorage.removeItem("pending_compare_college");
+          }
+        } catch (e) {
+          // If JSON parse fails, just remove it to be safe
+          localStorage.removeItem("pending_compare_college");
+        }
+      }
+    }
+  }, [selectedColleges, isLoaded]);
 
   const handleRemoveCollege = (id: string) => {
     setSelectedColleges((prev) => prev.filter((college) => college.id !== id));

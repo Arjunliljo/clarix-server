@@ -7,7 +7,10 @@ import {
   BuildingTwoIcon,
 } from "@/components/common/Icons";
 
+import { useRouter } from "next/navigation";
+
 export interface ExamCardProps {
+  id?: string;
   tagLabel?: string;
   statusLabel?: string;
   title?: string;
@@ -22,6 +25,7 @@ export interface ExamCardProps {
 }
 
 export default function ExamCard({
+  id,
   tagLabel,
   statusLabel,
   title,
@@ -34,6 +38,8 @@ export default function ExamCard({
   collegesInfo,
   logo,
 }: ExamCardProps) {
+  const router = useRouter();
+
   return (
     <div className="w-full sm:max-w-[340px] mx-auto rounded-[24px] bg-white px-5 py-4 ">
       {/* Top badges */}
@@ -105,6 +111,7 @@ export default function ExamCard({
         variant="primary"
         size="md"
         className="flex w-fit items-center justify-center gap-2 rounded-full text-[13px] leading-[18px]  hover:from-[#43297a] hover:to-[#6a46c0]"
+        onClick={() => id && router.push(`/exams/${id}`)}
       >
         <span>View Details</span>
         <ArrowRightIcon width={18} height={18} fill="currentColor" />

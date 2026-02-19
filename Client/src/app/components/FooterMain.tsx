@@ -1,5 +1,10 @@
+"use client";
+
 import Link from "next/link";
 import Image from "next/image";
+import { useColleges } from "@/hooks/college/useColleges";
+import { useCourses } from "@/hooks/course/useCourses";
+import { useExams } from "@/hooks/exam/useExams";
 interface FooterLink {
   href: string;
   text: string;
@@ -33,7 +38,7 @@ const footerSections: FooterSection[] = [
   },
   {
     title: "Courses",
-    width: "w-[110px]",
+    width: "w-[320px]",
     links: [
       { href: "#", text: "B.Tech" },
       { href: "#", text: "MBA" },
@@ -61,17 +66,6 @@ const footerSections: FooterSection[] = [
     ],
   },
   {
-    title: "Admissions",
-    width: "w-[160px]",
-    overflowClip: true,
-    links: [
-      { href: "#", text: "UG Admissions" },
-      { href: "#", text: "PG Admissions" },
-      { href: "#", text: "Application Deadlines" },
-      { href: "#", text: "Cut-Off Announcements" },
-    ],
-  },
-  {
     title: "Scholarships",
     width: "w-[160px]",
     links: [
@@ -89,11 +83,14 @@ const footerSections: FooterSection[] = [
     title: "About",
     width: "w-[140px]",
     links: [
-      { href: "#", text: "About Us" },
-      { href: "#", text: "Careers" },
-      { href: "#", text: "Contact" },
-      { href: "#", text: "Compare Colleges" },
-      { href: "#", text: "Jobs & Internships" },
+      { href: "/about", text: "About Us" },
+      { href: "/careers", text: "Careers" },
+      { href: "/contact", text: "Contact" },
+      { href: "/colleges/compare", text: "Compare Colleges" },
+      { href: "/jobs-internships", text: "Jobs & Internships" },
+      { href: "/blog", text: "Blogs" },
+      { href: "/career", text: "Career Streams" },
+      { href: "/login", text: "Login" },
     ],
   },
 ];
@@ -108,38 +105,75 @@ interface SocialMedia {
 const socialMediaLinks: SocialMedia[] = [
   {
     name: "Facebook",
-    href: "#",
+    href: "https://www.facebook.com/profile.php?id=61582068009039",
     icon: "/icon/darkfacebook.svg",
     ariaLabel: "Facebook",
   },
-  {
-    name: "LinkedIn",
-    href: "#",
-    icon: "/icon/greylinked.svg",
-    ariaLabel: "LinkedIn",
-  },
+  // {
+  //   name: "LinkedIn",
+  //   href: "#",
+  //   icon: "/icon/greylinked.svg",
+  //   ariaLabel: "LinkedIn",
+  // },
   {
     name: "Instagram",
-    href: "#",
+    href: "https://www.instagram.com/clarixeducation?igsh=MTV3dW5sanBjaHFxaw%3D%3D",
     icon: "/icon/greyinstagram.svg",
     ariaLabel: "Instagram",
   },
   {
     name: "YouTube",
-    href: "#",
+    href: "https://www.youtube.com/@ClarixEducation",
     icon: "/icon/greyyoutube.svg",
     ariaLabel: "YouTube",
   },
-  {
-    name: "Twitter",
-    href: "#",
-    icon: "/icon/greytwitter.svg",
-    ariaLabel: "Twitter",
-  },
+  // {
+  //   name: "Twitter",
+  //   href: "#",
+  //   icon: "/icon/greytwitter.svg",
+  //   ariaLabel: "Twitter",
+  // },
 ];
 
 export default function FooterMain() {
   const year = new Date().getFullYear();
+  const { colleges } = useColleges({ limit: 10 });
+  const { courses } = useCourses({ limit: 10 });
+  const { data: examsData } = useExams(1, 10);
+  const exams = examsData?.data?.exams;
+
+  const dynamicFooterSections = footerSections.map((section) => {
+    if (section.title === "Explore Colleges" && colleges && colleges.length > 0) {
+      return {
+        ...section,
+        links: colleges.slice(0, 10).map((college: any) => ({
+          href: `/colleges/${college._id}`,
+          text: college.name || college.collegeName || "College",
+        })),
+      };
+    }
+    if (section.title === "Courses" && courses && courses.length > 0) {
+      return {
+        ...section,
+        links: courses.slice(0, 10).map((course: any) => ({
+          href: `/courses/${course._id}`,
+          text: course.name || course.courseFullname || "Course",
+        })),
+      };
+    }
+    if (section.title === "Exams" && exams && exams.length > 0) {
+      return {
+        ...section,
+        links: exams.slice(0, 10).map((exam: any) => ({
+          href: `/exams/${exam._id}`,
+          text: exam.shortName || exam.fullName || "Exam",
+        })),
+      };
+    }
+    return section;
+  });
+
+  console.log(dynamicFooterSections, "ksajkgdkjsgdjksgaj");
 
   return (
     <div className="flex flex-col gap-4 md:gap-10 items-start relative w-full py-8 pt-4 md:pt-16">
@@ -157,17 +191,15 @@ export default function FooterMain() {
 
           {/* Navigation Columns */}
           <div className="grid grid-cols-2 xl:flex xl:flex-nowrap gap-4 md:gap-8 xl:gap-8 items-start xl:justify-between relative flex-1">
-            {footerSections.map((section, index) => (
+            {dynamicFooterSections.map((section, index) => (
               <div
                 key={index}
-                className={`flex flex-col gap-4 items-start px-0 py-[3px] relative shrink-0 text-base tracking-[-0.32px] ${
-                  section.width
-                } ${section.overflowClip ? "overflow-clip" : ""}`}
+                className={`flex flex-col gap-4 items-start px-0 py-[3px] relative shrink-0 text-base tracking-[-0.32px] ${section.width
+                  } ${section.overflowClip ? "overflow-clip" : ""}`}
               >
                 <p
-                  className={`font-helvetica font-medium leading-5 text-sm relative shrink-0 text-[#767e92] uppercase ${
-                    section.titleWidth || "whitespace-nowrap"
-                  }`}
+                  className={`font-helvetica font-medium leading-5 text-sm relative shrink-0 text-[#767e92] uppercase ${section.titleWidth || "whitespace-nowrap"
+                    }`}
                 >
                   {section.title}
                 </p>
@@ -176,9 +208,8 @@ export default function FooterMain() {
                     <Link
                       key={linkIndex}
                       href={link.href}
-                      className={`block ${
-                        linkIndex < section.links.length - 1 ? "mb-0" : ""
-                      } hover:text-[#513392] transition-colors`}
+                      className={`block ${linkIndex < section.links.length - 1 ? "mb-0" : ""
+                        } hover:text-[#513392] transition-colors`}
                     >
                       {link.text}
                     </Link>

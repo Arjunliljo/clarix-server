@@ -200,7 +200,13 @@ export default function CollegeCard({
             ? "bg-[#513392] text-white"
             : "bg-transparent text-[#513392]"
             }`}
-          onClick={() => onToggleCompare?.(college)}
+          onClick={() => {
+            if (typeof window !== "undefined") {
+              localStorage.setItem("pending_compare_college", JSON.stringify(college));
+            }
+            onToggleCompare?.(college);
+            router.push("/colleges/compare");
+          }}
         >
           {isSelectedForCompare ? "Added" : "Add to Compare"}
         </Button>

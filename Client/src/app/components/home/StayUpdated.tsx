@@ -69,6 +69,7 @@ export default function StayUpdated() {
             ) : exams.length > 0 ? (
               exams.map((exam) => (
                 <ExamCard
+                  id={exam._id}
                   key={exam._id}
                   tagLabel="Entrance Exam" // Defaulting to this as these are exams
                   statusLabel={exam.isActive ? "Open" : "Closing Soon"}
