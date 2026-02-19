@@ -5,45 +5,63 @@ import { useRouter } from "next/navigation";
 import ContentWrapper from "@/components/Ui/ContentWrapper";
 import CoursesList from "./components/CoursesList";
 import FAQ from "@/app/components/common/FAQ";
-import { coursesFaqsData, coursesDummyData } from "@/app/utilities/DummyData";
+import { coursesFaqsData } from "@/app/utilities/DummyData";
+import { useCourses } from "@/hooks/course/useCourses";
+
 
 export default function CoursesPage() {
   const router = useRouter();
   const [currentPage, setCurrentPage] = useState(1);
   const cardsPerPage = 8;
 
-  // Use dummy data from utilities - replace with actual data from API/database
-  const allCourses = coursesDummyData;
+  const { courses, pagination, isLoading } = useCourses({
+    page: currentPage,
+    limit: cardsPerPage,
+  });
 
-  // Calculate pagination
-  const totalPages = Math.ceil(allCourses.length / cardsPerPage);
-  const startIndex = (currentPage - 1) * cardsPerPage;
-  const endIndex = startIndex + cardsPerPage;
-  const currentCourses = allCourses.slice(startIndex, endIndex);
+  console.log(courses, "askgdhgsa");
+
+  const formattedCourses = courses.map((course) => ({
+    id: course._id,
+    title: course.name,
+    stream: course.stream || "General",
+    type: `${course.courseLevel || ""} ${course.examinationType ? `(${course.examinationType})` : ""}`.trim() || "Degree",
+    entranceExams: [], // API doesn't seem to return this yet, keeping empty or default
+    topSpecialisations: [], // Placeholder
+    topColleges: [], // Placeholder
+    collegeCount: 0, // Placeholder
+  }));
+
+  const totalPages = pagination?.totalPages || 1;
 
   return (
     <section className="py-10  min-h-screen">
       <ContentWrapper className="flex flex-col">
-        <CoursesList
-          courses={currentCourses}
-          currentPage={currentPage}
-          totalPages={totalPages}
-          onPageChange={setCurrentPage}
-          onViewDetails={(courseId) => {
-            router.push(`/courses/${courseId}`);
-          }}
-          onViewColleges={(courseId) => {
-            // Handle view colleges
-            console.log("View colleges for course:", courseId);
-          }}
-          onBookmark={(courseId) => {
-            // Handle bookmark
-            console.log("Bookmark course:", courseId);
-          }}
-        />
+        {isLoading ? (
+          <div className="flex justify-center items-center h-64">
+            <p className="text-[#767e92]">Loading courses...</p>
+          </div>
+        ) : (
+          <CoursesList
+            courses={formattedCourses}
+            currentPage={currentPage}
+            totalPages={totalPages}
+            onPageChange={setCurrentPage}
+            onViewDetails={(courseId) => {
+              router.push(`/courses/${courseId}`);
+            }}
+            onViewColleges={(courseId) => {
+              // Handle view colleges
+              console.log("View colleges for course:", courseId);
+            }}
+            onBookmark={(courseId) => {
+              // Handle bookmark
+              console.log("Bookmark course:", courseId);
+            }}
+          />
+        )}
         <FAQ questions={coursesFaqsData} />
       </ContentWrapper>
     </section>
   );
 }
-

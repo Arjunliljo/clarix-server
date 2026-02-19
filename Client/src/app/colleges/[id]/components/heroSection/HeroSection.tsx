@@ -40,7 +40,7 @@ export default function HeroSection({ college }: any) {
       <div className="bg-white/90 backdrop-blur-sm shadow-[0_10px_40px_rgba(0,0,0,0.12)] absolute bottom-6 sm:bottom-[-88px] left-1/2 -translate-x-1/2 rounded-2xl px-4 py-3 sm:px-5 sm:py-4 w-[92%] max-w-[960px]">
         <div className="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-5">
           <Image
-            src="/Dummy_College_Logo.png"
+            src={college?.logo}
             alt="College Details"
             width={100}
             height={100}

@@ -30,18 +30,12 @@ function InfoItem({ icon, title, value }: InfoItemProps) {
 export default function ContactLeftBody() {
   const { footer } = useCmsFooter();
 
-  const title =
-    footer?.primaryHeadline || "Get Personalized Guidance";
-  const description =
-    footer?.subHeadline ||
-    "Our expert counsellors will help you find the best colleges and career path.";
+  const title = footer?.primaryHeadline || "";
+  const description = footer?.subHeadline || "";
 
-  const location =
-    footer?.locationLink || "Palakkad, Kerala, India";
-  const phone =
-    footer?.contactNumber || "+9100000000";
-  const email =
-    footer?.email || "Clarixedu@gmail.com";
+  const location = footer?.locationLink || "";
+  const phone = footer?.contactNumber || "";
+  const email = footer?.email || "";
 
   return (
     <div className="max-w-[15rem] md:max-w-[24rem] space-y-6 self-start">

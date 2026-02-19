@@ -21,20 +21,20 @@ export default function BlogPage() {
   const featuredBlogData = blogs[0];
   const featuredBlog = featuredBlogData ? {
     id: featuredBlogData._id,
-    imageUrl: featuredBlogData.thumbnail || "/dummyimg/blogcard.png",
-    category: featuredBlogData.category || "General",
-    readTime: featuredBlogData.readTime || "5 min read",
+    imageUrl: featuredBlogData.thumbnail || "",
+    category: featuredBlogData.category || "",
+    readTime: featuredBlogData.readTime || "",
     title: featuredBlogData.title,
-    description: featuredBlogData.excerpt || "Read more about this topic.",
+    description: featuredBlogData.excerpt || "",
   } : null;
 
   // Horizontal blogs: Next 2 blogs
   const horizontalBlogsData = blogs.slice(1, 3);
   const horizontalBlogs = horizontalBlogsData.map((blog) => ({
     id: blog._id,
-    imageUrl: blog.thumbnail || "/dummyimg/blogcard.png",
-    category: blog.category || "General",
-    readTime: blog.readTime || "5 min read",
+    imageUrl: blog.thumbnail || "",
+    category: blog.category || "",
+    readTime: blog.readTime || "",
     title: blog.title,
   }));
 
@@ -42,7 +42,7 @@ export default function BlogPage() {
   const allBlogsData = blogs.slice(3);
   const allBlogs = allBlogsData.map((blog) => ({
     id: blog._id,
-    imageUrl: blog.thumbnail || "/dummyimg/blogcard.png",
+    imageUrl: blog.thumbnail || "",
     date: blog.date ? new Date(blog.date).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" }) : new Date(blog.createdAt).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" }),
     title: blog.title,
     slug: blog.slug,
@@ -67,10 +67,7 @@ export default function BlogPage() {
             featuredBlog={featuredBlog}
             horizontalBlogs={horizontalBlogs}
             onBlogClick={(blogId) => {
-              // Find the slug from the original data if possible, or navigate by ID if slug not available in this scope easily
-              // Actually, best to pass slug to components, but let's stick to requested interface or navigate by ID/slug
-              // We'll navigate by slug if we can find it, or ID.
-              // Since the components pass back 'blogId', which we mapped to '_id' (string), we can find the blog.
+
               const blog = blogs.find(b => b._id === blogId);
               if (blog) {
                 router.push(`/blog/${blog.slug}`);

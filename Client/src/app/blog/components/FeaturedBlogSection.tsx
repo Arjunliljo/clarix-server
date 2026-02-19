@@ -58,10 +58,8 @@ export default function FeaturedBlogSection({
             <Image
               src={newsletter.image as string}
               alt={newsletter.title as string}
-              width={0}
-              height={0}
-              sizes="100vw"
-              className="hidden lg:block absolute right-0 bottom-0 h-full w-auto object-contain pointer-events-none"
+              fill
+              className="absolute inset-0 object-cover pointer-events-none"
             />
             <div className="flex flex-col gap-[22px] max-w-[430px] w-full relative z-10">
               <div className="flex flex-col gap-[8px] md:gap-[10px] text-white">

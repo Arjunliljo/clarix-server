@@ -5,7 +5,7 @@ import CourseCardDetailed from "@/components/common/Cards/CourseCardDetailed";
 import Pagination from "@/components/Ui/Pagination";
 
 interface Course {
-  id: number;
+  id: string; // Changed from number to string to match API _id
   title: string;
   stream: string;
   type: string;
@@ -20,9 +20,9 @@ interface CoursesListProps {
   currentPage: number;
   totalPages: number;
   onPageChange: (page: number) => void;
-  onViewDetails?: (courseId: number) => void;
-  onViewColleges?: (courseId: number) => void;
-  onBookmark?: (courseId: number) => void;
+  onViewDetails?: (courseId: string) => void;
+  onViewColleges?: (courseId: string) => void;
+  onBookmark?: (courseId: string) => void;
 }
 
 export default function CoursesList({
@@ -44,6 +44,8 @@ export default function CoursesList({
       block: "start",
     });
   };
+
+  console.log(courses, "4354354fesrfd");
 
   return (
     <>

@@ -19,60 +19,11 @@ interface Feature {
   icon?: React.ReactNode;
 }
 
-const DEFAULT_FEATURES: Feature[] = [
-  {
-    id: 1,
-    title: "Search Colleges & Courses",
-    description:
-      "Discover the perfect college and course with advanced filters and personalized recommendations.",
-    icon: <Search size={32} strokeWidth={1.5} color="#513392" />,
-  },
-  {
-    id: 2,
-    title: "Compare Instantly",
-    description:
-      "Side-by-side comparison of colleges, fees, placements, and more to make informed choices.",
-    icon: <LineChart size={32} strokeWidth={1.5} color="#513392" />,
-  },
-  {
-    id: 3,
-    title: "Verified Student Reviews",
-    description:
-      "Real experiences from real students to help you understand campus life and academics.",
-    icon: <MessageSquareText size={32} strokeWidth={1.5} color="#513392" />,
-  },
-  {
-    id: 4,
-    title: "Exam & Scholarship Tracker",
-    description:
-      "Never miss important dates with our comprehensive exam calendar and scholarship alerts.",
-    icon: <Calendar size={32} strokeWidth={1.5} color="#513392" />,
-  },
-  {
-    id: 5,
-    title: "Jobs & Internships",
-    description:
-      "Connect with career opportunities tailored to your field of study and interests.",
-    icon: <Briefcase size={32} strokeWidth={1.5} color="#513392" />,
-  },
-  {
-    id: 6,
-    title: "AI-Powered Recommendations",
-    description:
-      "Smart suggestions based on your profile, preferences, and career goals.",
-    icon: <Sparkles size={32} strokeWidth={1.5} color="#513392" />,
-  },
-];
-
 export default function WhatClarixOffers() {
   const { thirdSection } = useCmsAboutPage();
 
   const features: Feature[] = useMemo(() => {
     const cards = thirdSection?.cards ?? [];
-
-    if (!cards.length) {
-      return DEFAULT_FEATURES;
-    }
 
     const iconMap: Record<string, React.ReactNode> = {
       search: <Search size={32} strokeWidth={1.5} color="#513392" />,
@@ -83,27 +34,17 @@ export default function WhatClarixOffers() {
       ai: <Sparkles size={32} strokeWidth={1.5} color="#513392" />,
     };
 
-    return cards.map((card, index) => {
-      const fallback = DEFAULT_FEATURES[index];
-
-      return {
-        id: index + 1,
-        title: card.title ?? fallback?.title ?? "",
-        description: card.description ?? fallback?.description ?? "",
-        icon:
-          (card.icon && iconMap[card.icon]) ??
-          fallback?.icon ??
-          iconMap.search,
-      };
-    });
+    return cards.map((card, index) => ({
+      id: index + 1,
+      title: card.title ?? "",
+      description: card.description ?? "",
+      icon: (card.icon && iconMap[card.icon]) ?? iconMap.search,
+    }));
   }, [thirdSection]);
 
-  if (thirdSection && thirdSection.enabled === false) {
+  if (!thirdSection || thirdSection.enabled === false) {
     return null;
   }
-
-
-  console.log(features, "asjgdsjgksgj");
 
   return (
     <section className="w-full py-6 md:py-16 bg-[#f6f7ff]">
@@ -111,11 +52,10 @@ export default function WhatClarixOffers() {
         {/* Header */}
         <div className="flex flex-col gap-2 md:gap-6 items-center text-center">
           <h2 className="font-helvetica font-medium leading-[48px] text-[#162447] text-[32px] md:text-[40px] tracking-[-0.96px]">
-            {thirdSection?.headline || "What Clarix Offers"}
+            {thirdSection.headline}
           </h2>
           <p className="font-poppins text-[14px] md:text-[16px] leading-[20px] md:leading-[24px] text-[#767e92] max-w-[416px]">
-            {thirdSection?.paragraph ||
-              "Smart tools, verified data, and student-first features designed to simplify your education journey."}
+            {thirdSection.paragraph}
           </p>
         </div>
 

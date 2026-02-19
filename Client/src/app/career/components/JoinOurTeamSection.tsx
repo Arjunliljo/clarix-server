@@ -6,40 +6,7 @@ import ContentWrapper from "@/components/Ui/ContentWrapper";
 import { Button } from "@/components/common/Button";
 import { ArrowRightIcon } from "@/components/common/Icons";
 import { SearchIcon } from "@/components/common/Icons";
-
-type Job = {
-  id: number;
-  title: string;
-  location: string;
-};
-
-const jobs: Job[] = [
-  {
-    id: 1,
-    title: "Content Designer",
-    location: "Palakkad/Remote/On-Site",
-  },
-  {
-    id: 2,
-    title: "Data Research & Ops Intern",
-    location: "Palakkad/Remote/On-Site",
-  },
-  {
-    id: 3,
-    title: "UX/UI Design Intern",
-    location: "Bangalore/Remote",
-  },
-  {
-    id: 4,
-    title: "Product Management Intern",
-    location: "Delhi/On-Site",
-  },
-  {
-    id: 5,
-    title: "Software Development Intern",
-    location: "Hyderabad/Remote",
-  },
-];
+import { useJobs } from "@/hooks/job/useJobs";
 
 const categories = ["All", "Content Writer", "Data Research"];
 
@@ -47,6 +14,10 @@ export default function JoinOurTeamSection() {
   const router = useRouter();
   const [selectedCategory, setSelectedCategory] = useState("All");
   const [searchQuery, setSearchQuery] = useState("");
+
+  const { jobs, isLoading } = useJobs({
+    search: searchQuery,
+  });
 
   return (
     <section className="bg-[#f6f7ff] py-20">
@@ -73,11 +44,10 @@ export default function JoinOurTeamSection() {
                   <button
                     key={category}
                     onClick={() => setSelectedCategory(category)}
-                    className={`border-[0.5px] px-[20px] py-[16px] rounded-[50px] font-poppins text-[16px] leading-[20px] transition-all whitespace-nowrap ${
-                      selectedCategory === category
+                    className={`border-[0.5px] px-[20px] py-[16px] rounded-[50px] font-poppins text-[16px] leading-[20px] transition-all whitespace-nowrap ${selectedCategory === category
                         ? "bg-[#513392] border-[#dac9ff] text-white shadow-sm"
                         : "bg-white border-[#e2e4e8] text-[#767e92] hover:bg-gray-50"
-                    }`}
+                      }`}
                   >
                     {category}
                   </button>
@@ -108,45 +78,50 @@ export default function JoinOurTeamSection() {
           </div>
 
           <div className="flex flex-col gap-0">
-            {jobs.map((job, index) => (
-              <div
-                key={job.id}
-                className={`bg-white h-[80px] flex flex-col sm:flex-row items-start sm:items-center justify-between px-4 gap-4 ${
-                  index !== jobs.length - 1 ? "border-b border-gray-100" : ""
-                }`}
-              >
-                <div className="flex flex-col px-4 py-[10px] flex-1">
-                  <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 sm:gap-4">
-                    <div className="flex flex-col">
-                      <p className="font-helvetica font-normal leading-[28px] text-[#162447] text-[20px] tracking-[-0.4px]">
-                        {job.title}
-                      </p>
-                      <p className="font-helvetica font-light leading-[28px] text-[#767e92] text-[20px] tracking-[-0.4px]">
-                        {job.location}
-                      </p>
+            {isLoading ? (
+              <div className="p-8 text-center text-[#767e92]">Loading jobs...</div>
+            ) : jobs.length > 0 ? (
+              jobs.map((job, index) => (
+                <div
+                  key={job._id}
+                  className={`bg-white h-[80px] flex flex-col sm:flex-row items-start sm:items-center justify-between px-4 gap-4 ${index !== jobs.length - 1 ? "border-b border-gray-100" : ""
+                    }`}
+                >
+                  <div className="flex flex-col px-4 py-[10px] flex-1">
+                    <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 sm:gap-4">
+                      <div className="flex flex-col">
+                        <p className="font-helvetica font-normal leading-[28px] text-[#162447] text-[20px] tracking-[-0.4px]">
+                          {job.jobTitle}
+                        </p>
+                        <p className="font-helvetica font-light leading-[28px] text-[#767e92] text-[20px] tracking-[-0.4px]">
+                          {job.location}
+                        </p>
+                      </div>
                     </div>
                   </div>
+                  <Button
+                    variant="outline"
+                    className="border border-[#513392] bg-white text-[#513392] px-[20px] py-[10px] rounded-[30px]  shrink-0"
+                    onClick={() =>
+                      router.push(`/jobs-internships/${job._id}?fromCareer=true`)
+                    }
+                  >
+                    <div className="flex items-center gap-[4px]">
+                      <span className="font-poppins text-[16px] leading-[20px]">
+                        Apply Now
+                      </span>
+                      <ArrowRightIcon
+                        width={24}
+                        height={24}
+                        fill="currentColor"
+                      />
+                    </div>
+                  </Button>
                 </div>
-                <Button
-                  variant="outline"
-                  className="border border-[#513392] bg-white text-[#513392] px-[20px] py-[10px] rounded-[30px]  shrink-0"
-                  onClick={() =>
-                    router.push(`/jobs-internships/${job.id}?fromCareer=true`)
-                  }
-                >
-                  <div className="flex items-center gap-[4px]">
-                    <span className="font-poppins text-[16px] leading-[20px]">
-                      Apply Now
-                    </span>
-                    <ArrowRightIcon
-                      width={24}
-                      height={24}
-                      fill="currentColor"
-                    />
-                  </div>
-                </Button>
-              </div>
-            ))}
+              ))
+            ) : (
+              <div className="p-8 text-center text-[#767e92]">No jobs found.</div>
+            )}
           </div>
         </div>
       </ContentWrapper>

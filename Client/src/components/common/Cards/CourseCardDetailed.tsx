@@ -23,47 +23,7 @@ export interface CourseCardDetailedProps {
   isWishListed?: boolean;
 }
 
-// Icon components for specialisations and colleges
-const SpecialisationIcon = () => (
-  <svg
-    width="20"
-    height="20"
-    viewBox="0 0 20 20"
-    fill="none"
-    xmlns="http://www.w3.org/2000/svg"
-  >
-    <path
-      d="M10 2L12.09 7.26L18 8.27L14 12.14L14.91 18.02L10 15.77L5.09 18.02L6 12.14L2 8.27L7.91 7.26L10 2Z"
-      fill="#513392"
-    />
-  </svg>
-);
 
-const CollegeIcon = () => (
-  <svg
-    width="20"
-    height="20"
-    viewBox="0 0 20 20"
-    fill="none"
-    xmlns="http://www.w3.org/2000/svg"
-  >
-    <path d="M10 2L2 7L10 12L18 7L10 2Z" fill="#513392" />
-    <path
-      d="M2 9L10 14L18 9"
-      stroke="#513392"
-      strokeWidth="1.5"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    />
-    <path
-      d="M2 12L10 17L18 12"
-      stroke="#513392"
-      strokeWidth="1.5"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    />
-  </svg>
-);
 
 // Separator component
 const Separator = () => (
@@ -94,13 +54,13 @@ const Separator = () => (
 );
 
 export default function CourseCardDetailed({
-  title = "B.Tech in Computer Science & Engineering",
-  stream = "Engineering",
-  type = "Degree (Full-Time)",
-  entranceExams = ["JEE Main", "JEE Advanced", "State CET", "CUET"],
-  topSpecialisations = ["CSE", "ECE", "Mechanical", "IT", "Civil"],
-  topColleges = ["IITs", "NITs", "VIT", "SRM", "MIT"],
-  collegeCount = 3521,
+  title = "",
+  stream = "",
+  type = "",
+  entranceExams = [],
+  topSpecialisations = [],
+  topColleges = [],
+  collegeCount = 0,
   onViewDetails,
   onViewColleges,
   onBookmark,
@@ -181,7 +141,7 @@ export default function CourseCardDetailed({
         {/* Top Colleges */}
         <div className="flex gap-[5px] items-start justify-between md:justify-start w-full">
           <div className="flex-shrink-0">
-            <BuildingTwoIcon fill="#767E92" width={20} height={20}/>
+            <BuildingTwoIcon fill="#767E92" width={20} height={20} />
           </div>
           <div className="flex gap-[10px] items-center flex-wrap">
             <p className="font-poppins leading-[20px] text-[#767e92] text-[14px] md:text-[15px] whitespace-nowrap">
@@ -214,7 +174,7 @@ export default function CourseCardDetailed({
           variant="outline"
           size="md"
           onClick={onViewColleges}
-           className=" rounded-[20px] md:rounded-[30px] px-2 md:px-4 py-[8px] md:py-[5px] flex items-center gap-1 md:gap-6 md:text-[14px] text-[12px] md:leading-5 leading-4 shadow-none whitespace-nowrap"
+          className=" rounded-[20px] md:rounded-[30px] px-2 md:px-4 py-[8px] md:py-[5px] flex items-center gap-1 md:gap-6 md:text-[14px] text-[12px] md:leading-5 leading-4 shadow-none whitespace-nowrap"
         >
           View Colleges
           <ArrowRightIcon className="w-[16px] h-[16px] md:w-[24px] md:h-[24px]" fill="#513392" />
