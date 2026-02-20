@@ -36,6 +36,12 @@ export default function CareersPage() {
                 paragraph: api.secondSection?.paragraph ?? "",
                 images: api.secondSection?.images ?? [],
             },
+            thirdSection: {
+                enabled: api.thirdSection?.enabled ?? true,
+                primaryHeadline: api.thirdSection?.primaryHeadline ?? INITIAL_CAREERS_PAGE_STATE.thirdSection.primaryHeadline,
+                subHeadline: api.thirdSection?.subHeadline ?? INITIAL_CAREERS_PAGE_STATE.thirdSection.subHeadline,
+                jobCategories: api.thirdSection?.jobCategories ?? INITIAL_CAREERS_PAGE_STATE.thirdSection.jobCategories,
+            },
             jobs: api.jobs ?? [],
         };
 
@@ -56,21 +62,13 @@ export default function CareersPage() {
         }));
     };
 
-    const updateJob = (index: number, updates: Partial<JobItem>) => {
-        setData((prev) => {
-            const newJobs = [...prev.jobs];
-            const defaultJob: JobItem = { enabled: true, jobTitle: "", companyName: "", jobType: "Full Time", location: "", aboutYou: [] };
-            if (newJobs[index]) {
-                newJobs[index] = { ...newJobs[index], ...updates };
-            } else {
-                newJobs[index] = { ...defaultJob, ...updates };
-            }
-            return {
-                ...prev,
-                jobs: newJobs,
-            };
-        });
+    const updateThirdSection = (updates: Partial<CareersPageState["thirdSection"]>) => {
+        setData((prev) => ({
+            ...prev,
+            thirdSection: { ...prev.thirdSection, ...updates },
+        }));
     };
+
 
     const handlePublish = () => {
         const formData = new FormData();
@@ -84,6 +82,15 @@ export default function CareersPage() {
         formData.append("secondSection[enabled]", String(data.secondSection.enabled));
         formData.append("secondSection[primaryHeadline]", data.secondSection.primaryHeadline);
         formData.append("secondSection[paragraph]", data.secondSection.paragraph);
+
+        // Third Section
+        formData.append("thirdSection[enabled]", String(data.thirdSection.enabled));
+        formData.append("thirdSection[primaryHeadline]", data.thirdSection.primaryHeadline);
+        formData.append("thirdSection[subHeadline]", data.thirdSection.subHeadline);
+
+        data.thirdSection.jobCategories.forEach((cat, index) => {
+            formData.append(`thirdSection[jobCategories][${index}]`, cat);
+        });
 
         // Handle second section images
         (data.secondSection.images || []).forEach((img, index) => {
@@ -131,10 +138,7 @@ export default function CareersPage() {
             <div className="flex flex-col gap-6 max-w-[55rem] mx-auto py-5 mt-6">
                 <HeroSection data={data.heroSection} onChange={updateHeroSection} />
                 <SecondSection data={data.secondSection} onChange={updateSecondSection} />
-                <ThirdSection
-                    data={data.jobs[0] || { enabled: true, jobTitle: "", companyName: "", jobType: "Full Time", location: "", aboutYou: [] }}
-                    onChange={(updates) => updateJob(0, updates)}
-                />
+                <ThirdSection data={data.thirdSection} onChange={updateThirdSection} />
             </div>
         </div>
     );

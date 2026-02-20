@@ -1,137 +1,88 @@
 "use client";
 
-import { Type, Globe2 } from "lucide-react";
+import { Type, X, Plus } from "lucide-react";
 import { ContentSection, CounterField } from "@/src/components/ui/ContentSection";
-import { Input } from "@/src/components/ui/input";
-import { Select } from "@/src/components/ui/Selector";
-import { JobItem } from "../types";
+
+import { CareersThirdSection } from "../types";
 
 interface ThirdSectionProps {
-    data: JobItem;
-    onChange: (updates: Partial<JobItem>) => void;
+    data: CareersThirdSection;
+    onChange: (updates: Partial<CareersThirdSection>) => void;
 }
 
 export default function ThirdSection({ data, onChange }: ThirdSectionProps) {
-    // Convert jobType from model format ("Full Time") to select format ("full-time")
-    const jobTypeToSelectValue = (type: string) => {
-        const mapping: Record<string, string> = {
-            "Full Time": "full-time",
-            "Part Time": "part-time",
-            "Internship": "internship",
-            "Contract": "contract",
-            "Freelance": "freelance",
-        };
-        return mapping[type] || "";
+    const handleAddCategory = () => {
+        onChange({ jobCategories: [...(data.jobCategories || []), ""] });
     };
 
-    // Convert select value to model format
-    const selectValueToJobType = (value: string): JobItem["jobType"] => {
-        const mapping: Record<string, JobItem["jobType"]> = {
-            "full-time": "Full Time",
-            "part-time": "Part Time",
-            "internship": "Internship",
-            "contract": "Contract",
-            "freelance": "Freelance",
-        };
-        return mapping[value] || "Full Time";
+    const handleRemoveCategory = (index: number) => {
+        const newCategories = [...(data.jobCategories || [])];
+        newCategories.splice(index, 1);
+        onChange({ jobCategories: newCategories });
     };
 
-    // Convert aboutYou array to string (for textarea)
-    const aboutYouString = Array.isArray(data.aboutYou) ? data.aboutYou.join("\n") : "";
-
-    const jobTypeOptions = [
-        { label: "Full-time", value: "full-time" },
-        { label: "Part-time", value: "part-time" },
-        { label: "Internship", value: "internship" },
-        { label: "Contract", value: "contract" },
-        { label: "Freelance", value: "freelance" },
-    ];
+    const handleUpdateCategory = (index: number, value: string) => {
+        const newCategories = [...(data.jobCategories || [])];
+        newCategories[index] = value;
+        onChange({ jobCategories: newCategories });
+    };
 
     return (
         <ContentSection
             id="careers-third-section"
-            title="Job Description 1"
-            description="Main text that appears prominently in the who we are section"
+            title="Join Our Team Section"
+            description="Heading and description for the careers listings section"
             icon={<Type className="w-4 h-4 text-[#10B981]" />}
             isEnabled={data.enabled}
             onToggle={(enabled) => onChange({ enabled })}
         >
             <div className="space-y-6">
-                <div className="grid grid-cols-2 gap-x-8 gap-y-6">
-                    <div className="space-y-3">
-                        <label className="text-sm font-medium text-[#364440]">Job Title</label>
-                        <Input
-                            placeholder="e.g. Software Developer Intern"
-                            value={data.jobTitle}
-                            onChange={(e) => onChange({ jobTitle: e.target.value })}
-                            className="h-[48px] bg-[#fdfdfd] border-[#DEE7E4] focus-visible:ring-[#10B981]"
-                        />
-                    </div>
-                    <div className="space-y-3">
-                        <label className="text-sm font-medium text-[#364440]">Company / Recruiter Name</label>
-                        <Input
-                            placeholder="Write company name"
-                            value={data.companyName}
-                            onChange={(e) => onChange({ companyName: e.target.value })}
-                            className="h-[48px] bg-[#fdfdfd] border-[#DEE7E4] focus-visible:ring-[#10B981]"
-                        />
-                    </div>
-                    <div className="space-y-3">
-                        <label className="text-sm font-medium text-[#364440]">Job Type</label>
-                        <Select
-                            placeholder="Select Type"
-                            value={jobTypeToSelectValue(data.jobType)}
-                            onValueChange={(value) => onChange({ jobType: selectValueToJobType(value) })}
-                            options={jobTypeOptions}
-                            className="h-[48px] bg-[#fdfdfd] border-[#DEE7E4] focus:ring-[#10B981]"
-                        />
-                    </div>
-                    <div className="space-y-3">
-                        <label className="text-sm font-medium text-[#364440]">Location</label>
-                        <Input
-                            placeholder="City / Remote / Hybrid"
-                            value={data.location}
-                            onChange={(e) => onChange({ location: e.target.value })}
-                            className="h-[48px] bg-[#fdfdfd] border-[#DEE7E4] focus-visible:ring-[#10B981]"
-                        />
-                    </div>
-                </div>
-
-                <div className="space-y-3">
-                    <label className="text-sm font-medium text-[#364440]">Company Website</label>
-                    <div className="relative">
-                        <Input
-                            placeholder="https://clarixedu.com"
-                            value={data.companyWebsite || ""}
-                            onChange={(e) => onChange({ companyWebsite: e.target.value })}
-                            className="h-[48px] pl-10 bg-[#fdfdfd] border-[#DEE7E4] focus-visible:ring-[#10B981]"
-                        />
-                    </div>
-                </div>
-
                 <CounterField
-                    label="About Job"
-                    value={data.aboutJob || ""}
-                    onChange={(value) => onChange({ aboutJob: value })}
-                    maxLength={1000}
-                    placeholder="Enter rich text content..."
-                    isTextArea
-                    className="min-h-[150px]"
+                    label="Primary Headline"
+                    value={data.primaryHeadline}
+                    onChange={(value) => onChange({ primaryHeadline: value })}
+                    maxLength={100}
+                    placeholder="e.g. Join Our Team"
                 />
 
                 <CounterField
-                    label="About you"
-                    value={aboutYouString}
-                    onChange={(value) => {
-                        // Convert string to array by splitting on newlines
-                        const aboutYouArray = value.split("\n").filter(line => line.trim() !== "");
-                        onChange({ aboutYou: aboutYouArray });
-                    }}
-                    maxLength={1000}
-                    placeholder="Enter a specification (press Enter for next point)"
+                    label="Sub headline"
+                    value={data.subHeadline}
+                    onChange={(value) => onChange({ subHeadline: value })}
+                    maxLength={500}
+                    placeholder="Enter description..."
                     isTextArea
                     className="min-h-[120px]"
                 />
+
+                <div className="space-y-3">
+                    <label className="block text-sm font-medium text-gray-700">Job Titles</label>
+                    <div className="flex flex-wrap gap-2">
+                        {(data.jobCategories || []).map((cat, index) => (
+                            <div key={index} className="flex items-center gap-2 bg-gray-100 px-3 py-1 rounded-full group">
+                                <input
+                                    type="text"
+                                    value={cat}
+                                    onChange={(e) => handleUpdateCategory(index, e.target.value)}
+                                    className="bg-transparent text-sm focus:outline-none w-24"
+                                    placeholder="Title..."
+                                />
+                                <button
+                                    onClick={() => handleRemoveCategory(index)}
+                                    className="text-gray-400 hover:text-red-500"
+                                >
+                                    <X className="w-3 h-3" />
+                                </button>
+                            </div>
+                        ))}
+                        <button
+                            onClick={handleAddCategory}
+                            className="flex items-center gap-1 text-sm text-[#10B981] hover:underline"
+                        >
+                            <Plus className="w-4 h-4" /> Add Title
+                        </button>
+                    </div>
+                </div>
             </div>
         </ContentSection>
     );

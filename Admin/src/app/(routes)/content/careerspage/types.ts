@@ -17,6 +17,13 @@ export interface CareersSecondSection {
     images: ImageItem[];
 }
 
+export interface CareersThirdSection {
+    enabled: boolean;
+    primaryHeadline: string;
+    subHeadline: string;
+    jobCategories: string[];
+}
+
 export interface JobItem {
     enabled: boolean;
     jobTitle: string;
@@ -31,6 +38,7 @@ export interface JobItem {
 export interface CareersPageState {
     heroSection: CareersHeroSection;
     secondSection: CareersSecondSection;
+    thirdSection: CareersThirdSection;
     jobs: JobItem[];
 }
 
@@ -45,6 +53,12 @@ export const INITIAL_CAREERS_PAGE_STATE: CareersPageState = {
         primaryHeadline: "Our People Make Clarix What It Is",
         paragraph: "",
         images: [],
+    },
+    thirdSection: {
+        enabled: true,
+        primaryHeadline: "Join Our Team",
+        subHeadline: "Become part of a mission-driven team transforming how students across India discover colleges, courses, exams, and careers. Find a role where your ideas, creativity, and passion can make real impact.",
+        jobCategories: ["All", "Content Writer", "Data Research"],
     },
     jobs: [],
 };

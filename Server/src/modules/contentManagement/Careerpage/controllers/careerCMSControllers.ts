@@ -85,6 +85,12 @@ const getCareersPage = asyncHandler(async (req: Request, res: Response) => {
         careersPage = await CareersPage.create({
             heroSection: { enabled: true, primaryHeadline: 'Careers', subHeadline: 'Join our team' },
             secondSection: { enabled: true, images: [] },
+            thirdSection: { 
+                enabled: true, 
+                primaryHeadline: 'Join Our Team', 
+                subHeadline: 'Become part of a mission-driven team transforming how students across India discover colleges, courses, exams, and careers. Find a role where your ideas, creativity, and passion can make real impact.',
+                jobCategories: ["All", "Content Writer", "Data Research"]
+            },
             jobs: []
         });
     }

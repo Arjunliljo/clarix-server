@@ -7,11 +7,15 @@ import { Button } from "@/components/common/Button";
 import { ArrowRightIcon } from "@/components/common/Icons";
 import { SearchIcon } from "@/components/common/Icons";
 import { useJobs } from "@/hooks/job/useJobs";
-
-const categories = ["All", "Content Writer", "Data Research"];
+import { useCmsCareerPage } from "@/hooks/cms/useCmsCareerpage";
 
 export default function JoinOurTeamSection() {
   const router = useRouter();
+  const { thirdSection } = useCmsCareerPage();
+  const categories = thirdSection?.jobCategories && thirdSection.jobCategories.length > 0
+    ? thirdSection.jobCategories
+    : ["All", "Content Writer", "Data Research"];
+
   const [selectedCategory, setSelectedCategory] = useState("All");
   const [searchQuery, setSearchQuery] = useState("");
 
@@ -19,17 +23,17 @@ export default function JoinOurTeamSection() {
     search: searchQuery,
   });
 
+  if (thirdSection?.enabled === false) return null;
+
   return (
     <section id="open-roles" className="bg-[#f6f7ff] py-20">
       <ContentWrapper className="flex flex-col gap-[30px] items-center">
         <div className="flex flex-col gap-[30px] items-center text-center max-w-[746px]">
           <h2 className="font-helvetica font-medium leading-[48px] text-[#162447] text-[48px] tracking-[-0.96px] max-w-[375px]">
-            Join Our Team
+            {thirdSection?.primaryHeadline || "Join Our Team"}
           </h2>
           <p className="font-poppins leading-[20px] text-[#767e92] text-[16px] text-center">
-            Become part of a mission-driven team transforming how students
-            across India discover colleges, courses, exams, and careers. Find a
-            role where your ideas, creativity, and passion can make real impact.
+            {thirdSection?.subHeadline || "Become part of a mission-driven team transforming how students across India discover colleges, courses, exams, and careers. Find a role where your ideas, creativity, and passion can make real impact."}
           </p>
         </div>
 
@@ -121,7 +125,8 @@ export default function JoinOurTeamSection() {
               ))
             ) : (
               <div className="p-8 text-center text-[#767e92]">No jobs found.</div>
-            )}
+            )
+            }
           </div>
         </div>
       </ContentWrapper>

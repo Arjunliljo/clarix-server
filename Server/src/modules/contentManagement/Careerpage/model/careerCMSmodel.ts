@@ -18,6 +18,13 @@ interface SecondSection {
     images: ImageItem[];
 }
 
+interface ThirdSection {
+    enabled: boolean;
+    primaryHeadline?: string;
+    subHeadline?: string;
+    jobCategories: string[];
+}
+
 interface JobItem {
     enabled: boolean;
     jobTitle: string;
@@ -32,6 +39,7 @@ interface JobItem {
 interface ICareersPage {
     heroSection: HeroSection;
     secondSection: SecondSection;
+    thirdSection: ThirdSection;
     jobs: JobItem[];
 }
 
@@ -53,6 +61,13 @@ const careersPageSchema = new Schema<ICareersPage>(
                     alt: String,
                 },
             ],
+        },
+
+        thirdSection: {
+            enabled: { type: Boolean, default: true },
+            primaryHeadline: { type: String, maxLength: 100 },
+            subHeadline: { type: String, maxLength: 500 },
+            jobCategories: [{ type: String }],
         },
 
         jobs: [

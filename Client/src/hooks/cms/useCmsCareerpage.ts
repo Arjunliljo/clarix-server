@@ -37,9 +37,17 @@ export interface CmsCareerJob {
   aboutYou?: string[];
 }
 
+export interface CmsCareerThirdSection {
+  enabled?: boolean;
+  primaryHeadline?: string;
+  subHeadline?: string;
+  jobCategories?: string[];
+}
+
 export interface CmsCareerPageData {
   heroSection?: CmsCareerHeroSection;
   secondSection?: CmsCareerSecondSection;
+  thirdSection?: CmsCareerThirdSection;
   jobs?: CmsCareerJob[];
 }
 
@@ -64,6 +72,7 @@ export function useCmsCareerPage() {
     careerPage: query.data,
     heroSection: query.data?.heroSection ?? null,
     secondSection: query.data?.secondSection ?? null,
+    thirdSection: query.data?.thirdSection ?? null,
     jobs: query.data?.jobs ?? [],
     isLoading: query.isLoading,
     isFetching: query.isFetching,
