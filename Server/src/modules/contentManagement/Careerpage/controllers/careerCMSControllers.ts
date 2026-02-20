@@ -43,7 +43,7 @@ const parseNestedFormData = (flatData: any): any => {
         let current: any = result[rootKey];
 
         for (let i = 0; i < path.length - 1; i++) {
-            const segment = path[i];
+            const segment = path[i]!;
             const isArrayIndex = /^\d+$/.test(segment);
 
             if (isArrayIndex) {
@@ -58,7 +58,7 @@ const parseNestedFormData = (flatData: any): any => {
             }
         }
 
-        const lastSegment = path[path.length - 1];
+        const lastSegment = path[path.length - 1]!;
         if (lastSegment === '') {
             if (!Array.isArray(current)) current = [];
             current.push(value);

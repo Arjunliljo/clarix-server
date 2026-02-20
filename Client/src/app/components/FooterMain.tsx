@@ -21,7 +21,7 @@ interface FooterSection {
 const footerSections: FooterSection[] = [
   {
     title: "Explore Colleges",
-    width: "w-[160px]",
+    width: "w-full md:w-[160px]",
     titleWidth: "w-full",
     links: [
       { href: "#", text: "Top Colleges in India" },
@@ -38,7 +38,7 @@ const footerSections: FooterSection[] = [
   },
   {
     title: "Courses",
-    width: "w-[320px]",
+    width: "w-full md:w-[320px]",
     links: [
       { href: "#", text: "B.Tech" },
       { href: "#", text: "MBA" },
@@ -54,7 +54,7 @@ const footerSections: FooterSection[] = [
   },
   {
     title: "Exams",
-    width: "w-[110px]",
+    width: "w-full md:w-[110px]",
     links: [
       { href: "#", text: "JEE Main" },
       { href: "#", text: "NEET" },
@@ -67,7 +67,7 @@ const footerSections: FooterSection[] = [
   },
   {
     title: "Scholarships",
-    width: "w-[160px]",
+    width: "w-full md:w-[160px]",
     links: [
       { href: "#", text: "Merit-Based Scholarships" },
       { href: "#", text: "Need-Based Scholarships" },
@@ -81,7 +81,7 @@ const footerSections: FooterSection[] = [
   },
   {
     title: "About",
-    width: "w-[140px]",
+    width: "w-full md:w-[140px]",
     links: [
       { href: "/about", text: "About Us" },
       { href: "/careers", text: "Careers" },
@@ -173,7 +173,7 @@ export default function FooterMain() {
     return section;
   });
 
-  console.log(dynamicFooterSections, "ksajkgdkjsgdjksgaj");
+
 
   return (
     <div className="flex flex-col gap-4 md:gap-10 items-start relative w-full py-8 pt-4 md:pt-16">
@@ -208,10 +208,11 @@ export default function FooterMain() {
                     <Link
                       key={linkIndex}
                       href={link.href}
-                      className={`block ${linkIndex < section.links.length - 1 ? "mb-0" : ""
-                        } hover:text-[#513392] transition-colors`}
+                      className={`flex items-center gap-2 ${linkIndex < section.links.length - 1 ? "mb-0" : ""
+                        } hover:text-[#513392] transition-colors py-0.5 md:py-0`}
                     >
-                      {link.text}
+                      <span className="md:hidden text-[#767e92] text-xs">•</span>
+                      <span className="flex-1">{link.text}</span>
                     </Link>
                   ))}
                 </div>
