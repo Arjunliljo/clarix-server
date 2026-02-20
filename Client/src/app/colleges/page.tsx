@@ -11,6 +11,7 @@ import GridWrapper from "@/components/Ui/GridWrapper";
 import Pagination from "@/components/Ui/Pagination";
 import FAQ from "@/app/components/common/FAQ";
 import { useColleges } from "@/hooks/college/useColleges";
+import { useCmsCollegesPage } from "@/hooks/cms/useCmsCollegesPage";
 
 export default function CollegesPage() {
   const router = useRouter();
@@ -64,16 +65,18 @@ export default function CollegesPage() {
     />
   ));
 
+  const { heroSection } = useCmsCollegesPage();
+
   return (
     <ContentWrapper>
-      <section className="space-y-3 max-w-[38rem]  md:px-0">
-        <SectionHeading title="Find the Best Colleges That Match Your Goals" />
-        <SectionDescription className="max-w-[35rem]">
-          Explore verified colleges across India with real reviews, fees,
-          placements, rankings, and admissions updates. Filter, compare, and
-          find your perfect fit in seconds.
-        </SectionDescription>
-      </section>
+      {heroSection?.enabled && (
+        <section className="space-y-3 max-w-[38rem]  md:px-0">
+          <SectionHeading title={heroSection?.primaryHeadline || ""} />
+          <SectionDescription className="max-w-[35rem]">
+            {heroSection?.subHeadline || ""}
+          </SectionDescription>
+        </section>
+      )}
       <GridWrapper colsDesktop={4} className="">
         {currentItems}
       </GridWrapper>
