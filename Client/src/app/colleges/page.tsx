@@ -15,14 +15,17 @@ import { useCmsCollegesPage } from "@/hooks/cms/useCmsCollegesPage";
 
 export default function CollegesPage() {
   const router = useRouter();
-  const { colleges, isLoading, error } = useColleges({ limit: 4 });
-
-  const [selectedColleges, setSelectedColleges] = useState<any[]>([]);
-
   const [currentPage, setCurrentPage] = useState(1);
   const itemsPerPage = 10;
-  const totalItems = 50;
-  const totalPages = Math.ceil(totalItems / itemsPerPage);
+
+  const { colleges, pagination, isLoading, error } = useColleges({
+    page: currentPage,
+    limit: itemsPerPage,
+  });
+
+  const totalPages = pagination?.totalPages || 1;
+
+  const [selectedColleges, setSelectedColleges] = useState<any[]>([]);
 
   const handleToggleCompare = (college: any) => {
     setSelectedColleges((prev) => {
@@ -77,17 +80,29 @@ export default function CollegesPage() {
           </SectionDescription>
         </section>
       )}
-      <GridWrapper colsDesktop={4} className="">
-        {currentItems}
-      </GridWrapper>
+      {isLoading ? (
+        <div className="flex justify-center items-center h-64">
+          <p className="text-[#767e92] font-helvetica animate-pulse">Loading colleges...</p>
+        </div>
+      ) : error ? (
+        <div className="flex justify-center items-center h-64">
+          <p className="text-[#ff4b4b] font-helvetica font-medium">Failed to load colleges. Please try again later.</p>
+        </div>
+      ) : (
+        <>
+          <GridWrapper colsDesktop={4} className="mt-8">
+            {currentItems}
+          </GridWrapper>
 
-      <div className="w-full flex justify-center">
-        <Pagination
-          totalPages={totalPages}
-          currentPage={currentPage}
-          onPageChange={setCurrentPage}
-        />
-      </div>
+          <div className="w-full flex justify-center mt-12 mb-8">
+            <Pagination
+              totalPages={totalPages}
+              currentPage={currentPage}
+              onPageChange={setCurrentPage}
+            />
+          </div>
+        </>
+      )}
       {/* <FAQ /> */}
 
       {/* Bottom compare bar */}

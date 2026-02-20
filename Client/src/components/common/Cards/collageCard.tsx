@@ -63,14 +63,6 @@ export default function CollegeCard({
           </div>
         </div>
 
-        {/* Favourite / heart button */}
-        <button
-          type="button"
-          aria-label="Save college"
-          className="absolute right-[10px] top-[10px] backdrop-blur-sm bg-[rgba(255,255,255,0.2)] border border-[rgba(255,255,255,0.35)] rounded-full p-[6px] shadow-[-11px_-10px_48px_-12px_rgba(0,0,0,0.15),-2px_-2px_12px_-8px_rgba(0,0,0,0.15)]"
-        >
-          <LoveIcon width={16} height={16} fill="#FFFFFF" />
-        </button>
       </div>
 
       {/* Fees + rating */}

@@ -12,9 +12,7 @@ import { useCmsCareerPage } from "@/hooks/cms/useCmsCareerpage";
 export default function JoinOurTeamSection() {
   const router = useRouter();
   const { thirdSection } = useCmsCareerPage();
-  const categories = thirdSection?.jobCategories && thirdSection.jobCategories.length > 0
-    ? thirdSection.jobCategories
-    : ["All", "Content Writer", "Data Research"];
+  const categories = thirdSection?.jobCategories || [];
 
   const [selectedCategory, setSelectedCategory] = useState("All");
   const [searchQuery, setSearchQuery] = useState("");
@@ -30,10 +28,10 @@ export default function JoinOurTeamSection() {
       <ContentWrapper className="flex flex-col gap-[30px] items-center">
         <div className="flex flex-col gap-[30px] items-center text-center max-w-[746px]">
           <h2 className="font-helvetica font-medium leading-[48px] text-[#162447] text-[48px] tracking-[-0.96px] max-w-[375px]">
-            {thirdSection?.primaryHeadline || "Join Our Team"}
+            {thirdSection?.primaryHeadline}
           </h2>
           <p className="font-poppins leading-[20px] text-[#767e92] text-[16px] text-center">
-            {thirdSection?.subHeadline || "Become part of a mission-driven team transforming how students across India discover colleges, courses, exams, and careers. Find a role where your ideas, creativity, and passion can make real impact."}
+            {thirdSection?.subHeadline}
           </p>
         </div>
 
