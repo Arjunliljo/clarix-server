@@ -9,6 +9,7 @@ import {
     AccordionTrigger,
 } from "@/src/components/ui/accordion";
 import { FormField } from "@/src/components/ui/FormField";
+import { Switch } from "@/src/components/ui/switch";
 import { Input } from "@/src/components/ui/input";
 import { Textarea } from "@/src/components/ui/textarea";
 
@@ -57,28 +58,11 @@ export function ContentSection({
                     </div>
 
                     <div className="flex items-center gap-3 mr-4 ml-auto" onClick={(e) => e.stopPropagation()}>
-                        <div
-                            role="button"
-                            tabIndex={readOnly ? -1 : 0}
-                            onClick={() => !readOnly && onToggle?.(!isEnabled)}
-                            onKeyDown={(e) => {
-                                if (e.key === 'Enter' || e.key === ' ') {
-                                    e.preventDefault();
-                                    onToggle?.(!isEnabled);
-                                }
-                            }}
-                            className={cn(
-                                readOnly ? "cursor-not-allowed opacity-50" : "cursor-pointer",
-                                isEnabled ? "bg-[#10B981]" : "bg-gray-200"
-                            )}
-                        >
-                            <span
-                                className={cn(
-                                    "pointer-events-none block h-5 w-5 rounded-full bg-white shadow-lg ring-0 transition-transform",
-                                    isEnabled ? "translate-x-5" : "translate-x-0"
-                                )}
-                            />
-                        </div>
+                        <Switch
+                            checked={isEnabled}
+                            onCheckedChange={(checked) => !readOnly && onToggle?.(checked)}
+                            disabled={readOnly}
+                        />
                         <span className="text-sm font-normal text-[#868F8B]">Enabled</span>
                     </div>
                 </AccordionTrigger>
