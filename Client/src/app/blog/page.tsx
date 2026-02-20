@@ -12,9 +12,10 @@ import { useBlogs } from "@/hooks/blog/useBlogs";
 export default function BlogPage() {
   const router = useRouter();
   const [currentPage, setCurrentPage] = useState(1);
+  const [search, setSearch] = useState("");
   const cardsPerPage = 8;
 
-  const { data } = useBlogs();
+  const { data } = useBlogs(search);
   const blogs = data?.blogs || [];
 
   // Featured blog: First blog
@@ -57,7 +58,7 @@ export default function BlogPage() {
   return (
     <div className="min-h-screen bg-[#fdfdfd]">
       {/* Hero Section */}
-      <BlogHero />
+      <BlogHero onSearch={setSearch} />
 
       {/* Main Content */}
       <ContentWrapper className="flex flex-col gap-8 md:gap-16 py-4 md:py-16">
@@ -74,7 +75,10 @@ export default function BlogPage() {
               }
             }}
             onBookmark={(blogId) => {
-              console.log("Bookmark blog:", blogId);
+              const blog = blogs.find(b => b._id === blogId);
+              if (blog) {
+                router.push(`/blog/${blog.slug}`);
+              }
             }}
           />
         )}

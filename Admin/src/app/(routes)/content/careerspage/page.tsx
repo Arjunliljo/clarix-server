@@ -73,34 +73,55 @@ export default function CareersPage() {
     };
 
     const handlePublish = () => {
-        const payload = {
-            heroSection: {
-                enabled: data.heroSection.enabled,
-                primaryHeadline: data.heroSection.primaryHeadline,
-                subHeadline: data.heroSection.subHeadline,
-            },
-            secondSection: {
-                enabled: data.secondSection.enabled,
-                primaryHeadline: data.secondSection.primaryHeadline,
-                paragraph: data.secondSection.paragraph,
-                images: data.secondSection.images,
-            },
-            jobs: data.jobs.map((job) => ({
-                enabled: job.enabled,
-                jobTitle: job.jobTitle,
-                companyName: job.companyName,
-                jobType: job.jobType,
-                location: job.location,
-                companyWebsite: job.companyWebsite,
-                aboutJob: job.aboutJob,
-                aboutYou: job.aboutYou,
-            })),
-        };
+        const formData = new FormData();
 
-        updateCMSCareersPage(payload, {
+        // Hero Section
+        formData.append("heroSection[enabled]", String(data.heroSection.enabled));
+        formData.append("heroSection[primaryHeadline]", data.heroSection.primaryHeadline);
+        formData.append("heroSection[subHeadline]", data.heroSection.subHeadline);
+
+        // Second Section
+        formData.append("secondSection[enabled]", String(data.secondSection.enabled));
+        formData.append("secondSection[primaryHeadline]", data.secondSection.primaryHeadline);
+        formData.append("secondSection[paragraph]", data.secondSection.paragraph);
+
+        // Handle second section images
+        (data.secondSection.images || []).forEach((img, index) => {
+            // If the URL is a File object, it's a new upload
+            if (img.url instanceof File) {
+                formData.append("secondSection[images]", img.url);
+            } else if (typeof img.url === "string" && img.url.trim()) {
+                // If it's a string, it's an existing image URL
+                formData.append(`secondSection[images][${index}][url]`, img.url);
+                if (img.alt) formData.append(`secondSection[images][${index}][alt]`, img.alt);
+                if (img._id) formData.append(`secondSection[images][${index}][_id]`, img._id);
+            }
+        });
+
+        // Jobs
+        data.jobs.forEach((job, index) => {
+            formData.append(`jobs[${index}][enabled]`, String(job.enabled));
+            formData.append(`jobs[${index}][jobTitle]`, job.jobTitle);
+            formData.append(`jobs[${index}][companyName]`, job.companyName);
+            formData.append(`jobs[${index}][jobType]`, job.jobType);
+            formData.append(`jobs[${index}][location]`, job.location);
+            if (job.companyWebsite) formData.append(`jobs[${index}][companyWebsite]`, job.companyWebsite);
+            if (job.aboutJob) formData.append(`jobs[${index}][aboutJob]`, job.aboutJob);
+
+            (job.aboutYou || []).forEach((item, itemIndex) => {
+                formData.append(`jobs[${index}][aboutYou][${itemIndex}]`, item);
+            });
+        });
+
+        console.log("Publishing careers page content as FormData");
+
+        updateCMSCareersPage(formData, {
             onSuccess: (responseData: any) => {
                 console.log("Careers page updated successfully:", responseData);
             },
+            onError: (error: any) => {
+                console.error("Error updating careers page:", error);
+            }
         });
     };
 

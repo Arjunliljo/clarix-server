@@ -20,7 +20,7 @@ export default function JoinOurTeamSection() {
   });
 
   return (
-    <section className="bg-[#f6f7ff] py-20">
+    <section id="open-roles" className="bg-[#f6f7ff] py-20">
       <ContentWrapper className="flex flex-col gap-[30px] items-center">
         <div className="flex flex-col gap-[30px] items-center text-center max-w-[746px]">
           <h2 className="font-helvetica font-medium leading-[48px] text-[#162447] text-[48px] tracking-[-0.96px] max-w-[375px]">
@@ -45,8 +45,8 @@ export default function JoinOurTeamSection() {
                     key={category}
                     onClick={() => setSelectedCategory(category)}
                     className={`border-[0.5px] px-[20px] py-[16px] rounded-[50px] font-poppins text-[16px] leading-[20px] transition-all whitespace-nowrap ${selectedCategory === category
-                        ? "bg-[#513392] border-[#dac9ff] text-white shadow-sm"
-                        : "bg-white border-[#e2e4e8] text-[#767e92] hover:bg-gray-50"
+                      ? "bg-[#513392] border-[#dac9ff] text-white shadow-sm"
+                      : "bg-white border-[#e2e4e8] text-[#767e92] hover:bg-gray-50"
                       }`}
                   >
                     {category}

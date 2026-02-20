@@ -71,13 +71,13 @@ export default function BlogCardDetailed({
         <div className="flex items-center justify-between">
           <button
             onClick={onReadMore}
-            className="font-poppins text-[14px] leading-[20px] text-[#513392] hover:underline"
+            className="font-poppins text-[14px] leading-[20px] text-[#513392] hover:underline cursor-pointer"
           >
             Read more →
           </button>
           <button
             onClick={onBookmark}
-            className="border border-[#dac9ff] rounded-[40px] p-1 hover:bg-[#f6f7ff] transition-colors"
+            className="border border-[#dac9ff] rounded-[40px] p-1 hover:bg-[#f6f7ff] transition-colors cursor-pointer"
             aria-label="Bookmark"
           >
             <ChevronRightIcon

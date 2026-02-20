@@ -52,7 +52,7 @@ export default function BlogDetailHero({
 
       {/* Content */}
       <div className="relative z-10 h-full flex flex-col">
-        <div className="px-4 sm:px-8 md:px-16 lg:px-[140px] pt-[100px] sm:pt-[120px] md:pt-[140px] lg:pt-[160px]">
+        <div className="px-4 sm:px-8 md:px-16 lg:px-[140px] pt-[100px] sm:pt-[120px] md:pt-[140px] lg:pt-[100px] ">
           {/* Back Button */}
           <button
             onClick={() => router.back()}
@@ -66,13 +66,13 @@ export default function BlogDetailHero({
                 className="group-hover:fill-white transition-colors"
               />
             </div>
-            <p className="font-poppins text-[16px] leading-[20px] text-[rgba(255,255,255,0.87)] group-hover:text-white transition-colors">
+            <p className="font-poppins text-[16px] leading-[20px] text-[rgba(255,255,255,0.87)] group-hover:text-white transition-colors cursor-pointer">
               Back
             </p>
           </button>
 
           {/* Category, Date, and Title */}
-          <div className="flex flex-col gap-[40px] max-w-[595px]">
+          <div className="flex flex-col gap-[40px] max-w-[695px] ">
             <div className="flex items-center gap-[16px]">
               <div className="backdrop-blur-[2px] bg-[rgba(255,255,255,0.14)] flex items-center justify-center px-[14px] py-[10px] rounded-[50px]">
                 <p className="font-poppins text-[16px] leading-[20px] text-white">

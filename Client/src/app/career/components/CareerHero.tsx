@@ -10,6 +10,13 @@ import { useCmsCareerPage } from "@/hooks/cms/useCmsCareerpage";
 export default function CareerHero() {
   const { heroSection } = useCmsCareerPage();
 
+  const scrollToRoles = () => {
+    const section = document.getElementById("open-roles");
+    if (section) {
+      section.scrollIntoView({ behavior: "smooth" });
+    }
+  };
+
   return (
     <section className="relative min-h-[560px] w-full overflow-hidden bg-gradient-to-br from-[#513392] via-[#6041ad] to-[#6846b6]">
       <ContentWrapper className="relative h-full py-16">
@@ -44,6 +51,7 @@ export default function CareerHero() {
             variant="heroOutline"
             size="lg"
             className="px-10 sm:px-6 border-2"
+            onClick={scrollToRoles}
           >
             <div className="flex items-center gap-2">
               <span className="font-poppins text-[16px] leading-[20px]">

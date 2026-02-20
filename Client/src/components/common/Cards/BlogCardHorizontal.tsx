@@ -59,13 +59,13 @@ export default function BlogCardHorizontal({
         <div className="flex items-center justify-between">
           <button
             onClick={onReadMore}
-            className="font-poppins text-[13px] md:text-[14px] leading-[20px] text-[#513392] hover:underline font-medium"
+            className="font-poppins text-[13px] md:text-[14px] leading-[20px] text-[#513392] hover:underline font-medium cursor-pointer"
           >
             Read more →
           </button>
           <button
             onClick={onBookmark}
-            className="border border-[#dac9ff] rounded-full p-1.5 md:p-1 hover:bg-[#f6f7ff] transition-colors flex items-center justify-center size-[32px] md:size-[40px]"
+            className="border border-[#dac9ff] rounded-full p-1.5 md:p-1 hover:bg-[#f6f7ff] transition-colors flex items-center justify-center size-[32px] md:size-[40px] cursor-pointer"
             aria-label="Bookmark"
           >
             <ChevronRightIcon

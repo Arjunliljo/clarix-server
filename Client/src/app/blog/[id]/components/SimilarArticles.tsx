@@ -59,7 +59,7 @@ export default function SimilarArticles({
                   <p className="font-poppins text-[16px] leading-[20px] text-[rgba(19,8,37,0.6)]">
                     {article.date}
                   </p>
-                  <button
+                  {/* <button
                     onClick={(e) => {
                       e.stopPropagation();
                       console.log("Bookmark:", article.id);
@@ -67,7 +67,7 @@ export default function SimilarArticles({
                     className="border-[0.5px] border-[#dac9ff] rounded-[40px] p-[4px] hover:bg-[#f6f7ff] transition-colors"
                   >
                     <BookmarkIcon width={24} height={24} fill="#513392" stroke="#513392" />
-                  </button>
+                  </button> */}
                 </div>
                 <h3 className="font-helvetica font-medium leading-[28px] text-[#162447] text-[20px] tracking-[-0.4px]">
                   {article.title}

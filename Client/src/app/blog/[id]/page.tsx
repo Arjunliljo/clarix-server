@@ -13,7 +13,7 @@ import { useBlogs } from "@/hooks/blog/useBlogs";
 
 export default function BlogDetailPage() {
   const params = useParams();
-  
+
   const blogId = params?.id as string;
   const { data: blog, isLoading, isError } = useBlog(blogId);
   const { data: blogsData } = useBlogs();

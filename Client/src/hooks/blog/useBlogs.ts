@@ -28,14 +28,16 @@ interface BlogListResponse {
     };
 }
 
-const fetchBlogs = async () => {
-    const { data } = await api.get<{ data: BlogListResponse }>("/blog");
+const fetchBlogs = async (search?: string) => {
+    const { data } = await api.get<{ data: BlogListResponse }>("/blog", {
+        params: { search }
+    });
     return data.data;
 };
 
-export const useBlogs = () => {
+export const useBlogs = (search?: string) => {
     return useQuery({
-        queryKey: ["blogs"],
-        queryFn: fetchBlogs,
+        queryKey: ["blogs", search],
+        queryFn: () => fetchBlogs(search),
     });
 };

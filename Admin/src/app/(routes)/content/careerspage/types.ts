@@ -5,8 +5,9 @@ export interface CareersHeroSection {
 }
 
 export interface ImageItem {
-    url: string;
+    url: string | File;
     alt?: string;
+    _id?: string;
 }
 
 export interface CareersSecondSection {

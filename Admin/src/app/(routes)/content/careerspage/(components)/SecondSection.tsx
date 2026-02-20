@@ -43,10 +43,24 @@ export default function SecondSection({ data, onChange }: SecondSectionProps) {
                 <div className="space-y-4">
                     <label className="text-sm font-medium text-[#364440]">Upload Image</label>
                     <div className="grid grid-cols-3 gap-4">
-                        {[1, 2, 3].map((i) => (
+                        {[0, 1, 2, 3].map((index) => (
                             <UploadZone
-                                key={i}
-                                id={`careers-upload-${i}`}
+                                key={index}
+                                id={`careers-upload-${index}`}
+                                file={data.images[index]?.url || null}
+                                onFileSelect={(file) => {
+                                    const newImages = [...(data.images || [])];
+                                    while (newImages.length <= index) newImages.push({ url: "" });
+                                    newImages[index] = { ...newImages[index], url: file };
+                                    onChange({ images: newImages });
+                                }}
+                                onClear={() => {
+                                    const newImages = [...(data.images || [])];
+                                    if (newImages[index]) {
+                                        newImages[index] = { ...newImages[index], url: "" };
+                                        onChange({ images: newImages });
+                                    }
+                                }}
                                 title={
                                     <span className="text-[11px] text-[#364440] font-normal leading-tight block px-2">
                                         Drag and drop or click to upload
