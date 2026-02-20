@@ -16,6 +16,7 @@ import footerCMSRoutes from '../modules/contentManagement/Footer/routes/footerCM
 import jobsInternshipsCMSRoutes from '../modules/contentManagement/JobsInternshipsPage/routes/jobsInternshipsCMSRoutes.js';
 import examCMSRoutes from '../modules/contentManagement/ExamPage/routes/examCMSRoutes.js';
 import coursesCMSRoutes from '../modules/contentManagement/CoursesPage/routes/coursesCMSRoutes.js';
+import collegesCMSRoutes from '../modules/contentManagement/CollegesPage/routes/collegesCMSRoutes.js';
 import searchRoutes from '../modules/search/routes/searchRoutes.js';
 import blogRoutes from '../modules/blogs/routes/blogRoutes.js';
 import userRoutes from '../modules/users/routes/userRoutes.js';
@@ -41,6 +42,7 @@ router.use('/cms/footer', footerCMSRoutes);
 router.use('/cms/jobsinternshipspage', jobsInternshipsCMSRoutes);
 router.use('/cms/exampage', examCMSRoutes);
 router.use('/cms/coursespage', coursesCMSRoutes);
+router.use('/cms/collegespage', collegesCMSRoutes);
 router.use('/blog', blogRoutes);
 router.use('/users', userRoutes);
 

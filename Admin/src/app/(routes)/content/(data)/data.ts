@@ -1,4 +1,4 @@
-import { Home, BookOpen, Info, Briefcase, MessageSquare, GraduationCap, FileText, Library } from "lucide-react";
+import { Home, BookOpen, Info, Briefcase, MessageSquare, GraduationCap, FileText, Library, School, Blocks } from "lucide-react";
 
 export const contentCardsData = [
     {
@@ -73,4 +73,14 @@ export const contentCardsData = [
         Icon: Library,
         navigateTo: "/content/coursespage"
     },
+    {
+        title: "Colleges Page",
+        description: "Manage college profiles, campus details, and admission requirements.",
+        status: "Draft",
+        updatedAt: "Just now",
+        updateBy: "Admin",
+        Icon: School,
+        navigateTo: "/content/collegespage"
+    },
+
 ];

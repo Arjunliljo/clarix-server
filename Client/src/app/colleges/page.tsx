@@ -85,7 +85,7 @@ export default function CollegesPage() {
           onPageChange={setCurrentPage}
         />
       </div>
-      <FAQ />
+      {/* <FAQ /> */}
 
       {/* Bottom compare bar */}
       {selectedColleges.length > 0 && (
