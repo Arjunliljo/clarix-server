@@ -208,10 +208,10 @@ export default function FooterMain() {
                     <Link
                       key={linkIndex}
                       href={link.href}
-                      className={`flex items-center gap-2 ${linkIndex < section.links.length - 1 ? "mb-0" : ""
+                      className={`flex items-start gap-2 ${linkIndex < section.links.length - 1 ? "mb-0" : ""
                         } hover:text-[#513392] transition-colors py-0.5 md:py-0`}
                     >
-                      <span className="md:hidden text-[#767e92] text-xs">•</span>
+                      <span className="md:hidden text-[#767e92] text-xs mt-1.5">•</span>
                       <span className="flex-1">{link.text}</span>
                     </Link>
                   ))}
