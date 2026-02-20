@@ -27,15 +27,7 @@ export default function AddCollegePage() {
   const router = useRouter();
   const { addCollege, isPending, isError, error } = useAddCollege();
   const [activeTab, setActiveTab] = useState("Basic Information");
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
-
-  if (!mounted) {
-    return null;
-  }
-  const [formData, setFormData] = useState({
+    const [formData, setFormData] = useState({
     name: "",
     state: "",
     city: "",
@@ -86,6 +78,15 @@ export default function AddCollegePage() {
     feesPaymentFaqs: [],
     scholarshipFaqs: [],
   });
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  if (!mounted) {
+    return null;
+  }
+
 
   const handleInputChange = (field: string, value: any) => {
     setFormData((prev) => ({

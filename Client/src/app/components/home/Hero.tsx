@@ -46,6 +46,7 @@ export default function Hero() {
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const searchRef = useRef<HTMLFormElement>(null);
+  const searchInputRef = useRef<HTMLInputElement>(null);
 
   // Close search dropdown when clicking outside
   useEffect(() => {
@@ -137,7 +138,7 @@ export default function Hero() {
 
       <div className="relative z-20 w-full h-full flex flex-col px-4 sm:px-6 md:px-0 !mt-0 max-w-[1550px] mx-auto">
         {/* Mobile Header */}
-        <div className="flex w-full items-center justify-between py-5 xl:hidden">
+        <div className={`flex w-full items-center justify-between py-5 xl:hidden transition-opacity duration-300 ${isSearchOpen ? 'opacity-0 pointer-events-none' : 'opacity-100'}`}>
           {/* Hamburger Menu (Left) */}
           <button
             type="button"
@@ -170,6 +171,7 @@ export default function Hero() {
               onClick={(e) => {
                 e.preventDefault();
                 setIsSearchOpen(true);
+                setTimeout(() => searchInputRef.current?.focus(), 100);
               }}
             >
               <SearchIcon
@@ -190,6 +192,255 @@ export default function Hero() {
             </button>
           </div>
         </div>
+
+        {/* Global Search Bar - Responsive */}
+        <motion.form
+          ref={searchRef}
+          onSubmit={handleSearch}
+          layout
+          initial={false}
+          animate={isSearchOpen ? "open" : "closed"}
+          className={`${isSearchOpen ? "flex px-4 box-border" : "hidden xl:flex"} flex-col absolute top-3 xl:top-6 left-1/2 -translate-x-1/2 w-[94%] xl:w-[45%] max-w-[650px] z-50 overflow-hidden`}
+          variants={{
+            open: {
+              backgroundColor: "#ffffff",
+              borderRadius: "24px",
+              borderColor: "rgba(255, 255, 255, 0)",
+              boxShadow: "0px 8px 32px rgba(0,0,0,0.12)",
+              borderWidth: "1px",
+              borderStyle: "solid",
+            },
+            closed: {
+              backgroundColor: "rgba(255, 255, 255, 0.12)",
+              borderRadius: "100px",
+              borderColor: "rgba(255, 255, 255, 0.2)",
+              boxShadow: "0px 4px 24px rgba(0,0,0,0.15)",
+              borderWidth: "1px",
+              borderStyle: "solid",
+            }
+          }}
+          transition={{ type: "spring", stiffness: 300, damping: 30 }}
+          style={{ backdropFilter: "blur(5px)" }}
+        >
+          <motion.div layout="position" className={`flex items-center gap-3 px-5 h-11 w-full ${isSearchOpen ? 'border-b border-gray-100' : ''}`}>
+            <SearchIcon
+              width={18}
+              height={18}
+              fill={isSearchOpen ? "#6B7280" : "white"}
+              aria-hidden="true"
+            />
+            <input
+              type="text"
+              ref={searchInputRef}
+              value={searchQuery}
+              onFocus={() => setIsSearchOpen(true)}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Search colleges, courses, exams, or scholarships.."
+              className={`flex-1 bg-transparent text-[14px] font-helvetica focus:outline-none ${isSearchOpen ? 'text-gray-900 placeholder:text-gray-400' : 'text-white placeholder:text-white/80'}`}
+            />
+            {isSearchOpen && (
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setIsSearchOpen(false);
+                  setSearchQuery("");
+                }}
+                className="p-1 text-gray-400 hover:text-gray-600 xl:hidden"
+              >
+                <X size={18} />
+              </button>
+            )}
+          </motion.div>
+
+          <AnimatePresence>
+            {isSearchOpen && (
+              <motion.div
+                initial={{ opacity: 0, height: 0 }}
+                animate={{ opacity: 1, height: "auto" }}
+                exit={{ opacity: 0, height: 0 }}
+                transition={{ duration: 0.2 }}
+                className="px-5 md:px-10 overflow-hidden max-h-[60vh] overflow-y-auto"
+              >
+                <div className="pt-8 pb-10 flex flex-col gap-5">
+                  {debouncedSearchQuery ? (
+                    isLoading ? (
+                      <div className="flex justify-center items-center py-8">
+                        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-[#513392]" />
+                      </div>
+                    ) : (
+                      <div className="flex flex-col gap-6">
+                        {searchResults.colleges?.length > 0 && (
+                          <div>
+                            <h3 className="text-[#737C91] text-[14px] font-medium font-poppins mb-3 uppercase tracking-wider">
+                              Colleges
+                            </h3>
+                            <div className="flex flex-col gap-3">
+                              {searchResults.colleges.map((college: any) => (
+                                <Link
+                                  key={college._id}
+                                  href={`/colleges/${college._id}`}
+                                  className="flex items-center gap-3 group hover:bg-gray-50 p-2 rounded-lg transition-colors"
+                                >
+                                  <div className="w-8 h-8 relative rounded-full overflow-hidden bg-gray-100 flex-shrink-0">
+                                    {college.logo ? (
+                                      <Image
+                                        src={college.logo}
+                                        alt={college.name}
+                                        fill
+                                        className="object-cover"
+                                      />
+                                    ) : (
+                                      <GraduationCapIcon width={16} height={16} className="text-gray-400 absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2" />
+                                    )}
+                                  </div>
+                                  <div>
+                                    <p className="text-[#162447] text-[14px] font-medium group-hover:text-[#513392] transition-colors line-clamp-1">
+                                      {college.name}
+                                    </p>
+                                    <p className="text-gray-500 text-[12px] line-clamp-1">
+                                      {college.city}, {college.state}
+                                    </p>
+                                  </div>
+                                </Link>
+                              ))}
+                            </div>
+                          </div>
+                        )}
+
+                        {searchResults.courses?.length > 0 && (
+                          <div>
+                            <h3 className="text-[#737C91] text-[14px] font-medium font-poppins mb-3 uppercase tracking-wider">
+                              Courses
+                            </h3>
+                            <div className="flex flex-col gap-3">
+                              {searchResults.courses.map((course: any) => (
+                                <Link
+                                  key={course._id}
+                                  href={`/courses/${course._id}`}
+                                  className="flex items-center gap-3 group hover:bg-gray-50 p-2 rounded-lg transition-colors"
+                                >
+                                  <div className="w-8 h-8 rounded-full bg-blue-50 flex items-center justify-center flex-shrink-0">
+                                    <OpenBookIcon width={16} height={16} className="text-blue-600" />
+                                  </div>
+                                  <div>
+                                    <p className="text-[#162447] text-[14px] font-medium group-hover:text-[#513392] transition-colors line-clamp-1">
+                                      {course.name}
+                                    </p>
+                                    <p className="text-gray-500 text-[12px] line-clamp-1">
+                                      {course.duration} • {course.type}
+                                    </p>
+                                  </div>
+                                </Link>
+                              ))}
+                            </div>
+                          </div>
+                        )}
+
+                        {searchResults.exams?.length > 0 && (
+                          <div>
+                            <h3 className="text-[#737C91] text-[14px] font-medium font-poppins mb-3 uppercase tracking-wider">
+                              Exams
+                            </h3>
+                            <div className="flex flex-col gap-3">
+                              {searchResults.exams.map((exam: any) => (
+                                <Link
+                                  key={exam._id}
+                                  href={`/exams/${exam._id}`}
+                                  className="flex items-center gap-3 group hover:bg-gray-50 p-2 rounded-lg transition-colors"
+                                >
+                                  <div className="w-8 h-8 relative rounded-full overflow-hidden bg-gray-100 flex-shrink-0">
+                                    {exam.logo ? (
+                                      <Image
+                                        src={exam.logo}
+                                        alt={exam.shortName}
+                                        fill
+                                        className="object-cover"
+                                      />
+                                    ) : (
+                                      <DocIcon width={16} height={16} className="text-gray-400 absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2" />
+                                    )}
+                                  </div>
+                                  <div>
+                                    <p className="text-[#162447] text-[14px] font-medium group-hover:text-[#513392] transition-colors line-clamp-1">
+                                      {exam.fullName} ({exam.shortName})
+                                    </p>
+                                    <p className="text-gray-500 text-[12px] line-clamp-1">
+                                      {new Date(exam.examDate).toLocaleDateString()}
+                                    </p>
+                                  </div>
+                                </Link>
+                              ))}
+                            </div>
+                          </div>
+                        )}
+
+                        {searchResults.jobs?.length > 0 && (
+                          <div>
+                            <h3 className="text-[#737C91] text-[14px] font-medium font-poppins mb-3 uppercase tracking-wider">
+                              Jobs
+                            </h3>
+                            <div className="flex flex-col gap-3">
+                              {searchResults.jobs.map((job: any) => (
+                                <Link
+                                  key={job._id}
+                                  href={`/jobs-internships/${job._id}`}
+                                  className="flex items-center gap-3 group hover:bg-gray-50 p-2 rounded-lg transition-colors"
+                                >
+                                  <div className="w-8 h-8 rounded-full bg-purple-50 flex items-center justify-center flex-shrink-0">
+                                    <TrophyIcon width={16} height={16} className="text-purple-600" />
+                                  </div>
+                                  <div>
+                                    <p className="text-[#162447] text-[14px] font-medium group-hover:text-[#513392] transition-colors line-clamp-1">
+                                      {job.jobTitle}
+                                    </p>
+                                    <p className="text-gray-500 text-[12px] line-clamp-1">
+                                      {job.companyName} • {job.location}
+                                    </p>
+                                  </div>
+                                </Link>
+                              ))}
+                            </div>
+                          </div>
+                        )}
+
+                        {!searchResults.colleges?.length &&
+                          !searchResults.courses?.length &&
+                          !searchResults.exams?.length &&
+                          !searchResults.jobs?.length && (
+                            <div className="text-center py-8 text-gray-500 text-sm">
+                              No results found for "{searchQuery}"
+                            </div>
+                          )}
+                      </div>
+                    )
+                  ) : (
+                    <div>
+                      <h3 className="text-[#737C91] text-[16px] font-normal font-poppins mb-5">
+                        Popular Searches
+                      </h3>
+                      <div className="flex flex-col gap-5">
+                        {popularSearches.map((term, index) => (
+                          <button
+                            key={index}
+                            type="button"
+                            onClick={() => setSearchQuery(term)}
+                            className="flex items-center gap-3 text-left group transition-colors"
+                          >
+                            <Flame className="w-4 h-4 text-[#162447]" strokeWidth={1.5} />
+                            <span className="text-[#162447] text-[14px] font-poppins font-normal group-hover:text-[#513392] transition-colors">
+                              {term}
+                            </span>
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </motion.form>
 
         {/* Desktop Header */}
         <header className="hidden xl:flex w-full items-center justify-between py-6 gap-4">
@@ -218,240 +469,7 @@ export default function Hero() {
             </ExplorePopover>
           </div>
 
-          {/* Search Bar - Desktop */}
-          <motion.form
-            ref={searchRef}
-            onSubmit={handleSearch}
-            layout
-            initial={false}
-            animate={isSearchOpen ? "open" : "closed"}
-            className={`${isSearchOpen ? "flex px-4 box-border" : "hidden lg:flex"} flex-col absolute top-6 left-1/2 -translate-x-1/2 w-full lg:w-[45%] max-w-[650px] z-50 overflow-hidden`}
-            variants={{
-              open: {
-                backgroundColor: "#ffffff",
-                borderRadius: "24px",
-                borderColor: "rgba(255, 255, 255, 0)",
-                boxShadow: "0px 8px 32px rgba(0,0,0,0.12)",
-                borderWidth: "1px",
-                borderStyle: "solid",
-              },
-              closed: {
-                backgroundColor: "rgba(255, 255, 255, 0.12)",
-                borderRadius: "100px",
-                borderColor: "rgba(255, 255, 255, 0.2)",
-                boxShadow: "0px 4px 24px rgba(0,0,0,0.15)",
-                borderWidth: "1px",
-                borderStyle: "solid",
-              }
-            }}
-            transition={{ type: "spring", stiffness: 300, damping: 30 }}
-            style={{ backdropFilter: "blur(5px)" }}
-          >
-            <motion.div layout="position" className={`flex items-center gap-3 px-5 h-11 w-full ${isSearchOpen ? 'border-b border-gray-100' : ''}`}>
-              <SearchIcon
-                width={18}
-                height={18}
-                fill={isSearchOpen ? "#6B7280" : "white"}
-                aria-hidden="true"
-              />
-              <input
-                type="text"
-                value={searchQuery}
-                onFocus={() => setIsSearchOpen(true)}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search colleges, courses, exams, or scholarships.."
-                className={`flex-1 bg-transparent text-[14px] font-helvetica focus:outline-none ${isSearchOpen ? 'text-gray-900 placeholder:text-gray-400' : 'text-white placeholder:text-white/80'}`}
-              />
-            </motion.div>
 
-            <AnimatePresence>
-              {isSearchOpen && (
-                <motion.div
-                  initial={{ opacity: 0, height: 0 }}
-                  animate={{ opacity: 1, height: "auto" }}
-                  exit={{ opacity: 0, height: 0 }}
-                  transition={{ duration: 0.2 }}
-                  className="px-10 overflow-hidden hidden md:block max-h-[60vh] overflow-y-auto"
-                >
-                  <div className="pt-8 pb-10 flex flex-col gap-5">
-                    {debouncedSearchQuery ? (
-                      isLoading ? (
-                        <div className="flex justify-center items-center py-8">
-                          <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-[#513392]" />
-                        </div>
-                      ) : (
-                        <div className="flex flex-col gap-6">
-                          {searchResults.colleges?.length > 0 && (
-                            <div>
-                              <h3 className="text-[#737C91] text-[14px] font-medium font-poppins mb-3 uppercase tracking-wider">
-                                Colleges
-                              </h3>
-                              <div className="flex flex-col gap-3">
-                                {searchResults.colleges.map((college: any) => (
-                                  <Link
-                                    key={college._id}
-                                    href={`/colleges/${college._id}`}
-                                    className="flex items-center gap-3 group hover:bg-gray-50 p-2 rounded-lg transition-colors"
-                                  >
-                                    <div className="w-8 h-8 relative rounded-full overflow-hidden bg-gray-100 flex-shrink-0">
-                                      {college.logo ? (
-                                        <Image
-                                          src={college.logo}
-                                          alt={college.name}
-                                          fill
-                                          className="object-cover"
-                                        />
-                                      ) : (
-                                        <GraduationCapIcon width={16} height={16} className="text-gray-400 absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2" />
-                                      )}
-                                    </div>
-                                    <div>
-                                      <p className="text-[#162447] text-[14px] font-medium group-hover:text-[#513392] transition-colors line-clamp-1">
-                                        {college.name}
-                                      </p>
-                                      <p className="text-gray-500 text-[12px] line-clamp-1">
-                                        {college.city}, {college.state}
-                                      </p>
-                                    </div>
-                                  </Link>
-                                ))}
-                              </div>
-                            </div>
-                          )}
-
-                          {searchResults.courses?.length > 0 && (
-                            <div>
-                              <h3 className="text-[#737C91] text-[14px] font-medium font-poppins mb-3 uppercase tracking-wider">
-                                Courses
-                              </h3>
-                              <div className="flex flex-col gap-3">
-                                {searchResults.courses.map((course: any) => (
-                                  <Link
-                                    key={course._id}
-                                    href={`/courses/${course._id}`}
-                                    className="flex items-center gap-3 group hover:bg-gray-50 p-2 rounded-lg transition-colors"
-                                  >
-                                    <div className="w-8 h-8 rounded-full bg-blue-50 flex items-center justify-center flex-shrink-0">
-                                      <OpenBookIcon width={16} height={16} className="text-blue-600" />
-                                    </div>
-                                    <div>
-                                      <p className="text-[#162447] text-[14px] font-medium group-hover:text-[#513392] transition-colors line-clamp-1">
-                                        {course.name}
-                                      </p>
-                                      <p className="text-gray-500 text-[12px] line-clamp-1">
-                                        {course.duration} • {course.type}
-                                      </p>
-                                    </div>
-                                  </Link>
-                                ))}
-                              </div>
-                            </div>
-                          )}
-
-                          {searchResults.exams?.length > 0 && (
-                            <div>
-                              <h3 className="text-[#737C91] text-[14px] font-medium font-poppins mb-3 uppercase tracking-wider">
-                                Exams
-                              </h3>
-                              <div className="flex flex-col gap-3">
-                                {searchResults.exams.map((exam: any) => (
-                                  <Link
-                                    key={exam._id}
-                                    href={`/exams/${exam._id}`}
-                                    className="flex items-center gap-3 group hover:bg-gray-50 p-2 rounded-lg transition-colors"
-                                  >
-                                    <div className="w-8 h-8 relative rounded-full overflow-hidden bg-gray-100 flex-shrink-0">
-                                      {exam.logo ? (
-                                        <Image
-                                          src={exam.logo}
-                                          alt={exam.shortName}
-                                          fill
-                                          className="object-cover"
-                                        />
-                                      ) : (
-                                        <DocIcon width={16} height={16} className="text-gray-400 absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2" />
-                                      )}
-                                    </div>
-                                    <div>
-                                      <p className="text-[#162447] text-[14px] font-medium group-hover:text-[#513392] transition-colors line-clamp-1">
-                                        {exam.fullName} ({exam.shortName})
-                                      </p>
-                                      <p className="text-gray-500 text-[12px] line-clamp-1">
-                                        {new Date(exam.examDate).toLocaleDateString()}
-                                      </p>
-                                    </div>
-                                  </Link>
-                                ))}
-                              </div>
-                            </div>
-                          )}
-
-                          {searchResults.jobs?.length > 0 && (
-                            <div>
-                              <h3 className="text-[#737C91] text-[14px] font-medium font-poppins mb-3 uppercase tracking-wider">
-                                Jobs
-                              </h3>
-                              <div className="flex flex-col gap-3">
-                                {searchResults.jobs.map((job: any) => (
-                                  <Link
-                                    key={job._id}
-                                    href={`/jobs-internships/${job._id}`}
-                                    className="flex items-center gap-3 group hover:bg-gray-50 p-2 rounded-lg transition-colors"
-                                  >
-                                    <div className="w-8 h-8 rounded-full bg-purple-50 flex items-center justify-center flex-shrink-0">
-                                      <TrophyIcon width={16} height={16} className="text-purple-600" />
-                                    </div>
-                                    <div>
-                                      <p className="text-[#162447] text-[14px] font-medium group-hover:text-[#513392] transition-colors line-clamp-1">
-                                        {job.jobTitle}
-                                      </p>
-                                      <p className="text-gray-500 text-[12px] line-clamp-1">
-                                        {job.companyName} • {job.location}
-                                      </p>
-                                    </div>
-                                  </Link>
-                                ))}
-                              </div>
-                            </div>
-                          )}
-
-                          {!searchResults.colleges?.length &&
-                            !searchResults.courses?.length &&
-                            !searchResults.exams?.length &&
-                            !searchResults.jobs?.length && (
-                              <div className="text-center py-8 text-gray-500 text-sm">
-                                No results found for "{searchQuery}"
-                              </div>
-                            )}
-                        </div>
-                      )
-                    ) : (
-                      <div>
-                        <h3 className="text-[#737C91] text-[16px] font-normal font-poppins mb-5">
-                          Popular Searches
-                        </h3>
-                        <div className="flex flex-col gap-5">
-                          {popularSearches.map((term, index) => (
-                            <button
-                              key={index}
-                              type="button"
-                              onClick={() => setSearchQuery(term)}
-                              className="flex items-center gap-3 text-left group transition-colors"
-                            >
-                              <Flame className="w-4 h-4 text-[#162447]" strokeWidth={1.5} />
-                              <span className="text-[#162447] text-[14px] font-poppins font-normal group-hover:text-[#513392] transition-colors">
-                                {term}
-                              </span>
-                            </button>
-                          ))}
-                        </div>
-                      </div>
-                    )}
-                  </div>
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </motion.form>
 
           {/* Right Action Items */}
           <div className="flex items-center gap-3 sm:gap-6 shrink-0">
