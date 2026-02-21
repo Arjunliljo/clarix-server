@@ -36,12 +36,12 @@ export default function StayUpdated() {
     <section className="w-full bg-[#F6F7FF] py-4 sm:py-16">
       <ContentWrapper className="px-4 md:px-10">
         {/* Hero Section */}
-        <div className="mb-10 flex flex-col gap-10 lg:mb-12 lg:flex-row lg:items-start lg:justify-between">
+        <div className="mb-10 flex flex-col gap-0 md:gap-10 lg:mb-12 lg:flex-row lg:items-start lg:justify-between">
           {/* Left: Heading */}
           <div className="flex-1 lg:w-[600px]">
             <SectionHeading
               title={title}
-              className="text-[32px] leading-[40px] md:text-[40px] md:leading-[44px] lg:text-[48px] lg:leading-[48px]"
+              className="text-[22px] leading-[40px] md:text-[40px] md:leading-[44px] lg:text-[48px] lg:leading-[48px]"
             />
           </div>
 

@@ -43,12 +43,12 @@ export default function StudentStories() {
           </span>
 
           {/* Scale Heading */}
-          <h2 className="mx-auto mb-4 w-full max-w-7xl font-helvetica text-[32px] font-bold leading-tight text-[#162447] md:text-[48px]">
+          <h2 className="mx-auto mb-4 w-full max-w-7xl font-helvetica text-[22px] font-bold leading-tight text-[#162447] md:text-[48px]">
             Real Students. Real Experiences.
           </h2>
 
           {/* Subheading */}
-          <p className="mx-auto mb-8 w-full max-w-5xl text-[16px] text-[#5D6677] md:text-[18px]">
+          <p className="mx-auto mb-8 w-full max-w-5xl text-[14px] text-[#5D6677] md:text-[18px]">
             Over 1,00,000 verified reviews from real students across India —
             helping you make confident college choices.
           </p>

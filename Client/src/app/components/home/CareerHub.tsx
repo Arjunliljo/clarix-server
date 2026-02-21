@@ -52,7 +52,7 @@ export default function CareerHub() {
     <section className="w-full bg-gradient-to-br from-[#060b2e] via-[#20135f] to-[#5b2bbd] py-4 sm:py-16 ">
       <ContentWrapper className="flex flex-col gap-8 md:gap-12 lg:flex-row lg:items-center lg:justify-between px-4 md:px-10">
         {/* Left: Heading, description, CTA, and job cards */}
-        <div className="flex-1 space-y-6 md:space-y-8 text-white w-full">
+        <div className="flex-1 space-y-2 md:space-y-8 text-white w-full">
           {/* Small pill label */}
           <div className="inline-flex items-center rounded-full border border-white/40 px-4 py-2">
             <span className="font-poppins text-[14px] leading-[20px]">
@@ -64,7 +64,7 @@ export default function CareerHub() {
           <div className="">
             <SectionHeading
               title={title}
-              className="text-[28px] leading-[36px] md:text-[40px] md:leading-[44px] lg:text-[48px] lg:leading-[48px] text-[#faf9f6]"
+              className="text-[22px] leading-[28px] md:text-[40px] md:leading-[44px] lg:text-[48px] lg:leading-[48px] text-[#faf9f6]"
               style={{
                 color: "#faf9f6",
               }}
