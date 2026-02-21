@@ -1,0 +1,186 @@
+"use client";
+import React, { useState, useEffect } from "react";
+import ContentWrapper from "@/components/Ui/ContentWrapper";
+import SectionHeading from "@/components/common/Section/SectionHeading";
+import SectionDescription from "@/components/common/Section/SectionDescription";
+import {
+    Briefcase,
+    FlaskConical,
+    BookOpen,
+    Scale,
+    Palette,
+    ShoppingCart,
+    Sprout,
+    Stethoscope,
+    HeartPulse,
+    Pill,
+    Layout,
+    Hammer,
+    ChevronRight,
+    ChevronLeft
+} from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
+
+interface Category {
+    name: string;
+    collegeCount: string;
+    examCount: string;
+    icon: React.ElementType;
+}
+
+const categories: Category[] = [
+    { name: "Management", collegeCount: "8415 Colleges", examCount: "84 Exams", icon: Briefcase },
+    { name: "Science", collegeCount: "7038 Colleges", examCount: "42 Exams", icon: FlaskConical },
+    { name: "Education", collegeCount: "3210 Colleges", examCount: "15 Exams", icon: BookOpen },
+    { name: "Law", collegeCount: "1655 Colleges", examCount: "12 Exams", icon: Scale },
+    { name: "Engineering", collegeCount: "6528 Colleges", examCount: "125 Exams", icon: Hammer },
+    { name: "Arts", collegeCount: "6024 Colleges", examCount: "28 Exams", icon: Palette },
+    { name: "Pharmacy", collegeCount: "2564 Colleges", examCount: "18 Exams", icon: Pill },
+    { name: "Design", collegeCount: "1621 Colleges", examCount: "21 Exams", icon: Layout },
+    { name: "Medical", collegeCount: "2738 Colleges", examCount: "14 Exams", icon: Stethoscope },
+    { name: "Commerce", collegeCount: "5305 Colleges", examCount: "36 Exams", icon: ShoppingCart },
+    { name: "Paramedical", collegeCount: "2295 Colleges", examCount: "10 Exams", icon: HeartPulse },
+    { name: "Agriculture", collegeCount: "1084 Colleges", examCount: "8 Exams", icon: Sprout },
+];
+
+export default function ExploreFuture() {
+    const [activeTab, setActiveTab] = useState<"College" | "Exam">("College");
+    const [currentPage, setCurrentPage] = useState(0);
+    const [itemsPerPage, setItemsPerPage] = useState(12);
+
+    // Responsive items per page
+    useEffect(() => {
+        const handleResize = () => {
+            if (window.innerWidth < 768) {
+                setItemsPerPage(5);
+            } else {
+                setItemsPerPage(12);
+            }
+        };
+
+        handleResize();
+        window.addEventListener("resize", handleResize);
+        return () => window.removeEventListener("resize", handleResize);
+    }, []);
+
+    const totalPages = Math.ceil(categories.length / itemsPerPage);
+
+    useEffect(() => {
+        setCurrentPage(0);
+    }, [activeTab, itemsPerPage]);
+
+    const handleNext = () => {
+        setCurrentPage((prev) => (prev + 1) % totalPages);
+    };
+
+    const handlePrev = () => {
+        setCurrentPage((prev) => (prev - 1 + totalPages) % totalPages);
+    };
+
+    const startIndex = currentPage * itemsPerPage;
+    const visibleCategories = categories.slice(startIndex, startIndex + itemsPerPage);
+
+    return (
+        <section className="w-full bg-white py-8 md:py-16">
+            <ContentWrapper className="px-4 sm:px-10">
+                <div className="mb-6 md:mb-10">
+                    <SectionHeading title="Explore your Future" className="text-text-headline !text-[28px] md:!text-[36px] lg:!text-[42px]" />
+                    <SectionDescription className="mt-1 text-text-sub !text-[13px] md:!text-[15px]">
+                        Select for {activeTab}
+                    </SectionDescription>
+                </div>
+
+                {/* Tabs */}
+                <div className="flex gap-6 border-b border-border mb-6 md:mb-8">
+                    {["College", "Exam"].map((tab) => (
+                        <button
+                            key={tab}
+                            onClick={() => setActiveTab(tab as any)}
+                            className={`pb-2 text-[15px] md:text-[16px] font-medium transition-all relative cursor-pointer ${activeTab === tab ? "text-primary font-semibold" : "text-text-sub"
+                                }`}
+                        >
+                            {tab}
+                            {activeTab === tab && (
+                                <motion.div
+                                    layoutId="activeTabUnderline"
+                                    className="absolute bottom-[-1px] left-0 w-full h-[2px] bg-primary rounded-t-full"
+                                    transition={{ type: "spring", bounce: 0.2, duration: 0.6 }}
+                                />
+                            )}
+                        </button>
+                    ))}
+                </div>
+
+                {/* Content with Animation */}
+                <div className="relative min-h-[250px]">
+                    <AnimatePresence mode="wait">
+                        <motion.div
+                            key={`${activeTab}-${currentPage}`}
+                            initial={{ opacity: 0, scale: 0.98 }}
+                            animate={{ opacity: 1, scale: 1 }}
+                            exit={{ opacity: 0, scale: 0.98 }}
+                            transition={{ duration: 0.2 }}
+                            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 md:gap-4"
+                        >
+                            {visibleCategories.map((category) => (
+                                <motion.div
+                                    key={category.name}
+                                    whileHover={{ y: -3 }}
+                                    className="flex items-center p-3 md:p-4 border border-border rounded-[12px] bg-white group/card hover:shadow-md hover:border-primary-light transition-all cursor-pointer"
+                                >
+                                    <div className="w-[44px] h-[44px] md:w-[48px] md:h-[48px] flex items-center justify-center rounded-[10px] bg-background text-text-headline group-hover/card:bg-primary-light group-hover/card:text-primary transition-colors">
+                                        <category.icon size={22} strokeWidth={1.5} />
+                                    </div>
+                                    <div className="ml-3 flex-1">
+                                        <h3 className="text-[14px] md:text-[15px] font-bold text-text-headline group-hover/card:text-primary transition-colors">
+                                            {category.name}
+                                        </h3>
+                                        <p className="text-[11px] md:text-[12px] text-text-sub">
+                                            {activeTab === "College" ? category.collegeCount : category.examCount}
+                                        </p>
+                                    </div>
+                                    <div className="text-border group-hover/card:text-primary transition-colors">
+                                        <ChevronRight size={18} />
+                                    </div>
+                                </motion.div>
+                            ))}
+                        </motion.div>
+                    </AnimatePresence>
+                </div>
+
+                {/* Pagination & Nav Arrows */}
+                {totalPages > 1 && (
+                    <div className="flex items-center justify-center mt-8 gap-6 md:gap-10">
+                        <button
+                            onClick={handlePrev}
+                            className="p-2 md:p-2.5 rounded-full border border-border hover:bg-primary hover:text-white hover:border-primary transition-all text-text-headline shadow-sm cursor-pointer group/btn"
+                            aria-label="Previous"
+                        >
+                            <ChevronLeft size={20} className="group-hover/btn:scale-110 transition-transform" />
+                        </button>
+
+                        <div className="flex gap-2">
+                            {[...Array(totalPages)].map((_, idx) => (
+                                <button
+                                    key={idx}
+                                    onClick={() => setCurrentPage(idx)}
+                                    className={`w-2 h-2 rounded-full transition-all cursor-pointer ${currentPage === idx ? "bg-primary scale-110 shadow-sm" : "bg-border hover:bg-primary-light"
+                                        }`}
+                                    aria-label={`Page ${idx + 1}`}
+                                />
+                            ))}
+                        </div>
+
+                        <button
+                            onClick={handleNext}
+                            className="p-2 md:p-2.5 rounded-full border border-border hover:bg-primary hover:text-white hover:border-primary transition-all text-text-headline shadow-sm cursor-pointer group/btn"
+                            aria-label="Next"
+                        >
+                            <ChevronRight size={20} className="group-hover/btn:scale-110 transition-transform" />
+                        </button>
+                    </div>
+                )}
+            </ContentWrapper>
+        </section>
+    );
+}

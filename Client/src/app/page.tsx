@@ -10,12 +10,14 @@ import FAQ from "@/app/components/common/FAQ";
 
 import StayUpdated from "@/app/components/home/StayUpdated";
 import Destinations from "./components/home/Destinations";
+import ExploreFuture from "./components/home/ExploreFuture";
 
 export default function Home() {
   return (
     <main className="w-full">
       <Hero />
       <Destinations />
+      <ExploreFuture />
       <CareerStreams />
       <Stats />
       <ExploreColleges />
