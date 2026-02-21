@@ -188,3 +188,6 @@ export type { FAQIconProps } from "./FAQIcon";
 
 export { default as TagIcon } from "./TagIcon";
 export type { TagIconProps } from "./TagIcon";
+
+export { default as ShareIcon } from "./ShareIcon";
+export type { ShareIconProps } from "./ShareIcon";

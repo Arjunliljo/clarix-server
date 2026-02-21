@@ -4,8 +4,13 @@ import {
   LocationIcon,
   LoveIcon,
   DownloadIcon,
+  ShareIcon,
 } from "@/components/common/Icons";
 import Image from "next/image";
+import { message } from "antd";
+import { useRouter } from "next/navigation";
+import { useState } from "react";
+import ApplyNowModal from "@/components/common/ApplyNowModal";
 
 type HeroAction = {
   label: string;
@@ -31,6 +36,42 @@ const HERO_BADGES: HeroBadge[] = [
 ];
 
 export default function HeroSection({ college }: any) {
+  const router = useRouter();
+  const [isApplyModalOpen, setIsApplyModalOpen] = useState(false);
+
+  const handleShare = async () => {
+    const shareData = {
+      title: college?.name || "College Details",
+      text: `Check out ${college?.name} on Clarix`,
+      url: window.location.href,
+    };
+
+    try {
+      if (navigator.share && navigator.canShare && navigator.canShare(shareData)) {
+        await navigator.share(shareData);
+      } else {
+        await navigator.clipboard.writeText(window.location.href);
+        message.success("Link copied to clipboard!");
+      }
+    } catch (err) {
+      if (err instanceof Error && err.name !== 'AbortError') {
+        await navigator.clipboard.writeText(window.location.href);
+        message.success("Link copied to clipboard!");
+      }
+    }
+  };
+
+  const handleAction = (label: string) => {
+    if (label === "Add to Compare") {
+      if (typeof window !== "undefined") {
+        localStorage.setItem("pending_compare_college", JSON.stringify(college));
+        router.push("/colleges/compare");
+      }
+    } else if (label === "Apply Now") {
+      setIsApplyModalOpen(true);
+    }
+  };
+
   console.log(college, "college in hero section")
   return (
     <div
@@ -62,8 +103,13 @@ export default function HeroSection({ college }: any) {
                   <LoveIcon width={16} height={16} fill="currentColor" />{" "}
                   Wishlist
                 </Button>
-                <Button variant="outline" size="sm" className="px-3 py-2 text-xs sm:text-sm">
-                  <LocationIcon width={16} height={16} fill="currentColor" />{" "}
+                <Button
+                  variant="outline"
+                  size="sm"
+                  className="px-3 py-2 text-xs sm:text-sm"
+                  onClick={handleShare}
+                >
+                  <ShareIcon width={16} height={16} fill="currentColor" />{" "}
                   Share
                 </Button>
                 {/* review section */}
@@ -93,6 +139,7 @@ export default function HeroSection({ college }: any) {
                     ? "items-center gap-[24px]"
                     : "justify-center"
                     }`}
+                  onClick={() => handleAction(action.label)}
                 >
                   {action.label}
                   {action.withArrow && (
@@ -123,6 +170,11 @@ export default function HeroSection({ college }: any) {
           </div>
         </div>
       </div>
+      <ApplyNowModal
+        open={isApplyModalOpen}
+        onClose={() => setIsApplyModalOpen(false)}
+        title={college?.name}
+      />
     </div>
   );
 }
