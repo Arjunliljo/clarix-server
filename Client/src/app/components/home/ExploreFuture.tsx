@@ -81,11 +81,11 @@ export default function ExploreFuture() {
     const visibleCategories = categories.slice(startIndex, startIndex + itemsPerPage);
 
     return (
-        <section className="w-full bg-white py-8 md:py-16">
+        <section className="w-full bg-white py-4 md:py-16">
             <ContentWrapper className="px-4 sm:px-10">
                 <div className="mb-6 md:mb-10">
-                    <SectionHeading title="Explore your Future" className="text-text-headline !text-[28px] md:!text-[36px] lg:!text-[42px]" />
-                    <SectionDescription className="mt-1 text-text-sub !text-[13px] md:!text-[15px]">
+                    <SectionHeading title="Explore your Future" className="" />
+                    <SectionDescription className="mt-1 text-text-sub">
                         Select for {activeTab}
                     </SectionDescription>
                 </div>

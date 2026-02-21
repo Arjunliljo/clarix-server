@@ -78,10 +78,10 @@ export default function Destinations() {
     const currentPage = Math.floor(currentIndex / cardsPerView);
 
     return (
-        <section className="w-full bg-white py-16 sm:py-20">
+        <section className="w-full bg-white py-4 sm:py-20">
             <ContentWrapper>
                 {/* Header Section */}
-                <div className="flex items-end justify-between mb-12 sm:mb-16">
+                <div className="flex items-end justify-between mb-4 sm:mb-16">
                     <SectionHeading
                         title={location?.title?.trim() || "Popular Study Destinations in India"}
                     />
