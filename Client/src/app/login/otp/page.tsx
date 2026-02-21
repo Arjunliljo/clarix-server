@@ -6,10 +6,8 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { Button } from "@/components/common/Button";
 import { AuthRightPanel } from "@/components/common/AuthRightPanel";
 import api from "@/lib/api";
+import { Mail } from "lucide-react";
 
-// Figma image assets
-const phoneFrame =
-  "http://localhost:3845/assets/329f38a28c495128eb9923b7c1bea4564ffb4790.svg";
 const dividerVector =
   "http://localhost:3845/assets/787832ce6135077236dc4304d3144a1256212bfc.svg";
 
@@ -170,11 +168,7 @@ function OTPForm() {
               </label>
               <div className="relative">
                 <div className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 flex items-center justify-center z-10">
-                  <img
-                    src={phoneFrame}
-                    alt="Email Icon"
-                    className="w-full h-full object-contain"
-                  />
+                  <Mail size={20} className="text-[#767e92]" strokeWidth={2} />
                 </div>
                 <input
                   type="email"

@@ -8,44 +8,7 @@ import { Button } from "@/components/common/Button";
 import SectionHeading from "@/components/common/Section/SectionHeading";
 import { useCmsHomepage } from "@/hooks/cms/useCmsHomepage";
 
-const FALLBACK_DESTINATIONS = [
-    {
-        name: "Mumbai",
-        image: "https://images.unsplash.com/photo-1562979314-bee7453e911c?q=80&w=2000&auto=format&fit=crop",
-    },
-    {
-        name: "Kolkata",
-        image: "https://images.unsplash.com/photo-1558431382-27e303142255?q=80&w=2000&auto=format&fit=crop",
-    },
-    {
-        name: "Chennai",
-        image: "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?q=80&w=2000&auto=format&fit=crop",
-    },
-    {
-        name: "Mumbai",
-        image: "https://images.unsplash.com/photo-1562979314-bee7453e911c?q=80&w=2000&auto=format&fit=crop",
-    },
-    {
-        name: "Kolkata",
-        image: "https://images.unsplash.com/photo-1558431382-27e303142255?q=80&w=2000&auto=format&fit=crop",
-    },
-    {
-        name: "Chennai",
-        image: "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?q=80&w=2000&auto=format&fit=crop",
-    },
-    {
-        name: "Mumbai",
-        image: "https://images.unsplash.com/photo-1562979314-bee7453e911c?q=80&w=2000&auto=format&fit=crop",
-    },
-    {
-        name: "Kolkata",
-        image: "https://images.unsplash.com/photo-1558431382-27e303142255?q=80&w=2000&auto=format&fit=crop",
-    },
-    {
-        name: "Chennai",
-        image: "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?q=80&w=2000&auto=format&fit=crop",
-    },
-];
+
 
 export default function Destinations() {
     const { location } = useCmsHomepage();
@@ -57,7 +20,7 @@ export default function Destinations() {
     const cardRef = useRef<HTMLDivElement | null>(null);
 
     useEffect(() => {
-        const GAP_PX = 24;
+        const GAP_PX = window.innerWidth < 640 ? 12 : 24;
 
         const measureLayout = () => {
             if (!containerRef.current || !cardRef.current) return;
@@ -67,7 +30,7 @@ export default function Destinations() {
 
             const perView = Math.max(
                 1,
-                Math.floor(containerWidth / (cardWidth + GAP_PX))
+                Math.floor((containerWidth + GAP_PX) / (cardWidth + GAP_PX))
             );
 
             setCardsPerView(perView);
@@ -87,8 +50,7 @@ export default function Destinations() {
                 image: item!.image as string,
             }));
 
-    const destinationsToShow =
-        cmsDestinations.length > 0 ? cmsDestinations : FALLBACK_DESTINATIONS;
+    const destinationsToShow = cmsDestinations;
 
     const maxIndex = Math.max(0, destinationsToShow.length - cardsPerView);
     const totalPages = Math.ceil(destinationsToShow.length / cardsPerView);
@@ -146,7 +108,7 @@ export default function Destinations() {
                 {/* Carousel Container with Floating Navigation */}
                 <div ref={containerRef} className="relative overflow-hidden">
                     <div
-                        className="flex transition-transform duration-700 ease-out gap-6"
+                        className="flex transition-transform duration-700 ease-out gap-3 sm:gap-6"
                         style={{
                             transform: `translateX(-${currentIndex * stepSizePx}px)`,
                         }}
@@ -155,7 +117,7 @@ export default function Destinations() {
                             <div
                                 key={`${city.name}-${index}`}
                                 ref={index === 0 ? cardRef : undefined}
-                                className="flex-shrink-0 w-full sm:w-[calc(50%-12px)] md:w-[calc(33.333%-16px)] lg:w-[calc(16.666%-20px)] flex flex-col items-center gap-4 group cursor-pointer"
+                                className="flex-shrink-0 w-[27%] sm:w-[calc(33.333%-16px)] lg:w-[calc(16.666%-20px)] flex flex-col items-center gap-2 sm:gap-4 group cursor-pointer"
                             >
                                 <div className="relative w-full aspect-[172/150] rounded-[20px] overflow-hidden shadow-[0px_4px_12px_rgba(0,0,0,0.08)] transition-shadow duration-300 group-hover:shadow-[0px_8px_24px_rgba(0,0,0,0.15)]">
                                     <Image
@@ -166,7 +128,7 @@ export default function Destinations() {
                                     />
                                     <div className="absolute inset-0 bg-gradient-to-b from-black/5 to-black/10 group-hover:from-black/0 group-hover:to-black/5 transition-all duration-300" />
                                 </div>
-                                <p className="font-helvetica font-medium text-[#162447] text-[18px] sm:text-[20px] leading-[28px] tracking-[-0.4px] text-center">
+                                <p className="font-helvetica font-medium text-[#162447] text-[14px] sm:text-[20px] leading-[20px] sm:leading-[28px] tracking-[-0.4px] text-center">
                                     {city.name}
                                 </p>
                             </div>

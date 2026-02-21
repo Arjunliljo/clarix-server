@@ -44,7 +44,7 @@ export default function CareerStreams() {
     <section className="w-full bg-[#F6F7FF] py-4 sm:py-16 px-4 sm:px-0">
       <div className="mx-auto">
         {/* Hero Section */}
-        <ContentWrapper className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-4 sm:gap-50 mb-12 px-0 sm:px-10">
+        <ContentWrapper className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-4 sm:gap-50 mb-6 sm:mb-12 px-0 sm:px-10">
           {/* Left: Heading */}
           <div className="flex-1 lg:w-[519px]">
             <SectionHeading
@@ -110,7 +110,7 @@ export default function CareerStreams() {
 
           <div
             ref={scrollRef}
-            className="flex overflow-x-auto gap-5 pb-4 snap-x snap-mandatory scrollbar-hide lg:grid lg:grid-rows-2 lg:grid-flow-col lg:auto-cols-[calc(25%-16px)]"
+            className="grid grid-rows-2 grid-flow-col auto-cols-[35%] overflow-x-auto gap-3 sm:gap-5 pb-4 snap-x snap-mandatory scrollbar-hide lg:auto-cols-[calc(25%-16px)]"
           >
             {apiStreams.map((stream) => (
               <StreamCard
@@ -118,7 +118,7 @@ export default function CareerStreams() {
                 title={stream.name}
                 description={`${stream.collegesCount} Colleges`}
                 image={stream.image}
-                className="w-[85%] sm:w-[calc(50%-12px)] lg:w-full flex-shrink-0 snap-center"
+                className="w-full flex-shrink-0 snap-start"
               />
             ))}
           </div>
