@@ -10,11 +10,13 @@ import { useExams } from "@/hooks/exam/useExams";
 import { Loader2 } from "lucide-react";
 import { useCmsHomepage } from "@/hooks/cms/useCmsHomepage";
 
+import CompactExamCard from "@/components/common/Cards/CompactExamCard";
+
 export default function StayUpdated() {
   const router = useRouter();
 
   // Fetch exams using the hook. Fetching first 4 for display.
-  const { data: examsData, isLoading } = useExams(1, 4);
+  const { data: examsData, isLoading } = useExams(1, 8); // Increased to 8 to support 2 rows on mobile
 
   // CMS content for this section
   const { contentBlocks } = useCmsHomepage();
@@ -61,31 +63,56 @@ export default function StayUpdated() {
         {/* Cards Section */}
         <div className="space-y-6">
           {/* Cards */}
-          <div className="mt-2 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 bg-[#F6F7FF]">
+          <div className="mt-2">
             {isLoading ? (
-              <div className="col-span-full flex justify-center py-10">
+              <div className="flex justify-center py-10">
                 <Loader2 className="w-8 h-8 animate-spin text-[#513392]" />
               </div>
             ) : exams.length > 0 ? (
-              exams.map((exam) => (
-                <ExamCard
-                  id={exam._id}
-                  key={exam._id}
-                  tagLabel="Entrance Exam" // Defaulting to this as these are exams
-                  statusLabel={exam.isActive ? "Open" : "Closing Soon"}
-                  title={exam.shortName}
-                  subtitle={exam.fullName}
-                  registrationLabel="Registration"
-                  registrationDate={new Date(exam.registrationDate).toLocaleDateString()}
-                  examDateLabel="Exam Date"
-                  examDate={new Date(exam.examDate).toLocaleDateString()}
-                  eligibility={Array.isArray(exam.qualificationRequired) ? exam.qualificationRequired[0] : exam.qualificationRequired} // Getting first requirement for brevity
-                  collegesInfo={`${exam.collegesAccepting}+ colleges accepting this exam`}
-                  logo={exam.logo}
-                />
-              ))
+              <>
+                {/* Desktop Grid View */}
+                <div className="hidden md:grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 bg-[#F6F7FF]">
+                  {exams.map((exam) => (
+                    <ExamCard
+                      id={exam._id}
+                      key={exam._id}
+                      tagLabel="Entrance Exam"
+                      statusLabel={exam.isActive ? "Open" : "Closing Soon"}
+                      title={exam.shortName}
+                      subtitle={exam.fullName}
+                      registrationLabel="Registration"
+                      registrationDate={new Date(exam.registrationDate).toLocaleDateString()}
+                      examDateLabel="Exam Date"
+                      examDate={new Date(exam.examDate).toLocaleDateString()}
+                      eligibility={Array.isArray(exam.qualificationRequired) ? exam.qualificationRequired[0] : exam.qualificationRequired}
+                      collegesInfo={`${exam.collegesAccepting}+ colleges accepting this exam`}
+                      logo={exam.logo}
+                    />
+                  ))}
+                </div>
+
+                {/* Mobile Scrolling View (1 Row if <= 2 cards, 2 Rows if > 2 cards) */}
+                <div className="md:hidden -mx-4 px-4 overflow-x-auto scrollbar-hide pb-6">
+                  <div className={`grid ${exams.length <= 2 ? "grid-rows-1" : "grid-rows-2"} grid-flow-col gap-3 w-max`}>
+                    {exams.map((exam) => (
+                      <div key={exam._id} className="w-[240px] h-full">
+                        <CompactExamCard
+                          id={exam._id}
+                          tagLabel="Entrance Exam"
+                          statusLabel={exam.isActive ? "Open" : "Closing Soon"}
+                          title={exam.shortName}
+                          subtitle={exam.fullName}
+                          registrationDate={new Date(exam.registrationDate).toLocaleDateString()}
+                          examDate={new Date(exam.examDate).toLocaleDateString()}
+                          logo={exam.logo}
+                        />
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </>
             ) : (
-              <div className="col-span-full text-center text-gray-500 py-10">
+              <div className="text-center text-gray-500 py-10 w-full">
                 No active exams found at the moment.
               </div>
             )}

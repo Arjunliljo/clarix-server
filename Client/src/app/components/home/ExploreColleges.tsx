@@ -16,6 +16,8 @@ import { useRouter } from "next/navigation";
 import { useCmsHomepage } from "@/hooks/cms/useCmsHomepage";
 import { useExploreTopColleges, FilterType } from "@/hooks/college/useExploreTopColleges";
 
+import CompactCollegeCard from "@/components/common/Cards/CompactCollegeCard";
+
 export default function ExploreColleges() {
   const {
     colleges,
@@ -92,15 +94,33 @@ export default function ExploreColleges() {
           </div>
 
           {/* Cards */}
-          {colleges && colleges.length > 0 ? (
-            <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-4">
-              {colleges.map((college) => (
-                <CollegeCard
-                  college={college}
-                  key={college._id}
-                />
-              ))}
+          {isLoading ? (
+            <div className="flex justify-center items-center py-20 w-full">
+              <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-[#513392]"></div>
             </div>
+          ) : colleges && colleges.length > 0 ? (
+            <>
+              {/* Desktop Grid View */}
+              <div className="hidden md:grid gap-6 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+                {colleges.map((college) => (
+                  <CollegeCard
+                    college={college}
+                    key={college._id}
+                  />
+                ))}
+              </div>
+
+              {/* Mobile Scrolling View (1 Row if <= 2 cards, 2 Rows if > 2 cards) */}
+              <div className="md:hidden -mx-4 px-4 overflow-x-auto scrollbar-hide pb-6">
+                <div className={`grid ${colleges.length <= 2 ? "grid-rows-1" : "grid-rows-2"} grid-flow-col gap-3 w-max`}>
+                  {colleges.map((college) => (
+                    <div key={college._id} className="w-[150px] h-full">
+                      <CompactCollegeCard college={college} />
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </>
           ) : (
             <div className="text-center text-gray-500 py-10 w-full">
               No colleges found.
