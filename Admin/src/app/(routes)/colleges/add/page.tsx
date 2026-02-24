@@ -27,7 +27,7 @@ export default function AddCollegePage() {
   const router = useRouter();
   const { addCollege, isPending, isError, error } = useAddCollege();
   const [activeTab, setActiveTab] = useState("Basic Information");
-    const [formData, setFormData] = useState({
+  const [formData, setFormData] = useState({
     name: "",
     state: "",
     city: "",
@@ -77,6 +77,7 @@ export default function AddCollegePage() {
     courseFaqs: [],
     feesPaymentFaqs: [],
     scholarshipFaqs: [],
+    category: "",
   });
 
   useEffect(() => {
@@ -130,6 +131,9 @@ export default function AddCollegePage() {
       // Only append dates if they have values
       if (formData.applicationOpeningDate) {
         formDataToSend.append('applicationOpeningDate', formData.applicationOpeningDate);
+      }
+      if (formData.category) {
+        formDataToSend.append('category', formData.category);
       }
       if (formData.applicationClosingDate) {
         formDataToSend.append('applicationClosingDate', formData.applicationClosingDate);

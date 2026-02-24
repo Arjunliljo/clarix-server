@@ -18,6 +18,21 @@ interface BasicInfoProps {
   readOnly?: boolean;
 }
 
+const CATEGORY_OPTIONS = [
+  { label: "Management", value: "Management" },
+  { label: "Science", value: "Science" },
+  { label: "Education", value: "Education" },
+  { label: "Law", value: "Law" },
+  { label: "Engineering", value: "Engineering" },
+  { label: "Arts", value: "Arts" },
+  { label: "Pharmacy", value: "Pharmacy" },
+  { label: "Design", value: "Design" },
+  { label: "Medical", value: "Medical" },
+  { label: "Commerce", value: "Commerce" },
+  { label: "Paramedical", value: "Paramedical" },
+  { label: "Agriculture", value: "Agriculture" },
+];
+
 export default function BasicInfo({ formData, onUpdate, readOnly = false }: BasicInfoProps) {
   const logoInputRef = useRef<HTMLInputElement | null>(null);
 
@@ -132,8 +147,19 @@ export default function BasicInfo({ formData, onUpdate, readOnly = false }: Basi
           </FormField>
         </div>
       </div>
-      <div className="flex w-full gap-4">
 
+      <div className="flex w-full gap-4">
+        <div className="w-1/2">
+          <FormField label="Category (Stream)" name="category">
+            <Select
+              value={formData.category}
+              onValueChange={(value) => onUpdate("category", value)}
+              placeholder="Select Category"
+              options={CATEGORY_OPTIONS}
+              disabled={readOnly}
+            />
+          </FormField>
+        </div>
         <div className="w-1/2">
           <FormField label="Established Year" name="establishedYear">
             <Input
@@ -148,6 +174,10 @@ export default function BasicInfo({ formData, onUpdate, readOnly = false }: Basi
             />
           </FormField>
         </div>
+      </div>
+
+      <div className="flex w-full gap-4">
+
         <div className="w-1/2">
           <FormField label="Rating" name="Rating">
             <Input
@@ -162,8 +192,6 @@ export default function BasicInfo({ formData, onUpdate, readOnly = false }: Basi
             />
           </FormField>
         </div>
-      </div>
-      <div className="flex w-full gap-4">
         <div className="w-1/2">
           <FormField label="Accreditations & Rankings" name="accreditations">
             <MultiSelector
@@ -181,8 +209,11 @@ export default function BasicInfo({ formData, onUpdate, readOnly = false }: Basi
             />
           </FormField>
         </div>
+      </div>
+      <div className="flex w-full gap-4">
 
-        <FormField label="Add Logo" name="logo" className="w-1/2">
+
+        <FormField label="Add Logo" name="logo" className="w-full">
           {formData.logo ? (
             typeof formData.logo === 'string' ? (
               // Display logo URL with edit/view options

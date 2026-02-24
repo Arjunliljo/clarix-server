@@ -1,7 +1,14 @@
+import { isValidObjectId } from 'mongoose';
 import type { Request, Response } from 'express';
 import { asyncHandler, ApiResponse, ApiError, deleteFileFromS3 } from '../../../utils/index.js';
 import { Course } from '../models/courseModel.js';
 import { College } from '../../colleges/models/collegeModel.js';
+import { Stream } from '../../streams/model/streamModel.js';
+
+const capitalize = (str: string) => {
+    if (!str) return str;
+    return str.charAt(0).toUpperCase() + str.slice(1).toLowerCase();
+};
 
 
 const calculateFeesRange = (courses: any[]) => {
@@ -78,13 +85,22 @@ const listCourses = asyncHandler(async (req: Request, res: Response) => {
     // Execute query
     const [courses, total] = await Promise.all([
         Course.find(filter)
-            .populate('stream', 'title')
             .sort([[sortField, sortOrder]])
             .skip(skip)
             .limit(limitNum)
             .lean(),
         Course.countDocuments(filter),
     ]);
+
+    // Resolve legacy stream IDs
+    for (const course of courses) {
+        if (isValidObjectId(course.stream)) {
+            const stream = await Stream.findById(course.stream);
+            if (stream) {
+                course.stream = stream.name;
+            }
+        }
+    }
 
     return ApiResponse.success(
         res,
@@ -130,7 +146,7 @@ const createCourse = asyncHandler(async (req: Request, res: Response) => {
     const processedData = {
         name: courseData.name,
         shortDescription: courseData.shortDescription,
-        stream: courseData.stream,
+        stream: capitalize(courseData.stream),
         type: courseData.type,
         duration: courseData.duration,
         fees: courseData.fees,
@@ -173,7 +189,7 @@ const createCourse = asyncHandler(async (req: Request, res: Response) => {
     await newCourse.save();
 
     // Populate stream before returning
-    await newCourse.populate('stream', 'title');
+    // Stream is now a string, no need to populate
 
     return ApiResponse.created(
         res,
@@ -235,7 +251,7 @@ const updateCourse = asyncHandler(async (req: Request, res: Response) => {
     const directFields = ['name', 'shortDescription', 'stream', 'type', 'duration', 'fees', 'intakeCapacity'];
     directFields.forEach(field => {
         if (updateData[field] !== undefined) {
-            processedUpdateData[field] = updateData[field];
+            processedUpdateData[field] = field === 'stream' ? capitalize(updateData[field]) : updateData[field];
         }
     });
 
@@ -248,7 +264,7 @@ const updateCourse = asyncHandler(async (req: Request, res: Response) => {
         id,
         { $set: processedUpdateData },
         { new: true, runValidators: true }
-    ).populate('stream', 'title');
+    ).lean();
 
     if (!updatedCourse) {
         throw new ApiError(404, 'Course not found');
@@ -266,22 +282,23 @@ const getCourseById = asyncHandler(async (req: Request, res: Response) => {
     const { id } = req.params;
 
     const course = await Course.findById(id)
-        .populate('stream', 'title')
         .lean();
 
     if (!course) {
         throw new ApiError(404, 'Course not found');
     }
 
+    // Resolve legacy stream ID
+    if (isValidObjectId(course.stream)) {
+        const stream = await Stream.findById(course.stream);
+        if (stream) {
+            course.stream = stream.name;
+        }
+    }
+
     // Find colleges that offer this course
     const collegesData = await College.find({ courses: id } as any).populate('university')
         .populate('recruiters')
-        .populate({
-            path: 'courses',
-            populate: {
-                path: 'stream'
-            }
-        })
         .populate('scholarships').
         limit(4)
         .lean();

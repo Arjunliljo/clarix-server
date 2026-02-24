@@ -12,6 +12,7 @@ import Admission from "../../add/(components)/Admission/Admission";
 import Fee from "../../add/(components)/Fee/Fee";
 import Placement from "../../add/(components)/placement/Placement";
 import CampusLife from "../../add/(components)/CampusLife/CampusLife";
+import Gallery from "../../add/(components)/Gallery/Gallery";
 import FAQ from "../../add/(components)/FAQ/Faq";
 import { tabs } from "../../add/data/data";
 import { useCollegeById } from "@/src/servicesHooks/collegeHooks/useCollegeById";
@@ -73,6 +74,7 @@ export default function ViewCollegePage() {
     courseFaqs: [],
     feesPaymentFaqs: [],
     scholarshipFaqs: [],
+    category: "",
   });
 
   // Populate form data when college data is loaded
@@ -124,6 +126,7 @@ export default function ViewCollegePage() {
         courseFaqs: collegeData.courseFaqs || [],
         feesPaymentFaqs: collegeData.feesPaymentFaqs || [],
         scholarshipFaqs: collegeData.scholarshipFaqs || [],
+        category: collegeData.category?.name || collegeData.category?.title || collegeData.category || "",
       });
     }
   }, [collegeData]);
@@ -194,6 +197,9 @@ export default function ViewCollegePage() {
             )}
             {activeTab === "Campus Life" && (
               <CampusLife formData={formData} onUpdate={handleInputChange} readOnly={true} />
+            )}
+            {activeTab === "Gallery" && (
+              <Gallery formData={formData} onUpdate={handleInputChange} />
             )}
             {activeTab === "FAQs" && (
               <FAQ formData={formData} onUpdate={handleInputChange} readOnly={true} />

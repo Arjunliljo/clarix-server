@@ -80,6 +80,7 @@ export interface College {
     alumniEntrepreneurs?: number;
     alumniHigherStudiesAbroad?: number;
     campusLife?: CampusLifeItem[];
+    category?: string;
 }
 
 
@@ -202,6 +203,7 @@ const collegeSchema = new Schema<College>(
         feesPaymentFaqs: { type: [faqItemSchema], default: [] },
         scholarshipFaqs: { type: [faqItemSchema], default: [] },
         campusLife: { type: [campusLifeItemSchema], default: [] },
+        category: { type: String, trim: true },
     },
     {
         timestamps: true,

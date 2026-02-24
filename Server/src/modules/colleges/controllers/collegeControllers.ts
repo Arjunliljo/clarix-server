@@ -1,7 +1,9 @@
+import { Types, isValidObjectId } from 'mongoose';
 import type { Request, Response, NextFunction } from 'express';
 import { asyncHandler, ApiResponse, ApiError, deleteFileFromS3 } from '../../../utils/index.js';
 import { College } from '../models/collegeModel.js';
 import { Course } from '../../courses/models/courseModel.js';
+import { Stream } from '../../streams/model/streamModel.js';
 
 const calculateFeesRange = (courses: any[]) => {
     if (!courses || !Array.isArray(courses) || courses.length === 0) return 'N/A';
@@ -50,6 +52,7 @@ const listColleges = asyncHandler(async (req: Request, res: Response) => {
         search,
         type,
         location,
+        category,
         sortBy = 'createdAt',
         order = 'desc',
     } = req.query;
@@ -87,8 +90,33 @@ const listColleges = asyncHandler(async (req: Request, res: Response) => {
             as: 'scholarships',
         },
     }, {
+        $lookup: {
+            from: 'streams',
+            let: { categoryId: '$category' },
+            pipeline: [
+                {
+                    $match: {
+                        $expr: {
+                            $and: [
+                                { $eq: [{ $type: '$$categoryId' }, 'objectId'] },
+                                { $eq: ['$_id', '$$categoryId'] }
+                            ]
+                        }
+                    }
+                }
+            ],
+            as: 'category_obj'
+        }
+    }, {
         $addFields: {
-            university: { $arrayElemAt: ['$university', 0] }
+            university: { $arrayElemAt: ['$university', 0] },
+            category: {
+                $cond: {
+                    if: { $gt: [{ $size: '$category_obj' }, 0] },
+                    then: { $arrayElemAt: ['$category_obj.name', 0] },
+                    else: '$category'
+                }
+            }
         }
     }];
 
@@ -115,6 +143,10 @@ const listColleges = asyncHandler(async (req: Request, res: Response) => {
                 { state: { $regex: location, $options: 'i' } },
             ],
         });
+    }
+
+    if (category) {
+        matchCriteria.push({ category: category as string });
     }
 
     if (matchCriteria.length > 0) {
@@ -268,6 +300,7 @@ const createCollege = asyncHandler(async (req: Request, res: Response) => {
         feesPaymentFaqs,
         scholarshipFaqs,
         campusLife,
+        category: capitalize(collegeData.category),
         annualFee: annualFeeData.total,
         avgAnnualFee: annualFeeData.avg,
     };
@@ -352,6 +385,7 @@ const updateCollege = asyncHandler(async (req: Request, res: Response) => {
         feesPaymentFaqs,
         scholarshipFaqs,
         campusLife,
+        category: capitalize(collegeData.category),
     };
 
     delete updateData.logo;
@@ -440,13 +474,14 @@ const updateCollege = asyncHandler(async (req: Request, res: Response) => {
     )
         .populate('university')
         .populate('recruiters')
-        .populate({
-            path: 'courses',
-            populate: {
-                path: 'stream'
-            }
-        })
         .populate('scholarships');
+    
+    if (updatedCollege && isValidObjectId(updatedCollege.category)) {
+        const stream = await Stream.findById(updatedCollege.category);
+        if (stream) {
+            (updatedCollege as any).category = stream.name;
+        }
+    }
 
     if (!updatedCollege) {
         throw new ApiError(404, 'College not found');
@@ -469,26 +504,25 @@ const getCollegeById = asyncHandler(async (req: Request, res: Response) => {
     const college = await College.findById(id)
         .populate('university')
         .populate('recruiters')
-        .populate({
-            path: 'courses',
-            populate: {
-                path: 'stream'
-            }
-        })
-        // .populate('entranceExam')
-        .populate('scholarships');
+        .populate('scholarships').lean();
 
     if (!college) {
         throw new ApiError(404, 'College not found');
     }
 
-    const collegeObj = college.toObject();
-    (collegeObj as any).annualFeesRange = calculateFeesRange(collegeObj?.courses as any);
+    if (isValidObjectId((college as any).category)) {
+        const stream = await Stream.findById((college as any).category);
+        if (stream) {
+            (college as any).category = stream.name;
+        }
+    }
+
+    (college as any).annualFeesRange = calculateFeesRange((college as any).courses);
 
     return ApiResponse.success(
         res,
         200,
-        collegeObj,
+        college,
         'College details fetched successfully'
     );
 });

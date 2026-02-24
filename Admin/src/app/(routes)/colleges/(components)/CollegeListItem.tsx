@@ -54,10 +54,17 @@ export function CollegeListItem({
                     {[college?.state, college?.city].filter(Boolean).join(', ')}
                   </span>
                 </div>
-                <div className="w-1 h-1 rounded-full bg-[#868f8b]" />
                 <span className="text-xs font-normal leading-4 text-[#868f8b] whitespace-nowrap">
                   {college.type}
                 </span>
+                {college?.category && (
+                  <>
+                    <div className="w-1 h-1 rounded-full bg-[#868f8b]" />
+                    <span className="text-xs font-normal leading-4 text-[#868f8b] whitespace-nowrap">
+                      {typeof college.category === 'object' ? ((college.category as any).name || (college.category as any).title) : college.category}
+                    </span>
+                  </>
+                )}
               </div>
             </div>
           </div>

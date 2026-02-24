@@ -81,6 +81,7 @@ export default function EditCollegePage() {
     courseFaqs: [],
     feesPaymentFaqs: [],
     scholarshipFaqs: [],
+    category: "",
   });
 
   // Populate form data when college data is loaded
@@ -136,6 +137,7 @@ export default function EditCollegePage() {
         courseFaqs: collegeData.courseFaqs || [],
         feesPaymentFaqs: collegeData.feesPaymentFaqs || [],
         scholarshipFaqs: collegeData.scholarshipFaqs || [],
+        category: collegeData.category?.name || collegeData.category?.title || collegeData.category || "",
       });
     }
   }, [collegeData]);
@@ -182,6 +184,9 @@ export default function EditCollegePage() {
       // Only append dates if they have values
       if (formData.applicationOpeningDate) {
         formDataToSend.append('applicationOpeningDate', formData.applicationOpeningDate);
+      }
+      if (formData.category) {
+        formDataToSend.append('category', formData.category);
       }
       if (formData.applicationClosingDate) {
         formDataToSend.append('applicationClosingDate', formData.applicationClosingDate);

@@ -36,6 +36,9 @@ export default function OverviewSection({ college }: any) {
     },
     {
       label: "Campus Size", value: college?.campusSize
+    },
+    {
+      label: "Category", value: college?.category
     }
   ]
   return (
