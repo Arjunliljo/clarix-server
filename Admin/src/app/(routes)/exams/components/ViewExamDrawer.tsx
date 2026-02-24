@@ -119,6 +119,16 @@ export function ViewExamDrawer({
                     {exam.collegesAccepting}
                   </p>
                 </div>
+                <div>
+                  <p className="text-[12px] font-medium text-[#364440] mb-1">
+                    Category (Stream)
+                  </p>
+                  <p className="px-3 py-2 rounded-lg border border-gray-200 bg-white text-gray-800">
+                    {typeof exam.category === 'object'
+                      ? ((exam.category as any).name || (exam.category as any).title || "N/A")
+                      : (exam.category || "N/A")}
+                  </p>
+                </div>
               </div>
             </section>
 

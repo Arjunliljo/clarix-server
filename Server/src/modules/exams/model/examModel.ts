@@ -12,6 +12,7 @@ interface IExam extends Document {
     description: string;
     isActive: boolean;
     logo: string;
+    category?: string;
     createdAt: Date;
     updatedAt: Date;
 }
@@ -72,6 +73,10 @@ const examSchema = new Schema<IExam>(
         logo: {
             type: String,
             required: true,
+        },
+        category: {
+            type: String,
+            trim: true,
         },
     },
     { timestamps: true }

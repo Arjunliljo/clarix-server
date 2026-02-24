@@ -1,6 +1,13 @@
 import type { Request, Response } from 'express';
 import { asyncHandler, ApiResponse, ApiError } from '../../../utils/index.js';
 import { Exam } from '../model/examModel.js';
+import { Stream } from '../../streams/model/streamModel.js';
+import { isValidObjectId } from 'mongoose';
+
+const capitalize = (str: string) => {
+    if (!str) return str;
+    return str.charAt(0).toUpperCase() + str.slice(1).toLowerCase();
+};
 
 const listExams = asyncHandler(async (req: Request, res: Response) => {
     const {
@@ -8,6 +15,7 @@ const listExams = asyncHandler(async (req: Request, res: Response) => {
         limit = 10,
         search,
         status,
+        category,
         sortBy = 'createdAt',
         order = 'desc',
     } = req.query;
@@ -16,7 +24,38 @@ const listExams = asyncHandler(async (req: Request, res: Response) => {
     const limitNum = Number(limit);
     const skip = (pageNum - 1) * limitNum;
 
-    const pipeline: any[] = [];
+    const pipeline: any[] = [
+        {
+            $lookup: {
+                from: 'streams',
+                let: { categoryId: '$category' },
+                pipeline: [
+                    {
+                        $match: {
+                            $expr: {
+                                $and: [
+                                    { $eq: [{ $type: '$$categoryId' }, 'objectId'] },
+                                    { $eq: ['$_id', '$$categoryId'] }
+                                ]
+                            }
+                        }
+                    }
+                ],
+                as: 'category_obj'
+            }
+        },
+        {
+            $addFields: {
+                category: {
+                    $cond: {
+                        if: { $gt: [{ $size: '$category_obj' }, 0] },
+                        then: { $arrayElemAt: ['$category_obj.name', 0] },
+                        else: '$category'
+                    }
+                }
+            }
+        }
+    ];
 
     // Match stage
     const matchCriteria: any[] = [];
@@ -32,6 +71,10 @@ const listExams = asyncHandler(async (req: Request, res: Response) => {
 
     if (status) {
         matchCriteria.push({ isActive: status === 'active' });
+    }
+
+    if (category) {
+        matchCriteria.push({ category: category as string });
     }
 
     if (matchCriteria.length > 0) {
@@ -99,6 +142,7 @@ const createExam = asyncHandler(async (req: Request, res: Response) => {
         ...examData,
         logo,
         qualificationRequired,
+        category: examData.category ? capitalize(examData.category) : undefined,
     });
 
     await newExam.save();
@@ -144,6 +188,10 @@ const updateExam = asyncHandler(async (req: Request, res: Response) => {
         ...updateData,
     };
 
+    if (updateData.category) {
+        dataToUpdate.category = capitalize(updateData.category);
+    }
+
     if (logo) {
         dataToUpdate.logo = logo;
     }
@@ -156,10 +204,17 @@ const updateExam = asyncHandler(async (req: Request, res: Response) => {
         id,
         dataToUpdate,
         { new: true, runValidators: true }
-    );
+    ).lean();
 
     if (!updatedExam) {
         throw new ApiError(404, 'Exam not found');
+    }
+
+    if (updatedExam && isValidObjectId(updatedExam.category)) {
+        const stream = await Stream.findById(updatedExam.category);
+        if (stream) {
+            (updatedExam as any).category = stream.name;
+        }
     }
 
     return ApiResponse.success(
@@ -173,10 +228,17 @@ const updateExam = asyncHandler(async (req: Request, res: Response) => {
 const getExamById = asyncHandler(async (req: Request, res: Response) => {
     const { id } = req.params;
 
-    const exam = await Exam.findById(id);
+    const exam = await Exam.findById(id).lean();
 
     if (!exam) {
         throw new ApiError(404, 'Exam not found');
+    }
+
+    if (exam && isValidObjectId((exam as any).category)) {
+        const stream = await Stream.findById((exam as any).category);
+        if (stream) {
+            (exam as any).category = stream.name;
+        }
     }
 
     return ApiResponse.success(

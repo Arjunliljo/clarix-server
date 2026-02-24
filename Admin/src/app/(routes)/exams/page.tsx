@@ -34,6 +34,7 @@ interface ExamTableData {
   shortName: string;
   examDate: string;
   collegesAccepting: string;
+  category?: string;
   status: "Active" | "Closed" | "Upcoming";
 }
 
@@ -43,7 +44,7 @@ export default function ExamsPage() {
   const [searchQuery, setSearchQuery] = useState("");
   const [viewExamId, setViewExamId] = useState<string | null>(null);
   const [editExamId, setEditExamId] = useState<string | null>(null);
-  
+
   const { data, isLoading, refetch } = useExams({ search: searchQuery });
   const { deleteExam, isPending: isDeleting } = useDeleteExam();
 
@@ -54,7 +55,7 @@ export default function ExamsPage() {
   const tableData: ExamTableData[] = exams.map((exam: Exam) => {
     const examDate = new Date(exam.examDate);
     const today = new Date();
-    
+
     let status: "Active" | "Closed" | "Upcoming";
     if (examDate < today) {
       status = "Closed";
@@ -71,6 +72,7 @@ export default function ExamsPage() {
       shortName: exam.shortName,
       examDate: format(new Date(exam.examDate), "MMM dd, yyyy"),
       collegesAccepting: exam.collegesAccepting.toString(),
+      category: exam.category,
       status,
     };
   });
@@ -127,6 +129,10 @@ export default function ExamsPage() {
     {
       header: "Colleges Accepting",
       accessorKey: "collegesAccepting",
+    },
+    {
+      header: "Category",
+      accessorKey: "category",
     },
     {
       header: "Status",

@@ -1,25 +1,26 @@
 "use client"
 
 import { useEffect, useState } from "react";
- import {
-   Sheet,
-   SheetContent,
-   SheetHeader,
-   SheetTitle,
-   SheetClose,
- } from "@/src/components/ui/sheet";
+import {
+  Sheet,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+  SheetClose,
+} from "@/src/components/ui/sheet";
 import { X, Calendar as CalendarIcon } from "lucide-react";
 import { FormField } from "@/src/components/ui/FormField";
 import { Input } from "@/src/components/ui/input";
 import { Textarea } from "@/src/components/ui/textarea";
+import { Select } from "@/src/components/ui/Selector";
 import { useRef } from "react";
 import { format } from "date-fns";
- import { cn } from "@/lib/utils";
- import DatePickerCalendar from "../../colleges/add/(components)/Admission/(components)/DatePickerCalendar";
- import { useExamById } from "@/src/servicesHooks/examHooks/useExamById";
- import { useUpdateExam } from "@/src/servicesHooks/examHooks/useUpdateExam";
- import { Exam } from "@/src/servicesHooks/examHooks/types/examHooksType";
- import { toast } from "sonner";
+import { cn } from "@/lib/utils";
+import DatePickerCalendar from "../../colleges/add/(components)/Admission/(components)/DatePickerCalendar";
+import { useExamById } from "@/src/servicesHooks/examHooks/useExamById";
+import { useUpdateExam } from "@/src/servicesHooks/examHooks/useUpdateExam";
+import { Exam } from "@/src/servicesHooks/examHooks/types/examHooksType";
+import { toast } from "sonner";
 import { Button } from "@/src/components/ui/button";
 import ErrorPage from "@/src/components/common/ErrorPage";
 import Loader from "@/src/components/common/Loader";
@@ -29,6 +30,21 @@ interface EditExamDrawerProps {
   onOpenChange: (open: boolean) => void;
   examId: string | null;
 }
+
+const CATEGORY_OPTIONS = [
+  { label: "Management", value: "Management" },
+  { label: "Science", value: "Science" },
+  { label: "Education", value: "Education" },
+  { label: "Law", value: "Law" },
+  { label: "Engineering", value: "Engineering" },
+  { label: "Arts", value: "Arts" },
+  { label: "Pharmacy", value: "Pharmacy" },
+  { label: "Design", value: "Design" },
+  { label: "Medical", value: "Medical" },
+  { label: "Commerce", value: "Commerce" },
+  { label: "Paramedical", value: "Paramedical" },
+  { label: "Agriculture", value: "Agriculture" },
+];
 
 export function EditExamDrawer({ open, onOpenChange, examId }: EditExamDrawerProps) {
   const { data, isLoading, error, refetch } = useExamById(examId || "");
@@ -44,6 +60,7 @@ export function EditExamDrawer({ open, onOpenChange, examId }: EditExamDrawerPro
   const [collegesAccepting, setCollegesAccepting] = useState("");
   const [officialWebsite, setOfficialWebsite] = useState("");
   const [description, setDescription] = useState("");
+  const [category, setCategory] = useState("");
   const [logoFile, setLogoFile] = useState<File | null>(null);
   const [logoUrl, setLogoUrl] = useState<string | null>(null);
 
@@ -61,6 +78,11 @@ export function EditExamDrawer({ open, onOpenChange, examId }: EditExamDrawerPro
       setCollegesAccepting(String(exam.collegesAccepting ?? ""));
       setOfficialWebsite(exam.officialWebsite || "");
       setDescription(exam.description || "");
+      setCategory(
+        typeof exam.category === 'object'
+          ? ((exam.category as any).name || (exam.category as any).title || "")
+          : (exam.category || "")
+      );
       setLogoUrl(exam.logo || null);
       setLogoFile(null);
     }
@@ -98,8 +120,8 @@ export function EditExamDrawer({ open, onOpenChange, examId }: EditExamDrawerPro
   async function handleSubmit() {
     if (!examId || !exam) return;
 
-    if (!shortName || !fullName || !registrationDate || !examDate || !resultPublishDate || 
-        !qualificationRequired || !collegesAccepting || !officialWebsite || !description) {
+    if (!shortName || !fullName || !registrationDate || !examDate || !resultPublishDate ||
+      !qualificationRequired || !collegesAccepting || !officialWebsite || !description || !category) {
       toast.error("Please fill all required fields");
       return;
     }
@@ -115,6 +137,7 @@ export function EditExamDrawer({ open, onOpenChange, examId }: EditExamDrawerPro
     formData.append("qualificationRequired", JSON.stringify(qualifications));
     formData.append("collegesAccepting", String(Number(collegesAccepting)));
     formData.append("officialWebsite", officialWebsite);
+    formData.append("category", category);
     formData.append("description", description);
 
     // Only append logo if a new file was selected
@@ -312,6 +335,16 @@ export function EditExamDrawer({ open, onOpenChange, examId }: EditExamDrawerPro
                     />
                   </FormField>
                 </div>
+                <div className="w-1/2">
+                  <FormField label="Category (Stream)" name="category">
+                    <Select
+                      value={category}
+                      onValueChange={(value) => setCategory(value)}
+                      placeholder="Select Category"
+                      options={CATEGORY_OPTIONS}
+                    />
+                  </FormField>
+                </div>
               </div>
 
               <FormField label="Description" name="description">
@@ -365,14 +398,14 @@ export function EditExamDrawer({ open, onOpenChange, examId }: EditExamDrawerPro
 
             {/* Action Buttons */}
             <div className="p-3 border-t border-gray-50 flex items-center gap-3 bg-white mt-auto justify-end">
-               <Button
-                 onClick={handleSubmit}
-                 disabled={isPending}
-                 className="bg-emerald-500 hover:bg-emerald-600 text-white rounded-xl h-11 disabled:opacity-50 flex items-center gap-2"
-               >
-                 {isPending && <Loader size="sm" light />}
-                 <span>{isPending ? "Saving..." : "Save Changes"}</span>
-               </Button>
+              <Button
+                onClick={handleSubmit}
+                disabled={isPending}
+                className="bg-emerald-500 hover:bg-emerald-600 text-white rounded-xl h-11 disabled:opacity-50 flex items-center gap-2"
+              >
+                {isPending && <Loader size="sm" light />}
+                <span>{isPending ? "Saving..." : "Save Changes"}</span>
+              </Button>
               <Button
                 variant="outline"
                 onClick={() => onOpenChange(false)}

@@ -25,6 +25,21 @@ interface AddExamDrawerProps {
     onOpenChange: (open: boolean) => void;
 }
 
+const CATEGORY_OPTIONS = [
+    { label: "Management", value: "Management" },
+    { label: "Science", value: "Science" },
+    { label: "Education", value: "Education" },
+    { label: "Law", value: "Law" },
+    { label: "Engineering", value: "Engineering" },
+    { label: "Arts", value: "Arts" },
+    { label: "Pharmacy", value: "Pharmacy" },
+    { label: "Design", value: "Design" },
+    { label: "Medical", value: "Medical" },
+    { label: "Commerce", value: "Commerce" },
+    { label: "Paramedical", value: "Paramedical" },
+    { label: "Agriculture", value: "Agriculture" },
+];
+
 export function AddExamDrawer({ open, onOpenChange }: AddExamDrawerProps) {
     const [examDate, setExamDate] = useState<Date | null>(null);
     const [registrationDate, setRegistrationDate] = useState<Date | null>(null);
@@ -35,10 +50,11 @@ export function AddExamDrawer({ open, onOpenChange }: AddExamDrawerProps) {
     const [collegesAccepting, setCollegesAccepting] = useState("");
     const [officialWebsite, setOfficialWebsite] = useState("");
     const [description, setDescription] = useState("");
+    const [category, setCategory] = useState("");
     const [logoFile, setLogoFile] = useState<File | null>(null);
-    
+
     const logoInputRef = useRef<HTMLInputElement | null>(null);
-    
+
     const { addExam, isPending, isSuccess } = useAddExam();
 
     // Reset form when drawer opens
@@ -67,6 +83,7 @@ export function AddExamDrawer({ open, onOpenChange }: AddExamDrawerProps) {
         setCollegesAccepting("");
         setOfficialWebsite("");
         setDescription("");
+        setCategory("");
         setLogoFile(null);
     }
 
@@ -89,8 +106,8 @@ export function AddExamDrawer({ open, onOpenChange }: AddExamDrawerProps) {
 
     async function handleSubmit() {
         // Validation
-        if (!shortName || !fullName || !registrationDate || !examDate || !resultPublishDate || 
-            !qualificationRequired || !collegesAccepting || !officialWebsite || !description || !logoFile) {
+        if (!shortName || !fullName || !registrationDate || !examDate || !resultPublishDate ||
+            !qualificationRequired || !collegesAccepting || !officialWebsite || !description || !logoFile || !category) {
             toast.error("Please fill all required fields");
             return;
         }
@@ -113,6 +130,7 @@ export function AddExamDrawer({ open, onOpenChange }: AddExamDrawerProps) {
         formData.append('qualificationRequired', JSON.stringify(qualifications));
         formData.append('collegesAccepting', collegesAccepting);
         formData.append('officialWebsite', officialWebsite);
+        formData.append('category', category);
         formData.append('description', description);
 
         try {
@@ -145,8 +163,8 @@ export function AddExamDrawer({ open, onOpenChange }: AddExamDrawerProps) {
                     <div className="flex w-full gap-4">
                         <div className="w-1/2">
                             <FormField label="Exam Short Name" name="examShortName">
-                                <Input 
-                                    placeholder="e.g., JEE Main, NEET, CAT" 
+                                <Input
+                                    placeholder="e.g., JEE Main, NEET, CAT"
                                     value={shortName}
                                     onChange={(e) => setShortName(e.target.value)}
                                 />
@@ -154,8 +172,8 @@ export function AddExamDrawer({ open, onOpenChange }: AddExamDrawerProps) {
                         </div>
                         <div className="w-1/2">
                             <FormField label="Exam Full Name" name="examFullName">
-                                <Input 
-                                    placeholder="e.g., Joint Entrance Examination Main" 
+                                <Input
+                                    placeholder="e.g., Joint Entrance Examination Main"
                                     value={fullName}
                                     onChange={(e) => setFullName(e.target.value)}
                                 />
@@ -240,8 +258,8 @@ export function AddExamDrawer({ open, onOpenChange }: AddExamDrawerProps) {
                         </div>
                         <div className="w-1/2">
                             <FormField label="Qualification Required" name="qualificationRequired">
-                                <Input 
-                                    placeholder="e.g., 10+2, Graduate, Post-Graduate (comma-separated)" 
+                                <Input
+                                    placeholder="e.g., 10+2, Graduate, Post-Graduate (comma-separated)"
                                     value={qualificationRequired}
                                     onChange={(e) => setQualificationRequired(e.target.value)}
                                 />
@@ -251,9 +269,9 @@ export function AddExamDrawer({ open, onOpenChange }: AddExamDrawerProps) {
                     <div className="flex w-full gap-4">
                         <div className="w-1/2">
                             <FormField label="Colleges accepting this exam" name="countofcolleges">
-                                <Input 
+                                <Input
                                     type="number"
-                                    placeholder="eg: 199" 
+                                    placeholder="eg: 199"
                                     value={collegesAccepting}
                                     onChange={(e) => setCollegesAccepting(e.target.value)}
                                 />
@@ -261,8 +279,8 @@ export function AddExamDrawer({ open, onOpenChange }: AddExamDrawerProps) {
                         </div>
                         <div className="w-1/2">
                             <FormField label="Official Website" name="website">
-                                <Input 
-                                    placeholder="e.g: https://example.com" 
+                                <Input
+                                    placeholder="e.g: https://example.com"
                                     value={officialWebsite}
                                     onChange={(e) => setOfficialWebsite(e.target.value)}
                                 />
@@ -270,11 +288,24 @@ export function AddExamDrawer({ open, onOpenChange }: AddExamDrawerProps) {
                         </div>
                     </div>
 
+                    <div className="flex w-full gap-4">
+                        <div className="w-1/2">
+                            <FormField label="Category (Stream)" name="category">
+                                <Select
+                                    value={category}
+                                    onValueChange={(value) => setCategory(value)}
+                                    placeholder="Select Category"
+                                    options={CATEGORY_OPTIONS}
+                                />
+                            </FormField>
+                        </div>
+                    </div>
+
 
                     <FormField label="Description" name="description">
-                        <Textarea 
-                            placeholder="Description" 
-                            rows={5} 
+                        <Textarea
+                            placeholder="Description"
+                            rows={5}
                             value={description}
                             onChange={(e) => setDescription(e.target.value)}
                         />
@@ -324,7 +355,7 @@ export function AddExamDrawer({ open, onOpenChange }: AddExamDrawerProps) {
 
                 {/* Action Buttons */}
                 <div className="p-3 border-t border-gray-50 flex items-center gap-3 bg-white mt-auto justify-end">
-                    <Button 
+                    <Button
                         onClick={handleSubmit}
                         disabled={isPending}
                         className="bg-emerald-500 hover:bg-emerald-600 text-white rounded-xl h-11 disabled:opacity-50"
@@ -338,8 +369,8 @@ export function AddExamDrawer({ open, onOpenChange }: AddExamDrawerProps) {
                             "Save"
                         )}
                     </Button>
-                    <Button 
-                        variant="outline" 
+                    <Button
+                        variant="outline"
                         onClick={() => onOpenChange(false)}
                         className="border-gray-200 text-gray-700 hover:bg-gray-50 rounded-xl h-11"
                     >

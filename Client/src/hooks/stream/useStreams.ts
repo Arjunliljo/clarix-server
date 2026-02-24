@@ -7,6 +7,7 @@ export interface Stream {
   image: string;
   enabled: boolean;
   collegesCount: number;
+  examsCount?: number;
   createdAt: string;
   updatedAt: string;
 }

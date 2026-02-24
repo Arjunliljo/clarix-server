@@ -116,7 +116,7 @@ export default function CareerStreams() {
               <StreamCard
                 key={stream._id}
                 title={stream.name}
-                description={`${stream.collegesCount} Colleges`}
+                description={`${stream.examsCount || 0} Exams`}
                 image={stream.image}
                 className="w-full flex-shrink-0 snap-start"
               />

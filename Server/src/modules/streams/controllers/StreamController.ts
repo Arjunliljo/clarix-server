@@ -1,6 +1,7 @@
 import type { Request, Response } from 'express';
 import { asyncHandler, ApiResponse, ApiError } from '../../../utils/index.js';
 import { Stream } from '../model/streamModel.js';
+import { Exam } from '../../exams/model/examModel.js';
 
 const listStreams = asyncHandler(async (req: Request, res: Response) => {
     const {
@@ -34,7 +35,7 @@ const listStreams = asyncHandler(async (req: Request, res: Response) => {
     const sortOrder = order === 'desc' ? -1 : 1;
 
     // Execute query
-    const [streams, total] = await Promise.all([
+    const [streamsData, total] = await Promise.all([
         Stream.find(filter)
             .sort([[sortField, sortOrder]])
             .skip(skip)
@@ -42,6 +43,12 @@ const listStreams = asyncHandler(async (req: Request, res: Response) => {
             .lean(),
         Stream.countDocuments(filter),
     ]);
+
+    // Enhance streams with current exam counts
+    const streams = await Promise.all(streamsData.map(async (stream: any) => {
+        const examsCount = await Exam.countDocuments({ category: stream.name });
+        return { ...stream, examsCount };
+    }));
 
     return ApiResponse.success(
         res,
@@ -71,6 +78,9 @@ const createStream = asyncHandler(async (req: Request, res: Response) => {
         name: streamData.name,
         collegesCount: streamData.collegesCount !== undefined
             ? Number(streamData.collegesCount)
+            : 0,
+        examsCount: streamData.examsCount !== undefined
+            ? Number(streamData.examsCount)
             : 0,
         image: image || streamData.image || '',
         enabled: streamData.enabled !== undefined
@@ -105,6 +115,9 @@ const updateStream = asyncHandler(async (req: Request, res: Response) => {
     if (updateData.name !== undefined) processedUpdateData.name = updateData.name;
     if (updateData.collegesCount !== undefined) {
         processedUpdateData.collegesCount = Number(updateData.collegesCount);
+    }
+    if (updateData.examsCount !== undefined) {
+        processedUpdateData.examsCount = Number(updateData.examsCount);
     }
     if (updateData.enabled !== undefined) {
         processedUpdateData.enabled = updateData.enabled === 'true' || updateData.enabled === true;
