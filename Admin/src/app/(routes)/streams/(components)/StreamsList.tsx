@@ -8,6 +8,8 @@ import { StreamListItem } from "./StreamListItem";
 import Loader from "@/src/components/common/Loader";
 import ViewStreamDrawer from "../modals/ViewStreamDrawer";
 import EditStreamDrawer from "../modals/EditStreamDrawer";
+import { useDeleteStream } from "@/src/servicesHooks/streamHooks/useDeleteStream";
+import { toast } from "sonner";
 
 interface Stream {
     _id: string;
@@ -32,6 +34,7 @@ const filterOptions = [
 ];
 
 export function StreamsList({ streams, isLoading, onRefresh }: StreamsListProps) {
+    const { deleteStream, isPending: isDeleting } = useDeleteStream();
     const [selectedStreams, setSelectedStreams] = useState<string[]>([]);
     const [currentFilter, setCurrentFilter] = useState("all");
     const [viewStreamId, setViewStreamId] = useState<string | null>(null);
@@ -63,6 +66,20 @@ export function StreamsList({ streams, isLoading, onRefresh }: StreamsListProps)
 
     const handleCloseEdit = () => {
         setEditStreamId(null);
+    };
+
+    const handleDelete = (id: string) => {
+        if (window.confirm("Are you sure you want to delete this stream?")) {
+            deleteStream(id, {
+                onSuccess: () => {
+                    toast.success("Stream deleted successfully");
+                    onRefresh();
+                },
+                onError: (error: any) => {
+                    toast.error(error?.response?.data?.message || "Failed to delete stream");
+                },
+            });
+        }
     };
 
     // Filter streams based on selected filter
@@ -127,6 +144,7 @@ export function StreamsList({ streams, isLoading, onRefresh }: StreamsListProps)
                                     showDivider={index < filteredStreams.length - 1}
                                     onView={handleView}
                                     onEdit={handleEdit}
+                                    onDelete={handleDelete}
                                 />
                             ))}
                         </div>

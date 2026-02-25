@@ -8,6 +8,7 @@ interface RecruiterListItemProps {
     showDivider: boolean;
     onView?: (id: string) => void;
     onEdit?: (id: string) => void;
+    onDelete?: (id: string) => void;
 }
 
 export function RecruiterListItem({
@@ -17,6 +18,7 @@ export function RecruiterListItem({
     showDivider,
     onView,
     onEdit,
+    onDelete,
 }: RecruiterListItemProps) {
     const handleView = () => {
         onView?.(recruiter._id);
@@ -24,6 +26,10 @@ export function RecruiterListItem({
 
     const handleEdit = () => {
         onEdit?.(recruiter._id);
+    };
+
+    const handleDelete = () => {
+        onDelete?.(recruiter._id);
     };
 
     return (
@@ -133,7 +139,7 @@ export function RecruiterListItem({
                             { label: "View", icon: Eye, onClick: handleView },
                             { label: "Edit", icon: Pencil, onClick: handleEdit },
                             { label: "Suspend", icon: Ban, onClick: () => { } },
-                            { label: "Delete", icon: Trash2, danger: true, onClick: () => { } },
+                            { label: "Delete", icon: Trash2, danger: true, onClick: handleDelete },
                         ]}
                     />
                 </div>

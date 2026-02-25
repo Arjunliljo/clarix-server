@@ -9,6 +9,8 @@ import { useRecruiters } from "@/src/servicesHooks/recruiterHooks/useRecruiters"
 import { INDUSTRY_OPTIONS } from "../data/data";
 import ViewRecruiterDrawer from "../modals/ViewRecruiterDrawer";
 import EditRecruiterDrawer from "../modals/EditRecruiterDrawer";
+import { useDeleteRecruiter } from "@/src/servicesHooks/recruiterHooks/useDeleteRecruiter";
+import { toast } from "sonner";
 
 // Add "All Industries" option at the beginning
 const filterOptions = [
@@ -19,6 +21,7 @@ const filterOptions = [
 
 export function RecruitersList() {
     const { data, isLoading, isFetching, error, refetch } = useRecruiters();
+    const { deleteRecruiter, isPending: isDeleting } = useDeleteRecruiter();
     const recruiters = data?.data?.recruiters;
     const [selectedRecruiters, setSelectedRecruiters] = useState<string[]>([]);
     const [currentFilter, setCurrentFilter] = useState("all");
@@ -51,6 +54,20 @@ export function RecruitersList() {
 
     const handleCloseEdit = () => {
         setEditRecruiterId(null);
+    };
+
+    const handleDelete = (id: string) => {
+        if (window.confirm("Are you sure you want to delete this recruiter?")) {
+            deleteRecruiter(id, {
+                onSuccess: () => {
+                    toast.success("Recruiter deleted successfully");
+                    refetch();
+                },
+                onError: (error: any) => {
+                    toast.error(error?.response?.data?.message || "Failed to delete recruiter");
+                },
+            });
+        }
     };
 
     // Filter recruiters based on selected industry
@@ -92,6 +109,7 @@ export function RecruitersList() {
                                     showDivider={index < filteredRecruiters.length - 1}
                                     onView={handleView}
                                     onEdit={handleEdit}
+                                    onDelete={handleDelete}
                                 />
                             ))}
                         </div>
@@ -111,8 +129,8 @@ export function RecruitersList() {
                 ) : (
                     <div className="flex items-center justify-center py-12">
                         <p className="text-gray-500">
-                            {currentFilter === "all" 
-                                ? "No recruiters found" 
+                            {currentFilter === "all"
+                                ? "No recruiters found"
                                 : `No recruiters found in ${filterOptions.find(opt => opt.value === currentFilter)?.label}`
                             }
                         </p>

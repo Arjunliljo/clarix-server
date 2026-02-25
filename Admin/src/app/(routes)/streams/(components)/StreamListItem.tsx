@@ -8,6 +8,7 @@ interface StreamListItemProps {
     showDivider: boolean;
     onView?: (id: string) => void;
     onEdit?: (id: string) => void;
+    onDelete?: (id: string) => void;
 }
 
 export function StreamListItem({
@@ -17,6 +18,7 @@ export function StreamListItem({
     showDivider,
     onView,
     onEdit,
+    onDelete,
 }: StreamListItemProps) {
     const handleView = () => {
         onView?.(stream._id);
@@ -24,6 +26,10 @@ export function StreamListItem({
 
     const handleEdit = () => {
         onEdit?.(stream._id);
+    };
+
+    const handleDelete = () => {
+        onDelete?.(stream._id);
     };
 
     return (
@@ -86,7 +92,7 @@ export function StreamListItem({
                             { label: "View", icon: Eye, onClick: handleView },
                             { label: "Edit", icon: Pencil, onClick: handleEdit },
                             { label: "Suspend", icon: Ban, onClick: () => { } },
-                            { label: "Delete", icon: Trash2, danger: true, onClick: () => { } },
+                            { label: "Delete", icon: Trash2, danger: true, onClick: handleDelete },
                         ]}
                     />
                 </div>

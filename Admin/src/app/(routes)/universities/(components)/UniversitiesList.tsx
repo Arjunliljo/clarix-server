@@ -9,6 +9,8 @@ import ViewUniversityDrawer from "../modals/ViewUniversityDrawer";
 import EditUniversityDrawer from "../modals/EditUniversityDrawer";
 import Loader from "@/src/components/common/Loader";
 import { University } from "@/src/servicesHooks/universityHooks/types/universityHooksType";
+import { useDeleteUniversity } from "@/src/servicesHooks/universityHooks/useDeleteUniversity";
+import { toast } from "sonner";
 
 interface UniversitiesListProps {
     universities: University[];
@@ -26,6 +28,7 @@ const filterOptions = [
 ];
 
 export function UniversitiesList({ universities, isLoading, onRefresh }: UniversitiesListProps) {
+    const { deleteUniversity, isPending: isDeleting } = useDeleteUniversity();
     const [selectedUniversities, setSelectedUniversities] = useState<string[]>([]);
     const [currentFilter, setCurrentFilter] = useState("all");
     const [viewUniversityId, setViewUniversityId] = useState<string | null>(null);
@@ -57,6 +60,20 @@ export function UniversitiesList({ universities, isLoading, onRefresh }: Univers
 
     const handleCloseEdit = () => {
         setEditUniversityId(null);
+    };
+
+    const handleDelete = (id: string) => {
+        if (window.confirm("Are you sure you want to delete this university?")) {
+            deleteUniversity(id, {
+                onSuccess: () => {
+                    toast.success("University deleted successfully");
+                    onRefresh();
+                },
+                onError: (error: any) => {
+                    toast.error(error?.response?.data?.message || "Failed to delete university");
+                },
+            });
+        }
     };
 
     // Filter universities based on selected type
@@ -121,6 +138,7 @@ export function UniversitiesList({ universities, isLoading, onRefresh }: Univers
                                     showDivider={index < filteredUniversities.length - 1}
                                     onView={handleView}
                                     onEdit={handleEdit}
+                                    onDelete={handleDelete}
                                 />
                             ))}
                         </div>

@@ -9,6 +9,7 @@ interface UniversityListItemProps {
     showDivider: boolean;
     onView?: (id: string) => void;
     onEdit?: (id: string) => void;
+    onDelete?: (id: string) => void;
 }
 
 export function UniversityListItem({
@@ -18,6 +19,7 @@ export function UniversityListItem({
     showDivider,
     onView,
     onEdit,
+    onDelete,
 }: UniversityListItemProps) {
     const handleView = () => {
         onView?.(university._id);
@@ -25,6 +27,10 @@ export function UniversityListItem({
 
     const handleEdit = () => {
         onEdit?.(university._id);
+    };
+
+    const handleDelete = () => {
+        onDelete?.(university._id);
     };
 
     return (
@@ -92,7 +98,7 @@ export function UniversityListItem({
                         items={[
                             { label: "View", icon: Eye, onClick: handleView },
                             { label: "Edit", icon: Pencil, onClick: handleEdit },
-                            { label: "Delete", icon: Trash2, danger: true, onClick: () => { } },
+                            { label: "Delete", icon: Trash2, danger: true, onClick: handleDelete },
                         ]}
                     />
                 </div>
