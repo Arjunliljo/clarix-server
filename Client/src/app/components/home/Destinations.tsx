@@ -7,11 +7,10 @@ import { ChevronLeftIcon, ChevronRightIcon } from "@/components/common/Icons";
 import { Button } from "@/components/common/Button";
 import SectionHeading from "@/components/common/Section/SectionHeading";
 import { useCmsHomepage } from "@/hooks/cms/useCmsHomepage";
-
-
+import Loader from "@/components/common/Loader";
 
 export default function Destinations() {
-    const { location } = useCmsHomepage();
+    const { location, isLoading } = useCmsHomepage();
 
     const [currentIndex, setCurrentIndex] = useState(0);
     const [cardsPerView, setCardsPerView] = useState(1);
@@ -105,36 +104,42 @@ export default function Destinations() {
                     </div>
                 </div>
 
-                {/* Carousel Container with Floating Navigation */}
-                <div ref={containerRef} className="relative overflow-hidden">
-                    <div
-                        className="flex transition-transform duration-700 ease-out gap-3 sm:gap-6"
-                        style={{
-                            transform: `translateX(-${currentIndex * stepSizePx}px)`,
-                        }}
-                    >
-                        {destinationsToShow.map((city, index) => (
+                {isLoading ? (
+                    <Loader containerClassName="h-[200px]" />
+                ) : (
+                    <>
+                        {/* Carousel Container with Floating Navigation */}
+                        <div ref={containerRef} className="relative overflow-hidden">
                             <div
-                                key={`${city.name}-${index}`}
-                                ref={index === 0 ? cardRef : undefined}
-                                className="flex-shrink-0 w-[27%] sm:w-[calc(33.333%-16px)] lg:w-[calc(16.666%-20px)] flex flex-col items-center gap-2 sm:gap-4 group cursor-pointer"
+                                className="flex transition-transform duration-700 ease-out gap-3 sm:gap-6"
+                                style={{
+                                    transform: `translateX(-${currentIndex * stepSizePx}px)`,
+                                }}
                             >
-                                <div className="relative w-full aspect-[172/150] rounded-[20px] overflow-hidden shadow-[0px_4px_12px_rgba(0,0,0,0.08)] transition-shadow duration-300 group-hover:shadow-[0px_8px_24px_rgba(0,0,0,0.15)]">
-                                    <Image
-                                        src={city.image}
-                                        alt={city.name}
-                                        fill
-                                        className="object-cover transition-transform duration-700 group-hover:scale-110"
-                                    />
-                                    <div className="absolute inset-0 bg-gradient-to-b from-black/5 to-black/10 group-hover:from-black/0 group-hover:to-black/5 transition-all duration-300" />
-                                </div>
-                                <p className="font-helvetica font-medium text-[#162447] text-[14px] sm:text-[20px] leading-[20px] sm:leading-[28px] tracking-[-0.4px] text-center">
-                                    {city.name}
-                                </p>
+                                {destinationsToShow.map((city, index) => (
+                                    <div
+                                        key={`${city.name}-${index}`}
+                                        ref={index === 0 ? cardRef : undefined}
+                                        className="flex-shrink-0 w-[27%] sm:w-[calc(33.333%-16px)] lg:w-[calc(16.666%-20px)] flex flex-col items-center gap-2 sm:gap-4 group cursor-pointer"
+                                    >
+                                        <div className="relative w-full aspect-[172/150] rounded-[20px] overflow-hidden shadow-[0px_4px_12px_rgba(0,0,0,0.08)] transition-shadow duration-300 group-hover:shadow-[0px_8px_24px_rgba(0,0,0,0.15)]">
+                                            <Image
+                                                src={city.image}
+                                                alt={city.name}
+                                                fill
+                                                className="object-cover transition-transform duration-700 group-hover:scale-110"
+                                            />
+                                            <div className="absolute inset-0 bg-gradient-to-b from-black/5 to-black/10 group-hover:from-black/0 group-hover:to-black/5 transition-all duration-300" />
+                                        </div>
+                                        <p className="font-helvetica font-medium text-[#162447] text-[14px] sm:text-[20px] leading-[20px] sm:leading-[28px] tracking-[-0.4px] text-center">
+                                            {city.name}
+                                        </p>
+                                    </div>
+                                ))}
                             </div>
-                        ))}
-                    </div>
-                </div>
+                        </div>
+                    </>
+                )}
 
                 {/* Carousel Indicators (Dots/Dashes) */}
 

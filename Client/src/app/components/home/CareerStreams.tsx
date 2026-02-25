@@ -9,11 +9,14 @@ import { ArrowRightIcon, ChevronLeftIcon, ChevronRightIcon } from "@/components/
 import { useRouter } from "next/navigation";
 import { useCmsHomepage } from "@/hooks/cms/useCmsHomepage";
 import { useStreams } from "@/hooks/stream/useStreams";
+import Loader from "@/components/common/Loader";
 
 export default function CareerStreams() {
   const router = useRouter();
-  const { streams } = useCmsHomepage();
-  const { data } = useStreams();
+  const { streams, isLoading: isCmsLoading } = useCmsHomepage();
+  const { data, isLoading: isStreamsLoading } = useStreams();
+
+  const isLoading = isCmsLoading || isStreamsLoading;
 
   const headingTitle =
     streams?.title?.trim() ||
@@ -91,37 +94,43 @@ export default function CareerStreams() {
 
         {/* Grid Container */}
         <ContentWrapper className="px-0 sm:px-10 relative">
-          <div className="hidden sm:flex justify-end gap-2 mb-4">
-            <button
-              onClick={() => scroll("left")}
-              className="p-2 rounded-full bg-white shadow-md hover:bg-[#513392] transition-all border border-gray-100 group cursor-pointer"
-              aria-label="Scroll left"
-            >
-              <ChevronLeftIcon className="w-6 h-6 text-gray-600 group-hover:text-white" fill="currentColor" />
-            </button>
-            <button
-              onClick={() => scroll("right")}
-              className="p-2 rounded-full bg-white shadow-md hover:bg-[#513392] transition-all border border-gray-100 group cursor-pointer"
-              aria-label="Scroll right"
-            >
-              <ChevronRightIcon className="w-6 h-6 text-gray-600 group-hover:text-white" fill="currentColor" />
-            </button>
-          </div>
+          {isLoading ? (
+            <Loader containerClassName="h-[300px]" />
+          ) : (
+            <>
+              <div className="hidden sm:flex justify-end gap-2 mb-4">
+                <button
+                  onClick={() => scroll("left")}
+                  className="p-2 rounded-full bg-white shadow-md hover:bg-[#513392] transition-all border border-gray-100 group cursor-pointer"
+                  aria-label="Scroll left"
+                >
+                  <ChevronLeftIcon className="w-6 h-6 text-gray-600 group-hover:text-white" fill="currentColor" />
+                </button>
+                <button
+                  onClick={() => scroll("right")}
+                  className="p-2 rounded-full bg-white shadow-md hover:bg-[#513392] transition-all border border-gray-100 group cursor-pointer"
+                  aria-label="Scroll right"
+                >
+                  <ChevronRightIcon className="w-6 h-6 text-gray-600 group-hover:text-white" fill="currentColor" />
+                </button>
+              </div>
 
-          <div
-            ref={scrollRef}
-            className="grid grid-rows-2 grid-flow-col auto-cols-[35%] overflow-x-auto gap-3 sm:gap-5 pb-4 snap-x snap-mandatory scrollbar-hide lg:auto-cols-[calc(25%-16px)]"
-          >
-            {apiStreams.map((stream) => (
-              <StreamCard
-                key={stream._id}
-                title={stream.name}
-                description={`${stream.examsCount || 0} Exams`}
-                image={stream.image}
-                className="w-full flex-shrink-0 snap-start"
-              />
-            ))}
-          </div>
+              <div
+                ref={scrollRef}
+                className="grid grid-rows-2 grid-flow-col auto-cols-[35%] overflow-x-auto gap-3 sm:gap-5 pb-4 snap-x snap-mandatory scrollbar-hide lg:auto-cols-[calc(25%-16px)]"
+              >
+                {apiStreams.map((stream) => (
+                  <StreamCard
+                    key={stream._id}
+                    title={stream.name}
+                    description={`${stream.examsCount || 0} Exams`}
+                    image={stream.image}
+                    className="w-full flex-shrink-0 snap-start"
+                  />
+                ))}
+              </div>
+            </>
+          )}
         </ContentWrapper>
       </div>
     </section>

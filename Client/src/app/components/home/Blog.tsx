@@ -7,11 +7,12 @@ import ContentWrapper from "@/components/Ui/ContentWrapper";
 import { useRouter } from "next/navigation";
 import { useCmsHomepage } from "@/hooks/cms/useCmsHomepage";
 import { useBlogs } from "@/hooks/blog/useBlogs";
+import Loader from "@/components/common/Loader";
 
 export default function Blog() {
   const router = useRouter();
   const { contentBlocks } = useCmsHomepage();
-  const { data } = useBlogs();
+  const { data, isLoading } = useBlogs();
 
   // Prefer a block tagged for this section; otherwise fall back to fourth block (index 3)
   const blogBlock =
@@ -42,18 +43,22 @@ export default function Blog() {
         </header>
 
         {/* Blog cards */}
-        <div className="mt-10 grid w-full grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-4">
-          {blogs.slice(0, 4).map((blog) => (
-            <div key={blog._id} className="flex justify-center">
-              <BlogCard
-                date={blog.date ? new Date(blog.date).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" }) : new Date(blog.createdAt).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })}
-                title={blog.title}
-                imageUrl={blog.thumbnail}
-                slug={blog.slug}
-              />
-            </div>
-          ))}
-        </div>
+        {isLoading ? (
+          <Loader containerClassName="h-[300px]" label="Loading blogs..." />
+        ) : (
+          <div className="mt-10 grid w-full grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-4">
+            {blogs.slice(0, 4).map((blog) => (
+              <div key={blog._id} className="flex justify-center">
+                <BlogCard
+                  date={blog.date ? new Date(blog.date).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" }) : new Date(blog.createdAt).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })}
+                  title={blog.title}
+                  imageUrl={blog.thumbnail}
+                  slug={blog.slug}
+                />
+              </div>
+            ))}
+          </div>
+        )}
 
         {/* Read more button */}
         <div className="mt-10 flex w-full justify-center">

@@ -20,6 +20,8 @@ import {
     ChevronLeft
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+import { useCmsHomepage } from "@/hooks/cms/useCmsHomepage";
+import Loader from "@/components/common/Loader";
 
 interface Category {
     name: string;
@@ -44,6 +46,7 @@ const categories: Category[] = [
 ];
 
 export default function ExploreFuture() {
+    const { isLoading } = useCmsHomepage();
     const [activeTab, setActiveTab] = useState<"College" | "Exam">("College");
     const [currentPage, setCurrentPage] = useState(0);
     const [itemsPerPage, setItemsPerPage] = useState(12);
@@ -113,39 +116,43 @@ export default function ExploreFuture() {
 
                 {/* Content with Animation */}
                 <div className="relative min-h-[250px]">
-                    <AnimatePresence mode="wait">
-                        <motion.div
-                            key={`${activeTab}-${currentPage}`}
-                            initial={{ opacity: 0, scale: 0.98 }}
-                            animate={{ opacity: 1, scale: 1 }}
-                            exit={{ opacity: 0, scale: 0.98 }}
-                            transition={{ duration: 0.2 }}
-                            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 md:gap-4"
-                        >
-                            {visibleCategories.map((category) => (
-                                <motion.div
-                                    key={category.name}
-                                    whileHover={{ y: -3 }}
-                                    className="flex items-center p-3 md:p-4 border border-border rounded-[12px] bg-white group/card hover:shadow-md hover:border-primary-light transition-all cursor-pointer"
-                                >
-                                    <div className="w-[44px] h-[44px] md:w-[48px] md:h-[48px] flex items-center justify-center rounded-[10px] bg-background text-text-headline group-hover/card:bg-primary-light group-hover/card:text-primary transition-colors">
-                                        <category.icon size={22} strokeWidth={1.5} />
-                                    </div>
-                                    <div className="ml-3 flex-1">
-                                        <h3 className="text-[14px] md:text-[15px] font-bold text-text-headline group-hover/card:text-primary transition-colors">
-                                            {category.name}
-                                        </h3>
-                                        <p className="text-[11px] md:text-[12px] text-text-sub">
-                                            {activeTab === "College" ? category.collegeCount : category.examCount}
-                                        </p>
-                                    </div>
-                                    <div className="text-border group-hover/card:text-primary transition-colors">
-                                        <ChevronRight size={18} />
-                                    </div>
-                                </motion.div>
-                            ))}
-                        </motion.div>
-                    </AnimatePresence>
+                    {isLoading ? (
+                        <Loader containerClassName="h-[250px]" />
+                    ) : (
+                        <AnimatePresence mode="wait">
+                            <motion.div
+                                key={`${activeTab}-${currentPage}`}
+                                initial={{ opacity: 0, scale: 0.98 }}
+                                animate={{ opacity: 1, scale: 1 }}
+                                exit={{ opacity: 0, scale: 0.98 }}
+                                transition={{ duration: 0.2 }}
+                                className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 md:gap-4"
+                            >
+                                {visibleCategories.map((category) => (
+                                    <motion.div
+                                        key={category.name}
+                                        whileHover={{ y: -3 }}
+                                        className="flex items-center p-3 md:p-4 border border-border rounded-[12px] bg-white group/card hover:shadow-md hover:border-primary-light transition-all cursor-pointer"
+                                    >
+                                        <div className="w-[44px] h-[44px] md:w-[48px] md:h-[48px] flex items-center justify-center rounded-[10px] bg-background text-text-headline group-hover/card:bg-primary-light group-hover/card:text-primary transition-colors">
+                                            <category.icon size={22} strokeWidth={1.5} />
+                                        </div>
+                                        <div className="ml-3 flex-1">
+                                            <h3 className="text-[14px] md:text-[15px] font-bold text-text-headline group-hover/card:text-primary transition-colors">
+                                                {category.name}
+                                            </h3>
+                                            <p className="text-[11px] md:text-[12px] text-text-sub">
+                                                {activeTab === "College" ? category.collegeCount : category.examCount}
+                                            </p>
+                                        </div>
+                                        <div className="text-border group-hover/card:text-primary transition-colors">
+                                            <ChevronRight size={18} />
+                                        </div>
+                                    </motion.div>
+                                ))}
+                            </motion.div>
+                        </AnimatePresence>
+                    )}
                 </div>
 
                 {/* Pagination & Nav Arrows */}

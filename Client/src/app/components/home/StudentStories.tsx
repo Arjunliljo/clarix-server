@@ -6,6 +6,7 @@ import { ArrowRight, PenLine, ChevronDown, ChevronUp } from "lucide-react";
 import StoryCard from "@/components/common/Cards/storieCard";
 import { useReviews } from "@/hooks/review/useReviews";
 import Link from "next/link";
+import Loader from "@/components/common/Loader";
 
 
 // Helper for time ago
@@ -83,9 +84,7 @@ export default function StudentStories() {
             }}
           />
           {isLoading ? (
-            <div className="flex h-[300px] items-center justify-center">
-              <p className="text-[#767e92]">Loading reviews...</p>
-            </div>
+            <Loader containerClassName="h-[300px]" label="Loading reviews..." />
           ) : isError || reviews.length === 0 ? (
             <div className="flex h-[300px] items-center justify-center">
               <p className="text-[#767e92]">No reviews available right now.</p>

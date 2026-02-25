@@ -7,7 +7,7 @@ import { ArrowRightIcon } from "@/components/common/Icons";
 import ContentWrapper from "@/components/Ui/ContentWrapper";
 import { useRouter } from "next/navigation";
 import { useExams } from "@/hooks/exam/useExams";
-import { Loader2 } from "lucide-react";
+import Loader from "@/components/common/Loader";
 import { useCmsHomepage } from "@/hooks/cms/useCmsHomepage";
 
 import CompactExamCard from "@/components/common/Cards/CompactExamCard";
@@ -65,9 +65,7 @@ export default function StayUpdated() {
           {/* Cards */}
           <div className="mt-2">
             {isLoading ? (
-              <div className="flex justify-center py-10">
-                <Loader2 className="w-8 h-8 animate-spin text-[#513392]" />
-              </div>
+              <Loader />
             ) : exams.length > 0 ? (
               <>
                 {/* Desktop Grid View */}

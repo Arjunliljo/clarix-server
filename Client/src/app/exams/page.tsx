@@ -6,9 +6,9 @@ import ExamsList from "./components/ExamsList";
 import FAQ from "@/app/components/common/FAQ";
 import { examsFaqsData } from "@/app/utilities/DummyData";
 import { useExams } from "@/hooks/exam/useExams";
-import { Loader2 } from "lucide-react";
+import Loader from "@/components/common/Loader";
 
-export default function ExamsPage() { 
+export default function ExamsPage() {
   const [currentPage, setCurrentPage] = useState(1);
   const cardsPerPage = 8;
 
@@ -36,9 +36,7 @@ export default function ExamsPage() {
     <section className="py-10 min-h-screen">
       <ContentWrapper className="flex flex-col gap-10">
         {isLoading ? (
-          <div className="flex justify-center items-center h-[400px]">
-            <Loader2 className="w-10 h-10 animate-spin text-[#513392]" />
-          </div>
+          <Loader containerClassName="h-[400px] flex justify-center items-center" size={40} />
         ) : (
           <ExamsList
             exams={mappedExams}

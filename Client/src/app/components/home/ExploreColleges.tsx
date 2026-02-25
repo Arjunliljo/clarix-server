@@ -16,6 +16,8 @@ import { useRouter } from "next/navigation";
 import { useCmsHomepage } from "@/hooks/cms/useCmsHomepage";
 import { useExploreTopColleges, FilterType } from "@/hooks/college/useExploreTopColleges";
 
+import Loader from "@/components/common/Loader";
+
 import CompactCollegeCard from "@/components/common/Cards/CompactCollegeCard";
 
 export default function ExploreColleges() {
@@ -95,9 +97,7 @@ export default function ExploreColleges() {
 
           {/* Cards */}
           {isLoading ? (
-            <div className="flex justify-center items-center py-20 w-full">
-              <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-[#513392]"></div>
-            </div>
+            <Loader containerClassName="py-20" />
           ) : colleges && colleges.length > 0 ? (
             <>
               {/* Desktop Grid View */}

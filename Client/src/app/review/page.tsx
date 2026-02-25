@@ -4,7 +4,8 @@ import SectionDescription from "@/components/common/Section/SectionDescription";
 import SectionHeading from "@/components/common/Section/SectionHeading";
 import CollegeDetails from "./components/CollegeDetails";
 import ReviewSection from "./components/ReviewSection";
-import { Save, Loader2 } from "lucide-react"; // Added Loader2
+import { Save } from "lucide-react";
+import Loader from "@/components/common/Loader";
 import { useState } from "react";
 import { useCreateReview } from "@/hooks/review/useCreateReview";
 
@@ -113,7 +114,7 @@ export default function Review() {
                         disabled={isPending}
                     >
                         {isPending ? (
-                            <Loader2 className="w-5 h-5 text-white animate-spin" />
+                            <Loader containerClassName="py-0" size={20} color="white" />
                         ) : (
                             <span className="font-poppins text-[16px] text-white leading-[20px]">
                                 Submit Review

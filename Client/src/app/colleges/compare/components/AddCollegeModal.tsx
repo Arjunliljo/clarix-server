@@ -5,6 +5,8 @@ import Image from "next/image";
 import { CloseIcon } from "@/components/common/Icons";
 import api from "@/lib/api";
 
+import Loader from "@/components/common/Loader";
+
 interface College {
     _id: string;
     id?: string;
@@ -139,10 +141,7 @@ export default function AddCollegeModal({
                     {/* College List */}
                     <div className="flex-1 overflow-y-auto px-6 pb-6 space-y-3 custom-scrollbar">
                         {loading ? (
-                            <div className="flex flex-col items-center justify-center h-40 gap-3">
-                                <div className="w-8 h-8 border-4 border-[#513392] border-t-transparent rounded-full animate-spin" />
-                                <p className="text-[#767E92] text-sm">Loading colleges...</p>
-                            </div>
+                            <Loader label="Loading colleges..." containerClassName="h-40" />
                         ) : colleges.length > 0 ? (
                             colleges.map((college) => {
                                 const isSelected = existingCollegeIds.includes(college._id || college.id || "");

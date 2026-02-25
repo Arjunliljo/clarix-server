@@ -8,6 +8,7 @@ import ContentWrapper from "@/components/Ui/ContentWrapper";
 import { useRouter } from "next/navigation";
 import { useJobs } from "@/hooks/job/useJobs";
 import { useCmsHomepage } from "@/hooks/cms/useCmsHomepage";
+import Loader from "@/components/common/Loader";
 
 const accentZigzag = "/zigzag.svg";
 
@@ -90,7 +91,7 @@ export default function CareerHub() {
           {/* Job cards */}
           <div className="mt-6 space-y-4">
             {isLoading ? (
-              <div className="text-white/80">Loading jobs...</div>
+              <Loader containerClassName="py-4" color="white" label="Loading jobs..." labelClassName="text-white/80" />
             ) : isError ? (
               <div className="text-white/80">Failed to load jobs. Please try again later.</div>
             ) : jobCards.length === 0 ? (

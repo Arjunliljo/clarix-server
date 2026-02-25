@@ -29,6 +29,7 @@ import { useCmsHomepage } from "@/hooks/cms/useCmsHomepage";
 import { Drawer } from "antd";
 import { useDebounce } from "@/hooks/useDebounce";
 import { useGlobalSearch } from "@/hooks/search/useGlobalSearch";
+import Loader from "@/components/common/Loader";
 
 const ProfilePopover = dynamic(
   () => import("@/components/common/ProfilePopover"),
@@ -63,7 +64,7 @@ export default function Hero() {
   }, []);
 
   const isLoggedIn = useAppSelector((state: any) => state.auth.isLoggedIn);
-  const { hero, heroImages } = useCmsHomepage();
+  const { hero, heroImages, isLoading: isCmsLoading } = useCmsHomepage();
   const backgroundImages = heroImages || [];
 
   const popularSearches = hero?.popularSearches || [];
@@ -265,9 +266,7 @@ export default function Hero() {
                 <div className="pt-8 pb-10 flex flex-col gap-5">
                   {debouncedSearchQuery ? (
                     isLoading ? (
-                      <div className="flex justify-center items-center py-8">
-                        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-[#513392]" />
-                      </div>
+                      <Loader containerClassName="py-8" size={32} />
                     ) : (
                       <div className="flex flex-col gap-6">
                         {searchResults.colleges?.length > 0 && (
@@ -540,53 +539,59 @@ export default function Hero() {
 
         {/* Hero Main Content */}
         <div className="flex-1 flex flex-col items-center justify-end pb-16 animate-in fade-in slide-in-from-bottom-4 duration-700 ease-out fill-mode-forwards">
-          {isHeroEnabled && (
+          {isCmsLoading ? (
+            <Loader color="white" label="Loading content..." labelClassName="text-white/80" />
+          ) : (
             <>
-              {/* Verified Badge */}
-              <div className="mb-6 rounded-[30px] border border-white/50 bg-white/20 backdrop-blur-[42px] px-5 py-1.5 shadow-[0_4px_4px_rgba(0,0,0,0.05)] hover:bg-white/30 transition-colors cursor-default">
-                <p className="font-poppins text-[12px] leading-[20px] text-white whitespace-nowrap font-medium">
-                  {badgeText}
-                </p>
+              {isHeroEnabled && (
+                <>
+                  {/* Verified Badge */}
+                  <div className="mb-6 rounded-[30px] border border-white/50 bg-white/20 backdrop-blur-[42px] px-5 py-1.5 shadow-[0_4px_4px_rgba(0,0,0,0.05)] hover:bg-white/30 transition-colors cursor-default">
+                    <p className="font-poppins text-[12px] leading-[20px] text-white whitespace-nowrap font-medium">
+                      {badgeText}
+                    </p>
+                  </div>
+
+                  {/* Headline */}
+                  <h1 className="text-white font-helvetica text-[36px] md:text-[48px] font-medium leading-tight tracking-[-1.2px] text-center mb-10 transition-all max-w-[600px] mx-auto">
+                    {heroHeading}
+                  </h1>
+                </>
+              )}
+
+              {/* Floating Tabs Bar */}
+              <div className="bg-white border-[6px] border-white/24 rounded-[16px] mb-6 flex items-center justify-center w-full max-w-[800px] shadow-[0_4px_12px_rgba(0,0,0,0.05)] py-1 px-1">
+                <div className="bg-[#F6F7FF] rounded-[16px] md:rounded-[30px] p-1.5 md:p-2 grid grid-cols-3 md:flex items-center gap-2 md:gap-1 w-full md:w-auto md:overflow-x-auto md:no-scrollbar md:max-w-full">
+                  {tabs.map((tab) => (
+                    <button
+                      key={tab.name}
+                      onClick={tab.onclick}
+                      className="flex items-center justify-center md:justify-start w-full md:w-auto gap-1 md:gap-1.5 px-1 py-1.5 md:px-4 md:py-2 rounded-[40px] transition-all whitespace-nowrap cursor-pointer text-[#162447] hover:bg-[#513392] hover:text-white hover:shadow-[0px_1px_4px_rgba(0,0,0,0.05)]"
+                    >
+                      <tab.icon
+                        width={16}
+                        height={16}
+                        fill="currentColor"
+                        className="shrink-0"
+                      />
+                      <span className="font-poppins text-[11px] md:text-[14px] font-regular">{tab.name}</span>
+                    </button>
+                  ))}
+                </div>
               </div>
 
-              {/* Headline */}
-              <h1 className="text-white font-helvetica text-[36px] md:text-[48px] font-medium leading-tight tracking-[-1.2px] text-center mb-10 transition-all max-w-[600px] mx-auto">
-                {heroHeading}
-              </h1>
+              {/* Primary CTA Button */}
+              <button
+                onClick={() => router.push(primaryCtaLink)}
+                className="group flex items-center gap-2 md:gap-4 bg-[#513392] hover:bg-[#412876] text-white rounded-[40px] px-2 py-2 md:px-6 md:py-3 transition-all shadow-[0_8px_24px_rgba(81,51,146,0.3)] hover:shadow-[0_12px_32px_rgba(81,51,146,0.4)] hover:-translate-y-0.5 active:translate-y-0 cursor-pointer"
+              >
+                <span className="text-[14px] md:text-[16px] font-normal font-poppins">{primaryCtaText}</span>
+                <div className="bg-white p-1 rounded-full flex items-center justify-center transition-transform group-hover:translate-x-1">
+                  <ChevronRightIcon width={16} height={16} className="md:w-[20px] md:h-[20px]" fill="#513392" />
+                </div>
+              </button>
             </>
           )}
-
-          {/* Floating Tabs Bar */}
-          <div className="bg-white border-[6px] border-white/24 rounded-[16px] mb-6 flex items-center justify-center w-full max-w-[800px] shadow-[0_4px_12px_rgba(0,0,0,0.05)] py-1 px-1">
-            <div className="bg-[#F6F7FF] rounded-[16px] md:rounded-[30px] p-1.5 md:p-2 grid grid-cols-3 md:flex items-center gap-2 md:gap-1 w-full md:w-auto md:overflow-x-auto md:no-scrollbar md:max-w-full">
-              {tabs.map((tab) => (
-                <button
-                  key={tab.name}
-                  onClick={tab.onclick}
-                  className="flex items-center justify-center md:justify-start w-full md:w-auto gap-1 md:gap-1.5 px-1 py-1.5 md:px-4 md:py-2 rounded-[40px] transition-all whitespace-nowrap cursor-pointer text-[#162447] hover:bg-[#513392] hover:text-white hover:shadow-[0px_1px_4px_rgba(0,0,0,0.05)]"
-                >
-                  <tab.icon
-                    width={16}
-                    height={16}
-                    fill="currentColor"
-                    className="shrink-0"
-                  />
-                  <span className="font-poppins text-[11px] md:text-[14px] font-regular">{tab.name}</span>
-                </button>
-              ))}
-            </div>
-          </div>
-
-          {/* Primary CTA Button */}
-          <button
-            onClick={() => router.push(primaryCtaLink)}
-            className="group flex items-center gap-2 md:gap-4 bg-[#513392] hover:bg-[#412876] text-white rounded-[40px] px-2 py-2 md:px-6 md:py-3 transition-all shadow-[0_8px_24px_rgba(81,51,146,0.3)] hover:shadow-[0_12px_32px_rgba(81,51,146,0.4)] hover:-translate-y-0.5 active:translate-y-0 cursor-pointer"
-          >
-            <span className="text-[14px] md:text-[16px] font-normal font-poppins">{primaryCtaText}</span>
-            <div className="bg-white p-1 rounded-full flex items-center justify-center transition-transform group-hover:translate-x-1">
-              <ChevronRightIcon width={16} height={16} className="md:w-[20px] md:h-[20px]" fill="#513392" />
-            </div>
-          </button>
         </div>
 
         {/* Carousel Indicators (Dots/Dashes) */}

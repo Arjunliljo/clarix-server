@@ -7,6 +7,7 @@ import SectionDescription from "@/components/common/Section/SectionDescription";
 import { faqsDummyData } from "@/app/utilities/DummyData";
 import ContentWrapper from "@/components/Ui/ContentWrapper";
 import { useCmsHomepage } from "@/hooks/cms/useCmsHomepage";
+import Loader from "@/components/common/Loader";
 
 type FAQItem = {
   question: string;
@@ -23,7 +24,7 @@ export default function FAQ({
   variant = "default",
 }: FAQProps) {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
-  const { faq } = useCmsHomepage();
+  const { faq, isLoading } = useCmsHomepage();
 
   const title = faq?.title ?? "";
   const description = faq?.paragraph ?? "";
@@ -56,17 +57,21 @@ export default function FAQ({
 
           {/* FAQ list */}
           <div className="space-y-3">
-            {effectiveQuestions?.map((item, index) => {
-              const isOpen = openIndex === index;
-              return (
-                <FAQCard
-                  key={item.question}
-                  item={item}
-                  isOpen={isOpen}
-                  onToggle={() => toggleIndex(index)}
-                />
-              );
-            })}
+            {isLoading ? (
+              <Loader containerClassName="py-10" />
+            ) : (
+              effectiveQuestions?.map((item, index) => {
+                const isOpen = openIndex === index;
+                return (
+                  <FAQCard
+                    key={item.question}
+                    item={item}
+                    isOpen={isOpen}
+                    onToggle={() => toggleIndex(index)}
+                  />
+                );
+              })
+            )}
           </div>
         </div>
       </section>
@@ -87,17 +92,21 @@ export default function FAQ({
 
         {/* Right column – FAQ list */}
         <div className="space-y-3 ">
-          {effectiveQuestions?.map((item, index) => {
-            const isOpen = openIndex === index;
-            return (
-              <FAQCard
-                key={item.question}
-                item={item}
-                isOpen={isOpen}
-                onToggle={() => toggleIndex(index)}
-              />
-            );
-          })}
+          {isLoading ? (
+            <Loader containerClassName="py-10" />
+          ) : (
+            effectiveQuestions?.map((item, index) => {
+              const isOpen = openIndex === index;
+              return (
+                <FAQCard
+                  key={item.question}
+                  item={item}
+                  isOpen={isOpen}
+                  onToggle={() => toggleIndex(index)}
+                />
+              );
+            })
+          )}
         </div>
       </ContentWrapper>
     </section>
