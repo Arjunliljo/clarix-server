@@ -8,9 +8,11 @@ import { CourseListItem } from "./CourseListItem";
 import ViewCourseDrawer from "../modals/ViewCourseDrawer";
 import EditCourseDrawer from "../modals/EditCourseDrawer";
 import { useCourses } from "@/src/servicesHooks/courseHooks/useCourse";
+import { useDeleteCourse } from "@/src/servicesHooks/courseHooks/useDeleteCourse";
 import Loader from "@/src/components/common/Loader";
 import NoData from "@/src/components/common/NoData";
 import ErrorPage from "@/src/components/common/ErrorPage";
+import { toast } from "sonner";
 
 // Dummy filter options
 const filterOptions = [
@@ -23,8 +25,9 @@ const filterOptions = [
 
 export function CoursesList() {
     const { data, isLoading, error, refetch } = useCourses();
+    const { deleteCourse, isPending: isDeleting } = useDeleteCourse();
     const courses = data?.data?.courses || [];
-    
+
     const [selectedCourses, setSelectedCourses] = useState<string[]>([]);
     const [currentFilter, setCurrentFilter] = useState("all");
     const [viewCourseId, setViewCourseId] = useState<string | null>(null);
@@ -47,7 +50,7 @@ export function CoursesList() {
     };
 
     const handleEdit = (id: string) => {
-        console.log("handle edit " , id);
+        console.log("handle edit ", id);
         setEditCourseId(id);
     };
 
@@ -57,6 +60,20 @@ export function CoursesList() {
 
     const handleCloseEdit = () => {
         setEditCourseId(null);
+    };
+
+    const handleDelete = (id: string) => {
+        if (window.confirm("Are you sure you want to delete this course?")) {
+            deleteCourse(id, {
+                onSuccess: () => {
+                    toast.success("Course deleted successfully");
+                    refetch();
+                },
+                onError: (error: any) => {
+                    toast.error(error?.response?.data?.message || "Failed to delete course");
+                },
+            });
+        }
     };
 
     // Filter courses based on selected type
@@ -107,6 +124,7 @@ export function CoursesList() {
                                 showDivider={index < filteredCourses.length - 1}
                                 onView={handleView}
                                 onEdit={handleEdit}
+                                onDelete={handleDelete}
                             />
                         ))}
                     </div>
