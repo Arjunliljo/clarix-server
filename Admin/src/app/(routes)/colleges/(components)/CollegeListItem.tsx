@@ -10,6 +10,7 @@ export function CollegeListItem({
   isSelected,
   onToggleSelection,
   showDivider,
+  onDelete,
 }: CollegeListItemProps) {
   const router = useRouter();
 
@@ -19,6 +20,10 @@ export function CollegeListItem({
 
   const handleEdit = () => {
     router.push(`/colleges/edit/${college?._id}`);
+  };
+
+  const handleDelete = () => {
+    onDelete?.(college?._id);
   };
 
   return (
@@ -88,7 +93,7 @@ export function CollegeListItem({
             items={[
               { label: "View", icon: Eye, onClick: handleView },
               { label: "Edit", icon: Pencil, onClick: handleEdit },
-              { label: "Delete", icon: Trash2, danger: true, onClick: () => { } },
+              { label: "Delete", icon: Trash2, danger: true, onClick: handleDelete },
             ]}
           />
         </div>

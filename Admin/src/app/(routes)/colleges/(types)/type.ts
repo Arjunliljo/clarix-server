@@ -15,6 +15,7 @@ export interface CollegeListItemProps {
     isSelected: boolean;
     onToggleSelection: (id: string) => void;
     showDivider: boolean;
+    onDelete?: (id: string) => void;
 }
 
 export type FormActionFooterProps = {

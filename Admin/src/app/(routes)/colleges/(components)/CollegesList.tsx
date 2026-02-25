@@ -12,10 +12,13 @@ import { setCurrentType } from "@/src/store/slices/collegeSlice";
 import { useAppDispatch } from "@/src/store/hooks";
 import NoData from "@/src/components/common/NoData";
 import ErrorPage from "@/src/components/common/ErrorPage";
+import { useDeleteCollege } from "@/src/servicesHooks/collegeHooks/useDeleteCollege";
+import { toast } from "sonner";
 
 export function CollegesList() {
   const dispatch = useAppDispatch();
   const { data, isLoading, error, refetch } = useColleges();
+  const { deleteCollege, isPending: isDeleting } = useDeleteCollege();
   const colleges = data?.data?.colleges;
   const [selectedColleges, setSelectedColleges] = useState<string[]>([]);
 
@@ -29,6 +32,20 @@ export function CollegesList() {
 
   const handleTypeSelection = (value: string) => {
     dispatch(setCurrentType(value));
+  };
+
+  const handleDelete = (id: string) => {
+    if (window.confirm("Are you sure you want to delete this college?")) {
+      deleteCollege(id, {
+        onSuccess: () => {
+          toast.success("College deleted successfully");
+          refetch();
+        },
+        onError: (error: any) => {
+          toast.error(error?.response?.data?.message || "Failed to delete college");
+        },
+      });
+    }
   };
 
   return (
@@ -68,6 +85,7 @@ export function CollegesList() {
               isSelected={selectedColleges.includes(college?._id)}
               onToggleSelection={toggleSelection}
               showDivider={index < colleges?.length - 1}
+              onDelete={handleDelete}
             />
           ))}
         </div>
