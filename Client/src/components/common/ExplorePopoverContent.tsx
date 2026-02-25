@@ -2,6 +2,7 @@
 
 import { ChevronRightIcon } from "./Icons";
 import Image from "next/image";
+import { useRouter } from "next/navigation";
 
 interface NavItem {
   href: string;
@@ -42,6 +43,33 @@ export default function ExplorePopoverContent({
   getIsActive,
   activeContentIndex,
 }: ExplorePopoverContentProps) {
+  const router = useRouter();
+
+  const handleItemClick = (item: string, columnIndex: number) => {
+    let url = "/";
+    switch (activeContentIndex) {
+      case 0: // Colleges
+        if (columnIndex === 0) url = `/colleges?stream=${encodeURIComponent(item)}`;
+        else if (columnIndex === 1) url = `/colleges?city=${encodeURIComponent(item)}`;
+        else url = "/colleges";
+        break;
+      case 1: // Courses
+        if (columnIndex === 1) url = `/courses?stream=${encodeURIComponent(item)}`;
+        else url = "/courses";
+        break;
+      case 2: // Exams
+        url = "/exams";
+        break;
+      case 3: // Scholarships
+        url = "/scholarships";
+        break;
+      case 4: // Jobs
+        url = "/jobs-internships";
+        break;
+    }
+    router.push(url);
+  };
+
   return (
     <div
       className="flex w-[996px] h-[513px] bg-white rounded-[20px] shadow-[0px_0px_27.7px_1px_rgba(0,0,0,0.15)] overflow-hidden"
@@ -61,16 +89,16 @@ export default function ExplorePopoverContent({
                 onClick={() => {
                   setSelectedIndex(index);
                   setHoveredIndex(null); // Reset hover when clicking
+                  router.push(item.href);
                 }}
                 onMouseEnter={() => setHoveredIndex(index)}
                 onMouseLeave={() => {
                   // Don't reset hover here - let it persist when moving to right side
                 }}
-                className={`h-[46px] w-full flex items-center justify-start gap-[6px] transition-colors cursor-pointer ${
-                  isActive
+                className={`h-[46px] w-full flex items-center justify-start gap-[6px] transition-colors cursor-pointer ${isActive
                     ? "bg-[#f6f7ff] rounded-[6px] pl-[14px] pr-[16px]"
                     : "pl-[14px] rounded-[6px]"
-                }`}
+                  }`}
               >
                 <IconComponent
                   width={item.iconWidth}
@@ -78,9 +106,8 @@ export default function ExplorePopoverContent({
                   fill={isActive ? "#162447" : "white"}
                 />
                 <span
-                  className={`text-[14px] font-medium leading-5 font-helvetica ${
-                    isActive ? "text-[#162447] flex-1" : "text-white"
-                  }`}
+                  className={`text-[14px] font-medium leading-5 font-helvetica ${isActive ? "text-[#162447] flex-1" : "text-white"
+                    }`}
                 >
                   {item.label}
                 </span>
@@ -189,6 +216,7 @@ export default function ExplorePopoverContent({
                           {column.items.map((item, itemIndex) => (
                             <div
                               key={itemIndex}
+                              onClick={() => handleItemClick(item, columnIndex)}
                               className="group flex items-center justify-between px-2 py-[5px] rounded-[6px] transition-all duration-300 ease-in-out cursor-pointer hover:translate-x-1 text-[#767e92] text-[15px] leading-5 hover:bg-[#f6f7ff] hover:text-[#513392]"
                             >
                               <span>{item}</span>
@@ -204,10 +232,9 @@ export default function ExplorePopoverContent({
                       </div>
                       {contentSections[activeContentIndex].columns[3] && (
                         <div
-                          className={`flex flex-col gap-2 ${
-                            contentSections[activeContentIndex].columns[3]
+                          className={`flex flex-col gap-2 ${contentSections[activeContentIndex].columns[3]
                               .width || "w-[217px]"
-                          }`}
+                            }`}
                         >
                           <h3 className="text-[#162447] text-base font-medium leading-5 uppercase font-helvetica">
                             {
@@ -221,6 +248,7 @@ export default function ExplorePopoverContent({
                             ].columns[3].items.map((item, itemIndex) => (
                               <div
                                 key={itemIndex}
+                                onClick={() => handleItemClick(item, 3)}
                                 className="group flex items-center justify-between px-2 py-[5px] rounded-[6px] transition-all duration-300 ease-in-out cursor-pointer hover:translate-x-1 text-[#767e92] text-[15px] leading-5 hover:bg-[#f6f7ff] hover:text-[#513392]"
                               >
                                 <span>{item}</span>
@@ -244,7 +272,7 @@ export default function ExplorePopoverContent({
                   contentSections[activeContentIndex].columns.length === 4 &&
                   columnIndex === 3 &&
                   contentSections[activeContentIndex].columns[2]?.title ===
-                    "By Rankings"
+                  "By Rankings"
                 ) {
                   return null;
                 }
@@ -261,6 +289,7 @@ export default function ExplorePopoverContent({
                       {column.items.map((item, itemIndex) => (
                         <div
                           key={itemIndex}
+                          onClick={() => handleItemClick(item, columnIndex)}
                           className="group flex items-center justify-between px-2 py-[5px] rounded-[6px] transition-all duration-300 ease-in-out cursor-pointer hover:translate-x-1 text-[#767e92] text-[15px] leading-5 hover:bg-[#f6f7ff] hover:text-[#513392]"
                         >
                           <span>{item}</span>

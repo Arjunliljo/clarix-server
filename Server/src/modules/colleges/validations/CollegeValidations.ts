@@ -271,7 +271,7 @@ export const createCollegeValidation: ValidationChain[] = [
     body('admissionMode')
         .optional()
         .trim()
-        .isLength({ max: 100 })
+        .isLength({ max: 10000 })
         .withMessage('Admission mode must not exceed 100 characters')
         .escape(),
 

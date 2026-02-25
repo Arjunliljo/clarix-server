@@ -6,17 +6,21 @@ import ContentWrapper from "@/components/Ui/ContentWrapper";
 import CoursesList from "./components/CoursesList";
 import FAQ from "@/app/components/common/FAQ";
 import { coursesFaqsData } from "@/app/utilities/DummyData";
+import { useSearchParams } from "next/navigation";
 import { useCourses } from "@/hooks/course/useCourses";
-
 
 export default function CoursesPage() {
   const router = useRouter();
+  const searchParams = useSearchParams();
   const [currentPage, setCurrentPage] = useState(1);
   const cardsPerPage = 8;
+
+  const stream = searchParams.get("stream") || undefined;
 
   const { courses, pagination, isLoading } = useCourses({
     page: currentPage,
     limit: cardsPerPage,
+    stream: stream,
   });
 
   console.log(courses, "askgdhgsa");

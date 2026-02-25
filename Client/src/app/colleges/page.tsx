@@ -10,17 +10,24 @@ import ContentWrapper from "@/components/Ui/ContentWrapper";
 import GridWrapper from "@/components/Ui/GridWrapper";
 import Pagination from "@/components/Ui/Pagination";
 import FAQ from "@/app/components/common/FAQ";
+import { useSearchParams } from "next/navigation";
 import { useColleges } from "@/hooks/college/useColleges";
 import { useCmsCollegesPage } from "@/hooks/cms/useCmsCollegesPage";
 
 export default function CollegesPage() {
   const router = useRouter();
+  const searchParams = useSearchParams();
   const [currentPage, setCurrentPage] = useState(1);
   const itemsPerPage = 10;
+
+  const stream = searchParams.get("stream") || undefined;
+  const city = searchParams.get("city") || undefined;
 
   const { colleges, pagination, isLoading, error } = useColleges({
     page: currentPage,
     limit: itemsPerPage,
+    stream: stream,
+    city: city,
   });
 
   const totalPages = pagination?.totalPages || 1;

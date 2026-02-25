@@ -27,7 +27,8 @@ export interface College {
     city?: string;
     type?: 'Public' | 'Private' | 'Government' | 'Deemed';
     establishedYear?: number;
-    accreditation?: ('AACSB' | 'EQUIS' | 'AMBA' | 'NIRF' | 'Other')[];
+    // accreditation?: ('AACSB' | 'EQUIS' | 'AMBA' | 'NIRF' | 'Other')[];
+    accreditation?: string[];
     logo?: string;
     brochure?: string;
     description?: string;
@@ -116,7 +117,7 @@ const placementTrendSchema = new Schema<PlacementTrend>(
 
 const admissionModeSchema = new Schema(
     {
-        mode: { type: String, required: true, enum: ['Merit List', 'Entrance Exam', 'Management Quota', 'Other'] },
+        mode: { type: String, required: true },
         label: { type: String, required: true },
         description: { type: String, required: true },
     },
@@ -135,7 +136,8 @@ const collegeSchema = new Schema<College>(
         accreditation: {
             type: [String],
             required: true,
-            enum: ['AACSB', 'EQUIS', 'AMBA', 'NIRF', 'Other'],
+            // enum: ['AACSB', 'EQUIS', 'AMBA', 'NIRF', 'Other'],
+        
         },
         logo: { type: String, required: true, trim: true },
         brochure: { type: String, required: true, trim: true },

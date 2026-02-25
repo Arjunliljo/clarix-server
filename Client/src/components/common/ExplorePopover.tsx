@@ -14,7 +14,17 @@ import {
 } from "./Icons";
 import Image from "next/image";
 import ExplorePopoverContent from "./ExplorePopoverContent";
-import { explorePopoverContentSections } from "@/app/utilities/DummyData";
+import {
+  collegesContent,
+  coursesContent,
+  examsContent,
+  scholarshipsContent,
+  jobsInternshipsContent,
+} from "@/app/utilities/DummyData";
+import { useStreams } from "@/hooks/stream/useStreams";
+import { useCmsHomepage } from "@/hooks/cms/useCmsHomepage";
+import { useExams } from "@/hooks/exam/useExams";
+import { useCourses } from "@/hooks/course/useCourses";
 
 interface ExplorePopoverProps {
   children: ReactNode;
@@ -134,6 +144,16 @@ export default function ExplorePopover({
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
   const [selectedIndex, setSelectedIndex] = useState<number>(0); // Default to first item
 
+  const { data: streamsData } = useStreams();
+  const { location } = useCmsHomepage();
+  const { data: examsData } = useExams(1, 12);
+  const { courses: coursesData } = useCourses({ limit: 12 });
+
+  const streams = streamsData?.data?.streams ?? [];
+  const cities = location?.items?.filter(i => i.isActive).map(i => i.name as string) ?? [];
+  const exams = examsData?.data?.exams ?? [];
+  const courses = coursesData ?? [];
+
   // Active if hovered, or if it's the selected item and not hovering any other item
   const getIsActive = (index: number) => {
     return (
@@ -146,10 +166,69 @@ export default function ExplorePopover({
   const activeContentIndex =
     hoveredIndex !== null ? hoveredIndex : selectedIndex;
 
+  const dynamicContentSections = [
+    // Colleges (Index 0)
+    {
+      columns: [
+        {
+          title: "By Stream",
+          items: streams.length > 0 ? streams.slice(0, 11).map(s => s.name) : collegesContent.columns[0].items,
+        },
+        {
+          title: "By Location",
+          items: cities.length > 0 ? cities.slice(0, 12) : collegesContent.columns[1].items,
+        },
+        {
+          title: "By Rankings",
+          items: collegesContent.columns[2].items,
+        },
+        {
+          title: "By Ownership",
+          items: collegesContent.columns[3].items,
+          width: "w-[124px]",
+        },
+      ],
+    },
+    // Courses (Index 1)
+    {
+      columns: [
+        {
+          title: "By Degree",
+          items: coursesContent.columns[0].items,
+        },
+        {
+          title: "By Stream",
+          items: streams.length > 0 ? streams.slice(0, 6).map(s => s.name) : coursesContent.columns[1].items,
+        },
+        {
+          title: "Popular Courses",
+          items: courses.length > 0 ? courses.slice(0, 12).map(c => c.name) : coursesContent.columns[2].items,
+        },
+      ],
+    },
+    // Exams (Index 2)
+    {
+      columns: [
+        {
+          title: "By Category",
+          items: streams.length > 0 ? streams.slice(0, 5).map(s => s.name) : examsContent.columns[0].items,
+        },
+        {
+          title: "Popular Exams",
+          items: exams.length > 0 ? exams.slice(0, 10).map(e => e.shortName) : examsContent.columns[1].items,
+        },
+      ],
+    },
+    // Scholarships (Index 3)
+    scholarshipsContent,
+    // Jobs & Internships (Index 4)
+    jobsInternshipsContent,
+  ];
+
   const explorePopoverContent = (
     <ExplorePopoverContent
       navItems={navItems}
-      contentSections={explorePopoverContentSections}
+      contentSections={dynamicContentSections}
       hoveredIndex={hoveredIndex}
       setHoveredIndex={setHoveredIndex}
       selectedIndex={selectedIndex}
