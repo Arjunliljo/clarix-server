@@ -1,6 +1,6 @@
 import type { Request, Response } from 'express';
 import crypto from 'crypto';
-import { asyncHandler, ApiError, ApiResponse } from '../../../utils/index.js';
+import { asyncHandler, ApiError, ApiResponse, sendOTP } from '../../../utils/index.js';
 import { User } from '../model/userModel.js';
 import { UserSignupOtp } from '../model/userSignupOtpModel.js';
 
@@ -227,12 +227,14 @@ const signupRequestOtp = asyncHandler(async (req: Request, res: Response) => {
         { upsert: true, new: true, setDefaultsOnInsert: true },
     );
 
+    // Send OTP via email
+    await sendOTP(email.toLowerCase(), otp);
+
     return ApiResponse.success(
         res,
         200,
         {
             email: email.toLowerCase(),
-            otp,
             otpExpiresAt: expiresAt,
         },
         'Signup OTP generated successfully',
@@ -312,14 +314,14 @@ const requestOtp = asyncHandler(async (req: Request, res: Response) => {
     user.otpExpiresAt = expiresAt;
     await user.save();
 
-    // TODO: integrate with email/SMS provider.
-    // For now, we just return OTP in response for testing.
+    // Send the OTP via NodeMailer to Gmail
+    await sendOTP(user.email, otp);
+
     return ApiResponse.success(
         res,
         200,
         {
             email: user.email,
-            otp,
             otpExpiresAt: user.otpExpiresAt,
         },
         'OTP generated successfully',

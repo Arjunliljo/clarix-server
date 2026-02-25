@@ -1,7 +1,7 @@
-import { createSlice } from '@reduxjs/toolkit';''
+import { createSlice } from '@reduxjs/toolkit'; ''
 
 const initialState = {
-  isLoggedIn: true,
+  isLoggedIn: (typeof window !== "undefined" && localStorage.getItem("ClientToken") === "true"),
   user: null,
 };
 

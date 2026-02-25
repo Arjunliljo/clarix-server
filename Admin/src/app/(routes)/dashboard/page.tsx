@@ -15,52 +15,49 @@ import LeftBody from "./(components)/LeftBody";
 import Chart from "./(components)/Chart";
 import PendingTasks from "./(components)/PendingTasks";
 
-const items = [
-  {
-    value: 2847,
-    label: "Total Colleges",
-    change: 12,
-    color: "#0dba85",
-    icon: BarChart3,
-  },
-  {
-    value: 15234,
-    label: "Active Courses",
-    change: 8,
-    color: "#1e56a0",
-    icon: Box,
-  },
-  {
-    value: 1115,
-    label: "Applications Today",
-    change: 8,
-    color: "#a01e68",
-    icon: Target,
-  },
-  {
-    value: 213,
-    label: "Scholarships Live",
-    change: 8,
-    color: "#ffc107",
-    icon: Activity,
-  },
-  {
-    value: 23,
-    label: "Active Students",
-    change: -8,
-    color: "#a01e1e",
-    icon: Clock,
-  },
-  {
-    value: 23,
-    label: "Jobs Posted",
-    change: -8,
-    color: "#0dba85",
-    icon: Briefcase,
-  },
-];
+import { useColleges } from "@/src/servicesHooks/collegeHooks/useCollege";
+import { useCourses } from "@/src/servicesHooks/courseHooks/useCourse";
+import { useScholarships } from "@/src/servicesHooks/scholarshipHooks/useScholarships";
+import { useJobs } from "@/src/servicesHooks/jobHooks/useJobs";
 
 export default function DashboardScreen() {
+  const { data: collegesData } = useColleges({ limit: 1 });
+  const { data: coursesData } = useCourses({ limit: 1 });
+  const { data: scholarshipsData } = useScholarships({ status: 'active', limit: 1 });
+  const { data: jobsData } = useJobs({ status: 'active', limit: 1 } as any);
+
+  const totalColleges = collegesData?.data?.matrix?.total || collegesData?.data?.pagination?.total || 0;
+  const activeCourses = coursesData?.data?.pagination?.total || 0;
+  const liveScholarships = scholarshipsData?.data?.pagination?.total || 0;
+  const postedJobs = jobsData?.data?.pagination?.total || 0;
+
+  const items = [
+    {
+      value: totalColleges,
+      label: "Total Colleges",
+      color: "#0dba85",
+      icon: BarChart3,
+    },
+    {
+      value: activeCourses,
+      label: "Active Courses",
+      color: "#1e56a0",
+      icon: Box,
+    },
+    {
+      value: liveScholarships,
+      label: "Scholarships Live",
+      color: "#ffc107",
+      icon: Activity,
+    },
+    {
+      value: postedJobs,
+      label: "Jobs Posted",
+      color: "#0dba85",
+      icon: Briefcase,
+    },
+  ];
+
   return (
     <div className="flex flex-col gap-6">
       <AdminHeader />

@@ -8,6 +8,8 @@ import { AuthRightPanel } from "@/components/common/AuthRightPanel";
 import api from "@/lib/api";
 import { Mail } from "lucide-react";
 import Loader from "@/components/common/Loader";
+import { useDispatch } from "react-redux";
+import { login } from "@/global/redux/slices/authSlice";
 
 const dividerVector =
   "http://localhost:3845/assets/787832ce6135077236dc4304d3144a1256212bfc.svg";
@@ -23,6 +25,7 @@ function OTPForm() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState("");
   const inputRefs = useRef<(HTMLInputElement | null)[]>([]);
+  const dispatch = useDispatch();
 
   // If email is missing (user navigated here directly), send them back to login
   useEffect(() => {
@@ -128,10 +131,16 @@ function OTPForm() {
       setIsSubmitting(true);
       setError("");
 
-      await api.post("/users/verify-otp", {
+      const response = await api.post("/users/verify-otp", {
         email,
         otp: otpValue,
       });
+
+      // Dispatch login with user data
+      dispatch(login({ user: response.data.data }));
+
+      // Set item to keep user logged in across reloads, optionally
+      localStorage.setItem("ClientToken", "true");
 
       // OTP verified successfully - redirect to main app page
       router.push("/");
