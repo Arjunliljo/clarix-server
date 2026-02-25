@@ -5,6 +5,7 @@ import JobCard from "@/components/common/Cards/JobCard";
 import { Button } from "@/components/common/Button";
 import { ChevronDownIcon } from "@/components/common/Icons";
 import { useCmsJobsInternshipsPage } from "@/hooks/cms/useCmsJobsInternshipsPage";
+import Loader from "@/components/common/Loader";
 
 export interface Job {
   id: string;
@@ -61,9 +62,7 @@ export default function JobsList({
       {/* Jobs List */}
       <div className="flex flex-col gap-3 md:gap-5">
         {isLoading && jobs.length === 0 ? (
-          <div className="text-[#767e92] font-poppins text-[14px] leading-[20px]">
-            Loading jobs...
-          </div>
+          <Loader fullPage label="Loading jobs..." />
         ) : isError ? (
           <div className="text-[#767e92] font-poppins text-[14px] leading-[20px]">
             Failed to load jobs. Please try again later.

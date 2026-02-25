@@ -15,6 +15,7 @@ import Review from "@/app/components/common/Review/Review";
 import { useParams } from "next/navigation";
 import { useCollegeById } from "@/hooks/college/useCollegeById";
 import StudentStories from "@/app/components/home/StudentStories";
+import Loader from "@/components/common/Loader";
 
 export default function CollegeDetailsPage() {
   const { id } = useParams();
@@ -27,6 +28,10 @@ export default function CollegeDetailsPage() {
     ...(college?.feesPaymentFaqs || []),
     ...(college?.scholarshipFaqs || [])
   ];
+
+  if (isLoading) {
+    return <Loader fullPage label="Loading college details..." />;
+  }
 
   return (
     <div className="bg-[#FDFDFD] w-full">

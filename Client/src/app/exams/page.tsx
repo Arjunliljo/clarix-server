@@ -36,7 +36,7 @@ export default function ExamsPage() {
     <section className="py-10 min-h-screen">
       <ContentWrapper className="flex flex-col gap-10">
         {isLoading ? (
-          <Loader containerClassName="h-[400px] flex justify-center items-center" size={40} />
+          <Loader fullPage label="Loading exams..." />
         ) : (
           <ExamsList
             exams={mappedExams}

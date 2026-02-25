@@ -10,6 +10,7 @@ import FAQ from "@/app/components/common/FAQ";
 import Contact from "@/app/components/common/Contact/Contact";
 import { useBlog } from "@/hooks/blog/useBlog";
 import { useBlogs } from "@/hooks/blog/useBlogs";
+import Loader from "@/components/common/Loader";
 
 export default function BlogDetailPage() {
   const params = useParams();
@@ -30,11 +31,7 @@ export default function BlogDetailPage() {
     })) || [];
 
   if (isLoading) {
-    return (
-      <div className="min-h-screen flex items-center justify-center">
-        <p>Loading...</p>
-      </div>
-    );
+    return <Loader fullPage label="Loading blog..." />;
   }
 
   if (isError || !blog) {

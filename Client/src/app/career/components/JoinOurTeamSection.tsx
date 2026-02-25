@@ -8,6 +8,7 @@ import { ArrowRightIcon } from "@/components/common/Icons";
 import { SearchIcon } from "@/components/common/Icons";
 import { useJobs } from "@/hooks/job/useJobs";
 import { useCmsCareerPage } from "@/hooks/cms/useCmsCareerpage";
+import Loader from "@/components/common/Loader";
 
 export default function JoinOurTeamSection() {
   const router = useRouter();
@@ -81,7 +82,7 @@ export default function JoinOurTeamSection() {
 
           <div className="flex flex-col gap-0">
             {isLoading ? (
-              <div className="p-8 text-center text-[#767e92]">Loading jobs...</div>
+              <Loader fullPage label="Loading jobs..." />
             ) : jobs.length > 0 ? (
               jobs.map((job, index) => (
                 <div

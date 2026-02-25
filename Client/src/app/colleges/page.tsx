@@ -13,6 +13,7 @@ import FAQ from "@/app/components/common/FAQ";
 import { useSearchParams } from "next/navigation";
 import { useColleges } from "@/hooks/college/useColleges";
 import { useCmsCollegesPage } from "@/hooks/cms/useCmsCollegesPage";
+import Loader from "@/components/common/Loader";
 
 export default function CollegesPage() {
   const router = useRouter();
@@ -88,9 +89,7 @@ export default function CollegesPage() {
         </section>
       )}
       {isLoading ? (
-        <div className="flex justify-center items-center h-64">
-          <p className="text-[#767e92] font-helvetica animate-pulse">Loading colleges...</p>
-        </div>
+        <Loader fullPage label="Loading colleges..." />
       ) : error ? (
         <div className="flex justify-center items-center h-64">
           <p className="text-[#ff4b4b] font-helvetica font-medium">Failed to load colleges. Please try again later.</p>

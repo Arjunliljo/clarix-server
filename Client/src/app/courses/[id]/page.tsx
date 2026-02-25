@@ -11,6 +11,7 @@ import CareerPathsSection from "./components/careerPathsSection/CareerPathsSecti
 import CollegesOfferingSection from "./components/collegesOfferingSection/CollegesOfferingSection";
 import FAQ from "@/app/components/common/FAQ";
 import { useCourseById } from "@/hooks/course/useCourseById";
+import Loader from "@/components/common/Loader";
 
 export default function CourseDetailPage() {
   const params = useParams();
@@ -19,6 +20,10 @@ export default function CourseDetailPage() {
   const { course, isLoading, isError, error } = useCourseById(courseId as string);
   console.log(course, "course Details in course page")
 
+
+  if (isLoading) {
+    return <Loader fullPage label="Loading course details..." />;
+  }
 
   return (
     <div className="bg-[#FDFDFD] w-full min-h-screen">

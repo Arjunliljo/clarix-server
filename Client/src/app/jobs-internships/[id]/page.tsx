@@ -10,6 +10,7 @@ import JobQandA from "./components/JobQandA";
 import JobDetailSidebar from "./components/JobDetailSidebar";
 import RelatedJobs from "./components/RelatedJobs";
 import { useJobById } from "@/hooks/job/useJobById";
+import Loader from "@/components/common/Loader";
 
 function timeAgo(isoDate?: string) {
   if (!isoDate) return "Recently";
@@ -65,9 +66,7 @@ export default function JobDetailPage() {
     <div className="bg-[#fcfcfc] min-h-screen">
       <ContentWrapper className="py-10">
         {isLoading ? (
-          <div className="text-[#767e92] font-poppins text-[14px] leading-[20px]">
-            Loading job...
-          </div>
+          <Loader fullPage label="Loading job..." />
         ) : isError || !job ? (
           <div className="text-[#767e92] font-poppins text-[14px] leading-[20px]">
             Failed to load job details.

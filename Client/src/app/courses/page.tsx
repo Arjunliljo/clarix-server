@@ -8,6 +8,7 @@ import FAQ from "@/app/components/common/FAQ";
 import { coursesFaqsData } from "@/app/utilities/DummyData";
 import { useSearchParams } from "next/navigation";
 import { useCourses } from "@/hooks/course/useCourses";
+import Loader from "@/components/common/Loader";
 
 export default function CoursesPage() {
   const router = useRouter();
@@ -42,9 +43,7 @@ export default function CoursesPage() {
     <section className="py-10  min-h-screen">
       <ContentWrapper className="flex flex-col">
         {isLoading ? (
-          <div className="flex justify-center items-center h-64">
-            <p className="text-[#767e92]">Loading courses...</p>
-          </div>
+          <Loader fullPage label="Loading courses..." />
         ) : (
           <CoursesList
             courses={formattedCourses}
