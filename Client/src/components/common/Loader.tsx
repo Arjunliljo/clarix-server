@@ -14,8 +14,8 @@ interface LoaderProps {
 
 const Loader = ({
     className = "",
-    size = 32,
-    color = "#513392",
+    size,
+    color,
     fullPage = false,
     containerClassName = "",
     label,
@@ -23,21 +23,44 @@ const Loader = ({
 }: LoaderProps) => {
     const isRow = containerClassName.includes("flex-row");
 
+    // Branded colors for fullPage mode
+    const defaultColor = fullPage ? "#ffffff" : "#513392";
+    const activeColor = color || defaultColor;
+    const activeSize = size || (fullPage ? 40 : 32);
+
     const containerStyles = fullPage
-        ? "fixed inset-0 flex flex-col items-center justify-center bg-white/50 z-50 text-center"
+        ? "fixed inset-0 flex flex-col items-center justify-center bg-[#513392] z-50 text-center text-white"
         : `flex ${isRow ? "" : "flex-col"} justify-center items-center py-10 ${containerClassName}`;
 
     return (
         <div className={containerStyles}>
+            {fullPage && (
+                <div className="mb-8 animate-pulse">
+                    <img
+                        src="/images/log.png"
+                        alt="Clarix Education"
+                        className="h-12 md:h-16 w-auto brightness-0 invert"
+                    />
+                </div>
+            )}
+
             <Loader2
                 className={`animate-spin ${className}`}
-                size={size}
-                color={color}
+                size={activeSize}
+                color={activeColor}
             />
             {label && (
-                <p className={`${isRow ? "ml-2" : "mt-3"} text-inherit text-sm animate-pulse ${labelClassName}`}>
+                <p className={`${isRow ? "ml-2" : "mt-3"} text-inherit text-sm animate-pulse font-poppins tracking-wide ${labelClassName}`}>
                     {label}
                 </p>
+            )}
+
+            {/* Decorative bottom background for fullPage mode */}
+            {fullPage && (
+                <div
+                    className="absolute bottom-0 left-0 w-full h-[250px] md:h-[400px] bg-contain bg-bottom bg-no-repeat pointer-events-none opacity-20 transition-opacity duration-1000"
+                    style={{ backgroundImage: "url('/images/footer-bg.png')" }}
+                />
             )}
         </div>
     );
