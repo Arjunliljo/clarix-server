@@ -18,7 +18,7 @@ export default function BlogDetailHero({
   const router = useRouter();
 
   return (
-    <div className="relative h-[400px]! md:h-[560px] w-full overflow-hidden">
+    <div className="relative h-[300px]! md:h-[560px] w-full overflow-hidden">
       {/* Gradient Background */}
       <div
         className="absolute inset-0"
@@ -52,7 +52,7 @@ export default function BlogDetailHero({
 
       {/* Content */}
       <div className="relative z-10 h-full flex flex-col">
-        <div className="px-4 sm:px-8 md:px-16 lg:px-[140px] pt-[100px] sm:pt-[120px] md:pt-[140px] lg:pt-[100px] ">
+        <div className="px-4 sm:px-8 md:px-16 lg:px-[140px] pt-[80px] sm:pt-[120px] md:pt-[140px] lg:pt-[100px] ">
           {/* Back Button */}
           <button
             onClick={() => router.back()}
@@ -72,7 +72,7 @@ export default function BlogDetailHero({
           </button>
 
           {/* Category, Date, and Title */}
-          <div className="flex flex-col gap-[40px] max-w-[695px] ">
+          <div className="flex flex-col gap-6 md:gap-[40px] max-w-[695px] ">
             <div className="flex items-center gap-[16px]">
               <div className="backdrop-blur-[2px] bg-[rgba(255,255,255,0.14)] flex items-center justify-center px-[14px] py-[10px] rounded-[50px]">
                 <p className="font-poppins text-[16px] leading-[20px] text-white">
@@ -83,7 +83,7 @@ export default function BlogDetailHero({
                 {date}
               </p>
             </div>
-            <h1 className="font-helvetica font-medium leading-[36px] sm:leading-[42px] md:leading-[48px] text-white  text-[32px] sm:text-[40px] md:text-[48px] tracking-[-0.96px]">
+            <h1 className="font-helvetica font-medium leading-[32px] sm:leading-[42px] md:leading-[48px] text-white text-[22px] sm:text-[40px] md:text-[48px] tracking-[-0.96px]">
               {title}
             </h1>
           </div>

@@ -31,9 +31,9 @@ export default function HeroSection({ course }: HeroSectionProps) {
       style={{
         backgroundImage: "url('/images/coursebanner.png')",
       }}
-      className="w-full h-[20rem] md:h-[35rem] bg-cover bg-center relative flex items-center justify-center overflow-visible"
+      className="w-full min-h-[22rem] pt-[100px] pb-6 sm:pt-0 sm:pb-0 sm:min-h-0 sm:h-[28rem] md:h-[35rem] bg-cover bg-center relative flex items-end md:items-center justify-center overflow-visible"
     >
-      <div className="bg-white bg-clip-padding border-[8px] border-white/30 absolute bottom-[-280px] md:bottom-[-120px] rounded-[20px] shadow-[1px_6px_40.6px_0px_rgba(0,0,0,0.04)] w-[90%] max-w-5xl p-4 md:p-5 min-h-[200px] z-10">
+      <div className="bg-white bg-clip-padding border-[8px] border-white/30 relative md:absolute mt-auto md:mt-0 md:bottom-[-120px] rounded-[20px] shadow-[1px_6px_40.6px_0px_rgba(0,0,0,0.04)] w-[90%] max-w-5xl p-4 md:p-5 min-h-auto md:min-h-[200px] z-10 transition-all">
         {/* Top Right Actions - Hidden on mobile, shown on desktop */}
         <div className="hidden md:flex absolute right-4 top-4 gap-[8px] items-center z-10">
           <button className="bg-white border-[0.5px] border-[rgba(118,126,146,0.21)] px-[10px] py-[8px] rounded-[50px] flex items-center justify-center gap-[3px] hover:bg-gray-50 transition-colors">
@@ -71,7 +71,7 @@ export default function HeroSection({ course }: HeroSectionProps) {
 
             {/* Title Section - Mobile only shows title */}
             <div className="flex-1 md:hidden">
-              <h1 className="text-[#162447] text-[16px] leading-[20px] font-semibold tracking-[-0.3px]">
+              <h1 className="text-[#162447] text-[20px] leading-[26px] font-semibold tracking-[-0.3px]">
                 {course?.name}
               </h1>
               {/* Location - Mobile */}

@@ -68,27 +68,27 @@ export default function ExamCardDetailed({
   const currentStatus = statusConfig[status];
 
   return (
-    <div className="bg-white border-[0.5px] border-[#f2f2f2] min-h-[336px] overflow-hidden relative rounded-[20px] shadow-[0px_6px_32.4px_0px_rgba(0,0,0,0.05)] w-full p-4 sm:p-6 flex flex-col">
+    <div className="bg-white border-[0.5px] border-[#f2f2f2] min-h-0 sm:min-h-[336px] overflow-hidden relative rounded-[20px] shadow-[0px_6px_32.4px_0px_rgba(0,0,0,0.05)] w-full p-3 sm:p-6 flex flex-col">
       {/* Main Content Area */}
       <div className="flex flex-col lg:flex-row gap-4 flex-1">
         {/* Left Section */}
         <div className="flex-1 flex flex-col gap-4 min-w-0">
           {/* Exam Header */}
           <div className="flex items-start gap-2">
-            <div className="shrink-0 w-[60px] h-[60px] rounded-[12px] bg-white border-[0.462px] border-[#f2f2f2] flex items-center justify-center p-[4.615px]">
-              <div className="w-[46px] h-[46px] rounded-[8px] bg-[#faf9f6] border-[0.462px] border-[#f2f2f2] flex items-center justify-center overflow-hidden">
+            <div className="shrink-0 w-[48px] h-[48px] sm:w-[60px] sm:h-[60px] rounded-[12px] bg-white border-[0.462px] border-[#f2f2f2] flex items-center justify-center p-[4.615px]">
+              <div className="w-[36px] h-[36px] sm:w-[46px] sm:h-[46px] rounded-[8px] bg-[#faf9f6] border-[0.462px] border-[#f2f2f2] flex items-center justify-center overflow-hidden">
                 <img
                   src={"/images/examlo.png"}
                   alt={title}
-                  className="w-[46px] h-[46px] rounded-[8px] object-cover"
+                  className="w-[36px] h-[36px] sm:w-[46px] sm:h-[46px] rounded-[8px] object-cover"
                 />
               </div>
             </div>
-            <div className="flex-1 flex flex-col gap-2 min-w-0">
-              <h3 className="font-helvetica font-medium leading-[28px] text-[#162447] text-[18px] sm:text-[20px] tracking-[-0.4px] break-words">
+            <div className="flex-1 flex flex-col gap-1 sm:gap-2 min-w-0">
+              <h3 className="font-helvetica font-medium leading-[22px] sm:leading-[28px] text-[#162447] text-[16px] sm:text-[20px] tracking-[-0.4px] break-words">
                 {title}
               </h3>
-              <p className="font-helvetica text-[11px] sm:text-[12px] leading-[14px] text-[#767e92] tracking-[-0.24px] break-words">
+              <p className="font-helvetica text-[10px] sm:text-[12px] leading-[13px] sm:leading-[14px] text-[#767e92] tracking-[-0.24px] break-words">
                 {subtitle}
               </p>
             </div>
@@ -108,33 +108,33 @@ export default function ExamCardDetailed({
           </div>
 
           {/* Eligibility and College Info */}
-          <div className="flex flex-col gap-[10px]">
+          <div className="flex flex-col gap-2 sm:gap-[10px]">
             <div className="flex items-start gap-1">
               <VerifyIcon
-                width={19}
-                height={19}
+                width={16}
+                height={16}
                 fill="#767e92"
                 className="shrink-0 mt-0.5"
               />
-              <p className="font-poppins text-[14px] sm:text-[16px] leading-[20px] text-[#767e92] break-words">
+              <p className="font-poppins text-[12px] sm:text-[16px] leading-[18px] sm:leading-[20px] text-[#767e92] break-words">
                 {eligibility}
               </p>
             </div>
             <div className="flex items-start gap-1">
               <BuildingTwoIcon
-                width={11}
-                height={11}
+                width={10}
+                height={10}
                 fill="#767e92"
-                className="shrink-0 mt-0.5"
+                className="shrink-0 mt-1"
               />
-              <p className="font-poppins text-[14px] sm:text-[16px] leading-[20px] text-[#767e92] break-words">
+              <p className="font-poppins text-[12px] sm:text-[16px] leading-[18px] sm:leading-[20px] text-[#767e92] break-words">
                 {collegeCount}+ colleges accepting this exam
               </p>
             </div>
           </div>
 
           {/* Description */}
-          <p className="font-poppins text-[14px] sm:text-[16px] leading-[20px] text-[#162447] break-words">
+          <p className="font-poppins text-[12px] sm:text-[16px] leading-[18px] sm:leading-[20px] text-[#162447] break-words">
             {description}
           </p>
         </div>
@@ -156,9 +156,9 @@ export default function ExamCardDetailed({
           </div>
 
           {/* Dates Section */}
-          <div className="bg-[#f6f7ff] p-[10px] rounded-[10px]">
-            <div className="flex flex-row lg:flex-col flex-wrap gap-[12px] lg:gap-[14px] justify-between lg:justify-start">
-              <div className="flex flex-col gap-[4px] lg:gap-[6px]">
+          <div className="bg-[#f6f7ff] p-2 sm:p-[10px] rounded-[10px]">
+            <div className="flex flex-row lg:flex-col flex-wrap gap-2 lg:gap-[14px] justify-between lg:justify-start">
+              <div className="flex flex-col gap-[2px] lg:gap-[6px]">
                 <p className="font-helvetica text-[10px] sm:text-[11px] leading-[14px] text-[#767e92] tracking-[-0.24px] whitespace-nowrap">
                   Registration
                 </p>
@@ -195,25 +195,25 @@ export default function ExamCardDetailed({
         <div className="flex flex-wrap items-center gap-0 md:gap-2">
           <button
             onClick={onApplicationProcess}
-            className="font-helvetica text-[10px] sm:text-[11px] leading-[16px] text-[#513392] px-2 py-1.5 tracking-[-0.24px] hover:bg-[#f6f7ff] transition-colors whitespace-nowrap cursor-pointer"
+            className="font-helvetica text-[9px] sm:text-[11px] leading-[14px] sm:leading-[16px] text-[#513392] px-1.5 py-1 sm:px-2 sm:py-1.5 tracking-[-0.24px] hover:bg-[#f6f7ff] transition-colors whitespace-nowrap cursor-pointer"
           >
             APPLICATION PROCESS
           </button>
           <button
             onClick={onExamPattern}
-            className="font-helvetica text-[10px] sm:text-[11px] leading-[16px] text-[#513392] px-2 py-1.5 tracking-[-0.24px] hover:bg-[#f6f7ff] transition-colors whitespace-nowrap cursor-pointer"
+            className="font-helvetica text-[9px] sm:text-[11px] leading-[14px] sm:leading-[16px] text-[#513392] px-1.5 py-1 sm:px-2 sm:py-1.5 tracking-[-0.24px] hover:bg-[#f6f7ff] transition-colors whitespace-nowrap cursor-pointer"
           >
             EXAM PATTERN
           </button>
           <button
             onClick={onPreparationTips}
-            className="font-helvetica text-[10px] sm:text-[11px] leading-[16px] text-[#513392] px-2 py-1.5 tracking-[-0.24px] hover:bg-[#f6f7ff] transition-colors whitespace-nowrap cursor-pointer"
+            className="font-helvetica text-[9px] sm:text-[11px] leading-[14px] sm:leading-[16px] text-[#513392] px-1.5 py-1 sm:px-2 sm:py-1.5 tracking-[-0.24px] hover:bg-[#f6f7ff] transition-colors whitespace-nowrap cursor-pointer"
           >
             PREPARATION TIPS
           </button>
           <button
             onClick={onResults}
-            className="font-helvetica text-[10px] sm:text-[11px] leading-[16px] text-[#513392] px-2 py-1.5 tracking-[-0.24px] hover:bg-[#f6f7ff] transition-colors whitespace-nowrap cursor-pointer"
+            className="font-helvetica text-[9px] sm:text-[11px] leading-[14px] sm:leading-[16px] text-[#513392] px-1.5 py-1 sm:px-2 sm:py-1.5 tracking-[-0.24px] hover:bg-[#f6f7ff] transition-colors whitespace-nowrap cursor-pointer"
           >
             RESULTS
           </button>
@@ -222,10 +222,10 @@ export default function ExamCardDetailed({
           variant="primary"
           size="md"
           onClick={onApplyNow}
-          className="bg-[#513392] rounded-[30px] px-4 py-[5px] flex items-center justify-center gap-2 text-[14px] sm:text-[16px] leading-[20px] whitespace-nowrap shrink-0"
+          className="bg-[#513392] rounded-[30px] px-3 sm:px-4 py-1 sm:py-[5px] flex items-center justify-center gap-2 text-[13px] sm:text-[16px] leading-[18px] sm:leading-[20px] whitespace-nowrap shrink-0"
         >
           <span className="font-poppins text-[#f6f7ff]">Apply Now</span>
-          <ArrowRightIcon width={24} height={24} fill="#f6f7ff" />
+          <ArrowRightIcon width={20} height={20} fill="#f6f7ff" />
         </Button>
       </div>
     </div>

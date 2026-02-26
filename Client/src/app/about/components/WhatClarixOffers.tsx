@@ -47,11 +47,11 @@ export default function WhatClarixOffers() {
   }
 
   return (
-    <section className="w-full py-6 md:py-16 bg-[#f6f7ff]">
-      <ContentWrapper className="flex flex-col gap-16">
+    <section className="w-full py-8 md:py-16 bg-[#f6f7ff]">
+      <ContentWrapper className="flex flex-col gap-8 md:gap-16">
         {/* Header */}
         <div className="flex flex-col gap-2 md:gap-6 items-center text-center">
-          <h2 className="font-helvetica font-medium leading-[48px] text-[#162447] text-[32px] md:text-[40px] tracking-[-0.96px]">
+          <h2 className="font-helvetica font-medium leading-[36px] md:leading-[48px] text-[#162447] text-[28px] md:text-[40px] tracking-[-0.96px]">
             {thirdSection.headline}
           </h2>
           <p className="font-poppins text-[14px] md:text-[16px] leading-[20px] md:leading-[24px] text-[#767e92] max-w-[416px]">
@@ -60,11 +60,11 @@ export default function WhatClarixOffers() {
         </div>
 
         {/* Features Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-[22px]">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-[22px]">
           {features.map((feature) => (
             <div
               key={feature.id}
-              className="bg-white rounded-[20px] p-[26px] h-[233px] flex flex-col gap-5 shadow-[1px_6px_41px_0px_rgba(0,0,0,0.04)]"
+              className="bg-white rounded-[20px] p-5 md:p-[26px] h-auto md:h-[233px] flex flex-col gap-4 md:gap-5 shadow-[1px_6px_41px_0px_rgba(0,0,0,0.04)]"
             >
               {/* Icon */}
               <div className="border border-[#f2f2f2] rounded-[10px] p-[5px] w-fit">
@@ -74,8 +74,8 @@ export default function WhatClarixOffers() {
               </div>
 
               {/* Content */}
-              <div className="flex flex-col gap-5 flex-1">
-                <h3 className="font-helvetica font-medium leading-[28px] text-[#162447] text-[24px] tracking-[-0.48px]">
+              <div className="flex flex-col gap-2 md:gap-5 flex-1">
+                <h3 className="font-helvetica font-medium leading-[28px] text-[#162447] text-[20px] md:text-[24px] tracking-[-0.48px]">
                   {feature.title}
                 </h3>
                 <p className="font-poppins text-[16px] leading-[20px] text-[#767e92]">

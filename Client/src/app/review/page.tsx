@@ -90,18 +90,18 @@ export default function Review() {
     };
 
     return (
-        <div className="flex flex-col gap-2 justify-center items-center mt-10 px-4 pb-20">
+        <div className="flex flex-col gap-2 justify-center items-center mt-6 md:mt-10 px-4 pb-10 md:pb-20">
             <SectionHeading
                 title="Share Your College Experience"
-                className=""
+                className="text-center"
             />
-            <SectionDescription>
+            <SectionDescription className="text-center max-w-[600px]">
                 Your honest review helps thousands of students make better decisions.
             </SectionDescription>
 
             {/* form */}
-            <div className="w-full max-w-[800px] mt-6 bg-white rounded-[20px] shadow-[1px_6px_41px_0px_rgba(0,0,0,0.04)] p-[30px] flex flex-col gap-[40px]">
-                <div className="flex flex-col gap-[24px]">
+            <div className="w-full max-w-[800px] mt-4 md:mt-6 bg-white rounded-[20px] shadow-[1px_6px_41px_0px_rgba(0,0,0,0.04)] p-5 md:p-[30px] flex flex-col gap-8 md:gap-[40px]">
+                <div className="flex flex-col gap-6 md:gap-[24px]">
                     <CollegeDetails formData={formData} setFormData={setFormData} />
                     <ReviewSection formData={formData} setFormData={setFormData} />
                 </div>
@@ -109,14 +109,14 @@ export default function Review() {
                 {/* Buttons */}
                 <div className="flex gap-[20px] items-center justify-end">
                     <button
-                        className="flex items-center justify-center w-[248px] h-[50px] rounded-[60px] bg-[#513392] hover:opacity-100 transition-opacity disabled:opacity-70"
+                        className="flex items-center justify-center w-full md:w-[248px] h-11 md:h-[50px] rounded-[60px] bg-[#513392] hover:opacity-100 transition-opacity disabled:opacity-70"
                         onClick={handleSubmit}
                         disabled={isPending}
                     >
                         {isPending ? (
                             <Loader containerClassName="py-0" size={20} color="white" />
                         ) : (
-                            <span className="font-poppins text-[16px] text-white leading-[20px]">
+                            <span className="font-poppins text-sm md:text-[16px] text-white leading-[20px]">
                                 Submit Review
                             </span>
                         )}

@@ -17,8 +17,6 @@ export default function ExamsPage() {
   const exams = examsData?.data?.exams || [];
   const totalPages = examsData?.data?.pagination?.totalPages || 0;
 
-  console.log(exams, "examsasdsadsa");
-
   const mappedExams = exams.map((exam) => ({
     id: exam._id,
     title: exam.shortName,
@@ -33,8 +31,8 @@ export default function ExamsPage() {
   }));
 
   return (
-    <section className="py-10 min-h-screen">
-      <ContentWrapper className="flex flex-col gap-10">
+    <section className="py-6 md:py-10 min-h-screen">
+      <ContentWrapper className="flex flex-col gap-6 md:gap-10">
         {isLoading ? (
           <Loader fullPage label="Loading exams..." />
         ) : (

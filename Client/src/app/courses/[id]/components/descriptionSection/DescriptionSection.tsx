@@ -4,10 +4,10 @@ import DescriptionImg from "../../../../../../public/images/coursedescr.png";
 
 export default function DescriptionSection({ course }: any) {
   return (
-    <section className="w-full bg-[#FDFDFD] py-16">
-      <ContentWrapper className="flex flex-col lg:flex-row items-center lg:items-start gap-10 lg:gap-[118px]">
-        <div className="w-full lg:max-w-[700px] flex flex-col gap-6">
-          <h2 className="text-[#162447] text-[32px] md:text-[40px] lg:text-[48px] leading-[40px] md:leading-[44px] lg:leading-[48px] font-medium tracking-[-0.06em]">
+    <section className="w-full bg-[#FDFDFD] py-8 md:py-16">
+      <ContentWrapper className="flex flex-col lg:flex-row items-center lg:items-start gap-8 lg:gap-[118px]">
+        <div className="w-full lg:max-w-[700px] flex flex-col gap-4 md:gap-6">
+          <h2 className="text-[#162447] text-[22px] md:text-[40px] lg:text-[48px] leading-[32px] md:leading-[44px] lg:leading-[48px] font-medium tracking-[-0.06em]">
             {course?.description?.title}
           </h2>
           <div className="text-[#767E92] text-[14px] md:text-[15px] lg:text-[16px] leading-[20px] space-y-4">

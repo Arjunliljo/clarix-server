@@ -61,8 +61,8 @@ export default function CurriculumSection({ course }: any) {
   });
 
   return (
-    <section className="w-full bg-[#f6f7ff] py-16">
-      <ContentWrapper className="flex flex-col items-center gap-10">
+    <section className="w-full bg-[#f6f7ff] py-8 md:py-16">
+      <ContentWrapper className="flex flex-col items-center gap-8 md:gap-10">
         {/* Header */}
         <div className="flex flex-col items-center gap-3 text-center">
           <SectionHeading title="Course Curriculum & Syllabus" />

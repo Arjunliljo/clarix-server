@@ -88,10 +88,10 @@ const collegeCards: CollegeCardData[] = [
 
 export default function CollegesOfferingSection({ course }: any) {
   return (
-    <section className="w-full bg-[#FDFDFD] py-16">
+    <section className="w-full bg-[#FDFDFD] py-8 md:py-16">
       <ContentWrapper className="px-4 sm:px-10">
         {/* Header Section */}
-        <div className="flex flex-col items-start gap-[40px] mb-12">
+        <div className="flex flex-col items-start gap-6 md:gap-[40px] mb-8 md:mb-12">
           <SectionHeading
             title="Colleges Offering This Course"
             className="max-w-[400px]"

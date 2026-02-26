@@ -17,10 +17,12 @@ import {
     Layout,
     Hammer,
     ChevronRight,
-    ChevronLeft
+    ChevronLeft,
+    GraduationCap // Add a fallback icon
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useCmsHomepage } from "@/hooks/cms/useCmsHomepage";
+import { useStreams } from "@/hooks/stream/useStreams"; // Import useStreams
 import Loader from "@/components/common/Loader";
 
 interface Category {
@@ -30,26 +32,37 @@ interface Category {
     icon: React.ElementType;
 }
 
-const categories: Category[] = [
-    { name: "Management", collegeCount: "8415 Colleges", examCount: "84 Exams", icon: Briefcase },
-    { name: "Science", collegeCount: "7038 Colleges", examCount: "42 Exams", icon: FlaskConical },
-    { name: "Education", collegeCount: "3210 Colleges", examCount: "15 Exams", icon: BookOpen },
-    { name: "Law", collegeCount: "1655 Colleges", examCount: "12 Exams", icon: Scale },
-    { name: "Engineering", collegeCount: "6528 Colleges", examCount: "125 Exams", icon: Hammer },
-    { name: "Arts", collegeCount: "6024 Colleges", examCount: "28 Exams", icon: Palette },
-    { name: "Pharmacy", collegeCount: "2564 Colleges", examCount: "18 Exams", icon: Pill },
-    { name: "Design", collegeCount: "1621 Colleges", examCount: "21 Exams", icon: Layout },
-    { name: "Medical", collegeCount: "2738 Colleges", examCount: "14 Exams", icon: Stethoscope },
-    { name: "Commerce", collegeCount: "5305 Colleges", examCount: "36 Exams", icon: ShoppingCart },
-    { name: "Paramedical", collegeCount: "2295 Colleges", examCount: "10 Exams", icon: HeartPulse },
-    { name: "Agriculture", collegeCount: "1084 Colleges", examCount: "8 Exams", icon: Sprout },
-];
+const iconMap: Record<string, React.ElementType> = {
+    Management: Briefcase,
+    Science: FlaskConical,
+    Education: BookOpen,
+    Law: Scale,
+    Engineering: Hammer,
+    Arts: Palette,
+    Pharmacy: Pill,
+    Design: Layout,
+    Medical: Stethoscope,
+    Commerce: ShoppingCart,
+    Paramedical: HeartPulse,
+    Agriculture: Sprout,
+};
 
 export default function ExploreFuture() {
-    const { isLoading } = useCmsHomepage();
+    const { isLoading: isCmsLoading } = useCmsHomepage();
+    const { data: streamsData, isLoading: isStreamsLoading } = useStreams();
     const [activeTab, setActiveTab] = useState<"College" | "Exam">("College");
     const [currentPage, setCurrentPage] = useState(0);
     const [itemsPerPage, setItemsPerPage] = useState(12);
+
+    const isLoading = isCmsLoading || isStreamsLoading;
+
+    // Map API data to Category format
+    const categories: Category[] = (streamsData?.data.streams || []).map((stream) => ({
+        name: stream.name,
+        collegeCount: `${stream.collegesCount} Colleges`,
+        examCount: `${stream.examsCount ?? 0} Exams`,
+        icon: iconMap[stream.name] || GraduationCap,
+    }));
 
     // Responsive items per page
     useEffect(() => {

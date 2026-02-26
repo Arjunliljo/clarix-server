@@ -52,8 +52,8 @@ export default function BlogDetailPage() {
       />
 
       {/* Main Content */}
-      <ContentWrapper className="py-16">
-        <div className="flex flex-col gap-[40px] items-center">
+      <ContentWrapper className="py-8 md:py-16">
+        <div className="flex flex-col gap-8 md:gap-[40px] items-center">
           {/* Main Content Text */}
           <BlogContent content={blog.content} imageUrl={blog.thumbnail} />
           {/* Similar Articles */}
@@ -64,7 +64,7 @@ export default function BlogDetailPage() {
       </ContentWrapper>
 
       {/* Contact Section */}
-      <div className="bg-gradient-to-b from-[#f6f7ff] to-[rgba(248,249,254,0)] py-16">
+      <div className="bg-gradient-to-b from-[#f6f7ff] to-[rgba(248,249,254,0)] py-8 md:py-16">
         <Contact />
       </div>
     </div>

@@ -40,7 +40,7 @@ export default function CoursesPage() {
   const totalPages = pagination?.totalPages || 1;
 
   return (
-    <section className="py-10  min-h-screen">
+    <section className="py-6 md:py-10 min-h-screen">
       <ContentWrapper className="flex flex-col">
         {isLoading ? (
           <Loader fullPage label="Loading courses..." />

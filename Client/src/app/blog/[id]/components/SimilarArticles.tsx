@@ -30,8 +30,8 @@ export default function SimilarArticles({
   );
 
   return (
-    <div className="flex flex-col gap-[48px]">
-      <h2 className="font-helvetica font-medium leading-[48px] text-[48px] tracking-[-0.96px] text-black">
+    <div className="flex flex-col gap-6 md:gap-[48px]">
+      <h2 className="font-helvetica font-medium leading-[32px] md:leading-[48px] text-[22px] md:text-[48px] tracking-[-0.96px] text-black">
         Similar Articles
       </h2>
 

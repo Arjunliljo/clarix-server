@@ -53,21 +53,21 @@ export default function ReviewSection({ formData, setFormData }: ReviewSectionPr
     };
 
     return (
-        <div className="flex flex-col gap-[24px] w-full">
+        <div className="flex flex-col gap-6 md:gap-[24px] w-full">
             {/* Overall Rating */}
-            <div className="flex flex-col gap-[12px]">
-                <h3 className="font-helvetica font-medium text-[20px] leading-[24px] tracking-[-0.2px] text-[#162447]">
+            <div className="flex flex-col gap-2 md:gap-[12px]">
+                <h3 className="font-helvetica font-medium text-lg md:text-[20px] leading-[24px] tracking-[-0.2px] text-[#162447]">
                     Overall Rating
                 </h3>
-                {renderStars(formData.overallRating, (val) => handleRatingChange('overall', val), 20)}
+                {renderStars(formData.overallRating, (val) => handleRatingChange('overall', val), 24)}
             </div>
 
             {/* Category Ratings */}
-            <div className="flex flex-col gap-[12px]">
-                <h3 className="font-helvetica font-medium text-[20px] leading-[24px] tracking-[-0.2px] text-[#101828]">
+            <div className="flex flex-col gap-2 md:gap-[12px]">
+                <h3 className="font-helvetica font-medium text-lg md:text-[20px] leading-[24px] tracking-[-0.2px] text-[#101828]">
                     Category Ratings
                 </h3>
-                <div className="flex flex-wrap gap-x-[40px] gap-y-[16px]">
+                <div className="flex flex-wrap gap-x-6 md:gap-x-[40px] gap-y-4 md:gap-y-[16px]">
                     {[
                         { key: 'academics', label: 'Academics' },
                         { key: 'placements', label: 'Placements' },
@@ -75,14 +75,14 @@ export default function ReviewSection({ formData, setFormData }: ReviewSectionPr
                         { key: 'infrastructure', label: 'Infrastructure' },
                         { key: 'campusLife', label: 'Campus Life' },
                     ].map((cat) => (
-                        <div key={cat.key} className="flex flex-col gap-[8px]">
-                            <span className="font-helvetica font-medium text-[16px] leading-[24px] tracking-[-0.2px] text-[#162447]">
+                        <div key={cat.key} className="flex flex-col gap-1 md:gap-[8px]">
+                            <span className="font-helvetica font-medium text-sm md:text-[16px] leading-[24px] tracking-[-0.2px] text-[#162447]">
                                 {cat.label}
                             </span>
                             {renderStars(
                                 formData.categoryRatings?.[cat.key] || 0,
                                 (val) => handleRatingChange(cat.key, val),
-                                16
+                                18
                             )}
                         </div>
                     ))}
@@ -90,8 +90,8 @@ export default function ReviewSection({ formData, setFormData }: ReviewSectionPr
             </div>
 
             {/* Review Title */}
-            <div className="flex flex-col gap-[12px]">
-                <label className="font-helvetica font-medium text-[16px] leading-[24px] tracking-[-0.2px] text-[#162447]">
+            <div className="flex flex-col gap-2 md:gap-[12px]">
+                <label className="font-helvetica font-medium text-sm md:text-[16px] leading-[24px] tracking-[-0.2px] text-[#162447]">
                     Review Title
                 </label>
                 <input
@@ -99,17 +99,17 @@ export default function ReviewSection({ formData, setFormData }: ReviewSectionPr
                     placeholder="Summarize your experience"
                     value={formData.reviewTitle || ''}
                     onChange={(e) => setFormData((prev: any) => ({ ...prev, reviewTitle: e.target.value }))}
-                    className="w-full h-[44px] bg-[#fdfdfd] border border-[#ededed] rounded-[10px] px-[14px] text-[14px] leading-[20px] text-[#162447] placeholder:text-[rgba(10,10,10,0.5)] focus:outline-none focus:border-[#513392] font-inter"
+                    className="w-full h-10 md:h-[44px] bg-[#fdfdfd] border border-[#ededed] rounded-[10px] px-3 md:px-[14px] text-[14px] leading-[20px] text-[#162447] placeholder:text-[rgba(10,10,10,0.5)] focus:outline-none focus:border-[#513392] font-inter"
                 />
             </div>
 
             {/* Review Description */}
-            <div className="flex flex-col gap-[12px]">
-                <label className="font-helvetica font-medium text-[16px] leading-[24px] tracking-[-0.2px] text-[#162447]">
+            <div className="flex flex-col gap-2 md:gap-[12px]">
+                <label className="font-helvetica font-medium text-sm md:text-[16px] leading-[24px] tracking-[-0.2px] text-[#162447]">
                     Review Description
                 </label>
                 <textarea
-                    className="w-full h-[180px] bg-[#fdfdfd] border border-[#ededed] rounded-[12px] p-[14px] text-[14px] leading-[20px] text-[#162447] placeholder:text-[rgba(10,10,10,0.5)] focus:outline-none focus:border-[#513392] resize-none font-inter"
+                    className="w-full h-[140px] md:h-[180px] bg-[#fdfdfd] border border-[#ededed] rounded-[12px] p-3 md:p-[14px] text-[14px] leading-[20px] text-[#162447] placeholder:text-[rgba(10,10,10,0.5)] focus:outline-none focus:border-[#513392] resize-none font-inter"
                     placeholder="Share your detailed experience about academics, placements, faculty, campus life..."
                     value={formData.content || ''}
                     onChange={(e) => setFormData((prev: any) => ({ ...prev, content: e.target.value }))}
@@ -117,7 +117,7 @@ export default function ReviewSection({ formData, setFormData }: ReviewSectionPr
             </div>
 
             {/* Confirmation Checkbox */}
-            <div className="flex items-center gap-[10px]">
+            <div className="flex items-center gap-2 md:gap-[10px]">
                 <input
                     type="checkbox"
                     id="confirmReal"

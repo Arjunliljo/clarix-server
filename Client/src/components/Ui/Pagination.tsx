@@ -73,13 +73,13 @@ export default function Pagination({
 
   return (
     <div className="flex items-center justify-center gap-2 my-4 md:my-[4rem]">
-      <div className="flex items-center gap-2">
+      <div className="flex items-center gap-1 sm:gap-2">
         {pageItems.map((item, index) => {
           if (item === "...") {
             return (
               <span
                 key={`ellipsis-${index}`}
-                className="flex h-[34px] w-[34px] items-center justify-center text-[#162447] font-helvetica text-[16px] leading-[20px]"
+                className="flex h-8 w-8 sm:h-[34px] sm:w-[34px] items-center justify-center text-[#162447] font-helvetica text-[14px] sm:text-[16px] leading-[20px]"
               >
                 ...
               </span>
@@ -96,8 +96,8 @@ export default function Pagination({
               onClick={() => handlePageClick(page)}
               className={
                 isActive
-                  ? "flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-b from-[#513392] to-[#734bca] text-white font-helvetica text-[20px] leading-[28px] tracking-[-0.4px]"
-                  : "flex h-[34px] w-[34px] items-center justify-center rounded-full bg-[#f6f7ff] text-[#162447] font-helvetica text-[16px] leading-[20px] tracking-[-0.32px]"
+                  ? "flex h-8 w-8 sm:h-11 sm:w-11 items-center justify-center rounded-full bg-gradient-to-b from-[#513392] to-[#734bca] text-white font-helvetica text-[16px] sm:text-[20px] leading-[28px] tracking-[-0.4px]"
+                  : "flex h-8 w-8 sm:h-[34px] sm:w-[34px] items-center justify-center rounded-full bg-[#f6f7ff] text-[#162447] font-helvetica text-[14px] sm:text-[16px] leading-[20px] tracking-[-0.32px]"
               }
             >
               {page}
@@ -110,7 +110,7 @@ export default function Pagination({
         type="button"
         onClick={handleNext}
         disabled={currentPage === totalPages}
-        className="flex h-11 w-11 items-center justify-center rounded-full bg-white border border-[rgba(147,97,255,0.2)] shadow-[0px_0px_76.166px_0px_rgba(0,0,0,0.06)] disabled:opacity-50"
+        className="flex h-8 w-8 sm:h-11 sm:w-11 items-center justify-center rounded-full bg-white border border-[rgba(147,97,255,0.2)] shadow-[0px_0px_76.166px_0px_rgba(0,0,0,0.06)] disabled:opacity-50"
         aria-label="Next page"
       >
         <span className="inline-flex h-5 w-5 items-center justify-center text-[#513392]">

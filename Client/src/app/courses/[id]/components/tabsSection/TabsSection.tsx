@@ -72,7 +72,7 @@ export default function TabsSection() {
   };
 
   return (
-    <div className="bg-white w-full py-4 sticky top-0 z-[40] shadow-sm mt-[100px] md:mt-[150px]">
+    <div className="bg-white w-full py-4 sticky top-0 z-[40] shadow-sm mt-0 md:mt-[150px]">
       <div className="max-w-7xl mx-auto px-4 overflow-x-auto no-scrollbar">
         <div className="flex items-center md:justify-center gap-[12px] md:gap-[18px] min-w-max py-2">
           {TABS.map((tab) => {

@@ -55,7 +55,7 @@ export default function CoursesList({
       <div className="flex flex-col gap-[12px] md:gap-[30px] items-start">
         {heroSection?.enabled !== false && (
           <>
-            <h1 className="font-helvetica font-medium leading-[24px] md:leading-[48px] text-[#162447] text-[24px] md:text-[48px] tracking-[-0.48px] md:tracking-[-0.96px] max-w-[501px]">
+            <h1 className="font-helvetica font-medium leading-[32px] md:leading-[48px] text-[#162447] text-[22px] md:text-[48px] tracking-[-0.48px] md:tracking-[-0.96px] max-w-[501px]">
               {heroSection?.primaryHeadline}
             </h1>
             <div className="font-poppins leading-5 text-[#767e92] text-[12px] md:text-[16px] max-w-[763px]">

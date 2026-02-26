@@ -76,9 +76,9 @@ export default function HeroSection({ college }: any) {
   return (
     <div
       style={{ backgroundImage: "url('/college-details-bg.png')" }}
-      className="w-full h-[22rem] sm:h-[28rem] lg:h-[35rem] bg-cover bg-center relative flex items-end lg:items-center justify-center"
+      className="w-full min-h-[26rem] pt-[100px] pb-6 sm:pt-0 sm:pb-0 sm:min-h-0 sm:h-[28rem] lg:h-[35rem] bg-cover bg-center relative flex items-end sm:items-center justify-center"
     >
-      <div className="bg-white/90 backdrop-blur-sm shadow-[0_10px_40px_rgba(0,0,0,0.12)] absolute bottom-6 sm:bottom-[-88px] left-1/2 -translate-x-1/2 rounded-2xl px-4 py-3 sm:px-5 sm:py-4 w-[92%] max-w-[960px]">
+      <div className="bg-white/90 backdrop-blur-sm shadow-[0_10px_40px_rgba(0,0,0,0.12)] relative sm:absolute mt-auto sm:mt-0 sm:bottom-[-88px] sm:left-1/2 sm:-translate-x-1/2 rounded-2xl px-4 py-5 sm:px-5 sm:py-4 w-[92%] max-w-[960px] z-10 transition-all">
         <div className="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-5">
           <Image
             src={college?.logo}
@@ -148,7 +148,7 @@ export default function HeroSection({ college }: any) {
                 </Button>
               ))}
               <div
-                className="sm:ml-2 cursor-pointer"
+                className="sm:ml-2 mt-2 sm:mt-0 cursor-pointer flex justify-center sm:justify-start w-full sm:w-auto"
                 onClick={() => {
                   if (college?.brochure) {
                     const link = document.createElement("a");
@@ -161,7 +161,7 @@ export default function HeroSection({ college }: any) {
                   }
                 }}
               >
-                <span className="flex items-center gap-2 text-[var(--primary-color)] text-sm sm:text-base hover:underline">
+                <span className="flex items-center justify-center gap-2 text-[var(--primary-color)] text-sm sm:text-base hover:underline w-full sm:w-auto">
                   Download Brochure{" "}
                   <DownloadIcon width={16} height={16} fill="currentColor" />
                 </span>

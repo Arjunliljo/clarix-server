@@ -9,8 +9,8 @@ export default function AboutHero() {
   const { hero } = useCmsAboutPage();
 
   return (
-    <section className="relative min-h-[400px] md:min-h-[560px] w-full overflow-hidden bg-gradient-to-br from-[#513392] via-[#6041ad] to-[#6846b6]">
-      <ContentWrapper className="relative h-full py-16">
+    <section className="relative min-h-[300px] md:min-h-[560px] w-full overflow-hidden bg-gradient-to-br from-[#513392] via-[#6041ad] to-[#6846b6]">
+      <ContentWrapper className="relative h-full py-8 md:py-16">
         {/* Breadcrumb */}
         <div className="mb-8 flex items-center gap-[2px]">
           <p className="font-poppins text-[16px] leading-[20px] text-[rgba(255,255,255,0.87)]">
@@ -23,8 +23,8 @@ export default function AboutHero() {
         </div>
 
         {/* Content */}
-        <div className="flex flex-col gap-[30px] max-w-[757px]">
-          <h1 className="font-helvetica font-medium leading-[40px] md:leading-[48px] text-white text-[32px] md:text-[40px] tracking-[-0.96px]">
+        <div className="flex flex-col gap-4 md:gap-[30px] max-w-[757px]">
+          <h1 className="font-helvetica font-medium leading-[32px] md:leading-[48px] text-white text-[22px] md:text-[40px] tracking-[-0.96px]">
             {hero?.headline}
           </h1>
           <p className="font-poppins text-[14px] md:text-[16px] leading-[20px] md:leading-[24px] text-[rgba(255,255,255,0.7)]">

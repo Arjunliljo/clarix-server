@@ -18,8 +18,8 @@ export default function CareerHero() {
   };
 
   return (
-    <section className="relative min-h-[560px] w-full overflow-hidden bg-gradient-to-br from-[#513392] via-[#6041ad] to-[#6846b6]">
-      <ContentWrapper className="relative h-full py-16">
+    <section className="relative min-h-[300px] md:min-h-[560px] w-full overflow-hidden bg-gradient-to-br from-[#513392] via-[#6041ad] to-[#6846b6]">
+      <ContentWrapper className="relative h-full py-8 md:py-16">
         {/* Breadcrumb */}
         <div className="mb-8 flex items-center gap-[2px]">
           <p className="font-poppins text-[16px] leading-[20px] text-[rgba(255,255,255,0.87)]">
@@ -36,9 +36,9 @@ export default function CareerHero() {
         </div>
 
         {/* Content */}
-        <div className="flex flex-col gap-[40px] items-start max-w-[721px]">
-          <div className="flex flex-col gap-[30px]">
-            <h1 className="font-helvetica font-medium leading-[40px] sm:leading-[48px] text-white text-[36px] sm:text-[48px] tracking-[-0.96px]">
+        <div className="flex flex-col gap-8 md:gap-[40px] items-start max-w-[721px]">
+          <div className="flex flex-col gap-4 md:gap-[30px]">
+            <h1 className="font-helvetica font-medium leading-[32px] sm:leading-[48px] text-white text-[22px] sm:text-[48px] tracking-[-0.96px]">
               {heroSection?.primaryHeadline ||
                 "Work With Us to Make Education Transparent for Everyone"}
             </h1>

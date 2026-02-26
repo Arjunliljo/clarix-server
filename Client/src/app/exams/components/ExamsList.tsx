@@ -53,11 +53,11 @@ export default function ExamsList({
     <>
       {/* Header Section */}
       {heroSection?.enabled !== false && (
-        <div className="flex flex-col gap-[30px] items-start">
-          <h1 className="font-helvetica font-medium leading-[32px] md:leading-[40px] lg:leading-[48px] text-[#162447] text-[24px] md:text-[32px] lg:text-[48px] tracking-[-0.96px] max-w-[638px]">
+        <div className="flex flex-col gap-4 md:gap-[30px] items-start">
+          <h1 className="font-helvetica font-medium leading-[30px] md:leading-[40px] lg:leading-[48px] text-[#162447] text-[20px] md:text-[32px] lg:text-[48px] tracking-[-0.96px] max-w-[638px]">
             {title}
           </h1>
-          <div className="font-poppins leading-5 text-[#767e92] text-[14px] md:text-[16px] lg:text-[16px] max-w-[567px]">
+          <div className="font-poppins leading-5 text-[#767e92] text-[13px] md:text-[16px] lg:text-[16px] max-w-[567px]">
             <p className="mb-0">
               {description}
             </p>
