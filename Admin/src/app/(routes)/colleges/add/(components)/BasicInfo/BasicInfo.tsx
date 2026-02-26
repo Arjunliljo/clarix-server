@@ -10,7 +10,7 @@ import {
 } from "lucide-react";
 import { UploadProgress } from "@/src/components/ui/FileUpload";
 import { useRef } from "react";
-
+import { useStreams } from "@/src/servicesHooks/streamHooks/useStream";
 
 interface BasicInfoProps {
   formData: any;
@@ -18,22 +18,14 @@ interface BasicInfoProps {
   readOnly?: boolean;
 }
 
-const CATEGORY_OPTIONS = [
-  { label: "Management", value: "Management" },
-  { label: "Science", value: "Science" },
-  { label: "Education", value: "Education" },
-  { label: "Law", value: "Law" },
-  { label: "Engineering", value: "Engineering" },
-  { label: "Arts", value: "Arts" },
-  { label: "Pharmacy", value: "Pharmacy" },
-  { label: "Design", value: "Design" },
-  { label: "Medical", value: "Medical" },
-  { label: "Commerce", value: "Commerce" },
-  { label: "Paramedical", value: "Paramedical" },
-  { label: "Agriculture", value: "Agriculture" },
-];
-
 export default function BasicInfo({ formData, onUpdate, readOnly = false }: BasicInfoProps) {
+  const { data: streamsResponse, isLoading: isLoadingStreams } = useStreams({ limit: 100 });
+
+  const streamOptions = streamsResponse?.data?.streams?.map(stream => ({
+    label: stream.name,
+    value: stream.name
+  })) || [];
+
   const logoInputRef = useRef<HTMLInputElement | null>(null);
 
   function handleLogoClick() {
@@ -154,9 +146,9 @@ export default function BasicInfo({ formData, onUpdate, readOnly = false }: Basi
             <Select
               value={formData.category}
               onValueChange={(value) => onUpdate("category", value)}
-              placeholder="Select Category"
-              options={CATEGORY_OPTIONS}
-              disabled={readOnly}
+              placeholder={isLoadingStreams ? "Loading Categories..." : "Select Category"}
+              options={streamOptions}
+              disabled={readOnly || isLoadingStreams}
             />
           </FormField>
         </div>

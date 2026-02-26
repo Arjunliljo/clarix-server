@@ -7,7 +7,9 @@ import { Stream } from '../../streams/model/streamModel.js';
 
 const capitalize = (str: string) => {
     if (!str) return str;
-    return str.charAt(0).toUpperCase() + str.slice(1).toLowerCase();
+    // For now, let's just return as is or trim it, 
+    // because aggressive capitalization breaks names like "Science & Research"
+    return str.trim();
 };
 
 

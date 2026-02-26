@@ -10,6 +10,7 @@ import {
     AccordionTrigger,
 } from "@/src/components/ui/accordion";
 import { CourseState } from "./types";
+import { useStreams } from "@/src/servicesHooks/streamHooks/useStream";
 
 interface BasicInfoProps {
     data: CourseState;
@@ -25,22 +26,14 @@ const PROGRAM_TYPE_OPTIONS = [
     { label: "Other", value: "Other" },
 ];
 
-const CATEGORY_OPTIONS = [
-    { label: "Management", value: "Management" },
-    { label: "Science", value: "Science" },
-    { label: "Education", value: "Education" },
-    { label: "Law", value: "Law" },
-    { label: "Engineering", value: "Engineering" },
-    { label: "Arts", value: "Arts" },
-    { label: "Pharmacy", value: "Pharmacy" },
-    { label: "Design", value: "Design" },
-    { label: "Medical", value: "Medical" },
-    { label: "Commerce", value: "Commerce" },
-    { label: "Paramedical", value: "Paramedical" },
-    { label: "Agriculture", value: "Agriculture" },
-];
-
 export default function BasicInfo({ data, updateData, readOnly = false }: BasicInfoProps) {
+    const { data: streamsResponse, isLoading: isLoadingStreams } = useStreams({ limit: 100 });
+
+    const streamOptions = streamsResponse?.data?.streams?.map(stream => ({
+        label: stream.name,
+        value: stream.name
+    })) || [];
+
     const handleChange = (field: keyof CourseState, value: string) => {
         if (!readOnly) {
             updateData({ [field]: value });
@@ -65,9 +58,9 @@ export default function BasicInfo({ data, updateData, readOnly = false }: BasicI
                         <Select
                             value={data.stream}
                             onValueChange={(val) => handleChange("stream", val)}
-                            options={CATEGORY_OPTIONS}
-                            placeholder="Select Stream"
-                            disabled={readOnly}
+                            options={streamOptions}
+                            placeholder={isLoadingStreams ? "Loading Streams..." : "Select Stream"}
+                            disabled={readOnly || isLoadingStreams}
                             className="!border-gray-400 rounded-[8px] h-[38px] text-[13px]"
                         />
                     </div>

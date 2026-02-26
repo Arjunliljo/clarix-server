@@ -15,9 +15,8 @@ export const createCourseValidation: ValidationChain[] = [
 
     body('stream')
         .notEmpty()
-        .withMessage('Stream ID is required')
-        .isMongoId()
-        .withMessage('Invalid stream ID format'),
+        .withMessage('Stream name is required')
+        .trim(),
 
     body('type')
         .trim()
@@ -81,8 +80,7 @@ export const updateCourseValidation: ValidationChain[] = [
 
     body('stream')
         .optional()
-        .isMongoId()
-        .withMessage('Invalid stream ID format'),
+        .trim(),
 
     body('type')
         .optional()

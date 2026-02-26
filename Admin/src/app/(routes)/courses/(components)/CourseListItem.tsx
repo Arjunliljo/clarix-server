@@ -55,10 +55,10 @@ export function CourseListItem({
                                 </h3>
                             </div>
                             <div className="flex gap-2 items-center">
-                                {course.stream?.title && (
+                                {course.stream && (
                                     <>
                                         <span className="text-xs font-normal leading-4 text-[rgba(54,68,62,0.6)] tracking-[-0.28px] whitespace-nowrap">
-                                            {course.stream.title}
+                                            {typeof course.stream === 'string' ? course.stream : (course.stream.name || course.stream.title)}
                                         </span>
                                         <div className="w-1 h-1 rounded-full bg-[#868f8b]" />
                                     </>

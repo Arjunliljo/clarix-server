@@ -117,16 +117,22 @@ const createBlog = asyncHandler(async (req: Request, res: Response) => {
 
 const getBlogById = asyncHandler(async (req: Request, res: Response) => {
     const { id } = req.params;
+    
+    if (!id) {
+        throw new ApiError(400, 'Blog ID is required');
+    }
+
+    const stringId = Array.isArray(id) ? String(id[0]) : String(id);
     let blog;
     
     // Check if id is a valid ObjectId
-    if (id.match(/^[0-9a-fA-F]{24}$/)) {
-        blog = await BlogModel.findById(id).lean();
+    if (stringId.match(/^[0-9a-fA-F]{24}$/)) {
+        blog = await BlogModel.findById(stringId).lean();
     } 
     
     // If not found by ID or id is not ObjectId, try slug
     if (!blog) {
-        blog = await BlogModel.findOne({ slug: id }).lean();
+        blog = await BlogModel.findOne({ slug: stringId }).lean();
     }
 
     if (!blog) {
@@ -134,6 +140,7 @@ const getBlogById = asyncHandler(async (req: Request, res: Response) => {
     }
     return ApiResponse.success(res, 200, blog, 'Blog fetched successfully');
 });
+
 
 const updateBlog = asyncHandler(async (req: Request, res: Response) => {
     const { id } = req.params;
