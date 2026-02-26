@@ -5,7 +5,7 @@ import ContentWrapper from "@/components/Ui/ContentWrapper";
 import Pagination from "@/components/Ui/Pagination";
 
 interface Scholarship {
-  id: number;
+  id: string | number;
   title: string;
   badges: string[];
   status: "urgent" | "normal";
@@ -20,9 +20,9 @@ interface ScholarshipsListProps {
   currentPage: number;
   totalPages: number;
   onPageChange: (page: number) => void;
-  onApplyNow?: (scholarshipId: number) => void;
-  onCheckEligibility?: (scholarshipId: number) => void;
-  onBookmark?: (scholarshipId: number) => void;
+  onApplyNow?: (scholarshipId: string | number) => void;
+  onCheckEligibility?: (scholarshipId: string | number) => void;
+  onBookmark?: (scholarshipId: string | number) => void;
 }
 
 export default function ScholarshipsList({
@@ -37,11 +37,11 @@ export default function ScholarshipsList({
   return (
     <ContentWrapper className="px-0">
       {/* Header Section */}
-      <div className="flex flex-col gap-[30px] items-start">
-        <h1 className="font-helvetica font-medium leading-[48px] text-[#162447] text-[40px] sm:text-[48px] tracking-[-0.96px] max-w-[627px]">
+      <div className="flex flex-col gap-4 md:gap-[30px] items-start mb-8 md:mb-10">
+        <h1 className="font-helvetica font-medium leading-[32px] sm:leading-[48px] text-[#162447] text-[22px] sm:text-[48px] tracking-[-0.96px] max-w-[627px]">
           Find Scholarships That Match Your Dream Education
         </h1>
-        <div className="font-poppins leading-5 text-[#767e92] text-[16px] max-w-[625px]">
+        <div className="font-poppins leading-6 text-[#767e92] text-[14px] sm:text-[16px] max-w-[625px]">
           <p className="mb-0">
             Explore verified government, private, merit-based, and need-based scholarships designed to support every student across India.
           </p>
@@ -65,7 +65,7 @@ export default function ScholarshipsList({
               onApplyNow?.(scholarship.id);
             }}
             onCheckEligibility={() => {
-              onCheckEligibility?.(scholarship.id);
+              onCheckEligibility?.(scholarship.id);            
             }}
             onBookmark={() => {
               onBookmark?.(scholarship.id);
@@ -77,7 +77,7 @@ export default function ScholarshipsList({
       {/* Pagination */}
       <div className="flex justify-center w-full">
         <Pagination
-          totalPages={totalPages}
+          totalPages={totalPages}      
           currentPage={currentPage}
           onPageChange={onPageChange}
         />

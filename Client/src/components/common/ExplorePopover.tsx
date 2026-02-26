@@ -25,6 +25,7 @@ import { useStreams } from "@/hooks/stream/useStreams";
 import { useCmsHomepage } from "@/hooks/cms/useCmsHomepage";
 import { useExams } from "@/hooks/exam/useExams";
 import { useCourses } from "@/hooks/course/useCourses";
+import { useScholarships } from "@/hooks/scholarship/useScholarships";
 
 interface ExplorePopoverProps {
   children: ReactNode;
@@ -148,11 +149,13 @@ export default function ExplorePopover({
   const { location } = useCmsHomepage();
   const { data: examsData } = useExams(1, 12);
   const { courses: coursesData } = useCourses({ limit: 12 });
+  const { scholarships: scholarshipsData } = useScholarships({ limit: 12 });
 
   const streams = streamsData?.data?.streams ?? [];
   const cities = location?.items?.filter(i => i.isActive).map(i => i.name as string) ?? [];
   const exams = examsData?.data?.exams ?? [];
   const courses = coursesData ?? [];
+  const scholarships = scholarshipsData ?? [];
 
   // Active if hovered, or if it's the selected item and not hovering any other item
   const getIsActive = (index: number) => {
@@ -220,7 +223,18 @@ export default function ExplorePopover({
       ],
     },
     // Scholarships (Index 3)
-    scholarshipsContent,
+    {
+      columns: [
+        {
+          title: "By Type",
+          items: scholarships.length > 0 ? Array.from(new Set(scholarships.map(s => s.scholarshipType))).slice(0, 10) : scholarshipsContent.columns[0].items,
+        },
+        {
+          title: "Popular Scholarships",
+          items: scholarships.length > 0 ? scholarships.slice(0, 10).map(s => s.scholarshipName) : scholarshipsContent.columns[1].items,
+        },
+      ],
+    },
     // Jobs & Internships (Index 4)
     jobsInternshipsContent,
   ];

@@ -5,6 +5,7 @@ import Image from "next/image";
 import { useColleges } from "@/hooks/college/useColleges";
 import { useCourses } from "@/hooks/course/useCourses";
 import { useExams } from "@/hooks/exam/useExams";
+import { useScholarships } from "@/hooks/scholarship/useScholarships";
 interface FooterLink {
   href: string;
   text: string;
@@ -141,6 +142,7 @@ export default function FooterMain() {
   const { courses } = useCourses({ limit: 10 });
   const { data: examsData } = useExams(1, 10);
   const exams = examsData?.data?.exams;
+  const { scholarships } = useScholarships({ limit: 10 });
 
   const dynamicFooterSections = footerSections.map((section) => {
     if (section.title === "Explore Colleges" && colleges && colleges.length > 0) {
@@ -167,6 +169,15 @@ export default function FooterMain() {
         links: exams.slice(0, 10).map((exam: any) => ({
           href: `/exams/${exam._id}`,
           text: exam.shortName || exam.fullName || "Exam",
+        })),
+      };
+    }
+    if (section.title === "Scholarships" && scholarships && scholarships.length > 0) {
+      return {
+        ...section,
+        links: scholarships.slice(0, 10).map((scholarship: any) => ({
+          href: `/scholarships`, // Assuming no detail page yet, linking to main list
+          text: scholarship.scholarshipName || "Scholarship",
         })),
       };
     }

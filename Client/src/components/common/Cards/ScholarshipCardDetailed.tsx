@@ -12,7 +12,7 @@ import ApplyNowModal from "@/components/common/ApplyNowModal";
 import { Heart } from "lucide-react";
 
 export interface ScholarshipCardDetailedProps {
-  id?: number;
+  id?: string | number;
   title?: string;
   badges?: string[];
   status?: "urgent" | "normal";
