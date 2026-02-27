@@ -87,10 +87,15 @@ export default function CourseCardDetailed({
         {!isWishListed && (
           <button
             onClick={onBookmark}
-            className="bg-white border border-[#767e92] flex items-center justify-center p-[4px] rounded-[16px] hover:bg-[#f6f7ff] transition-colors flex-shrink-0 mt-1.5"
+            className="bg-white border border-[#767e92] flex items-center justify-center p-[6px] rounded-full hover:bg-[#f6f7ff] transition-colors flex-shrink-0 mt-1.5"
             aria-label={isBookmarked ? "Remove bookmark" : "Add bookmark"}
           >
-            <Heart size={14} strokeWidth={0.5} />
+            <Heart
+              size={18}
+              strokeWidth={1.5}
+              fill={isBookmarked ? "#513392" : "none"}
+              className={isBookmarked ? "stroke-[#513392]" : "stroke-[#767e92]"}
+            />
           </button>
         )}
       </div>

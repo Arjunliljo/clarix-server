@@ -9,6 +9,11 @@ export interface IUser extends Document {
     otpExpiresAt?: Date | null;
     isVerified: boolean;
     role: 'student' | 'admin';
+    savedColleges: string[];
+    savedCourses: string[];
+    savedExams: string[];
+    savedScholarships: string[];
+    savedJobs: string[];
     createdAt: Date;
     updatedAt: Date;
 }
@@ -54,6 +59,11 @@ const userSchema = new Schema<IUser>(
             enum: ['student', 'admin'],
             default: 'student',
         },
+        savedColleges: [{ type: Schema.Types.ObjectId, ref: 'College' }],
+        savedCourses: [{ type: Schema.Types.ObjectId, ref: 'Course' }],
+        savedExams: [{ type: Schema.Types.ObjectId, ref: 'Exam' }],
+        savedScholarships: [{ type: Schema.Types.ObjectId, ref: 'Scholarship' }],
+        savedJobs: [{ type: Schema.Types.ObjectId, ref: 'Job' }],
     },
     {
         timestamps: true,

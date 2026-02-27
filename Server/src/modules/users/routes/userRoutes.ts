@@ -56,4 +56,8 @@ router.post(
 router.post('/request-otp', requestOtpValidation, validateFirst, userController.requestOtp);
 router.post('/verify-otp', verifyOtpValidation, validateFirst, userController.verifyOtp);
 
+// SAVED ITEMS
+router.post('/saved/toggle', userController.toggleSavedItem);
+router.get('/saved/:userId', userController.getSavedItems);
+
 export default router;

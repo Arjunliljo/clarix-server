@@ -8,6 +8,7 @@ import FAQ from "@/app/components/common/FAQ";
 import { coursesFaqsData } from "@/app/utilities/DummyData";
 import { useSearchParams } from "next/navigation";
 import { useCourses } from "@/hooks/course/useCourses";
+import { useSavedItems } from "@/hooks/useSavedItems";
 import Loader from "@/components/common/Loader";
 
 export default function CoursesPage() {
@@ -26,6 +27,8 @@ export default function CoursesPage() {
 
   console.log(courses, "askgdhgsa");
 
+  const { savedItems, toggleSavedItem } = useSavedItems();
+
   const formattedCourses = courses.map((course) => ({
     id: course._id,
     title: course.name,
@@ -35,6 +38,7 @@ export default function CoursesPage() {
     topSpecialisations: [], // Placeholder
     topColleges: [], // Placeholder
     collegeCount: 0, // Placeholder
+    isBookmarked: savedItems.courses?.some((c: any) => c._id === course._id),
   }));
 
   const totalPages = pagination?.totalPages || 1;
@@ -58,8 +62,7 @@ export default function CoursesPage() {
               console.log("View colleges for course:", courseId);
             }}
             onBookmark={(courseId) => {
-              // Handle bookmark
-              console.log("Bookmark course:", courseId);
+              toggleSavedItem({ itemId: courseId, itemType: "courses" });
             }}
           />
         )}

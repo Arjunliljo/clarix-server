@@ -13,6 +13,7 @@ import FAQ from "@/app/components/common/FAQ";
 import { useSearchParams } from "next/navigation";
 import { useColleges } from "@/hooks/college/useColleges";
 import { useCmsCollegesPage } from "@/hooks/cms/useCmsCollegesPage";
+import { useSavedItems } from "@/hooks/useSavedItems";
 import Loader from "@/components/common/Loader";
 
 export default function CollegesPage() {
@@ -65,6 +66,8 @@ export default function CollegesPage() {
     router.push("/colleges/compare");
   };
 
+  const { savedItems, toggleSavedItem } = useSavedItems();
+
   const currentItems = colleges?.map((college) => (
     <CollegeCard
       key={college._id}
@@ -73,6 +76,8 @@ export default function CollegesPage() {
       isSelectedForCompare={selectedColleges.some(
         (item) => item._id === college._id
       )}
+      isFavorite={savedItems.colleges?.some((c: any) => c._id === college._id)}
+      onToggleFavorite={() => toggleSavedItem({ itemId: college._id, itemType: 'colleges' })}
     />
   ));
 

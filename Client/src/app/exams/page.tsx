@@ -6,6 +6,7 @@ import ExamsList from "./components/ExamsList";
 import FAQ from "@/app/components/common/FAQ";
 import { examsFaqsData } from "@/app/utilities/DummyData";
 import { useExams } from "@/hooks/exam/useExams";
+import { useSavedItems } from "@/hooks/useSavedItems";
 import Loader from "@/components/common/Loader";
 
 export default function ExamsPage() {
@@ -16,6 +17,8 @@ export default function ExamsPage() {
 
   const exams = examsData?.data?.exams || [];
   const totalPages = examsData?.data?.pagination?.totalPages || 0;
+
+  const { savedItems, toggleSavedItem } = useSavedItems();
 
   const mappedExams = exams.map((exam) => ({
     id: exam._id,
@@ -28,6 +31,7 @@ export default function ExamsPage() {
     examDate: new Date(exam.examDate).toLocaleDateString(),
     resultsDate: new Date(exam.resultPublishDate).toLocaleDateString(),
     description: exam.description,
+    isBookmarked: savedItems.exams?.some((e: any) => e._id === exam._id),
   }));
 
   return (
@@ -58,6 +62,9 @@ export default function ExamsPage() {
             }}
             onApplyNow={(examId) => {
               console.log("Apply now for exam:", examId);
+            }}
+            onBookmark={(examId) => {
+              toggleSavedItem({ itemId: examId as string, itemType: "exams" });
             }}
           />
         )}

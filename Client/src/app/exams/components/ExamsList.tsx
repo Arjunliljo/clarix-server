@@ -15,6 +15,7 @@ interface Exam {
   examDate: string;
   resultsDate: string;
   description: string;
+  isBookmarked?: boolean;
 }
 
 interface ExamsListProps {
@@ -28,6 +29,7 @@ interface ExamsListProps {
   onPreparationTips?: (examId: string | number) => void;
   onResults?: (examId: string | number) => void;
   onApplyNow?: (examId: string | number) => void;
+  onBookmark?: (examId: string | number) => void;
 }
 
 
@@ -43,6 +45,7 @@ export default function ExamsList({
   onPreparationTips,
   onResults,
   onApplyNow,
+  onBookmark,
 }: ExamsListProps) {
   const { heroSection } = useCmsExamPage();
 
@@ -80,6 +83,7 @@ export default function ExamsList({
             examDate={exam.examDate}
             resultsDate={exam.resultsDate}
             description={exam.description}
+            isBookmarked={exam.isBookmarked}
             onViewDetails={() => {
               onViewDetails?.(exam.id);
             }}
@@ -93,10 +97,13 @@ export default function ExamsList({
               onPreparationTips?.(exam.id);
             }}
             onResults={() => {
-              onResults?.(exam.id);
+              onViewDetails?.(exam.id);
             }}
             onApplyNow={() => {
               onApplyNow?.(exam.id);
+            }}
+            onBookmark={() => {
+              onBookmark?.(exam.id);
             }}
           />
         ))}

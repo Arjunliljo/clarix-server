@@ -16,6 +16,7 @@ export interface Job {
   salaryRange: string;
   location: string;
   postedTime: string;
+  isBookmarked?: boolean;
 }
 
 interface JobsListProps {
@@ -27,6 +28,7 @@ interface JobsListProps {
   isLoading?: boolean;
   isError?: boolean;
   isLoadingMore?: boolean;
+  onBookmark?: (jobId: string) => void;
 }
 
 
@@ -40,6 +42,7 @@ export default function JobsList({
   isLoading = false,
   isError = false,
   isLoadingMore = false,
+  onBookmark,
 }: JobsListProps) {
   const { heroSection } = useCmsJobsInternshipsPage();
 
@@ -83,8 +86,10 @@ export default function JobsList({
               salaryRange={job.salaryRange}
               location={job.location}
               postedTime={job.postedTime}
+              isBookmarked={job.isBookmarked}
               onViewDetails={() => onJobClick?.(job.id)}
               onApply={() => onApply?.(job.id)}
+              onBookmark={() => onBookmark?.(job.id)}
             />
           ))
         )}

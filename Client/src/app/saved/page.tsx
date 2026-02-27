@@ -24,6 +24,11 @@ import EmptyExams from "./components/EmptyExams";
 import EmptyJobs from "./components/Emptyjobs";
 import EmptyScholarShip from "./components/EmptyScholarShip";
 
+import { useSelector } from "react-redux";
+import { useEffect } from "react";
+import { useSavedItems } from "@/hooks/useSavedItems";
+import Loader from "@/components/common/Loader";
+
 type TabType = "colleges" | "courses" | "exams" | "scholarships" | "jobs";
 
 interface Tab {
@@ -44,57 +49,35 @@ export default function SavedPage() {
   const [activeTab, setActiveTab] = useState<TabType>("colleges");
   const router = useRouter();
 
-  // Mock data - replace with actual saved items from Redux/API
-  const savedColleges = Array.from({ length: 4 }).map((_, i) => ({
-    _id: `${i + 1}`,
-    name: `College ${i + 1}`,
-    state: "Maharashtra",
-    city: "Mumbai",
-    logo: "/college-details-bg.png",
-    bannerImageUrl: "/college-details-bg.png",
-    annualFeesRange: "₹2L - ₹5L",
-    rating: 4.5,
-    ratingCount: 1200,
-    courses: [
-      { _id: "1", name: "Computer Science" },
-      { _id: "2", name: "Engineering" },
-    ],
-    averageSalary: "₹8L",
-    highestSalary: "₹15L",
-  }));
-  const savedCourses = Array.from({ length: 4 }).map((_, i) => i);
-  const savedExams = Array.from({ length: 4 }).map((_, i) => i);
-  const savedScholarships = Array.from({ length: 4 }).map((_, i) => i);
-  const savedJobs = Array.from({ length: 4 }).map((_, i) => i);
+  const { isLoggedIn } = useSelector((state: any) => state.auth);
+  const { savedItems, isLoading, toggleSavedItem } = useSavedItems();
 
-  const getSavedItems = () => {
-    switch (activeTab) {
-      case "colleges":
-        return savedColleges;
-      case "courses":
-        return savedCourses;
-      case "exams":
-        return savedExams;
-      case "scholarships":
-        return savedScholarships;
-      case "jobs":
-        return savedJobs;
-      default:
-        return [];
+  useEffect(() => {
+    if (!isLoggedIn) {
+      router.push("/login");
     }
-  };
+  }, [isLoggedIn, router]);
+
+  if (!isLoggedIn) {
+    return <Loader fullPage label="Redirecting to login..." />;
+  }
+
+  if (isLoading) {
+    return <Loader fullPage label="Fetching your saved items..." />;
+  }
 
   const renderContent = () => {
-    const items = getSavedItems();
-
-
-
     switch (activeTab) {
       case "colleges":
-        return savedColleges.length > 0 ? (
+        return savedItems.colleges?.length > 0 ? (
           <GridWrapper colsMobile={1} colsTablet={2} colsDesktop={4}>
-            {savedColleges.map((college, index) => (
-              <CollegeCard key={college._id || index} college={college} />
+            {savedItems.colleges.map((college: any, index: number) => (
+              <CollegeCard
+                key={college._id || index}
+                college={college}
+                isFavorite={true}
+                onToggleFavorite={() => toggleSavedItem({ itemId: college._id, itemType: 'colleges' })}
+              />
             ))}
           </GridWrapper>
         ) : (
@@ -102,14 +85,19 @@ export default function SavedPage() {
         );
 
       case "courses":
-        return savedCourses.length > 0 ? (
+        return savedItems.courses?.length > 0 ? (
           <GridWrapper colsMobile={1} colsTablet={1} colsDesktop={2}>
-            {items.map((_, index) => (
+            {savedItems.courses.map((course: any, index: number) => (
               <CourseCardDetailed
-                key={index}
-                onViewDetails={() => router.push(`/courses/${index + 1}`)}
-                onViewColleges={() => router.push(`/courses/${index + 1}`)}
-                isWishListed={true}
+                key={course._id || index}
+                title={course.courseName || course.name}
+                stream={course.stream}
+                type={course.courseType}
+                entranceExams={course.entranceExams}
+                onViewDetails={() => router.push(`/courses/${course._id}`)}
+                onViewColleges={() => router.push(`/courses/${course._id}`)}
+                isBookmarked={true}
+                onBookmark={() => toggleSavedItem({ itemId: course._id, itemType: 'courses' })}
               />
             ))}
           </GridWrapper>
@@ -118,14 +106,15 @@ export default function SavedPage() {
         );
 
       case "exams":
-        return savedExams.length > 0 ? (
+        return savedItems.exams?.length > 0 ? (
           <GridWrapper colsMobile={1} colsTablet={1} colsDesktop={2}>
-            {items.map((_, index) => (
+            {savedItems.exams.map((exam: any, index: number) => (
               <ExamCardDetailed
-                key={index}
-                onViewDetails={() => router.push(`/exams/${index + 1}`)}
-                onApplyNow={() => router.push(`/exams/${index + 1}`)}
+                key={exam._id || index}
+                onViewDetails={() => router.push(`/exams/${exam._id}`)}
+                onApplyNow={() => router.push(`/exams/${exam._id}`)}
                 isBookmarked={true}
+                onBookmark={() => toggleSavedItem({ itemId: exam._id, itemType: 'exams' })}
               />
             ))}
           </GridWrapper>
@@ -134,14 +123,15 @@ export default function SavedPage() {
         );
 
       case "scholarships":
-        return savedScholarships.length > 0 ? (
+        return savedItems.scholarships?.length > 0 ? (
           <GridWrapper colsMobile={1} colsTablet={1} colsDesktop={2}>
-            {items.map((_, index) => (
+            {savedItems.scholarships.map((scholarship: any, index: number) => (
               <ScholarshipCardDetailed
-                key={index}
+                key={scholarship._id || index}
                 onApplyNow={() => { }}
                 onCheckEligibility={() => { }}
                 isBookmarked={true}
+                onBookmark={() => toggleSavedItem({ itemId: scholarship._id, itemType: 'scholarships' })}
               />
             ))}
           </GridWrapper>
@@ -150,19 +140,21 @@ export default function SavedPage() {
         );
 
       case "jobs":
-        return savedJobs.length > 0 ? (
+        return savedItems.jobs?.length > 0 ? (
           <GridWrapper colsMobile={1} colsTablet={1} colsDesktop={1}>
-            {items.map((_, index) => (
+            {savedItems.jobs.map((job: any, index: number) => (
               <JobCard
-                key={index}
-                title={`Software Engineer ${index + 1}`}
-                company="Tech Company"
-                employmentType="Full-time"
-                salaryRange="₹10L - ₹20L"
-                location="Mumbai, Maharashtra"
-                postedTime="2 days ago"
-                onViewDetails={() => router.push(`/jobs-internships/${index + 1}`)}
+                key={job._id || index}
+                title={job.title}
+                company={job.company}
+                employmentType={job.employmentType}
+                salaryRange={job.salaryRange}
+                location={job.location}
+                postedTime={job.postedTime}
+                onViewDetails={() => router.push(`/jobs-internships/${job._id}`)}
                 onApply={() => { }}
+                onBookmark={() => toggleSavedItem({ itemId: job._id, itemType: 'jobs' })}
+                isBookmarked={true}
               />
             ))}
           </GridWrapper>

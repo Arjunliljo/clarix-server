@@ -371,6 +371,90 @@ const verifyOtp = asyncHandler(async (req: Request, res: Response) => {
     );
 });
 
+// SAVED ITEMS MAPPING
+const savedItemsFields: Record<string, string> = {
+    colleges: 'savedColleges',
+    courses: 'savedCourses',
+    exams: 'savedExams',
+    scholarships: 'savedScholarships',
+    jobs: 'savedJobs',
+};
+
+// TOGGLE SAVED ITEM
+const toggleSavedItem = asyncHandler(async (req: Request, res: Response) => {
+    const { userId, itemId, itemType } = req.body; // colleges, courses, exams, scholarships, jobs
+
+    if (!userId || !itemId || !itemType) {
+        throw new ApiError(400, 'User ID, Item ID, and Item Type are required');
+    }
+
+    const field = savedItemsFields[itemType];
+    if (!field) {
+        throw new ApiError(400, 'Invalid Item Type');
+    }
+
+    const user = await User.findById(userId);
+    if (!user) {
+        throw new ApiError(404, 'User not found');
+    }
+
+    const savedList = (user as any)[field] as string[];
+    const index = savedList.indexOf(itemId);
+
+    let action = 'added';
+    if (index > -1) {
+        savedList.splice(index, 1);
+        action = 'removed';
+    } else {
+        savedList.push(itemId);
+    }
+
+    await user.save();
+
+    return ApiResponse.success(
+        res,
+        200,
+        {
+            action,
+            [field]: (user as any)[field],
+        },
+        `Item ${action} successfully`,
+    );
+});
+
+// GET ALL SAVED ITEMS
+const getSavedItems = asyncHandler(async (req: Request, res: Response) => {
+    const { userId } = req.params;
+
+    if (!userId) {
+        throw new ApiError(400, 'User ID is required');
+    }
+
+    const user = await User.findById(userId)
+        .populate('savedColleges')
+        .populate('savedCourses')
+        .populate('savedExams')
+        .populate('savedScholarships')
+        .populate('savedJobs');
+
+    if (!user) {
+        throw new ApiError(404, 'User not found');
+    }
+
+    return ApiResponse.success(
+        res,
+        200,
+        {
+            colleges: user.savedColleges,
+            courses: user.savedCourses,
+            exams: user.savedExams,
+            scholarships: user.savedScholarships,
+            jobs: user.savedJobs,
+        },
+        'Saved items fetched successfully',
+    );
+});
+
 export const userController = {
     registerUser,
     loginWithPassword,
@@ -381,4 +465,6 @@ export const userController = {
     signupVerifyOtp,
     requestOtp,
     verifyOtp,
+    toggleSavedItem,
+    getSavedItems,
 };

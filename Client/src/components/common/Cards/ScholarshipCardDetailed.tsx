@@ -75,13 +75,14 @@ export default function ScholarshipCardDetailed({
               </Badge>
               <button
                 onClick={onBookmark}
-                className="bg-white border-[0.5px] border-[#767e92] flex items-center justify-center p-[4.47px] rounded-[27.94px] hover:bg-[#f6f7ff] transition-colors shrink-0"
+                className="bg-white border-[0.5px] border-[#767e92] flex items-center justify-center p-[6px] rounded-[27.94px] hover:bg-[#f6f7ff] transition-colors shrink-0"
                 aria-label={isBookmarked ? "Remove bookmark" : "Add bookmark"}
               >
                 <Heart
                   size={18}
+                  strokeWidth={1.5}
                   fill={isBookmarked ? "#513392" : "none"}
-                  className={isBookmarked ? "" : "stroke-[#767e92]"}
+                  className={isBookmarked ? "stroke-[#513392]" : "stroke-[#767e92]"}
                 />
               </button>
             </div>

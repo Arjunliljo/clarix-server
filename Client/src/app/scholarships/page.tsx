@@ -8,6 +8,7 @@ import FAQ from "@/app/components/common/FAQ";
 import { scholarshipsFaqsData } from "@/app/utilities/DummyData";
 import { Loader2 } from "lucide-react";
 import { useScholarships } from "@/hooks/scholarship/useScholarships";
+import { useSavedItems } from "@/hooks/useSavedItems";
 import StudentStories from "@/app/components/home/StudentStories";
 
 export default function ScholarshipsPage() {
@@ -18,6 +19,8 @@ export default function ScholarshipsPage() {
     page: currentPage,
     limit: cardsPerPage,
   });
+
+  const { savedItems, toggleSavedItem } = useSavedItems();
 
   const scholarships = rawScholarships.map((item) => {
     const deadlineDate = new Date(item.deadline);
@@ -38,6 +41,7 @@ export default function ScholarshipsPage() {
         day: "numeric",
         year: "numeric",
       }),
+      isBookmarked: savedItems.scholarships?.some((s: any) => s._id === item._id),
     };
   });
 
@@ -76,7 +80,7 @@ export default function ScholarshipsPage() {
               console.log("Check eligibility for scholarship:", scholarshipId);
             }}
             onBookmark={(scholarshipId) => {
-              console.log("Bookmark scholarship:", scholarshipId);
+              toggleSavedItem({ itemId: scholarshipId as string, itemType: "scholarships" });
             }}
           />
         )}

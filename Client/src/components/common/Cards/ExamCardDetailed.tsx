@@ -96,10 +96,15 @@ export default function ExamCardDetailed({
             <div className="flex lg:hidden flex-col items-end gap-2 shrink-0">
               <button
                 onClick={onBookmark}
-                className="bg-white border-[0.5px] border-[#767e92] flex items-center justify-center p-[4.47px] rounded-[27.94px] hover:bg-[#f6f7ff] transition-colors shrink-0"
+                className="bg-white border-[0.5px] border-[#767e92] flex items-center justify-center p-[6px] rounded-[27.94px] hover:bg-[#f6f7ff] transition-colors shrink-0"
                 aria-label={isBookmarked ? "Remove bookmark" : "Add bookmark"}
               >
-                <Heart strokeWidth={1} size={16} />
+                <Heart
+                  strokeWidth={1.5}
+                  size={16}
+                  fill={isBookmarked ? "#513392" : "none"}
+                  className={isBookmarked ? "stroke-[#513392]" : "stroke-[#767e92]"}
+                />
               </button>
               <Badge className={`${currentStatus.className} text-[10px] px-2 py-0.5 whitespace-nowrap`}>
                 {currentStatus.label}
@@ -148,10 +153,15 @@ export default function ExamCardDetailed({
             </Badge>
             <button
               onClick={onBookmark}
-              className="bg-white border-[0.5px] border-[#767e92] flex items-center justify-center p-[4.47px] rounded-[27.94px] hover:bg-[#f6f7ff] transition-colors shrink-0"
+              className="bg-white border-[0.5px] border-[#767e92] flex items-center justify-center p-[6px] rounded-[27.94px] hover:bg-[#f6f7ff] transition-colors shrink-0"
               aria-label={isBookmarked ? "Remove bookmark" : "Add bookmark"}
             >
-              <Heart strokeWidth={1} size={16} />
+              <Heart
+                strokeWidth={1.5}
+                size={16}
+                fill={isBookmarked ? "#513392" : "none"}
+                className={isBookmarked ? "stroke-[#513392]" : "stroke-[#767e92]"}
+              />
             </button>
           </div>
 

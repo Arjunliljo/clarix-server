@@ -1,6 +1,4 @@
-"use client";
-
-import React from "react";
+import { Heart } from "lucide-react";
 
 export interface JobCardProps {
   id?: string;
@@ -11,8 +9,10 @@ export interface JobCardProps {
   salaryRange: string;
   location: string;
   postedTime: string;
+  isBookmarked?: boolean;
   onApply?: () => void;
   onViewDetails?: () => void;
+  onBookmark?: () => void;
 }
 
 export default function JobCard({
@@ -23,8 +23,10 @@ export default function JobCard({
   salaryRange,
   location,
   postedTime,
+  isBookmarked,
   onApply,
   onViewDetails,
+  onBookmark,
 }: JobCardProps) {
   return (
     <div
@@ -70,15 +72,32 @@ export default function JobCard({
             {postedTime}
           </p>
         </div>
-        <button
-          onClick={(e) => {
-            e.stopPropagation();
-            onApply?.();
-          }}
-          className="hidden md:group-hover:block bg-[#513392] text-white px-4 py-2 rounded-[30px] text-xs md:text-sm font-medium hover:bg-[#684bd3] transition-colors whitespace-nowrap shadow-sm"
-        >
-          Apply Now
-        </button>
+        <div className="flex items-center gap-2">
+          <button
+            onClick={(e) => {
+              e.stopPropagation();
+              onApply?.();
+            }}
+            className="hidden md:group-hover:block bg-[#513392] text-white px-4 py-2 rounded-[30px] text-xs md:text-sm font-medium hover:bg-[#684bd3] transition-colors whitespace-nowrap shadow-sm"
+          >
+            Apply Now
+          </button>
+          <button
+            onClick={(e) => {
+              e.stopPropagation();
+              onBookmark?.();
+            }}
+            className="bg-white border-[0.5px] border-[#767e92] flex items-center justify-center p-[6px] rounded-[27.94px] hover:bg-[#f6f7ff] transition-colors shrink-0"
+            aria-label={isBookmarked ? "Remove bookmark" : "Add bookmark"}
+          >
+            <Heart
+              size={18}
+              strokeWidth={1.5}
+              fill={isBookmarked ? "#513392" : "none"}
+              className={isBookmarked ? "stroke-[#513392]" : "stroke-[#767e92]"}
+            />
+          </button>
+        </div>
       </div>
     </div>
   );

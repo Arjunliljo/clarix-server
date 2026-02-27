@@ -12,6 +12,7 @@ import {
   BookIcon,
 } from "@/components/common/Icons";
 import { useRouter } from "next/navigation";
+import { Heart } from "lucide-react";
 
 const Facility = ["Hostel", "Wifi", "Sports", "Labs", "Library"]
 
@@ -20,10 +21,14 @@ export default function CollegeCard({
   college,
   onToggleCompare,
   isSelectedForCompare,
+  isFavorite,
+  onToggleFavorite,
 }: {
   college: any;
   onToggleCompare?: (college: any) => void;
   isSelectedForCompare?: boolean;
+  isFavorite?: boolean;
+  onToggleFavorite?: (id: string) => void;
 }) {
   console.log(college, "college in colege card")
   const router = useRouter();
@@ -42,6 +47,24 @@ export default function CollegeCard({
         />
         {/* Dark gradient overlay */}
         <div className="absolute inset-0 bg-gradient-to-t from-[rgba(0,0,0,0.75)] via-[rgba(0,0,0,0.25)] to-transparent" />
+
+        {/* Favorite Button */}
+        <button
+          onClick={(e) => {
+            e.stopPropagation();
+            onToggleFavorite?.(college?._id);
+          }}
+          className={`absolute top-3 right-3 p-[6px] rounded-full transition-all flex items-center justify-center ${isFavorite
+            ? "bg-[#513392] text-white"
+            : "bg-white/80 hover:bg-white text-[#767e92]"
+            }`}
+        >
+          <Heart
+            size={18}
+            fill={isFavorite ? "#FFFFFF" : "none"}
+            className={isFavorite ? "" : "stroke-[#767e92]"}
+          />
+        </button>
 
         {/* College logo + name + location */}
         <div className="absolute left-[10px] bottom-[10px] flex items-center gap-[6px]">

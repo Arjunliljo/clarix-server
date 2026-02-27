@@ -9,6 +9,7 @@ import FAQ from "@/app/components/common/FAQ";
 import { jobsInternshipsFaqsData } from "@/app/utilities/DummyData";
 import { useJobs } from "@/hooks/job/useJobs";
 import { useBlogs } from "@/hooks/blog/useBlogs";
+import { useSavedItems } from "@/hooks/useSavedItems";
 
 function timeAgo(isoDate?: string) {
   if (!isoDate) return "Recently";
@@ -47,6 +48,8 @@ export default function JobsInternshipsPage() {
     order: "desc",
   });
 
+  const { savedItems, toggleSavedItem } = useSavedItems();
+
   const mappedPageJobs = useMemo(
     () =>
       jobs.map((job) => ({
@@ -57,8 +60,9 @@ export default function JobsInternshipsPage() {
         salaryRange: formatSalary(job.salary),
         location: job.location,
         postedTime: timeAgo(job.createdAt),
+        isBookmarked: savedItems?.jobs?.some((j: any) => j._id === job._id) || false,
       })),
-    [jobs]
+    [jobs, savedItems.jobs]
   );
 
   const [allJobs, setAllJobs] = useState<typeof mappedPageJobs>([]);
@@ -88,6 +92,9 @@ export default function JobsInternshipsPage() {
           }}
           onApply={(jobId) => {
             console.log("Apply for job:", jobId);
+          }}
+          onBookmark={(jobId) => {
+            toggleSavedItem({ itemId: jobId, itemType: "jobs" });
           }}
           onLoadMore={() => {
             if (!hasMore || isFetching) return;
