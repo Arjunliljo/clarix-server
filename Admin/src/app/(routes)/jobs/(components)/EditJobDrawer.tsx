@@ -101,15 +101,15 @@ export default function EditJobDrawer({
         faqs:
           job.faqs && job.faqs.length > 0
             ? [
-                job.faqs[0] || { question: "", answer: "" },
-                job.faqs[1] || { question: "", answer: "" },
-                job.faqs[2] || { question: "", answer: "" },
-              ]
+              job.faqs[0] || { question: "", answer: "" },
+              job.faqs[1] || { question: "", answer: "" },
+              job.faqs[2] || { question: "", answer: "" },
+            ]
             : [
-                { question: "", answer: "" },
-                { question: "", answer: "" },
-                { question: "", answer: "" },
-              ],
+              { question: "", answer: "" },
+              { question: "", answer: "" },
+              { question: "", answer: "" },
+            ],
       });
     }
   }, [job]);
@@ -191,13 +191,7 @@ export default function EditJobDrawer({
       { id: jobId, payload },
       {
         onSuccess: () => {
-          toast.success("Job updated successfully");
           onOpenChange(false);
-        },
-        onError: (err: any) => {
-          toast.error(
-            err?.response?.data?.message || "Failed to update job"
-          );
         },
       }
     );

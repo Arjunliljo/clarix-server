@@ -20,14 +20,7 @@ export default function JobListItem({ selectedJobs, setSelectedJobs, data, showD
 
     const handleDelete = () => {
         if (window.confirm("Are you sure you want to delete this job?")) {
-            deleteJob(data._id, {
-                onSuccess: () => {
-                    toast.success("Job deleted successfully!");
-                },
-                onError: (error: any) => {
-                    toast.error(error?.response?.data?.message || "Failed to delete job.");
-                },
-            });
+            deleteJob(data._id);
         }
     };
 

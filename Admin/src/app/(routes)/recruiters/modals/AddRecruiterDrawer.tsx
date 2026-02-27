@@ -78,23 +78,19 @@ export default function AddRecruiterDrawer({ isOpen, onClose }: AddRecruiterDraw
         data.append('companyName', formData.companyName);
         data.append('jobTitle', formData.jobTitle);
         data.append('hiringDuration', formData.hiringDuration);
-        
+
         if (formData.industry) {
             data.append('industry', formData.industry);
         }
-        
+
         if (formData.logo) {
             data.append('logo', formData.logo);
         }
 
         addRecruiter(data, {
             onSuccess: () => {
-                console.log("Recruiter added successfully!");
                 resetForm();
                 onClose();
-            },
-            onError: (error: any) => {
-                console.error("Failed to add recruiter:", error);
             },
         });
     };
@@ -182,9 +178,9 @@ export default function AddRecruiterDrawer({ isOpen, onClose }: AddRecruiterDraw
                                             onChange={handleImageChange}
                                         />
                                         {imagePreview ? (
-                                            <img 
-                                                src={imagePreview} 
-                                                alt="Preview" 
+                                            <img
+                                                src={imagePreview}
+                                                alt="Preview"
                                                 className="w-full h-full object-contain absolute inset-0 p-4"
                                             />
                                         ) : (
@@ -217,14 +213,7 @@ export default function AddRecruiterDrawer({ isOpen, onClose }: AddRecruiterDraw
                         {isPending ? "Saving..." : "Save"}
                     </Button>
                 </div>
-                
-                {isError && (
-                    <div className="px-6 pb-4">
-                        <p className="text-sm text-red-600">
-                            Error: {error instanceof Error ? error.message : "Failed to add recruiter"}
-                        </p>
-                    </div>
-                )}
+
             </SheetContent>
         </Sheet>
     );

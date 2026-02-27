@@ -113,9 +113,6 @@ export default function EditStreamDrawer({
         onSuccess: () => {
           onClose();
         },
-        onError: (err: any) => {
-          console.error("Failed to update stream:", err);
-        },
       }
     );
   };
@@ -276,16 +273,6 @@ export default function EditStreamDrawer({
                 {isPending ? "Updating..." : "Update Stream"}
               </Button>
             </div>
-            {isError && (
-              <div className="px-4 pb-4">
-                <p className="text-sm text-red-600">
-                  Error:{" "}
-                  {updateError instanceof Error
-                    ? updateError.message
-                    : "Failed to update stream"}
-                </p>
-              </div>
-            )}
           </>
         )}
       </SheetContent>

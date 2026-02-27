@@ -9,7 +9,6 @@ import Loader from "@/src/components/common/Loader";
 import ViewStreamDrawer from "../modals/ViewStreamDrawer";
 import EditStreamDrawer from "../modals/EditStreamDrawer";
 import { useDeleteStream } from "@/src/servicesHooks/streamHooks/useDeleteStream";
-import { toast } from "sonner";
 
 interface Stream {
     _id: string;
@@ -72,11 +71,7 @@ export function StreamsList({ streams, isLoading, onRefresh }: StreamsListProps)
         if (window.confirm("Are you sure you want to delete this stream?")) {
             deleteStream(id, {
                 onSuccess: () => {
-                    toast.success("Stream deleted successfully");
                     onRefresh();
-                },
-                onError: (error: any) => {
-                    toast.error(error?.response?.data?.message || "Failed to delete stream");
                 },
             });
         }

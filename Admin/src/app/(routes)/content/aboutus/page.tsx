@@ -139,11 +139,7 @@ export default function AboutUs() {
             status: "published" as const,
         };
 
-        updateCMSAboutPage(payload, {
-            onSuccess: (responseData: any) => {
-                console.log("About page updated successfully:", responseData);
-            },
-        });
+        updateCMSAboutPage(payload);
     };
 
     return (

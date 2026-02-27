@@ -59,7 +59,7 @@ export function AddScholarshipDrawer({ open, onOpenChange }: AddScholarshipDrawe
     const [totalFundingAmount, setTotalFundingAmount] = useState("");
     const [description, setDescription] = useState("");
     const [officialWebsite, setOfficialWebsite] = useState("");
-    
+
     const { addScholarship, isPending, isSuccess } = useAddScholarship();
 
     // Reset form when drawer opens
@@ -72,7 +72,6 @@ export function AddScholarshipDrawer({ open, onOpenChange }: AddScholarshipDrawe
     // Close drawer on successful submission
     useEffect(() => {
         if (isSuccess) {
-            toast.success("Scholarship added successfully!");
             onOpenChange(false);
             resetForm();
         }
@@ -90,7 +89,7 @@ export function AddScholarshipDrawer({ open, onOpenChange }: AddScholarshipDrawe
 
     function handleSubmit() {
         // Validation
-        if (!scholarshipName || !scholarshipType || !fundingType || !deadlineDate || 
+        if (!scholarshipName || !scholarshipType || !fundingType || !deadlineDate ||
             !totalFundingAmount || !description || !officialWebsite) {
             toast.error("Please fill all required fields");
             return;
@@ -107,11 +106,7 @@ export function AddScholarshipDrawer({ open, onOpenChange }: AddScholarshipDrawe
             status: "active",
         };
 
-        addScholarship(payload, {
-            onError: (error: any) => {
-                toast.error(error?.response?.data?.message || "Failed to add scholarship");
-            },
-        });
+        addScholarship(payload);
     }
 
     return (
@@ -132,8 +127,8 @@ export function AddScholarshipDrawer({ open, onOpenChange }: AddScholarshipDrawe
                 <div className="flex-1 overflow-y-auto px-8 py-4 space-y-6">
                     {/* Scholarship Name */}
                     <FormField label="Scholarship Name" name="scholarshipName">
-                        <Input 
-                            placeholder="e.g., National Merit Scholarship Scheme" 
+                        <Input
+                            placeholder="e.g., National Merit Scholarship Scheme"
                             value={scholarshipName}
                             onChange={(e) => setScholarshipName(e.target.value)}
                         />
@@ -190,9 +185,9 @@ export function AddScholarshipDrawer({ open, onOpenChange }: AddScholarshipDrawe
                         </div>
                         <div className="w-1/2">
                             <FormField label="Total Funding Amount" name="amount">
-                                <Input 
+                                <Input
                                     type="number"
-                                    placeholder="e.g., 50000" 
+                                    placeholder="e.g., 50000"
                                     value={totalFundingAmount}
                                     onChange={(e) => setTotalFundingAmount(e.target.value)}
                                 />
@@ -202,8 +197,8 @@ export function AddScholarshipDrawer({ open, onOpenChange }: AddScholarshipDrawe
 
                     {/* Description */}
                     <FormField label="Description" name="description">
-                        <Textarea 
-                            placeholder="e.g., For UG students with 80%+ marks in 12th standard" 
+                        <Textarea
+                            placeholder="e.g., For UG students with 80%+ marks in 12th standard"
                             rows={5}
                             value={description}
                             onChange={(e) => setDescription(e.target.value)}
@@ -214,9 +209,9 @@ export function AddScholarshipDrawer({ open, onOpenChange }: AddScholarshipDrawe
                     <FormField label="Official Website" name="website">
                         <div className="relative">
                             <Globe className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
-                            <Input 
-                                placeholder="https://example.com" 
-                                className="pl-9" 
+                            <Input
+                                placeholder="https://example.com"
+                                className="pl-9"
                                 value={officialWebsite}
                                 onChange={(e) => setOfficialWebsite(e.target.value)}
                             />
@@ -228,14 +223,14 @@ export function AddScholarshipDrawer({ open, onOpenChange }: AddScholarshipDrawe
                 {/* Footer Actions */}
                 <div className="p-3 border-t border-gray-50 flex items-center justify-end bg-white mt-auto">
                     <div className="flex items-center gap-3">
-                        <Button 
-                            variant="ghost" 
+                        <Button
+                            variant="ghost"
                             onClick={() => onOpenChange(false)}
                             className="text-gray-600 hover:bg-gray-50 hover:text-gray-900 gap-2"
                         >
                             Cancel
                         </Button>
-                        <Button 
+                        <Button
                             onClick={handleSubmit}
                             disabled={isPending}
                             className="bg-[#10B981] hover:bg-[#059669] text-white gap-2 px-6 disabled:opacity-50"

@@ -159,11 +159,7 @@ export default function EditCourseDrawer({ isOpen, onClose, courseId }: EditCour
 
         updateCourse({ id: courseId, formData }, {
             onSuccess: () => {
-                console.log("Course updated successfully!");
                 onClose();
-            },
-            onError: (error: any) => {
-                console.error("Failed to update course:", error);
             },
         });
     };
@@ -234,13 +230,6 @@ export default function EditCourseDrawer({ isOpen, onClose, courseId }: EditCour
                                 {isPending ? "Updating..." : "Update Course"}
                             </Button>
                         </div>
-                        {isError && (
-                            <div className="px-4 pb-4">
-                                <p className="text-sm text-red-600">
-                                    Error: {updateError instanceof Error ? updateError.message : "Failed to update course"}
-                                </p>
-                            </div>
-                        )}
                     </>
                 )}
             </SheetContent>

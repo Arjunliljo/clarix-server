@@ -79,12 +79,8 @@ export default function AddStreamDrawer({ isOpen, onClose }: AddStreamDrawerProp
 
         addStream(data, {
             onSuccess: () => {
-                console.log("Stream added successfully!");
                 resetForm();
                 onClose();
-            },
-            onError: (error: any) => {
-                console.error("Failed to add stream:", error);
             },
         });
     };
@@ -194,13 +190,6 @@ export default function AddStreamDrawer({ isOpen, onClose }: AddStreamDrawerProp
                         {isPending ? "Saving..." : "Save Stream"}
                     </Button>
                 </div>
-                {isError && (
-                    <div className="px-4 pb-4">
-                        <p className="text-sm text-red-600">
-                            Error: {error instanceof Error ? error.message : "Failed to add stream"}
-                        </p>
-                    </div>
-                )}
             </SheetContent>
         </Sheet>
     );

@@ -10,7 +10,6 @@ import EditUniversityDrawer from "../modals/EditUniversityDrawer";
 import Loader from "@/src/components/common/Loader";
 import { University } from "@/src/servicesHooks/universityHooks/types/universityHooksType";
 import { useDeleteUniversity } from "@/src/servicesHooks/universityHooks/useDeleteUniversity";
-import { toast } from "sonner";
 
 interface UniversitiesListProps {
     universities: University[];
@@ -66,11 +65,7 @@ export function UniversitiesList({ universities, isLoading, onRefresh }: Univers
         if (window.confirm("Are you sure you want to delete this university?")) {
             deleteUniversity(id, {
                 onSuccess: () => {
-                    toast.success("University deleted successfully");
                     onRefresh();
-                },
-                onError: (error: any) => {
-                    toast.error(error?.response?.data?.message || "Failed to delete university");
                 },
             });
         }

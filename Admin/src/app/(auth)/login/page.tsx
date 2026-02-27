@@ -26,12 +26,9 @@ export default function LoginPage() {
       if (token) {
         localStorage.setItem("AdminToken", token);
       }
-      toast.success("Logged in successfully");
       router.push("/dashboard");
     } catch (err: any) {
-      const message =
-        err?.response?.data?.message || "Failed to login. Please check your credentials.";
-      toast.error(message);
+      // Handled globally
     } finally {
       setLoading(false);
     }
@@ -42,12 +39,9 @@ export default function LoginPage() {
     try {
       setLoading(true);
       await api.post("/users/admin/forgot-password/request", { email });
-      toast.success("OTP sent to your email (test: returned in API response).");
       setStep("reset");
     } catch (err: any) {
-      const message =
-        err?.response?.data?.message || "Failed to request OTP. Please try again.";
-      toast.error(message);
+      // Handled globally
     } finally {
       setLoading(false);
     }
@@ -62,15 +56,12 @@ export default function LoginPage() {
         otp,
         newPassword,
       });
-      toast.success("Password reset successfully. You can now login.");
       setIsForgotMode(false);
       setStep("request");
       setOtp("");
       setNewPassword("");
     } catch (err: any) {
-      const message =
-        err?.response?.data?.message || "Failed to reset password. Please try again.";
-      toast.error(message);
+      // Handled globally
     } finally {
       setLoading(false);
     }

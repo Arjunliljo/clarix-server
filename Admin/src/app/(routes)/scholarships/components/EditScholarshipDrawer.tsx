@@ -122,13 +122,7 @@ export function EditScholarshipDrawer({
       { id: scholarshipId, data: payload },
       {
         onSuccess: () => {
-          toast.success("Scholarship updated successfully");
           onOpenChange(false);
-        },
-        onError: (err: any) => {
-          toast.error(
-            err?.response?.data?.message || "Failed to update scholarship"
-          );
         },
       }
     );

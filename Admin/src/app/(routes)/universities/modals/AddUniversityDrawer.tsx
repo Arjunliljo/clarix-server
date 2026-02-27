@@ -77,12 +77,8 @@ export default function AddUniversityDrawer({ isOpen, onClose }: AddUniversityDr
 
         addUniversity(data, {
             onSuccess: () => {
-                console.log("University added successfully!");
                 resetForm();
                 onClose();
-            },
-            onError: (error: any) => {
-                console.error("Failed to add university:", error);
             },
         });
     };
@@ -194,13 +190,6 @@ export default function AddUniversityDrawer({ isOpen, onClose }: AddUniversityDr
                         {isPending ? "Saving..." : "Save University"}
                     </Button>
                 </div>
-                {isError && (
-                    <div className="px-4 pb-4">
-                        <p className="text-sm text-red-600">
-                            Error: {error instanceof Error ? error.message : "Failed to add university"}
-                        </p>
-                    </div>
-                )}
             </SheetContent>
         </Sheet>
     );

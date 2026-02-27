@@ -230,19 +230,9 @@ export default function HomePage() {
                 formData.append(`faq[items][${index}][answer]`, item?.answer ?? "");
             });
 
-            console.log("Publishing homepage content as FormData");
-
-            updateCMSHomePage(formData, {
-                onSuccess: (responseData: any) => {
-                    console.log("Homepage updated successfully:", responseData);
-                },
-                onError: (error: any) => {
-                    console.error("Error updating homepage:", error);
-                },
-            });
+            updateCMSHomePage(formData);
         } catch (error) {
             console.error("Error publishing homepage:", error);
-            alert("Failed to publish homepage content. Please try again.");
         }
     };
 

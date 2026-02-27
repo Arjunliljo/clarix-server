@@ -102,14 +102,7 @@ export default function BlogPage() {
             formData.append("newsletter[image]", img.trim());
         }
 
-        updateCMSBlogPage(formData, {
-            onSuccess: (responseData: any) => {
-                console.log("Blog page content updated successfully:", responseData);
-            },
-            onError: (error: any) => {
-                console.error("Error updating blog page content:", error);
-            },
-        });
+        updateCMSBlogPage(formData);
     };
 
     const createTabLabel = viewMode ? "View Blog" : editingBlogId ? "Edit Blog" : "Create a Blog";

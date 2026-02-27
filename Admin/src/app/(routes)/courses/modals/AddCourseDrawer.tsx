@@ -126,12 +126,8 @@ export default function AddCourseDrawer({ isOpen, onClose }: AddCourseDrawerProp
 
         addCourse(formData, {
             onSuccess: () => {
-                console.log("Course added successfully!");
                 resetForm();
                 onClose();
-            },
-            onError: (error: any) => {
-                console.error("Failed to add course:", error);
             },
         });
     };
@@ -184,13 +180,6 @@ export default function AddCourseDrawer({ isOpen, onClose }: AddCourseDrawerProp
                         {isPending ? "Saving..." : "Save Course"}
                     </Button>
                 </div>
-                {isError && (
-                    <div className="px-4 pb-4">
-                        <p className="text-sm text-red-600">
-                            Error: {error instanceof Error ? error.message : "Failed to add course"}
-                        </p>
-                    </div>
-                )}
             </SheetContent>
         </Sheet>
     );

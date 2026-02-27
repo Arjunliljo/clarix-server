@@ -67,7 +67,6 @@ export function AddExamDrawer({ open, onOpenChange }: AddExamDrawerProps) {
     // Close drawer on successful submission
     useEffect(() => {
         if (isSuccess) {
-            toast.success("Exam added successfully!");
             onOpenChange(false);
             resetForm();
         }
@@ -133,15 +132,7 @@ export function AddExamDrawer({ open, onOpenChange }: AddExamDrawerProps) {
         formData.append('category', category);
         formData.append('description', description);
 
-        try {
-            addExam(formData as any, {
-                onError: (error: any) => {
-                    toast.error(error?.response?.data?.message || "Failed to add exam");
-                },
-            });
-        } catch (error) {
-            console.error("Error adding exam:", error);
-        }
+        addExam(formData as any);
     }
 
     return (

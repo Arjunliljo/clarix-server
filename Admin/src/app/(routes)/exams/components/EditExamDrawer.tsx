@@ -149,11 +149,7 @@ export function EditExamDrawer({ open, onOpenChange, examId }: EditExamDrawerPro
       { id: examId, data: formData },
       {
         onSuccess: () => {
-          toast.success("Exam updated successfully");
           onOpenChange(false);
-        },
-        onError: (err: any) => {
-          toast.error(err?.response?.data?.message || "Failed to update exam");
         },
       }
     );

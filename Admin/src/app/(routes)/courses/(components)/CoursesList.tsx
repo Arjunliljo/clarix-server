@@ -12,7 +12,6 @@ import { useDeleteCourse } from "@/src/servicesHooks/courseHooks/useDeleteCourse
 import Loader from "@/src/components/common/Loader";
 import NoData from "@/src/components/common/NoData";
 import ErrorPage from "@/src/components/common/ErrorPage";
-import { toast } from "sonner";
 
 // Dummy filter options
 const filterOptions = [
@@ -66,11 +65,7 @@ export function CoursesList() {
         if (window.confirm("Are you sure you want to delete this course?")) {
             deleteCourse(id, {
                 onSuccess: () => {
-                    toast.success("Course deleted successfully");
                     refetch();
-                },
-                onError: (error: any) => {
-                    toast.error(error?.response?.data?.message || "Failed to delete course");
                 },
             });
         }

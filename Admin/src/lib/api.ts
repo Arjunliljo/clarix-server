@@ -1,10 +1,20 @@
-import axios from 'axios';
+import axios, { AxiosError } from 'axios';
+import { toast } from 'sonner';
+import { handleError } from './errorHandler';
+
+// Extend AxiosRequestConfig to include our custom flags
+declare module 'axios' {
+    export interface AxiosRequestConfig {
+        silent?: boolean;
+    }
+}
 
 const api = axios.create({
     baseURL: process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000/api/v1',
     headers: {
         'Content-Type': 'application/json',
     },
+    timeout: 30000,
 });
 
 // Request Interceptor
@@ -15,28 +25,53 @@ api.interceptors.request.use(
             config.headers.Authorization = `Bearer ${token}`;
         }
         
-        // Remove Content-Type header for FormData to let browser set it with boundary
         if (config.data instanceof FormData) {
             delete config.headers['Content-Type'];
         }
         
         return config;
     },
-    (error) => {
-        return Promise.reject(error);
-    }
+    (error) => Promise.reject(error)
 );
 
 // Response Interceptor
 api.interceptors.response.use(
-    (response) => response,
-    (error) => {
-        // Handle specialized errors here (e.g. logging out on 401)
-        if (error.response?.status === 401) {
-            // Optional: Redirect to login or clear storage
+    (response) => {
+        const method = response.config.method?.toUpperCase();
+        
+        // Show success toast for mutations (POST, PUT, DELETE, PATCH)
+        // unless silent flag is explicitly set to true
+        if (method && ['POST', 'PUT', 'DELETE', 'PATCH'].includes(method) && !response.config.silent) {
+            const message = response.data?.message || 'Operation successful';
+            toast.success(message);
         }
+        
+        return response;
+    },
+    (error: AxiosError) => {
+        const status = error.response?.status;
+        
+        // Handle unauthorized globally
+        if (status === 401) {
+            if (typeof window !== 'undefined') {
+                localStorage.removeItem('AdminToken');
+                if (!window.location.pathname.includes('/login')) {
+                    window.location.href = '/login';
+                    toast.error('Session expired. Please login again.');
+                }
+            }
+            return Promise.reject(error);
+        }
+
+        // Use unified handler for other errors unless silent flag is set
+        if (!error.config?.silent) {
+            handleError(error);
+        }
+
         return Promise.reject(error);
     }
 );
 
 export default api;
+
+

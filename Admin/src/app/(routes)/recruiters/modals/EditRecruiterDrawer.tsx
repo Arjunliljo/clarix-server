@@ -286,16 +286,6 @@ export default function EditRecruiterDrawer({
               </Button>
             </div>
 
-            {isError && (
-              <div className="px-6 pb-4">
-                <p className="text-sm text-red-600">
-                  Error:{" "}
-                  {updateError instanceof Error
-                    ? updateError.message
-                    : "Failed to update recruiter"}
-                </p>
-              </div>
-            )}
           </>
         )}
       </SheetContent>

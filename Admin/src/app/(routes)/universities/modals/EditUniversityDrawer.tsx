@@ -85,13 +85,9 @@ export default function EditUniversityDrawer({
         onSuccess: () => {
           onClose();
         },
-        onError: (err: any) => {
-          console.error("Failed to update university:", err);
-        },
       }
     );
   };
-
   return (
     <Sheet open={isOpen} onOpenChange={onClose}>
       <SheetContent
@@ -231,21 +227,9 @@ export default function EditUniversityDrawer({
                 {isPending ? "Updating..." : "Update University"}
               </Button>
             </div>
-            {isError && (
-              <div className="px-4 pb-4">
-                <p className="text-sm text-red-600">
-                  Error:{" "}
-                  {updateError instanceof Error
-                    ? updateError.message
-                    : "Failed to update university"}
-                </p>
-              </div>
-            )}
           </>
         )}
       </SheetContent>
     </Sheet>
   );
 }
-
-

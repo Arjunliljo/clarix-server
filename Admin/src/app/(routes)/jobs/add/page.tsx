@@ -146,22 +146,14 @@ function AddJobForm() {
                     { id: jobId, payload },
                     {
                         onSuccess: () => {
-                            toast.success("Job updated successfully!");
                             router.push("/jobs");
-                        },
-                        onError: (error: any) => {
-                            toast.error(error?.response?.data?.message || "Failed to update job.");
                         },
                     }
                 );
             } else {
                 addJob(payload, {
                     onSuccess: () => {
-                        toast.success("Job posted successfully!");
                         router.push("/jobs");
-                    },
-                    onError: (error: any) => {
-                        toast.error(error?.response?.data?.message || "Failed to post job.");
                     },
                 });
             }

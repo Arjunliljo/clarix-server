@@ -60,11 +60,7 @@ export function RecruitersList() {
         if (window.confirm("Are you sure you want to delete this recruiter?")) {
             deleteRecruiter(id, {
                 onSuccess: () => {
-                    toast.success("Recruiter deleted successfully");
                     refetch();
-                },
-                onError: (error: any) => {
-                    toast.error(error?.response?.data?.message || "Failed to delete recruiter");
                 },
             });
         }

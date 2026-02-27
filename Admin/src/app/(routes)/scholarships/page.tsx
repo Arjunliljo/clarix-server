@@ -40,8 +40,8 @@ export default function ScholarshipsPage() {
   const [searchQuery, setSearchQuery] = useState("");
   const [viewScholarshipId, setViewScholarshipId] = useState<string | null>(null);
   const [editScholarshipId, setEditScholarshipId] = useState<string | null>(null);
-  
-  const { data, isLoading, refetch } = useScholarships({ 
+
+  const { data, isLoading, refetch } = useScholarships({
     search: searchQuery,
     limit: 10,
     page: 1,
@@ -55,7 +55,7 @@ export default function ScholarshipsPage() {
   const tableData: ScholarshipTableData[] = scholarships.map((scholarship: Scholarship) => {
     const deadline = new Date(scholarship.deadline);
     const today = new Date();
-    
+
     let status: "Active" | "Closed" | "Upcoming";
     if (deadline < today) {
       status = "Closed";
@@ -81,11 +81,7 @@ export default function ScholarshipsPage() {
     if (window.confirm("Are you sure you want to delete this scholarship?")) {
       deleteScholarship(id, {
         onSuccess: () => {
-          toast.success("Scholarship deleted successfully");
           refetch();
-        },
-        onError: (error: any) => {
-          toast.error(error?.response?.data?.message || "Failed to delete scholarship");
         },
       });
     }
@@ -163,7 +159,7 @@ export default function ScholarshipsPage() {
         </Button>
       </div>
       <SectionMatrix items={updatedMatrixItems} />
-      
+
       {isLoading ? (
         <div className="flex flex-col items-center justify-center py-12 gap-3">
           <Loader size="md" />

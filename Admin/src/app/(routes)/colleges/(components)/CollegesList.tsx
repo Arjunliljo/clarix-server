@@ -13,7 +13,6 @@ import { useAppDispatch } from "@/src/store/hooks";
 import NoData from "@/src/components/common/NoData";
 import ErrorPage from "@/src/components/common/ErrorPage";
 import { useDeleteCollege } from "@/src/servicesHooks/collegeHooks/useDeleteCollege";
-import { toast } from "sonner";
 
 export function CollegesList() {
   const dispatch = useAppDispatch();
@@ -38,11 +37,7 @@ export function CollegesList() {
     if (window.confirm("Are you sure you want to delete this college?")) {
       deleteCollege(id, {
         onSuccess: () => {
-          toast.success("College deleted successfully");
           refetch();
-        },
-        onError: (error: any) => {
-          toast.error(error?.response?.data?.message || "Failed to delete college");
         },
       });
     }

@@ -81,11 +81,7 @@ export default function ExamsPage() {
     if (window.confirm("Are you sure you want to delete this exam?")) {
       deleteExam(id, {
         onSuccess: () => {
-          toast.success("Exam deleted successfully");
           refetch();
-        },
-        onError: (error: any) => {
-          toast.error(error?.response?.data?.message || "Failed to delete exam");
         },
       });
     }
