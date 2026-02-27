@@ -27,13 +27,13 @@ const stats = [
 export default function HeroSection() {
   return (
     <section
-      className="relative min-h-[560px] w-full overflow-hidden"
+      className="relative min-h-[350px] sm:min-h-[560px] w-full overflow-hidden"
       style={{
         background:
           "linear-gradient(-78.2152deg, rgb(81, 51, 146) 3.742%, rgb(81, 51, 146) 54.563%, rgb(96, 61, 173) 73.073%, rgb(104, 68, 182) 76.629%, rgb(96, 61, 173) 80.506%, rgb(81, 51, 146) 96.467%)",
       }}
     >
-      <ContentWrapper className="relative h-full py-16">
+      <ContentWrapper className="relative h-full py-10 sm:py-16">
         {/* Back Link */}
         <div className="mb-8">
           <Link
@@ -51,10 +51,10 @@ export default function HeroSection() {
         <div className="flex flex-col lg:flex-row items-start lg:items-end justify-between gap-8 lg:gap-12">
           {/* Left Content */}
           <div className="flex flex-col gap-6 max-w-[600px]">
-            <h1 className="font-helvetica font-medium leading-[48px] text-white text-[40px] sm:text-[48px] tracking-[-0.96px]">
+            <h1 className="font-helvetica font-medium leading-[34px] sm:leading-[48px] text-white text-[28px] sm:text-[48px] tracking-[-0.96px]">
               Compare Colleges Side-by-Side— Instantly
             </h1>
-            <p className="font-poppins text-[16px] leading-[24px] text-[rgba(255,255,255,0.9)]">
+            <p className="font-poppins text-[14px] sm:text-[16px] leading-[22px] sm:leading-[24px] text-[rgba(255,255,255,0.9)]">
               Make smarter decisions with a clean, transparent comparison of
               fees, placements, rankings, facilities, and student reviews.
             </p>

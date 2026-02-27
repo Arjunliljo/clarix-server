@@ -481,17 +481,7 @@ export default function Hero() {
                 Blog
               </Link>
 
-              <ScholarshipsPopover>
-                <button className="flex items-center gap-2 text-white/90 hover:text-white text-[16px] font-medium font-helvetica tracking-[-0.02em] transition-colors cursor-pointer group/scholarships">
-                  <span>Scholarships</span>
-                  <ChevronDownIcon
-                    width={18}
-                    height={18}
-                    fill="white"
-                    className="transition-transform group-data-[state=open]:rotate-180"
-                  />
-                </button>
-              </ScholarshipsPopover>
+
 
               <AboutPopover>
                 <button className="flex items-center gap-2 text-white/90 hover:text-white text-[16px] font-medium font-helvetica tracking-[-0.02em] transition-colors cursor-pointer group/about">

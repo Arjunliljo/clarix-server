@@ -55,10 +55,10 @@ export default function NoCollegesSelected({
   };
 
   return (
-    <ContentWrapper className="py-16">
+    <ContentWrapper className="py-10 sm:py-16">
       <div className="flex flex-col gap-[34px] items-center w-full">
         {/* Illustration */}
-        <div className="h-[220px] w-[367.413px] shrink-0">
+        <div className="h-[150px] sm:h-[220px] w-auto shrink-0">
           <img
             alt="City girl illustration"
             className="block max-w-none w-full h-full object-contain"
@@ -69,10 +69,10 @@ export default function NoCollegesSelected({
         {/* Text Content */}
         <div className="flex flex-col gap-[34px] items-center w-full">
           <div className="flex flex-col gap-[24px] items-center w-full">
-            <h2 className="font-helvetica leading-[48px] text-[#162447] text-[48px] tracking-[-0.96px] text-center">
+            <h2 className="font-helvetica leading-[34px] sm:leading-[48px] text-[#162447] text-[28px] sm:text-[48px] tracking-[-0.96px] text-center">
               No Colleges Selected
             </h2>
-            <p className="leading-[22px] text-[#767e92] text-[20px] text-center tracking-[-0.4px] max-w-[323px]">
+            <p className="leading-[20px] sm:leading-[22px] text-[#767e92] text-[16px] sm:text-[20px] text-center tracking-[-0.4px] max-w-[323px]">
               Select colleges to compare their fees, placements, rankings, and
               more.
             </p>

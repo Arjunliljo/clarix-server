@@ -57,15 +57,15 @@ export default function CompareHeroSection({
     <div className="relative w-full">
       {/* Hero Section with Gradient Background */}
       <section
-        className="relative min-h-[400px] w-full overflow-hidden"
+        className="relative min-h-[250px] sm:min-h-[400px] w-full overflow-hidden"
         style={{
           background:
             "linear-gradient(-78.6101deg, rgb(81, 51, 146) 3.742%, rgb(81, 51, 146) 54.563%, rgb(96, 61, 173) 73.073%, rgb(104, 68, 182) 76.629%, rgb(96, 61, 173) 80.506%, rgb(81, 51, 146) 96.467%)",
         }}
       >
-        <ContentWrapper className="relative h-full py-12 lg:py-16">
+        <ContentWrapper className="relative h-full py-8 sm:py-12 lg:py-16">
           {/* Back Link */}
-          <div className="mb-6 lg:mb-8">
+          <div className="mb-4 sm:mb-6 lg:mb-8">
             <Link
               href="/colleges"
               className="flex items-center gap-2 text-white hover:opacity-80 transition-opacity"
@@ -80,12 +80,12 @@ export default function CompareHeroSection({
           {/* Main Content */}
           <div className="flex flex-col gap-6 max-w-[1200px]">
             {/* Title */}
-            <h1 className="font-helvetica font-medium leading-[56px] text-white text-[36px] sm:text-[44px] lg:text-[52px] tracking-[-0.96px]">
+            <h1 className="font-helvetica font-medium leading-[34px] sm:leading-[56px] text-white text-[28px] sm:text-[44px] lg:text-[52px] tracking-[-0.96px]">
               {title}
             </h1>
 
             {/* Description */}
-            <p className="font-poppins text-[16px] leading-[24px] text-[rgba(255,255,255,0.9)] max-w-[900px]">
+            <p className="font-poppins text-[14px] sm:text-[16px] leading-[22px] sm:leading-[24px] text-[rgba(255,255,255,0.9)] max-w-[900px]">
               {getDescription()}
             </p>
           </div>

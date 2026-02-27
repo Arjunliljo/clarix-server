@@ -42,9 +42,9 @@ export default function ComparisonTable({
   onClearAll,
 }: ComparisonTableProps) {
   return (
-    <div className="bg-white border-[10px_10px_0px] border-[rgba(255,255,255,0.6)] border-solid overflow-hidden relative rounded-tl-[30px] rounded-tr-[30px] shadow-[1px_6px_19.2px_0px_rgba(0,0,0,0.04)] -mt-[10px] max-w-full">
+    <div className="bg-white border-[4px] sm:border-[10px_10px_0px] border-[rgba(255,255,255,0.6)] border-solid overflow-hidden relative rounded-tl-[20px] sm:rounded-tl-[30px] rounded-tr-[20px] sm:rounded-tr-[30px] shadow-[1px_6px_19.2px_0px_rgba(0,0,0,0.04)] -mt-[10px] max-w-full">
       {/* Header with Tabs and Clear All */}
-      <div className="bg-white h-[86px] shadow-[0px_1px_4px_0px_rgba(0,0,0,0.05)] relative">
+      <div className="bg-white h-[66px] sm:h-[86px] shadow-[0px_1px_4px_0px_rgba(0,0,0,0.05)] relative">
         <div className="flex items-center justify-between h-full max-w-full mx-auto px-4 md:px-8 lg:px-[140px]">
           {/* Tabs - Left aligned */}
           <div className="flex items-center gap-[6px] overflow-x-auto flex-1">
@@ -55,11 +55,10 @@ export default function ComparisonTable({
                 <button
                   key={tab.id}
                   onClick={() => onTabChange(tab.id)}
-                  className={`flex items-center gap-[6px] px-4 py-2.5 md:px-5 md:py-3 rounded-[50px] border transition-all shrink-0 ${
-                    isActive
-                      ? "bg-[#513392] border-[#513392] text-white"
-                      : "bg-white border-[#e2e4e8] text-[#162447] hover:border-[#513392]/30"
-                  }`}
+                  className={`flex items-center gap-[6px] px-3 py-2 md:px-5 md:py-3 rounded-[50px] border transition-all shrink-0 ${isActive
+                    ? "bg-[#513392] border-[#513392] text-white"
+                    : "bg-white border-[#e2e4e8] text-[#162447] hover:border-[#513392]/30"
+                    }`}
                 >
                   <IconComponent
                     width={18}
@@ -67,7 +66,7 @@ export default function ComparisonTable({
                     className="md:w-5 md:h-5"
                     fill={isActive ? "white" : "#162447"}
                   />
-                  <span className="font-poppins text-[14px] md:text-[16px] leading-[20px] whitespace-nowrap">
+                  <span className="font-poppins text-[13px] md:text-[16px] leading-[20px] whitespace-nowrap">
                     {tab.label}
                   </span>
                 </button>
@@ -81,7 +80,7 @@ export default function ComparisonTable({
               onClick={onClearAll}
               className="flex items-center gap-[4px] px-4 py-2.5 md:px-5 md:py-3 rounded-[120px] backdrop-blur-[10.45px] hover:opacity-80 transition-opacity ml-4 shrink-0"
             >
-              <span className="font-poppins text-[14px] md:text-[16px] leading-[20px] text-[#ff2706] whitespace-nowrap">
+              <span className="font-poppins text-[13px] md:text-[16px] leading-[20px] text-[#ff2706] whitespace-nowrap">
                 Clear all
               </span>
               <CloseIcon
@@ -96,11 +95,11 @@ export default function ComparisonTable({
       </div>
 
       {/* Comparison Table Content */}
-      <div className="flex flex-col items-center justify-center">
-        <div className="flex items-start overflow-x-auto">
+      <div className="w-full">
+        <div className="flex items-start overflow-x-auto w-full">
           {/* Comparison Criteria Column */}
-          <div className="bg-white border-l border-r border-[#e4e3e3] h-[170px] w-[325px] shrink-0 flex items-start justify-center">
-            <p className="font-helvetica font-medium text-[16px] md:text-[18px] lg:text-[20px] leading-[22px] md:leading-[24px] text-[#767e92] text-center uppercase tracking-[-0.48px] px-3 pt-6">
+          <div className="bg-white border-r border-[#e4e3e3] h-[140px] sm:h-[170px] w-[140px] sm:w-[325px] shrink-0 flex items-start justify-center sticky left-0 z-20 shadow-[2px_0_5px_rgba(0,0,0,0.05)] sm:shadow-none">
+            <p className="font-helvetica font-medium text-[11px] sm:text-[18px] lg:text-[20px] leading-[14px] sm:leading-[24px] text-[#767e92] text-center uppercase tracking-[-0.48px] px-2 pt-6">
               Comparison Criteria
             </p>
           </div>
@@ -111,7 +110,7 @@ export default function ComparisonTable({
             return (
               <div
                 key={college?.id || `empty-${index}`}
-                className="bg-white border-r border-[#e4e3e3] h-[170px] w-[325px] shrink-0 relative flex flex-col items-center justify-center"
+                className="bg-white border-r border-[#e4e3e3] h-[140px] sm:h-[170px] w-[200px] sm:w-[325px] shrink-0 relative flex flex-col items-center justify-center"
               >
                 {college ? (
                   <>
@@ -135,7 +134,7 @@ export default function ComparisonTable({
 
                         {/* College Info */}
                         <div className="flex flex-col items-start gap-1.5 min-w-0 flex-1">
-                          <h3 className="font-helvetica font-medium text-[15px] md:text-[16px] lg:text-[18px] leading-[20px] md:leading-[22px] text-[#162447] tracking-[-0.48px] text-left line-clamp-1">
+                          <h3 className="font-helvetica font-medium text-[14px] md:text-[16px] lg:text-[18px] leading-[18px] md:leading-[22px] text-[#162447] tracking-[-0.48px] text-left line-clamp-1">
                             {college.name}
                           </h3>
                           <div className="flex items-center gap-1.5 justify-start">
@@ -145,7 +144,7 @@ export default function ComparisonTable({
                               className="md:w-[11px] md:h-[11px] lg:w-[12px] lg:h-[12px] shrink-0"
                               fill="#767e92"
                             />
-                            <p className="font-poppins text-[12px] md:text-[13px] lg:text-[14px] leading-[18px] md:leading-[20px] text-[#767e92] text-left line-clamp-1">
+                            <p className="font-poppins text-[11px] md:text-[13px] lg:text-[14px] leading-[16px] md:leading-[20px] text-[#767e92] text-left line-clamp-1">
                               {college.location}
                             </p>
                           </div>
@@ -159,8 +158,8 @@ export default function ComparisonTable({
                             {college.type === "Government"
                               ? "Govt"
                               : college.type === "Deemed"
-                              ? "Deemed"
-                              : college.type}
+                                ? "Deemed"
+                                : college.type}
                           </p>
                         </div>
                         {college.nirfRank && (

@@ -59,7 +59,7 @@ export default function ComparisonSections({
           {
             label: "College Name",
             getValue: (college) => (
-              <p className="font-helvetica font-medium text-[20px] leading-[24px] text-[#162447] tracking-[-0.4px]">
+              <p className="font-helvetica font-medium text-[16px] sm:text-[20px] leading-[20px] sm:leading-[24px] text-[#162447] tracking-[-0.4px]">
                 {college.name}
               </p>
             ),
@@ -67,7 +67,7 @@ export default function ComparisonSections({
           {
             label: "Type",
             getValue: (college) => (
-              <p className="font-poppins text-[16px] leading-[20px] text-[#162447]">
+              <p className="font-poppins text-[14px] sm:text-[16px] leading-[18px] sm:leading-[20px] text-[#162447]">
                 {college.type}
               </p>
             ),
@@ -75,7 +75,7 @@ export default function ComparisonSections({
           {
             label: "Established Year",
             getValue: (college) => (
-              <p className="font-poppins text-[16px] leading-[20px] text-[#162447]">
+              <p className="font-poppins text-[14px] sm:text-[16px] leading-[18px] sm:leading-[20px] text-[#162447]">
                 {college.establishedYear}
               </p>
             ),
@@ -83,7 +83,7 @@ export default function ComparisonSections({
           {
             label: "NAAC Accreditation",
             getValue: (college) => (
-              <p className="font-poppins text-[16px] leading-[20px] text-[#162447]">
+              <p className="font-poppins text-[14px] sm:text-[16px] leading-[18px] sm:leading-[20px] text-[#162447]">
                 {college.naacAccreditation}
               </p>
             ),
@@ -91,7 +91,7 @@ export default function ComparisonSections({
           {
             label: "NIRF Rank",
             getValue: (college) => (
-              <p className="font-poppins text-[16px] leading-[20px] text-[#162447]">
+              <p className="font-poppins text-[14px] sm:text-[16px] leading-[18px] sm:leading-[20px] text-[#162447]">
                 {college.nirfRank}
               </p>
             ),
@@ -99,7 +99,7 @@ export default function ComparisonSections({
           {
             label: "College Category",
             getValue: (college) => (
-              <p className="font-poppins text-[16px] leading-[20px] text-[#162447]">
+              <p className="font-poppins text-[14px] sm:text-[16px] leading-[18px] sm:leading-[20px] text-[#162447]">
                 {college.category}
               </p>
             ),
@@ -556,7 +556,7 @@ export default function ComparisonSections({
     return (
       <div
         key={section.id}
-        className="flex flex-col items-start relative w-full mb-[40px] shadow-[1px_6px_41px_0px_rgba(0,0,0,0.04)] rounded-[20px] overflow-hidden"
+        className="flex flex-col items-start relative w-full mb-[20px] sm:mb-[40px] shadow-[1px_6px_41px_0px_rgba(0,0,0,0.04)] rounded-[15px] sm:rounded-[20px] overflow-hidden"
       >
         {/* Section Header - Accordion Toggle */}
         <button
@@ -564,8 +564,8 @@ export default function ComparisonSections({
           className="bg-white flex items-center justify-between p-[20px] w-full rounded-tl-[20px] rounded-tr-[20px] hover:bg-gray-50 transition-colors cursor-pointer"
         >
           <div className="flex gap-[6px] items-center">
-            <IconComponent width={24} height={24} fill="#162447" />
-            <p className="font-helvetica font-medium text-[24px] leading-[28px] text-[#162447] tracking-[-0.48px]">
+            <IconComponent width={20} height={20} fill="#162447" />
+            <p className="font-helvetica font-medium text-[18px] sm:text-[24px] leading-[22px] sm:leading-[28px] text-[#162447] tracking-[-0.48px]">
               {section.title}
             </p>
           </div>
@@ -579,53 +579,54 @@ export default function ComparisonSections({
 
         {/* Section Table - Accordion Content */}
         {isExpanded && (
-          <div className="border border-[#e2e4e8] border-t-0 w-full rounded-bl-[20px] rounded-br-[20px] overflow-x-auto">
-            <div
-              className="grid gap-px w-full"
-              style={{
-                gridTemplateColumns: `repeat(${totalCols + 1
-                  }, minmax(280px, 1fr))`,
-              }}
-            >
-              {/* Criteria Column - Row Labels */}
-              {section.rows.map((row, rowIdx) => (
-                <div
-                  key={`label-${rowIdx}`}
-                  className={`bg-[#f6f7ff] border-b border-[#e6e7e8] flex items-center min-h-[60px] py-[20px] px-[20px] ${rowIdx === section.rows.length - 1
+          <div className="border border-[#e2e4e8] border-t-0 w-full rounded-bl-[20px] rounded-br-[20px] overflow-hidden">
+            <div className="overflow-x-auto w-full">
+              <div
+                className="grid gap-px min-w-max w-full"
+                style={{
+                  gridTemplateColumns: `minmax(140px, 1fr) repeat(${totalCols}, minmax(200px, 1fr))`,
+                }}
+              >
+                {/* Criteria Column - Row Labels */}
+                {section.rows.map((row, rowIdx) => (
+                  <div
+                    key={`label-${rowIdx}`}
+                    className={`bg-[#f6f7ff] border-b border-[#e6e7e8] flex items-center min-h-[48px] sm:min-h-[60px] py-[12px] sm:py-[20px] px-[12px] sm:px-[20px] sticky left-0 z-10 shadow-[2px_0_5px_rgba(0,0,0,0.05)] sm:shadow-none ${rowIdx === section.rows.length - 1
                       ? "rounded-bl-[20px]"
                       : ""
-                    }`}
-                  style={{
-                    gridColumn: "1",
-                    gridRow: rowIdx + 1,
-                  }}
-                >
-                  <p className="font-poppins text-[16px] leading-[20px] text-[#162447]">
-                    {row.label}
-                  </p>
-                </div>
-              ))}
-
-              {/* College Columns - Data Cells */}
-              {Array.from({ length: totalCols }).map((_, colIdx) => {
-                const college = colleges[colIdx];
-                return section.rows.map((row, rowIdx) => (
-                  <div
-                    key={`col-${colIdx}-row-${rowIdx}`}
-                    className={`bg-white border-b border-[#e6e7e8] flex items-center min-h-[60px] py-[20px] px-[20px] ${colIdx === totalCols - 1 &&
-                        rowIdx === section.rows.length - 1
-                        ? "rounded-br-[20px]"
-                        : ""
                       }`}
                     style={{
-                      gridColumn: colIdx + 2,
+                      gridColumn: "1",
                       gridRow: rowIdx + 1,
                     }}
                   >
-                    {college ? row.getValue(college) : null}
+                    <p className="font-poppins text-[14px] sm:text-[16px] leading-[18px] sm:leading-[20px] text-[#162447]">
+                      {row.label}
+                    </p>
                   </div>
-                ));
-              })}
+                ))}
+
+                {/* College Columns - Data Cells */}
+                {Array.from({ length: totalCols }).map((_, colIdx) => {
+                  const college = colleges[colIdx];
+                  return section.rows.map((row, rowIdx) => (
+                    <div
+                      key={`col-${colIdx}-row-${rowIdx}`}
+                      className={`bg-white border-b border-[#e6e7e8] flex items-center min-h-[48px] sm:min-h-[60px] py-[12px] sm:py-[20px] px-[12px] sm:px-[20px] ${colIdx === totalCols - 1 &&
+                        rowIdx === section.rows.length - 1
+                        ? "rounded-br-[20px]"
+                        : ""
+                        }`}
+                      style={{
+                        gridColumn: colIdx + 2,
+                        gridRow: rowIdx + 1,
+                      }}
+                    >
+                      {college ? row.getValue(college) : null}
+                    </div>
+                  ));
+                })}
+              </div>
             </div>
           </div>
         )}
