@@ -504,6 +504,7 @@ const getCollegeById = asyncHandler(async (req: Request, res: Response) => {
     const college = await College.findById(id)
         .populate('university')
         .populate('recruiters')
+        .populate('courses')
         .populate('scholarships').lean();
 
     if (!college) {
