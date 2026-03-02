@@ -15,6 +15,7 @@ import { useSearchParams } from "next/navigation";
 import { useColleges } from "@/hooks/college/useColleges";
 import { useCmsCollegesPage } from "@/hooks/cms/useCmsCollegesPage";
 import { useCmsHomepage } from "@/hooks/cms/useCmsHomepage";
+import { useStreams } from "@/hooks/stream/useStreams";
 import { useSavedItems } from "@/hooks/useSavedItems";
 import Loader from "@/components/common/Loader";
 import { div } from "framer-motion/client";
@@ -40,13 +41,22 @@ export default function CollegesPage() {
     .filter((item) => (item?.isActive ?? true) && item?.name)
     .map((item) => item!.name as string);
 
+  const { data: streamsData, isLoading: isStreamsLoading } = useStreams();
+  const cmsStreams = streamsData?.data?.streams || [];
+
   const [isCityDropdownOpen, setIsCityDropdownOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
+
+  const [isStreamDropdownOpen, setIsStreamDropdownOpen] = useState(false);
+  const streamDropdownRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
       if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
         setIsCityDropdownOpen(false);
+      }
+      if (streamDropdownRef.current && !streamDropdownRef.current.contains(event.target as Node)) {
+        setIsStreamDropdownOpen(false);
       }
     };
     document.addEventListener("mousedown", handleClickOutside);
@@ -186,6 +196,47 @@ export default function CollegesPage() {
               </div>
             )}
           </div>
+
+          {/* Stream Dropdown */}
+          <div className="relative" ref={streamDropdownRef}>
+            <button
+              type="button"
+              onClick={() => setIsStreamDropdownOpen(!isStreamDropdownOpen)}
+              className="flex items-center gap-2 px-5 py-2.5 rounded-full border border-[#e0e4f0] bg-white text-[#162447] text-sm font-helvetica hover:border-[#513392] transition-colors shadow-sm"
+            >
+              <span>{stream ? `Stream: ${cmsStreams.find((s) => s._id === stream)?.name || stream}` : "Stream"}</span>
+              <ChevronDown className={`w-4 h-4 transition-transform ${isStreamDropdownOpen ? "rotate-180" : ""}`} />
+            </button>
+
+            {isStreamDropdownOpen && (
+              <div className="absolute top-full left-0 mt-2 w-64 max-h-[300px] overflow-y-auto bg-white border border-[#e0e4f0] rounded-2xl shadow-[0_12px_40px_rgba(0,0,0,0.12)] z-20 py-2 custom-scrollbar">
+                <div className="px-4 py-2 text-xs font-semibold text-[#767e92] uppercase tracking-wider">
+                  Select a Stream
+                </div>
+                {isStreamsLoading ? (
+                  <div className="px-4 py-3 text-sm text-[#767e92]">Loading streams...</div>
+                ) : cmsStreams.length === 0 ? (
+                  <div className="px-4 py-3 text-sm text-[#767e92]">No streams found</div>
+                ) : (
+                  cmsStreams.map((s) => (
+                    <button
+                      key={s._id}
+                      onClick={() => {
+                        handleFilterUpdate("stream", s._id);
+                        setIsStreamDropdownOpen(false);
+                      }}
+                      className="w-full text-left px-4 py-2.5 text-sm font-helvetica flex items-center justify-between hover:bg-[#f7f8ff] transition-colors"
+                    >
+                      <span className={stream === s._id ? "text-[#513392] font-medium" : "text-[#162447]"}>
+                        {s.name}
+                      </span>
+                      {stream === s._id && <Check className="w-4 h-4 text-[#513392]" />}
+                    </button>
+                  ))
+                )}
+              </div>
+            )}
+          </div>
         </div>
 
         {/* Active Filters */}
@@ -208,7 +259,7 @@ export default function CollegesPage() {
 
             {stream && (
               <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#f5eefe] text-[#513392] text-sm font-helvetica font-medium border border-[#e5d5ff] transition-all">
-                Stream: {stream}
+                Stream: {cmsStreams.find((s) => s._id === stream)?.name || stream}
                 <button
                   onClick={() => handleFilterUpdate("stream", stream)}
                   className="hover:bg-[#d9c4fb] rounded-full p-0.5 transition-colors flex items-center justify-center"

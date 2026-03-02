@@ -22,10 +22,12 @@ import {
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useCmsHomepage } from "@/hooks/cms/useCmsHomepage";
-import { useStreams } from "@/hooks/stream/useStreams"; // Import useStreams
+import { useStreams } from "@/hooks/stream/useStreams";
+import { useRouter } from "next/navigation";
 import Loader from "@/components/common/Loader";
 
 interface Category {
+    id: string;
     name: string;
     collegeCount: string;
     examCount: string;
@@ -50,6 +52,7 @@ const iconMap: Record<string, React.ElementType> = {
 export default function ExploreFuture() {
     const { isLoading: isCmsLoading } = useCmsHomepage();
     const { data: streamsData, isLoading: isStreamsLoading } = useStreams();
+    const router = useRouter();
     const [activeTab, setActiveTab] = useState<"College" | "Exam">("College");
     const [currentPage, setCurrentPage] = useState(0);
     const [itemsPerPage, setItemsPerPage] = useState(12);
@@ -58,6 +61,7 @@ export default function ExploreFuture() {
 
     // Map API data to Category format
     const categories: Category[] = (streamsData?.data.streams || []).map((stream) => ({
+        id: stream._id,
         name: stream.name,
         collegeCount: `${stream.collegesCount} Colleges`,
         examCount: `${stream.examsCount ?? 0} Exams`,
@@ -145,6 +149,7 @@ export default function ExploreFuture() {
                                     <motion.div
                                         key={category.name}
                                         whileHover={{ y: -3 }}
+                                        onClick={() => router.push(`/colleges?stream=${category.id}`)}
                                         className="flex items-center p-3 md:p-4 border border-border rounded-[12px] bg-white group/card hover:shadow-md hover:border-primary-light transition-all cursor-pointer"
                                     >
                                         <div className="w-[44px] h-[44px] md:w-[48px] md:h-[48px] flex items-center justify-center rounded-[10px] bg-background text-text-headline group-hover/card:bg-primary-light group-hover/card:text-primary transition-colors">

@@ -52,6 +52,7 @@ const listColleges = asyncHandler(async (req: Request, res: Response) => {
         search,
         type,
         location,
+        stream,
         category,
         sortBy = 'createdAt',
         order = 'desc',
@@ -143,11 +144,29 @@ const listColleges = asyncHandler(async (req: Request, res: Response) => {
                 { state: { $regex: location, $options: 'i' } },
             ],
         });
+
+
     }
 
     if (category) {
         matchCriteria.push({ category: category as string });
     }
+
+    if (stream) {
+        const streamStr = stream as string;
+        if (isValidObjectId(streamStr)) {
+            matchCriteria.push({
+                $or: [
+                    { 'courses.stream': streamStr },
+                    { 'courses.stream': new Types.ObjectId(streamStr) }
+                ]
+            });
+        } else {
+            matchCriteria.push({ 'courses.stream': streamStr });
+        }
+    }
+
+    console.log(matchCriteria[0].$or);
 
     if (matchCriteria.length > 0) {
         pipeline.push({ $match: { $and: matchCriteria } });
@@ -475,7 +494,7 @@ const updateCollege = asyncHandler(async (req: Request, res: Response) => {
         .populate('university')
         .populate('recruiters')
         .populate('scholarships');
-    
+
     if (updatedCollege && isValidObjectId(updatedCollege.category)) {
         const stream = await Stream.findById(updatedCollege.category);
         if (stream) {
