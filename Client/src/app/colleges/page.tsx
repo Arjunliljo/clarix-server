@@ -1,9 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
-import { X, GitCompareArrows } from "lucide-react";
+import { X, GitCompareArrows, Filter, ChevronDown, Check } from "lucide-react";
 import CollegeCard from "@/components/common/Cards/collageCard";
+import EmptyState from "@/components/common/EmptyState";
 import SectionDescription from "@/components/common/Section/SectionDescription";
 import SectionHeading from "@/components/common/Section/SectionHeading";
 import ContentWrapper from "@/components/Ui/ContentWrapper";
@@ -13,8 +14,10 @@ import FAQ from "@/app/components/common/FAQ";
 import { useSearchParams } from "next/navigation";
 import { useColleges } from "@/hooks/college/useColleges";
 import { useCmsCollegesPage } from "@/hooks/cms/useCmsCollegesPage";
+import { useCmsHomepage } from "@/hooks/cms/useCmsHomepage";
 import { useSavedItems } from "@/hooks/useSavedItems";
 import Loader from "@/components/common/Loader";
+import { div } from "framer-motion/client";
 
 export default function CollegesPage() {
   const router = useRouter();
@@ -29,8 +32,49 @@ export default function CollegesPage() {
     page: currentPage,
     limit: itemsPerPage,
     stream: stream,
-    city: city,
+    location: city,
   });
+
+  const { location, isLoading: isLocationLoading } = useCmsHomepage();
+  const cmsCities = (location?.items ?? [])
+    .filter((item) => (item?.isActive ?? true) && item?.name)
+    .map((item) => item!.name as string);
+
+  const [isCityDropdownOpen, setIsCityDropdownOpen] = useState(false);
+  const dropdownRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
+        setIsCityDropdownOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
+
+  const handleFilterUpdate = (key: string, value: string | null) => {
+    const params = new URLSearchParams(searchParams.toString());
+    if (value) {
+      if (params.get(key) === value) {
+        params.delete(key);
+      } else {
+        params.set(key, value);
+      }
+    } else {
+      params.delete(key);
+    }
+    params.set("page", "1");
+    router.push(`/colleges?${params.toString()}`);
+  };
+
+  const handleClearFilters = () => {
+    const params = new URLSearchParams(searchParams.toString());
+    params.delete("city");
+    params.delete("stream");
+    params.set("page", "1");
+    router.push(`/colleges?${params.toString()}`);
+  };
 
   const totalPages = pagination?.totalPages || 1;
 
@@ -93,12 +137,106 @@ export default function CollegesPage() {
           </SectionDescription>
         </section>
       )}
+
+      {/* Filter Section */}
+      <div className="mt-8 flex flex-col gap-4">
+        <div className="flex flex-wrap items-center gap-4">
+          <div className="flex items-center gap-2 text-[#162447] font-helvetica font-medium">
+            <Filter className="w-5 h-5" />
+            <span>Filters</span>
+          </div>
+
+          {/* City Dropdown */}
+          <div className="relative" ref={dropdownRef}>
+            <button
+              type="button"
+              onClick={() => setIsCityDropdownOpen(!isCityDropdownOpen)}
+              className="flex items-center gap-2 px-5 py-2.5 rounded-full border border-[#e0e4f0] bg-white text-[#162447] text-sm font-helvetica hover:border-[#513392] transition-colors shadow-sm"
+            >
+              <span>{city ? `City: ${city}` : "City"}</span>
+              <ChevronDown className={`w-4 h-4 transition-transform ${isCityDropdownOpen ? "rotate-180" : ""}`} />
+            </button>
+
+            {isCityDropdownOpen && (
+              <div className="absolute top-full left-0 mt-2 w-64 max-h-[300px] overflow-y-auto bg-white border border-[#e0e4f0] rounded-2xl shadow-[0_12px_40px_rgba(0,0,0,0.12)] z-20 py-2 custom-scrollbar">
+                <div className="px-4 py-2 text-xs font-semibold text-[#767e92] uppercase tracking-wider">
+                  Select a City
+                </div>
+                {isLocationLoading ? (
+                  <div className="px-4 py-3 text-sm text-[#767e92]">Loading cities...</div>
+                ) : cmsCities.length === 0 ? (
+                  <div className="px-4 py-3 text-sm text-[#767e92]">No cities found</div>
+                ) : (
+                  cmsCities.map((c) => (
+                    <button
+                      key={c}
+                      onClick={() => {
+                        handleFilterUpdate("city", c);
+                        setIsCityDropdownOpen(false);
+                      }}
+                      className="w-full text-left px-4 py-2.5 text-sm font-helvetica flex items-center justify-between hover:bg-[#f7f8ff] transition-colors"
+                    >
+                      <span className={city === c ? "text-[#513392] font-medium" : "text-[#162447]"}>
+                        {c}
+                      </span>
+                      {city === c && <Check className="w-4 h-4 text-[#513392]" />}
+                    </button>
+                  ))
+                )}
+              </div>
+            )}
+          </div>
+        </div>
+
+        {/* Active Filters */}
+        {(city || stream) && (
+          <div className="flex flex-wrap items-center gap-2 mt-2">
+            <span className="text-sm font-helvetica text-[#767e92] mr-2">Active:</span>
+
+            {city && (
+              <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#f5eefe] text-[#513392] text-sm font-helvetica font-medium border border-[#e5d5ff] transition-all">
+                City: {city}
+                <button
+                  onClick={() => handleFilterUpdate("city", city)}
+                  className="hover:bg-[#d9c4fb] rounded-full p-0.5 transition-colors flex items-center justify-center"
+                  aria-label="Remove city filter"
+                >
+                  <X className="w-3.5 h-3.5" />
+                </button>
+              </span>
+            )}
+
+            {stream && (
+              <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#f5eefe] text-[#513392] text-sm font-helvetica font-medium border border-[#e5d5ff] transition-all">
+                Stream: {stream}
+                <button
+                  onClick={() => handleFilterUpdate("stream", stream)}
+                  className="hover:bg-[#d9c4fb] rounded-full p-0.5 transition-colors flex items-center justify-center"
+                  aria-label="Remove stream filter"
+                >
+                  <X className="w-3.5 h-3.5" />
+                </button>
+              </span>
+            )}
+
+            <button
+              onClick={handleClearFilters}
+              className="text-sm font-helvetica text-[#ff4b4b] hover:text-[#e73b3b] hover:underline ml-2 transition-colors"
+            >
+              Clear All
+            </button>
+          </div>
+        )}
+      </div>
+
       {isLoading ? (
         <Loader fullPage label="Loading colleges..." />
       ) : error ? (
         <div className="flex justify-center items-center h-64">
           <p className="text-[#ff4b4b] font-helvetica font-medium">Failed to load colleges. Please try again later.</p>
         </div>
+      ) : colleges?.length === 0 ? (
+        <EmptyState onClearFilters={handleClearFilters} />
       ) : (
         <>
           <GridWrapper colsDesktop={4} className="mt-8">

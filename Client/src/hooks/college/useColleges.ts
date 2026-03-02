@@ -9,6 +9,7 @@ export interface UseCollegesOptions {
   search?: string;
   stream?: string;
   city?: string;
+  location?: string;
   sortBy?: string; // Add sortBy
   order?: "asc" | "desc"; // Add order
 }
@@ -32,6 +33,7 @@ async function fetchColleges(opts: UseCollegesOptions): Promise<CollegesApiRespo
   if (opts.search) params.search = opts.search;
   if (opts.stream) params.stream = opts.stream;
   if (opts.city) params.city = opts.city;
+  if (opts.location) params.location = opts.location;
   if (opts.sortBy) params.sortBy = opts.sortBy; // Add to params
   if (opts.order) params.order = opts.order;     // Add to params
 

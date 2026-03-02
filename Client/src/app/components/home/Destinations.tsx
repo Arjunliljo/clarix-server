@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useRef } from "react";
 import Image from "next/image";
+import { useRouter } from "next/navigation";
 import ContentWrapper from "@/components/Ui/ContentWrapper";
 import { ChevronLeftIcon, ChevronRightIcon } from "@/components/common/Icons";
 import { Button } from "@/components/common/Button";
@@ -11,6 +12,7 @@ import Loader from "@/components/common/Loader";
 
 export default function Destinations() {
     const { location, isLoading } = useCmsHomepage();
+    const router = useRouter();
 
     const [currentIndex, setCurrentIndex] = useState(0);
     const [cardsPerView, setCardsPerView] = useState(1);
@@ -120,6 +122,7 @@ export default function Destinations() {
                                     <div
                                         key={`${city.name}-${index}`}
                                         ref={index === 0 ? cardRef : undefined}
+                                        onClick={() => router.push(`/colleges?city=${encodeURIComponent(city.name)}`)}
                                         className="flex-shrink-0 w-[27%] sm:w-[calc(33.333%-16px)] lg:w-[calc(16.666%-20px)] flex flex-col items-center gap-2 sm:gap-4 group cursor-pointer"
                                     >
                                         <div className="relative w-full aspect-[172/150] rounded-[20px] overflow-hidden shadow-[0px_4px_12px_rgba(0,0,0,0.08)] transition-shadow duration-300 group-hover:shadow-[0px_8px_24px_rgba(0,0,0,0.15)]">
