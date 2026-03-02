@@ -123,11 +123,11 @@ export default function CollegeCard({
         <div className="flex flex-nowrap gap-[6px] overflow-hidden">
           {college?.courses?.slice(0, 2)?.map((course: any) => (
             <span
-              key={course._id}
+              key={course._id || course.name}
               className="flex-shrink-0 inline-flex items-center justify-start rounded-full bg-[#f6f7ff] px-[10px] py-[6px] font-helvetica text-[12px] leading-[15px] tracking-[-0.24px] text-[#162447] max-w-[150px] truncate text-left"
-              title={course?.name}
+              title={course?.name || course}
             >
-              <span className="truncate">{course?.name}</span>
+              <span className="truncate">{course?.name || course}</span>
             </span>
           ))}
         </div>

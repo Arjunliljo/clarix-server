@@ -3,7 +3,7 @@ import { Schema, Types, model } from 'mongoose';
 export interface Course {
     name: string;
     shortDescription: string;
-    stream: string;
+    stream: Types.ObjectId;
     type: 'Full Time' | 'Part Time' | 'Online' | 'Distance' | 'Other';
     duration: string;
     fees: string;
@@ -62,10 +62,9 @@ export interface Course {
 
 const courseSchema = new Schema<Course>(
     {
-        // Basic Info
         name: { type: String, required: true, trim: true },
         shortDescription: { type: String, default: '', trim: true },
-        stream: { type: String, required: true, trim: true },
+        stream: { type: Schema.Types.ObjectId, required: true, ref: 'Stream' },
         type: {
             type: String,
             required: true,

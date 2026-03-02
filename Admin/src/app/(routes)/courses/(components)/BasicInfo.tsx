@@ -31,7 +31,7 @@ export default function BasicInfo({ data, updateData, readOnly = false }: BasicI
 
     const streamOptions = streamsResponse?.data?.streams?.map(stream => ({
         label: stream.name,
-        value: stream.name
+        value: stream._id
     })) || [];
 
     const handleChange = (field: keyof CourseState, value: string) => {

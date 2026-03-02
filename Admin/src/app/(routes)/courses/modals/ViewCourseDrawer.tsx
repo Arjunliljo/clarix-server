@@ -34,7 +34,7 @@ export default function ViewCourseDrawer({ isOpen, onClose, courseId }: ViewCour
     useEffect(() => {
         if (courseData) {
             setViewData({
-                stream: courseData.stream?.name || courseData.stream?.title || courseData.stream || "",
+                stream: courseData.stream?._id || courseData.stream || "",
                 courseName: courseData.name || "",
                 shortDescription: courseData.shortDescription || "",
                 programType: courseData.type || "",

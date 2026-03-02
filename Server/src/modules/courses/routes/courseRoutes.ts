@@ -19,7 +19,6 @@ const courseUploadMiddleware = courseImagesUploader.fields([
 ]);
 
 router.get('/', listCoursesValidation, validateFirst, courseController.listCourses);
-
 router.post('/', courseUploadMiddleware, createCourseValidation, validate, courseController.createCourse);
 
 router.patch('/:id', courseUploadMiddleware, updateCourseValidation, validate, courseController.updateCourse);

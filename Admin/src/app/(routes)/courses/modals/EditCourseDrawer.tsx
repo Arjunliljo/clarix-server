@@ -37,7 +37,7 @@ export default function EditCourseDrawer({ isOpen, onClose, courseId }: EditCour
     useEffect(() => {
         if (courseData) {
             setData({
-                stream: courseData.stream?.name || courseData.stream?.title || courseData.stream || "",
+                stream: courseData.stream?._id || courseData.stream || "",
                 courseName: courseData.name || "",
                 shortDescription: courseData.shortDescription || "",
                 programType: courseData.type || "",

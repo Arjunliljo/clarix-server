@@ -18,7 +18,15 @@ export default function CourseSection({ college }: any) {
     const strms = new Set<string>();
 
     college.courses.forEach((course: any) => {
-      const streamTitle = typeof course?.stream === "string" ? course.stream : course?.stream?.title;
+      let streamTitle = "";
+      if (typeof course?.stream === "string") {
+        streamTitle = course.stream;
+      } else if (course?.stream?.name) {
+        streamTitle = course.stream.name;
+      } else if (course?.stream?.title) {
+        streamTitle = course.stream.title;
+      }
+
       if (streamTitle) strms.add(streamTitle);
     });
 
@@ -39,7 +47,15 @@ export default function CourseSection({ college }: any) {
     if (!college?.courses) return [];
 
     return college.courses.filter((course: any) => {
-      const courseStream = typeof course?.stream === "string" ? course.stream : course?.stream?.title;
+      let courseStream = "";
+      if (typeof course?.stream === "string") {
+        courseStream = course.stream;
+      } else if (course?.stream?.name) {
+        courseStream = course.stream.name;
+      } else if (course?.stream?.title) {
+        courseStream = course.stream.title;
+      }
+      
       const streamMatch = selectedStream ? courseStream === selectedStream : true;
 
       return streamMatch;

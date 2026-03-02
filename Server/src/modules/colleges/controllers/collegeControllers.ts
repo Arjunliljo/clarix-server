@@ -166,8 +166,6 @@ const listColleges = asyncHandler(async (req: Request, res: Response) => {
         }
     }
 
-    console.log(matchCriteria[0].$or);
-
     if (matchCriteria.length > 0) {
         pipeline.push({ $match: { $and: matchCriteria } });
     }
@@ -523,7 +521,13 @@ const getCollegeById = asyncHandler(async (req: Request, res: Response) => {
     const college = await College.findById(id)
         .populate('university')
         .populate('recruiters')
-        .populate('courses')
+        .populate({
+            path: 'courses',
+            populate: {
+                path: 'stream',
+                select: 'name'
+            }
+        })
         .populate('scholarships').lean();
 
     if (!college) {
