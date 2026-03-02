@@ -1,41 +1,34 @@
 import mongoose from "mongoose";
-import { logger } from "../utils/index.js";
+import dns from 'dns';
 
-
-let isConnected = false;
-
-export const connectDB = async (): Promise<void> => {
-  if (mongoose.connections[0]?.readyState) {
-      isConnected = true;
-      return;
-  }
-
+export const connectDatabase = async () => {
   try {
-    mongoose.set("strictQuery", true);
+    // Force custom DNS resolution to bypass local network blocking
+    dns.setServers(['8.8.8.8', '8.8.4.4']);
 
-    await mongoose.connect(process.env.MONGO_URI as string, {
-      dbName: process.env.DB_NAME as string,
-      autoIndex: process.env.NODE_ENV !== "production",
-      serverSelectionTimeoutMS: 5000, // Fail after 5 seconds if unable to connect
-      bufferCommands: false, // Disable Mongoose buffering
+    const conn = await mongoose.connect(process.env.MONGO_URI as string);
+
+    console.log(`✅ MongoDB Connected: ${conn.connection.host}`);
+
+    mongoose.connection.on('error', (err: any) => {
+      console.error(`❌ MongoDB connection error: ${err}`);
     });
 
-    isConnected = true;
-    logger.info("✅ MongoDB connected");
-  } catch (err) {
-    logger.error({ err }, "❌ MongoDB connection failed");
+    mongoose.connection.on('disconnected', () => {
+      console.warn('⚠️  MongoDB disconnected');
+    });
 
 
-    // Throw error to fail fast (essential for serverless/Vercel)
-    throw err;
+    process.on('SIGINT', async () => {
+      await mongoose.connection.close();
+      console.log('🔌 MongoDB connection closed due to app termination');
+      process.exit(0);
+    });
+
+    return conn;
+  } catch (error: any) {
+    console.error(`❌ Error connecting to MongoDB: ${error.message}`);
+    process.exit(1);
   }
 };
 
-// Graceful shutdown
-export const disconnectDB = async (): Promise<void> => {
-  if (!isConnected) return;
-
-  await mongoose.connection.close();
-  isConnected = false;
-  logger.info("🛑 MongoDB disconnected");
-};
