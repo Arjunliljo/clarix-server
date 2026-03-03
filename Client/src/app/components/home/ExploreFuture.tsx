@@ -149,7 +149,13 @@ export default function ExploreFuture() {
                                     <motion.div
                                         key={category.name}
                                         whileHover={{ y: -3 }}
-                                        onClick={() => router.push(`/colleges?stream=${category.id}`)}
+                                        onClick={() => {
+                                            if (activeTab === "College") {
+                                                router.push(`/colleges?stream=${category.id}`);
+                                            } else {
+                                                router.push(`/exams?stream=${category.id}`);
+                                            }
+                                        }}
                                         className="flex items-center p-3 md:p-4 border border-border rounded-[12px] bg-white group/card hover:shadow-md hover:border-primary-light transition-all cursor-pointer"
                                     >
                                         <div className="w-[44px] h-[44px] md:w-[48px] md:h-[48px] flex items-center justify-center rounded-[10px] bg-background text-text-headline group-hover/card:bg-primary-light group-hover/card:text-primary transition-colors">

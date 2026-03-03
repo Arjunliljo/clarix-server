@@ -24,23 +24,39 @@ const listExams = asyncHandler(async (req: Request, res: Response) => {
     const limitNum = Number(limit);
     const skip = (pageNum - 1) * limitNum;
 
-    const pipeline: any[] = [
+    // 1. Initial Match Stage (Must be first to correctly filter by stream ObjectId and be performant)
+    const matchCriteria: any = {};
+
+    if (search) {
+        matchCriteria.$or = [
+            { fullName: { $regex: search, $options: 'i' } },
+            { shortName: { $regex: search, $options: 'i' } },
+        ];
+    }
+
+    if (status) {
+        matchCriteria.isActive = status === 'active';
+    }
+
+    if (stream) {
+        if (isValidObjectId(stream)) {
+            matchCriteria.stream = new mongoose.Types.ObjectId(stream as string);
+        }
+    }
+
+    const pipeline: any[] = [];
+
+    if (Object.keys(matchCriteria).length > 0) {
+        pipeline.push({ $match: matchCriteria });
+    }
+
+    // 2. Lookup logic after filtering
+    pipeline.push(
         {
             $lookup: {
                 from: 'streams',
-                let: { streamId: '$stream' },
-                pipeline: [
-                    {
-                        $match: {
-                            $expr: {
-                                $and: [
-                                    { $eq: [{ $type: '$$streamId' }, 'objectId'] },
-                                    { $eq: ['$_id', '$$streamId'] }
-                                ]
-                            }
-                        }
-                    }
-                ],
+                localField: 'stream',
+                foreignField: '_id',
                 as: 'stream_obj'
             }
         },
@@ -54,39 +70,20 @@ const listExams = asyncHandler(async (req: Request, res: Response) => {
                     }
                 }
             }
+        },
+        {
+            $project: {
+                stream_obj: 0
+            }
         }
-    ];
+    );
 
-    // Match stage
-    const matchCriteria: any[] = [];
-
-    if (search) {
-        matchCriteria.push({
-            $or: [
-                { fullName: { $regex: search, $options: 'i' } },
-                { shortName: { $regex: search, $options: 'i' } },
-            ],
-        });
-    }
-
-    if (status) {
-        matchCriteria.push({ isActive: status === 'active' });
-    }
-
-    if (stream) {
-        matchCriteria.push({ stream: new mongoose.Types.ObjectId(stream as string) });
-    }
-
-    if (matchCriteria.length > 0) {
-        pipeline.push({ $match: { $and: matchCriteria } });
-    }
-
-    // Sort stage
+    // 3. Sort stage
     const sortField = sortBy as string;
     const sortOrder = order === 'desc' ? -1 : 1;
     pipeline.push({ $sort: { [sortField]: sortOrder } });
 
-    // Facet for pagination and data
+    // 4. Facet for pagination and actual data
     pipeline.push({
         $facet: {
             metadata: [{ $count: 'total' }],

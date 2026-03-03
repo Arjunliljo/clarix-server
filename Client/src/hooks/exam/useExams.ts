@@ -33,16 +33,17 @@ interface ExamsResponse {
     message: string;
 }
 
-const fetchExams = async (page: number = 1, limit: number = 8) => {
+const fetchExams = async (params: { page?: number; limit?: number; stream?: string; search?: string } = {}) => {
+    const { page = 1, limit = 8, ...rest } = params;
     const response = await axios.get<ExamsResponse>(`${API_URL}/exam`, {
-        params: { page, limit },
+        params: { page, limit, ...rest },
     });
     return response.data;
 };
 
-export const useExams = (page: number = 1, limit: number = 8) => {
+export const useExams = (page: number = 1, limit: number = 8, stream?: string, search?: string) => {
     return useQuery({
-        queryKey: ['exams', page, limit],
-        queryFn: () => fetchExams(page, limit),
+        queryKey: ['exams', page, limit, stream, search],
+        queryFn: () => fetchExams({ page, limit, stream, search }),
     });
 };
