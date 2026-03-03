@@ -109,9 +109,7 @@ export default function CollegeCard({
               {college?.rating?.toFixed(1)}
             </p>
           </div>
-          <p className="font-helvetica text-[12px] leading-[14px] tracking-[-0.24px] text-[#767e92] opacity-60 whitespace-nowrap">
-            ({college?.ratingCount?.toLocaleString()})
-          </p>
+  
         </div>
       </div>
 
