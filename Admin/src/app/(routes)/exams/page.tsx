@@ -34,7 +34,7 @@ interface ExamTableData {
   shortName: string;
   examDate: string;
   collegesAccepting: string;
-  category?: string;
+  stream?: string;
   status: "Active" | "Closed" | "Upcoming";
 }
 
@@ -72,7 +72,7 @@ export default function ExamsPage() {
       shortName: exam.shortName,
       examDate: format(new Date(exam.examDate), "MMM dd, yyyy"),
       collegesAccepting: exam.collegesAccepting.toString(),
-      category: exam.category,
+      stream: (exam as any).stream,
       status,
     };
   });
@@ -127,8 +127,8 @@ export default function ExamsPage() {
       accessorKey: "collegesAccepting",
     },
     {
-      header: "Category",
-      accessorKey: "category",
+      header: "Stream",
+      accessorKey: "stream",
     },
     {
       header: "Status",

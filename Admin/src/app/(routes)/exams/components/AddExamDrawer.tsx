@@ -18,27 +18,13 @@ import { format } from "date-fns";
 import { cn } from "@/lib/utils";
 import DatePickerCalendar from "../../colleges/add/(components)/Admission/(components)/DatePickerCalendar";
 import { useAddExam } from "@/src/servicesHooks/examHooks/useAddExam";
+import { useStreams } from "@/src/servicesHooks/streamHooks/useStream";
 import { toast } from "sonner";
 
 interface AddExamDrawerProps {
     open: boolean;
     onOpenChange: (open: boolean) => void;
 }
-
-const CATEGORY_OPTIONS = [
-    { label: "Management", value: "Management" },
-    { label: "Science", value: "Science" },
-    { label: "Education", value: "Education" },
-    { label: "Law", value: "Law" },
-    { label: "Engineering", value: "Engineering" },
-    { label: "Arts", value: "Arts" },
-    { label: "Pharmacy", value: "Pharmacy" },
-    { label: "Design", value: "Design" },
-    { label: "Medical", value: "Medical" },
-    { label: "Commerce", value: "Commerce" },
-    { label: "Paramedical", value: "Paramedical" },
-    { label: "Agriculture", value: "Agriculture" },
-];
 
 export function AddExamDrawer({ open, onOpenChange }: AddExamDrawerProps) {
     const [examDate, setExamDate] = useState<Date | null>(null);
@@ -50,12 +36,18 @@ export function AddExamDrawer({ open, onOpenChange }: AddExamDrawerProps) {
     const [collegesAccepting, setCollegesAccepting] = useState("");
     const [officialWebsite, setOfficialWebsite] = useState("");
     const [description, setDescription] = useState("");
-    const [category, setCategory] = useState("");
+    const [stream, setStream] = useState("");
     const [logoFile, setLogoFile] = useState<File | null>(null);
 
     const logoInputRef = useRef<HTMLInputElement | null>(null);
 
     const { addExam, isPending, isSuccess } = useAddExam();
+    const { data: streamsData } = useStreams();
+
+    const streamOptions = streamsData?.data?.streams?.map((s) => ({
+        label: s.name,
+        value: s._id,
+    })) || [];
 
     // Reset form when drawer opens
     useEffect(() => {
@@ -82,7 +74,7 @@ export function AddExamDrawer({ open, onOpenChange }: AddExamDrawerProps) {
         setCollegesAccepting("");
         setOfficialWebsite("");
         setDescription("");
-        setCategory("");
+        setStream("");
         setLogoFile(null);
     }
 
@@ -106,7 +98,7 @@ export function AddExamDrawer({ open, onOpenChange }: AddExamDrawerProps) {
     async function handleSubmit() {
         // Validation
         if (!shortName || !fullName || !registrationDate || !examDate || !resultPublishDate ||
-            !qualificationRequired || !collegesAccepting || !officialWebsite || !description || !logoFile || !category) {
+            !qualificationRequired || !collegesAccepting || !officialWebsite || !description || !logoFile || !stream) {
             toast.error("Please fill all required fields");
             return;
         }
@@ -129,7 +121,7 @@ export function AddExamDrawer({ open, onOpenChange }: AddExamDrawerProps) {
         formData.append('qualificationRequired', JSON.stringify(qualifications));
         formData.append('collegesAccepting', collegesAccepting);
         formData.append('officialWebsite', officialWebsite);
-        formData.append('category', category);
+        formData.append('stream', stream);
         formData.append('description', description);
 
         addExam(formData as any);
@@ -281,12 +273,12 @@ export function AddExamDrawer({ open, onOpenChange }: AddExamDrawerProps) {
 
                     <div className="flex w-full gap-4">
                         <div className="w-1/2">
-                            <FormField label="Category (Stream)" name="category">
+                            <FormField label="Stream" name="stream">
                                 <Select
-                                    value={category}
-                                    onValueChange={(value) => setCategory(value)}
-                                    placeholder="Select Category"
-                                    options={CATEGORY_OPTIONS}
+                                    value={stream}
+                                    onValueChange={(value) => setStream(value)}
+                                    placeholder="Select Stream"
+                                    options={streamOptions}
                                 />
                             </FormField>
                         </div>

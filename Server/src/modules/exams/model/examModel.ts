@@ -12,7 +12,7 @@ interface IExam extends Document {
     description: string;
     isActive: boolean;
     logo: string;
-    category?: string;
+    stream?: Schema.Types.ObjectId;
     createdAt: Date;
     updatedAt: Date;
 }
@@ -74,9 +74,9 @@ const examSchema = new Schema<IExam>(
             type: String,
             required: true,
         },
-        category: {
-            type: String,
-            trim: true,
+        stream: {
+            type: Schema.Types.ObjectId,
+            ref: 'Stream',
         },
     },
     { timestamps: true }

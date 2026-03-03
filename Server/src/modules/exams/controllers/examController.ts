@@ -2,7 +2,7 @@ import type { Request, Response } from 'express';
 import { asyncHandler, ApiResponse, ApiError } from '../../../utils/index.js';
 import { Exam } from '../model/examModel.js';
 import { Stream } from '../../streams/model/streamModel.js';
-import { isValidObjectId } from 'mongoose';
+import mongoose, { isValidObjectId } from 'mongoose';
 
 const capitalize = (str: string) => {
     if (!str) return str;
@@ -15,7 +15,7 @@ const listExams = asyncHandler(async (req: Request, res: Response) => {
         limit = 10,
         search,
         status,
-        category,
+        stream,
         sortBy = 'createdAt',
         order = 'desc',
     } = req.query;
@@ -28,29 +28,29 @@ const listExams = asyncHandler(async (req: Request, res: Response) => {
         {
             $lookup: {
                 from: 'streams',
-                let: { categoryId: '$category' },
+                let: { streamId: '$stream' },
                 pipeline: [
                     {
                         $match: {
                             $expr: {
                                 $and: [
-                                    { $eq: [{ $type: '$$categoryId' }, 'objectId'] },
-                                    { $eq: ['$_id', '$$categoryId'] }
+                                    { $eq: [{ $type: '$$streamId' }, 'objectId'] },
+                                    { $eq: ['$_id', '$$streamId'] }
                                 ]
                             }
                         }
                     }
                 ],
-                as: 'category_obj'
+                as: 'stream_obj'
             }
         },
         {
             $addFields: {
-                category: {
+                stream: {
                     $cond: {
-                        if: { $gt: [{ $size: '$category_obj' }, 0] },
-                        then: { $arrayElemAt: ['$category_obj.name', 0] },
-                        else: '$category'
+                        if: { $gt: [{ $size: '$stream_obj' }, 0] },
+                        then: { $arrayElemAt: ['$stream_obj.name', 0] },
+                        else: '$stream'
                     }
                 }
             }
@@ -73,8 +73,8 @@ const listExams = asyncHandler(async (req: Request, res: Response) => {
         matchCriteria.push({ isActive: status === 'active' });
     }
 
-    if (category) {
-        matchCriteria.push({ category: category as string });
+    if (stream) {
+        matchCriteria.push({ stream: new mongoose.Types.ObjectId(stream as string) });
     }
 
     if (matchCriteria.length > 0) {
@@ -142,7 +142,7 @@ const createExam = asyncHandler(async (req: Request, res: Response) => {
         ...examData,
         logo,
         qualificationRequired,
-        category: examData.category ? capitalize(examData.category) : undefined,
+        stream: examData.stream || undefined,
     });
 
     await newExam.save();
@@ -188,8 +188,8 @@ const updateExam = asyncHandler(async (req: Request, res: Response) => {
         ...updateData,
     };
 
-    if (updateData.category) {
-        dataToUpdate.category = capitalize(updateData.category);
+    if (updateData.stream) {
+        dataToUpdate.stream = updateData.stream;
     }
 
     if (logo) {
@@ -204,17 +204,10 @@ const updateExam = asyncHandler(async (req: Request, res: Response) => {
         id,
         dataToUpdate,
         { new: true, runValidators: true }
-    ).lean();
+    ).populate('stream', 'name').lean();
 
     if (!updatedExam) {
         throw new ApiError(404, 'Exam not found');
-    }
-
-    if (updatedExam && isValidObjectId(updatedExam.category)) {
-        const stream = await Stream.findById(updatedExam.category);
-        if (stream) {
-            (updatedExam as any).category = stream.name;
-        }
     }
 
     return ApiResponse.success(
@@ -228,17 +221,10 @@ const updateExam = asyncHandler(async (req: Request, res: Response) => {
 const getExamById = asyncHandler(async (req: Request, res: Response) => {
     const { id } = req.params;
 
-    const exam = await Exam.findById(id).lean();
+    const exam = await Exam.findById(id).populate('stream', 'name').lean();
 
     if (!exam) {
         throw new ApiError(404, 'Exam not found');
-    }
-
-    if (exam && isValidObjectId((exam as any).category)) {
-        const stream = await Stream.findById((exam as any).category);
-        if (stream) {
-            (exam as any).category = stream.name;
-        }
     }
 
     return ApiResponse.success(

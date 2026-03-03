@@ -11,7 +11,7 @@ export interface Exam {
     description: string;
     isActive: boolean;
     logo: string;
-    category?: string;
+    stream?: any;
     createdAt: string;
     updatedAt: string;
 }
@@ -51,8 +51,7 @@ export interface CreateExamPayload {
     collegesAccepting: number;
     officialWebsite: string;
     description: string;
-    logo: string;
-    category?: string;
+    stream?: any;
 }
 
 export interface UpdateExamPayload extends Partial<CreateExamPayload> {
