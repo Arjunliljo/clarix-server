@@ -106,7 +106,7 @@ export default function ExamCard({
       </div>
 
       {/* CTA */}
-      <Button
+      {/* <Button
         type="button"
         variant="primary"
         size="md"
@@ -115,7 +115,7 @@ export default function ExamCard({
       >
         <span>View Details</span>
         <ArrowRightIcon width={18} height={18} fill="currentColor" />
-      </Button>
+      </Button> */}
     </div>
   );
 }
