@@ -15,6 +15,7 @@ interface NavItem {
 interface ContentColumn {
   title: string;
   items: string[];
+  values?: string[];
   width?: string;
 }
 
@@ -58,7 +59,8 @@ export default function ExplorePopoverContent({
         else url = "/courses";
         break;
       case 2: // Exams
-        url = "/exams";
+        if (columnIndex === 0) url = `/exams?stream=${encodeURIComponent(item)}`;
+        else url = "/exams";
         break;
       case 3: // Scholarships
         url = "/scholarships";
@@ -216,7 +218,7 @@ export default function ExplorePopoverContent({
                           {column.items.map((item, itemIndex) => (
                             <div
                               key={itemIndex}
-                              onClick={() => handleItemClick(item, columnIndex)}
+                              onClick={() => handleItemClick(column.values ? column.values[itemIndex] : item, columnIndex)}
                               className="group flex items-center justify-between px-2 py-[5px] rounded-[6px] transition-all duration-300 ease-in-out cursor-pointer hover:translate-x-1 text-[#767e92] text-[15px] leading-5 hover:bg-[#f6f7ff] hover:text-[#513392]"
                             >
                               <span>{item}</span>
@@ -248,7 +250,7 @@ export default function ExplorePopoverContent({
                             ].columns[3].items.map((item, itemIndex) => (
                               <div
                                 key={itemIndex}
-                                onClick={() => handleItemClick(item, 3)}
+                                onClick={() => handleItemClick(contentSections[activeContentIndex].columns[3].values ? contentSections[activeContentIndex].columns[3].values[itemIndex] : item, 3)}
                                 className="group flex items-center justify-between px-2 py-[5px] rounded-[6px] transition-all duration-300 ease-in-out cursor-pointer hover:translate-x-1 text-[#767e92] text-[15px] leading-5 hover:bg-[#f6f7ff] hover:text-[#513392]"
                               >
                                 <span>{item}</span>
@@ -289,7 +291,7 @@ export default function ExplorePopoverContent({
                       {column.items.map((item, itemIndex) => (
                         <div
                           key={itemIndex}
-                          onClick={() => handleItemClick(item, columnIndex)}
+                          onClick={() => handleItemClick(column.values ? column.values[itemIndex] : item, columnIndex)}
                           className="group flex items-center justify-between px-2 py-[5px] rounded-[6px] transition-all duration-300 ease-in-out cursor-pointer hover:translate-x-1 text-[#767e92] text-[15px] leading-5 hover:bg-[#f6f7ff] hover:text-[#513392]"
                         >
                           <span>{item}</span>

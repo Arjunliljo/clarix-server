@@ -83,6 +83,7 @@ const navItems: NavItem[] = [
 interface ContentColumn {
   title: string;
   items: string[];
+  values?: string[];
   width?: string;
 }
 
@@ -176,6 +177,7 @@ export default function ExplorePopover({
         {
           title: "By Stream",
           items: streams.length > 0 ? streams.slice(0, 11).map(s => s.name) : collegesContent.columns[0].items,
+          values: streams.length > 0 ? streams.slice(0, 11).map(s => s._id as string) : collegesContent.columns[0].items,
         },
         {
           title: "By Location",
@@ -202,6 +204,7 @@ export default function ExplorePopover({
         {
           title: "By Stream",
           items: streams.length > 0 ? streams.slice(0, 6).map(s => s.name) : coursesContent.columns[1].items,
+          values: streams.length > 0 ? streams.slice(0, 6).map(s => s._id as string) : coursesContent.columns[1].items,
         },
         {
           title: "Popular Courses",
@@ -215,6 +218,7 @@ export default function ExplorePopover({
         {
           title: "By Category",
           items: streams.length > 0 ? streams.slice(0, 5).map(s => s.name) : examsContent.columns[0].items,
+          values: streams.length > 0 ? streams.slice(0, 5).map(s => s._id as string) : examsContent.columns[0].items,
         },
         {
           title: "Popular Exams",
