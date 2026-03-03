@@ -62,23 +62,41 @@ export default function JobCard({
         </div>
       </div>
 
-      {/* Location and Time */}
-      <div className="flex flex-col gap-1 md:gap-2 items-end text-right flex-shrink-0 w-auto md:w-[126px] justify-center">
-        <div className="flex flex-col gap-1 md:gap-2 items-end md:group-hover:hidden w-full">
+      {/* Location, Time and Actions */}
+      <div className="relative grid items-center justify-items-end flex-shrink-0 w-auto md:w-[140px]">
+        {/* Default View (Visible by default, fades out on desktop hover) */}
+        <div className="col-start-1 row-start-1 flex flex-col gap-1 md:gap-2 items-end w-full transition-opacity duration-200 ease-in-out md:group-hover:opacity-0 md:group-hover:pointer-events-none">
           <p className="font-poppins text-[12px] md:text-[14px] leading-[16px] md:leading-[20px] text-[#767e92] tracking-[-0.28px] whitespace-nowrap">
             {location}
           </p>
           <p className="font-poppins text-[10px] md:text-[12px] leading-[14px] md:leading-[20px] text-[#767e92] tracking-[-0.24px]">
             {postedTime}
           </p>
+          <button
+            onClick={(e) => {
+              e.stopPropagation();
+              onBookmark?.();
+            }}
+            className="bg-white border-[0.5px] border-[#767e92] flex items-center justify-center p-[6px] rounded-[27.94px] hover:bg-[#f6f7ff] transition-colors mt-1"
+            aria-label={isBookmarked ? "Remove bookmark" : "Add bookmark"}
+          >
+            <Heart
+              size={18}
+              strokeWidth={1.5}
+              fill={isBookmarked ? "#513392" : "none"}
+              className={isBookmarked ? "stroke-[#513392]" : "stroke-[#767e92]"}
+            />
+          </button>
         </div>
-        <div className="flex items-center gap-2">
+
+        {/* Hover View (Desktop only, fades in on hover) */}
+        <div className="col-start-1 row-start-1 hidden md:flex items-center gap-2 opacity-0 transition-opacity duration-200 ease-in-out group-hover:opacity-100 pointer-events-none group-hover:pointer-events-auto">
           <button
             onClick={(e) => {
               e.stopPropagation();
               onApply?.();
             }}
-            className="hidden md:group-hover:block bg-[#513392] text-white px-4 py-2 rounded-[30px] text-xs md:text-sm font-medium hover:bg-[#684bd3] transition-colors whitespace-nowrap shadow-sm"
+            className="bg-[#513392] text-white px-4 py-2 rounded-[30px] text-xs md:text-sm font-medium hover:bg-[#684bd3] transition-colors whitespace-nowrap shadow-sm"
           >
             Apply Now
           </button>
@@ -87,7 +105,7 @@ export default function JobCard({
               e.stopPropagation();
               onBookmark?.();
             }}
-            className="bg-white border-[0.5px] border-[#767e92] flex items-center justify-center p-[6px] rounded-[27.94px] hover:bg-[#f6f7ff] transition-colors shrink-0"
+            className="bg-white border-[0.5px] border-[#767e92] flex flex-shrink-0 items-center justify-center p-[6px] rounded-[27.94px] hover:bg-[#f6f7ff] transition-colors"
             aria-label={isBookmarked ? "Remove bookmark" : "Add bookmark"}
           >
             <Heart
