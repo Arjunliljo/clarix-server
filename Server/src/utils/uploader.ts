@@ -8,8 +8,8 @@ export const s3Client = new S3Client({
     region: process.env.DO_SPACES_REGION || "sgp1",
     endpoint: process.env.DO_SPACES_ENDPOINT || "https://sgp1.digitaloceanspaces.com",
     credentials: {
-        accessKeyId: process.env.DO_SPACES_ACCESS_KEY || "DO00DHYRJV8QXLULRKUA",
-        secretAccessKey: process.env.DO_SPACES_SECRET_KEY || "OQtJa5XyXaD6/dj4vIIwU0ijZzjThDW+iD8Iyeh/ga0",
+        accessKeyId: process.env.DO_SPACES_ACCESS_KEY ?? "",
+        secretAccessKey: process.env.DO_SPACES_SECRET_KEY ?? "",
     },
     forcePathStyle: false,
 });
@@ -30,7 +30,7 @@ const createUploader = (
     return multer({
         storage: multerS3({
             s3: s3Client,
-            bucket: process.env.DO_SPACES_BUCKET || "xalesassets",
+            bucket: process.env.DO_SPACES_BUCKET ?? "",
             contentType: multerS3.AUTO_CONTENT_TYPE,
             acl: "public-read",
 
@@ -208,7 +208,7 @@ export const cmsCareerPageUploader = createUploader(
 
 
 export const getFileUrl = (key: string): string => {
-    const bucket = process.env.DO_SPACES_BUCKET || "clarix-uploads";
+    const bucket = process.env.DO_SPACES_BUCKET ?? "";
     const endpoint = process.env.DO_SPACES_ENDPOINT || "https://sgp1.digitaloceanspaces.com";
     const cleanEndpoint = endpoint.replace("https://", "");
     return `https://${bucket}.${cleanEndpoint}/${key}`;
@@ -246,7 +246,7 @@ export const deleteFileFromS3 = async (fileUrl: string): Promise<boolean> => {
             key = extractedKey;
         }
 
-        const bucket = process.env.DO_SPACES_BUCKET || "xalesassets";
+        const bucket = process.env.DO_SPACES_BUCKET ?? "";
 
         const deleteCommand = new DeleteObjectCommand({
             Bucket: bucket,
